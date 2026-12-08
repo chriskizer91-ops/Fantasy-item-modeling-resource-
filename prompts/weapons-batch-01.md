@@ -1,0 +1,324 @@
+# Weapons, batch 01: 30 prompts
+
+Written Dec 7, 2026 for Christopher, from the lore and item art of Altars of Thariea (Io and Kore, the Moon Faire,
+the 11 lands) with a nod to the old JRPGs he loves. Paste a prompt into ChatGPT as it is. Every prompt ends with the
+same style line, so the pictures match the 17 item pictures in `assets/2d/item-art-01-17/`.
+
+Io gets staffs and knives, Kore gets scythes and knives (his rule). Swords, axes and spears are for Pip and the Cast of
+Five, townsfolk, bosses, or the blade stall at the Moon Faire. Sizes are proposals.
+
+**For pictures that model well:** keep the whole weapon in frame; keep it mostly side-on; after a picture he likes, ask
+ChatGPT for *"this same item as a flat side view and an edge-on view, side by side, same style, black background"*;
+one weapon per picture (a pair may share one). Save his pictures in `assets/2d/weapons-batch-01/` named
+`<number>-<name>.png`, for example `01-faire-cutlers-knife.png`. The list with what is done is
+`catalog/weapons-batch-01.csv`.
+
+## Knives and daggers (1-8)
+
+### 1. Faire Cutler's Knife
+
+*Knife · anyone (sold at the Moon Faire) · Home Isle · 24 cm*
+
+Made by the blade-maiden who keeps the knife stall at the Moon Faire. Every knife she sells carries her little crescent mark.
+
+```
+A fantasy utility knife from a Renaissance-faire blade stall: a 13 cm drop-point blade of rippled pattern-welded steel with a small gold crescent maker's mark stamped near the spine, a brass bolster, a handle of polished plum-dyed wood with three brass pins, and a lilac silk ribbon tied through the lanyard hole at the butt. Elegant, practical, lovingly made. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 2. Peat-Cutter's Hook Knife
+
+*Knife · Io · Bogmire Fen · 26 cm*
+
+The peat cutters left their lamps lit for whoever came back. This hooked knife hung beside them.
+
+```
+A fantasy hook knife: a curled blade of dark blackened bronze shaped like an unfurling fern frond, sharp on the inside of the curve, with moss-green patina in the hollows; a handle of black bog oak wrapped in dark green cord; a tiny caged lantern charm hanging from the pommel on a short chain, glowing soft green foxfire. Swampy, eerie, beautiful. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 3. Gleaner's Sheaf Knife
+
+*Knife · Io · Harvest Downs · 25 cm*
+
+"The last sheaf goes on the altar." The gleaners cut it with this knife.
+
+```
+A fantasy harvest knife: a short straight blade with a gentle belly, warm wheat-gold steel with wheat ears etched along the flat; a tiny brass guard shaped like four windmill sails; a handle of plaited golden straw over wood, bound with a red poppy-dyed cord; a round brass pommel shaped like a seed head. Warm, rustic, autumnal. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 4. Owl-Hush Knife
+
+*Knife · Io · Northwood · 27 cm*
+
+Carried by a First Coven witch who walked the Northwood dark with an owl on her arm. "To see without light, stop asking for it."
+
+```
+A fantasy knife: a slender charcoal-black blade with a soft grey sheen and a faint silver feather pattern along its length; a silver guard shaped like two folded owl wings; a handle of pale birch wrapped in soft grey leather; a pommel carved as an owl's face with two glowing amber eyes; two small barred owl feathers tied at the butt. Quiet, watchful, nocturnal. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 5. The Mothfang Twins
+
+*Pair of daggers · Io or Pip · Home Isle · 30 each cm*
+
+Twin daggers sworn to Lunara, the moth goddess. A nod to the thief's paired daggers of the old JRPGs: thrown apart, they flutter back to the hand.
+
+```
+A matched pair of fantasy daggers crossed in an X: each has a slim leaf-shaped blade of pale moonsilver with a faint lilac sheen; a guard shaped like the open wings of a luna moth in gold filigree, with soft translucent lilac wing panes; a grip wrapped in rose-maroon leather; a small round moonstone pommel. The two daggers are mirror images. Style: hand-painted stylized fantasy RPG item art, whole items in frame, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 6. Thread-Cutter Stiletto
+
+*Dagger · Kore · the Heartisle · 32 cm*
+
+A needle that cuts what no one else can see: the threads of fate.
+
+```
+A fantasy stiletto: a long thin three-sided needle blade of dark violet-black steel, with one glowing violet thread wound around it in a loose spiral; a small brass guard shaped like a spindle; a grip wrapped like a spool of plum-coloured thread; a pommel shaped like a tiny pair of brass scissors folded shut. Elegant, ominous, fateful. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 7. Last Laugh
+
+*Rondel dagger · Kore · Home Isle · 30 cm*
+
+The jester's dagger. Like her Last Laugh skill, it strikes hardest when she is closest to falling.
+
+```
+A fantasy rondel dagger: a narrow stiff blade; a round disc guard and a round disc pommel, both enamelled in harlequin diamonds of plum, black and gold, with small brass bells hanging from their edges; a grip wrapped in alternating purple and black leather; a laughing-and-weeping jester mask engraved on the pommel disc. Playful and dangerous. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 8. Orrery Dirk
+
+*Dirk · anyone · Frostcrown · 34 cm*
+
+Made by the keepers of the Rime Orrery before Frostcrown froze. The tiny orrery in its pommel still turns.
+
+```
+A fantasy dirk: a straight double-edged blade of frost-blue steel with small rime crystals along the fuller; a bronze guard made of curved arcs like orrery rings; a pommel that is an open bronze sphere holding tiny planets on thin rings around a glowing pale star; a grip of white leather trimmed with fur; light frost on the metal edges. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+## Swords (9-15)
+
+### 9. Cresset Gladius
+
+*Short sword · Pip or anyone · Red Mesas · 55 cm*
+
+"Keep the Cresset in the stone." Forged at the sun temple, where they kept the larger twin sun's fire in stone.
+
+```
+A fantasy short sword: a wide leaf-shaped blade of polished sun-bronze with a thin line of turquoise inlaid down the centre; a short guard shaped like a stepped mesa; a grip wrapped in red-clay-coloured leather; a round pommel that is a sun disc with flame-shaped rays and a turquoise stone in the middle. Desert, ancient, radiant. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 10. Ferryman's Hanger
+
+*Short curved sword · Pip · Mirrormere · 62 cm*
+
+The Mirrormere ferrymen carried a light and a blade in one hand. The candle in the hilt never goes out.
+
+```
+A fantasy hanger sword: a short gently curved single-edged blade of misty grey-silver steel with a row of small pearls set along the spine; a brass knuckle-bow shaped like a little lantern cage, with a lit candle flame glowing inside it; a grip of dark wood wrapped in sea-blue cord; a faint mist curling off the blade. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 11. Bellwright's Short Sword
+
+*Short sword · anyone · the Heartwood · 58 cm*
+
+Cast from leftover metal of the Heartwood's great bell. "When the bell rings by itself, leave."
+
+```
+A fantasy short sword: a straight blade of dark bell-bronze with a soft green patina, engraved with lines of musical notes that have no words; a guard shaped like an upturned bronze bell with a tiny clapper hanging below it; a grip wrapped in leather and carved oak leaves; a pommel shaped like a small acorn. Solemn, churchlike, old forest. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 12. The Cartographer's Longsword
+
+*Long sword · Pip · any land · 100 cm*
+
+Pip's own sword for the Cast of Five. The coastline on the blade fills in as the party walks the world.
+
+```
+A fantasy adventurer's longsword: a straight steel blade etched with a fine map of an island coastline, mountains and dotted travel routes; a brass guard shaped like a compass rose with four pointed arms; a grip wrapped in worn brown leather like an old map case; a pommel holding a small working brass compass under glass. Adventurous, storybook, well-travelled. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 13. Oath of the Long Quiet
+
+*Knight's long sword · a knight or boss · the Heartisle · 110 cm*
+
+The sword of the knights who kept the peace through the Long Quiet. A nod to the royal knight's sword of the old JRPGs.
+
+```
+A fantasy royal knight's longsword: a broad straight blade of bright silver steel with a gold-inlaid fuller; a wide guard shaped like a crown, with a gold crest of a crescent moon over a heart at its centre; a grip wrapped in white leather with gold wire; a teardrop pommel set with a plum gemstone; a plum and white silk tassel hanging from the pommel. Noble, ceremonial, heroic. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 14. Glaswen Starsteel
+
+*Long sword · anyone · Frostcrown · 105 cm*
+
+Forged from a stone that fell from the sky over the observatory. The sky-watchers swore it came from the planet Glaswen.
+
+```
+A fantasy longsword: a straight blade of deep midnight-blue meteoric steel, speckled with tiny silver stars, with a constellation of glowing pale-blue points along its fuller; a slim silver guard swept back like two comet tails; a grip wrapped in dark blue leather; a pommel shaped like a small ringed planet in silver and lilac. Cosmic, cold, beautiful. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 15. The Fifth Gate
+
+*Greatsword · gate warden (boss) · the level gates · 160 cm*
+
+The huge blade of the warden who guards the gates at levels 5, 10, 15 and 20. Four keyholes run down the blade, and each one lights when a gate falls.
+
+```
+A fantasy greatsword, huge and heavy: a very wide straight blade of dark iron with weathered stone-grey edges and gold runes along the flat; four keyhole-shaped holes cut through the blade in a line, the lowest one glowing warm gold and the other three dark; a massive guard shaped like a stone archway; a long two-hand grip wrapped in plum leather; a square pommel shaped like a closed gate. Imposing, ancient, boss-level. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+## Great axes and spears (16-20)
+
+### 16. The Bare Crown
+
+*Great axe · boss or anyone · Northwood · 150 cm*
+
+The Bare Crown wore an antler crown older than the First Coven. This axe was cut to match it.
+
+```
+A fantasy great axe: a double-bladed head of charcoal-black iron, each blade shaped like a sweeping antler with tines along the back edge; a row of wolf teeth bound into the socket with leather; a long haft of dark ash wood wrapped in grey fur and rose-maroon leather near the top; a short antler spike at the bottom of the haft. Wild, heavy, primeval. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 17. Breakwater
+
+*Great axe · anyone · the Stormwall · 140 cm*
+
+"A lighthouse is a promise to the sea." Forged from a wrecked ship's anchor by the keepers of the Stormwall.
+
+```
+A fantasy great axe: a heavy curved head shaped like a ship's anchor fluke, sea-worn dark iron with small barnacles and verdigris; a round glass lens set in the centre of the head, glowing warm like a lighthouse lamp; a long haft wrapped in salt-bleached rope; a brass ring and short chain at the butt. Stormy, nautical, strong. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 18. The Heron Queen's Spear
+
+*Spear · anyone · Mirrormere · 200 cm*
+
+Taken from the Heron Queen's nest. A nod to the dragon knights of the old JRPGs: long, slender and made for leaping strikes.
+
+```
+A fantasy spear: a long slender spearhead shaped like a heron's bill, pale silver steel with a mother-of-pearl sheen; a collar of pearls and small white heron feathers where the head meets the shaft; a long straight shaft of pale grey wood bound with silver rings and sea-blue cord; a small silver spike at the butt. Graceful, tall, elegant. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 19. Skylark Wing Spear
+
+*Winged spear · anyone · Harvest Downs · 190 cm*
+
+Skylarks sing as they climb straight up over the fields. Whoever carries this spear jumps the same way.
+
+```
+A fantasy winged spear: a broad leaf-shaped spearhead of bright steel; two side lugs below it shaped like small open bird wings in gold, feathers carved in detail; a shaft of honey-coloured wood wrapped in a spiral of wheat-gold and plum cord; a tuft of brown and cream lark feathers tied below the wings. Light, soaring, joyful. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### 20. Thornroot Partisan
+
+*Polearm · anyone · Home Isle · 210 cm*
+
+It grew under the Thornroot Altar's arch, where the Briar Sickle was found. Its thorns carry the same drowsy sap.
+
+```
+A fantasy partisan polearm: a tall pointed blade of dark rose-tinted steel with two curved side flukes shaped like leaves; a long shaft that is a living twisted briar vine, covered in thorns, with small pink wild roses blooming along it; a gold collar where the blade meets the vine; a faint drowsy lilac glow on the thorn tips. Beautiful and dangerous. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+## Epic magic weapons (M1-M10)
+
+The glow on each magic weapon is kept close to it, because the model gets a glow map like the candle flames.
+
+### M1. Lunara's Answer
+
+*Staff · Io · Home Isle · 170 cm*
+
+The moth goddess's own staff. When Io calls Lunara's Answer, the moth on top opens her wings.
+
+```
+A magical fantasy staff: the head is a gold sculpture of a moth goddess with her wings spread wide around a glowing pale moon orb; the wings are thin translucent lilac panes with soft eye-spot patterns and gold veins; a long shaft of pale silver birch twined with fine gold vines; two tiny glowing moth sparks resting on the wings; a gold crescent cap at the foot. Divine, gentle, luminous. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. Magic glow stays close to the item, with no big effects filling the background. No text, no hands, no props, no ground shadow.
+```
+
+### M2. Envoi's Quill
+
+*Lance-staff · Io · summon weapon · 180 cm*
+
+Envoi the letter wyrm, Io's great summon, wrapped round a giant pen. Every blow is signed.
+
+```
+A magical fantasy lance shaped like a giant quill pen: the spearhead is a gold pen nib with a slit and a heart-shaped breather hole, tip wet with glowing violet ink; the shaft is a long white feather quill with a rose-maroon leather grip; a slender serpent dragon made of flowing deep-blue ink coils up the shaft, with a red wax seal on its chest; a few small glowing letters float close around the nib. Whimsical and powerful. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. Magic glow stays close to the item, with no big effects filling the background. No text, no hands, no props, no ground shadow.
+```
+
+### M3. Sealed Fate
+
+*Scythe · Kore · Hollow · 190 cm*
+
+Kore's greatest scythe, named for her great ritual. Where its blade meets the shaft sits a small eclipse that swallows light.
+
+```
+A magical fantasy war scythe: a huge crescent blade of black steel with a violet glowing edge; at the heel of the blade, a round black disc like a tiny eclipse, ringed with bright violet light; a long snath of dark plum wood with harlequin diamond inlays in gold and black; a large wax seal stamp in gold set where the two hand grips meet; thin wisps of purple mist clinging to the blade's edge. Fateful, regal, terrifying. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. Magic glow stays close to the item, with no big effects filling the background. No text, no hands, no props, no ground shadow.
+```
+
+### M4. The Cresset and the Taper
+
+*Pair of swords · anyone · the twin suns · 90 each cm*
+
+The two suns of the sky as two swords: the Cresset, a fire in an iron basket, and the Taper, a candle flame. Wielded together, they make a day without night.
+
+```
+A magical pair of fantasy swords crossed in an X: the first has a warm ember-gold blade with a soft flame along its edge and a guard shaped like an iron fire basket holding glowing coals; the second has a pale ivory-white blade with a calm white glow and a pommel shaped like a dripping wax candle with a small steady flame; both grips are wrapped in rose-maroon leather with gold wire. Balanced, radiant, twin. Style: hand-painted stylized fantasy RPG item art, whole items in frame, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. Magic glow stays close to the items, with no big effects filling the background. No text, no hands, no props, no ground shadow.
+```
+
+### M5. The Hollow Star
+
+*Long sword · anyone · Hollow · 105 cm*
+
+Cut from a piece of the Hollow Star after it fell. A star-shaped hole runs through the blade, and through it you see a night sky that isn't there.
+
+```
+A magical fantasy longsword: a straight blade of white-gold steel with a five-pointed star-shaped hole cut through the middle of the blade, and inside the hole a deep violet starry night sky with tiny stars, as if the sword were a window; faint cracks of violet light spreading from the hole; a silver guard shaped like two falling comet tails; a dark grip wrapped in plum leather; a pommel holding a small dark crystal. Eerie, cosmic, legendary. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. Magic glow stays close to the item, with no big effects filling the background. No text, no hands, no props, no ground shadow.
+```
+
+### M6. Gnaw-Bane
+
+*Greatsword · the First Coven · Glass Desert · 150 cm*
+
+"Here we burned the first of them." The First Coven's sword from the war against the Gnaw, knapped from the glass the burn left behind.
+
+```
+A magical fantasy greatsword: a wide blade knapped from clear amber desert glass, with flaked facets along the edges and glowing molten-orange cracks deep inside it like cooling lava; a guard of blackened bronze shaped like a row of eleven small flames; a long grip wrapped in sun-faded red leather and gold cord; a heavy pommel of dark bronze with a single glowing ember stone. Ancient, fierce, heroic. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. Magic glow stays close to the item, with no big effects filling the background. No text, no hands, no props, no ground shadow.
+```
+
+### M7. The Witching Hour
+
+*Glaive · anyone · the Heartisle · 200 cm*
+
+"Ten watches and a heart. Keep them." A clock that counts toward the Witching Hour. When both hands reach the top, the coven's full power wakes.
+
+```
+A magical fantasy glaive: a long curved single-edged blade of dark blued steel; set into the base of the blade, a round gold clock face with ten hour marks and a small red heart at its centre, both clock hands glowing lilac and almost pointing straight up; a long shaft of black wood bound with brass rings; a plum silk ribbon and a tiny brass key hanging from the clock; small gears visible at the edge of the clock. Mysterious, ticking, magical. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. Magic glow stays close to the item, with no big effects filling the background. No text, no hands, no props, no ground shadow.
+```
+
+### M8. The Starbolt Orrery
+
+*Staff · Io · Moon · 150 cm*
+
+The whole sky on a stick. The Cresset and the Taper sit in the middle, and Brasa, Saffren, Pavane and Glaswen circle them inside the Amberwake. Io's Starbolts fly out of it.
+
+```
+A magical fantasy staff topped by a brass orrery: at the centre, two small suns side by side, one fiery gold and one soft candle-white; around them on thin curved brass arms, four little planets: rust-red, saffron-yellow, rose-violet and ice-blue; an outer ring of glowing amber crystal around them all; a long shaft of dark wood wrapped in plum leather with brass star studs; a pointed brass cap at the foot. Scholarly, celestial, wondrous. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. Magic glow stays close to the item, with no big effects filling the background. No text, no hands, no props, no ground shadow.
+```
+
+### M9. The Amberwake
+
+*Ring blade (chakram) · anyone · the sky · 45 across cm*
+
+A throwing ring grown from the same crystal as the band across the sky, the crystal that ships and shops run on. Thrown, it comes back glowing brighter.
+
+```
+A magical fantasy chakram ring blade: a flat ring of glowing amber crystal with a sharp outer edge, faceted crystal spikes around the rim like a crown, set in a thin gold frame; a gold grip bar across the inside of the ring wrapped in rose-maroon leather; small golden sparks caught inside the crystal. Shown tilted so the full ring is visible. Radiant, precious, swift. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. Magic glow stays close to the item, with no big effects filling the background. No text, no hands, no props, no ground shadow.
+```
+
+### M10. Curtain Call
+
+*Sabre · Kore · Hollow · 95 cm*
+
+The last bow after Sealed Fate: purple light, mist and tiny motes. The jester bows, and the curtain comes down on the foe.
+
+```
+A magical fantasy sabre: a curved blade of dark plum steel that fades near the tip into violet light, breaking into tiny square glowing motes like pixels; a gold cup-hilt guard shaped like swept theatre curtains with velvet-red folds and gold tassels; a grip wrapped in black and purple harlequin leather; a pommel shaped like a small jester mask taking a bow. Theatrical, mischievous, final. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. Magic glow stays close to the item, with no big effects filling the background. No text, no hands, no props, no ground shadow.
+```
