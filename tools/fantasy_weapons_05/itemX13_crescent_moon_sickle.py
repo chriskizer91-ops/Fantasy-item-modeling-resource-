@@ -11,13 +11,14 @@ crescent to the point of the butt knob; at 90 cm, 1 px is 0.62 mm.
              background is not black, so the cut-out is made by colour distance from the grey). It opens to the right.
              The sharp edge is the inner (hollow) curve, from the tip of the upper horn down round the opening to the tip
              of the small lower horn; it faces +X. The outer curve is a blunt rim about 3 mm thick. The crystal is thick
-             in the middle (up to 2.2 cm, nearer the outer rim than the sharp edge) and thins to both edges.
+             in the middle (up to 2.0 cm, nearer the outer rim than the sharp edge) and thins to both edges.
              FACETS: the lines and tone changes he painted on the crystal were traced from the picture (where the colour
-             and brightness change sharply), which splits the crescent into about a hundred painted facets. Each one
+             and brightness change sharply), which splits the crescent into about 80 painted facets. Each one
              is built as ONE flat plane, tilted to follow the crystal's thickness there; neighbouring planes were fitted
              together so they meet along his painted line, and where two planes meet the edge is a real straight, crisp
              crease. Where a painted line is faint (in the dark blue middle) the traced facets are a best guess of
-             the same size. The game model's triangles lie exactly on these facets, and each facet is shaded flat.
+             the same size. The game model's triangles lie exactly on these facets, and each facet has its own corner points, so it
+             is shaded flat (one normal per facet; the normal map adds only the fine relief).
              The tiny stars and the nebula inside the crystal are paint; the tiny white stars glow a little.
              The gold constellation (an eight-pointed star and dots joined by thin lines) is paint on the crystal,
              with a little relief.
@@ -28,8 +29,8 @@ crescent to the point of the butt knob; at 90 cm, 1 px is 0.62 mm.
              thick, as painted from the front and as the turned view suggests from the side.
   clamps     three bronze collars on the bar (cols 378-400 on the top run, under the orb, and rows 387-415 on the
              right side), eight-sided like the bar.
-  orb        a cut red stone, 3.7 cm across, on the bar at the upper right, held in a bronze cup (a ring round its
-             lower-left half) and the clamp under it. Built as a faceted ball of 320 flat faces.
+  orb        a cut red stone, 3.8 cm across, on the bar at the upper right, held in a bronze cup (a ring round its
+             lower-left half) and the clamp under it. Built as a faceted ball of 80 flat faces, each shaded flat.
   socket     a bronze block that the crescent's neck goes down into, with a shield-shaped plate on its front (raised rim,
              an eight-pointed star in the middle) and a peaked top. A riveted eight-sided band (8 cm across, 3.4 cm tall)
              goes round the top of the haft and the block; the hoop goes into it on the right.
@@ -140,6 +141,8 @@ def crescent_masks(P):
     with the neck carried on down inside the socket; rounded off by a few pixels so the rim is smooth."""
     M, rows, cols, h, s = P.M, P.rows, P.cols, P.h, P.s
     hp = smooth_curve(HOOP, 3000)
+    sl = np.r_[0, np.cumsum(np.hypot(*np.diff(hp, axis=0).T))]
+    hp = hp[sl < sl[-1] - 30]          # the bar's point goes into the crystal: the crystal stays whole there
     hz = np.zeros(M.shape, bool)
     hz[np.clip(np.round(hp[:, 1]).astype(int), 0, M.shape[0] - 1), np.clip(np.round(hp[:, 0]).astype(int), 0, M.shape[1] - 1)] = True
     dh = nd.distance_transform_edt(~hz)
@@ -748,10 +751,9 @@ def build(P, t0):
         th = np.linspace(wrap_th0, wrap_th1, nth); vv = np.linspace(-WB / 2, WB / 2, nv)
         TH, VV = np.meshgrid(th, vv, indexing="ij")
         R = wrap_row(TH, VV)
-        # the cloth is stretched over the haft's corners (it does not dip into each flat), so it rests on the
-        # highest point of the wood within a few degrees either side
-        hr_ = np.max([haft_r((TH + dt).ravel(), R.ravel()) for dt in np.linspace(-0.3, 0.3, 7)], 0).reshape(TH.shape)
-        base = hr_ + 0.8 + 2.2 * (TH - wrap_th0) / (2 * np.pi)
+        # the cloth lies on the haft's flat chisel planes, its folds over the corners a little rounded
+        hr_ = np.mean([haft_r((TH + dt).ravel(), R.ravel()) for dt in np.linspace(-0.12, 0.12, 9)], 0).reshape(TH.shape)
+        base = hr_ + 1.1 + 2.2 * (TH - wrap_th0) / (2 * np.pi)
         def sheet(off):
             rr = base + off
             return np.stack([cen_fn(R) + rr * np.sin(TH), -R, rr * np.cos(TH)], -1)
@@ -775,7 +777,7 @@ def build(P, t0):
         if not top_ok:
             F = F[:, [0, 2, 1]]
         return V, F, TH, VV
-    Vw, Fw_, THw, VVw = wrap_mesh(int(1400 / st), int(70 / st))
+    Vw, Fw_, THw, VVw = wrap_mesh(int(1400 / st), int(130 / st), inner=False)   # its underside lies on the wood
     wrap = L.Part("wrap", Vw, Fw_, fill="map", region=wrap_zone, budget=0, relief=[(P.det, 0.6)])
     # hidden points copy the same place on the band in front (the back of each turn from the front of that turn)
     th_all = np.r_[THw.ravel(), THw.ravel()]; v_all = np.r_[VVw.ravel(), VVw.ravel()]

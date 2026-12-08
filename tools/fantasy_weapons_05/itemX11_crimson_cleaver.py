@@ -89,7 +89,7 @@ GUARD_TOP = np.array([(100, 966), (125, 965), (153, 960), (160, 963), (256.7, 98
 E0, HB = 0.32, 1.8
 HS_ROWS, HS_VALS = [96, 150, 260, 400, 700, 960], [1.2, 2.6, 4.0, 5.2, 5.6, 6.0]
 LIGHT = np.array([0.85, 0.5])                   # his light, in the picture (right, up)
-WPLANE = float(os.environ.get("WPLANE", "25"))  # how strictly each plane is kept flat
+WPLANE = float(os.environ.get("WPLANE", "15"))  # how strictly each plane is kept flat
 GREG = float(os.environ.get("GREG", "0.08"))    # how strongly tilts are kept small
 WH = float(os.environ.get("WH", "0.04"))        # how strongly the thickness follows the plan below
 BULGE = float(os.environ.get("BULGE", "2.5"))   # the middle stands this much (half, px) above a straight taper
@@ -355,14 +355,7 @@ def prism(poly_xy, rings, z0=0.0):
     tf = tri_poly(RV[0][:, :2]); F.append(tf)
     tb = tri_poly(RV[-1][:, :2]) + (len(rings) - 1) * n; F.append(tb[:, [0, 2, 1]])
     F = np.concatenate(F)
-    c = V.mean(0)
-    # outward: test against the prism's middle line (works for these flat, nearly convex pieces)
-    cen = V[F].mean(1); fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
-    front = np.abs(fn[:, 2]) > 0.7 * np.linalg.norm(fn, axis=1)
-    ref = np.where(front[:, None], np.c_[cen[:, :2], np.full(len(cen), c[2])], np.c_[np.tile(c[:2], (len(cen), 1)), cen[:, 2]])
-    flip = np.einsum("ij,ij->i", fn, cen - ref) < 0
-    F[flip] = F[flip][:, [0, 2, 1]]
-    return V, F
+    return outward(V, F)
 
 
 def ring_poly(cx, r, sides, q, phase=0.5, y=0.0):
@@ -388,7 +381,16 @@ def loft(rings, cap0=True, cap1=True):
         c1 = len(V) + len(extra); extra.append(rings[-1].mean(0)); F.append(np.c_[np.full(n, c1), (len(rings) - 1) * n + j, (len(rings) - 1) * n + k])
     if extra:
         V = np.r_[V, np.array(extra)]
-    return V, np.concatenate(F)
+    return outward(V, np.concatenate(F))
+
+
+def outward(V, F):
+    """Wind a closed solid's faces consistently, all pointing outward."""
+    import trimesh
+    m = trimesh.Trimesh(np.asarray(V, float), np.asarray(F, np.int64), process=False)
+    trimesh.repair.fix_winding(m)
+    trimesh.repair.fix_inversion(m)
+    return np.asarray(m.vertices, float), np.asarray(m.faces, np.int64)
 
 
 # ---------------------------------------------------------------- the blade
@@ -603,3 +605,466 @@ def blade_mesh(P, log=print):
     grp = np.r_[fid, fid + nfac, np.full(len(Fw), 2 * nfac)]
     return dict(V=V, F=F, side=side, grp=grp, fmap=fmap, fid=fid, fband=fband, pts=pts, T=T, E=E, Z=Z, vis=vis,
                 geo=geo, poly=poly, band_line=band_line, band_at=band_at, nfront=len(Ff), tilt=tilt, flum=flum)
+
+
+# ---------------------------------------------------------------- the hilt: measurements from his picture
+# guard bar: (column, top row, bottom row) along each half; the fold between the flat front face and the chamfered
+# underside sits FOLD of the way down
+BAR_L = [(152, 960.5, 1008), (164, 962.5, 1006), (176, 965.4, 1004), (188, 968.3, 1003.5), (200, 971.2, 1004),
+         (212, 974.0, 1007), (224, 976.9, 1012), (236, 979.8, 1018), (248, 982.7, 1024), (262, 986.0, 1028)]
+BAR_R = [(294, 986.0, 1028), (306, 984.5, 1024), (318, 983.9, 1018.5), (330, 983.2, 1013), (342, 982.6, 1007.5),
+         (356, 981.9, 1004.5), (370, 981.1, 1003.5), (384, 980.4, 1004), (398, 979.6, 1007), (412, 978.9, 1010.5),
+         (424, 978.3, 1011.5)]
+BAR_END = [(433.5, 978.0), (425.5, 1010.5)]      # the right end's slanted cut (top, bottom)
+FOLD = 0.62
+BAR_Z = (9.0, 14.0, 6.0)                         # half depth: top face, front face, bottom face (px)
+BLOCK = [(126, 972), (132, 965), (153, 960.5), (153, 1008.5), (137, 1012.5), (126, 1008)]
+BLOCK_Z = 15.5
+BAND = [(147, 961.5), (159.5, 959.5), (159.5, 1006.5), (147, 1008.5)]
+BAND_Z = 17.5
+FIN2 = [(316, 991), (421, 977), (430.5, 952.5), (330, 975)]
+FIN1 = [(326, 985), (405.5, 959), (416.5, 930.5), (330, 979)]
+FIN_Z = ((0.0, 4.5), (1.5, 4.0))                 # (centre z, half depth) for fin 2 and fin 1
+BOSS = [(278, 966.5), (256.5, 985), (256.5, 1018), (278, 1035.5), (299.5, 1018), (299.5, 985)]
+BOSS_Z = (24.0, 30.0, 5.5)                       # wall half depth, face z, rim width
+STAR_C, STAR_R = (278.0, 1001.0), (15.0, 11.0, 3.6)   # centre; vertical, sideways and inner radius (px)
+COLLAR_T = (1019.0, 1048.0)                      # the gold collar under the boss
+COLLAR_P = (1346.0, 1379.0)                      # the gold collar above the pommel
+COLLAR_Q = 0.82                                  # the collars' depth / width (the boss stands in front)
+POMMEL_C = 279.0                                 # the pommel's centre line (column)
+POMMEL = [(1376, 36.0), (1385, 46.5), (1392, 48.5), (1450, 48.0), (1462, 42.0), (1474, 28.0), (1483, 12.0), (1488, 3.0)]
+BELT = (1402.5, 1447.5, 54.0)                    # rows and half width of the belt round the pommel
+BUCKLE_BOX = (259, 303, 1399, 1456)              # the C buckle (cols, rows)
+HELIX_P, HELIX_V = 156.0, 52.0                   # the grip's spiral: rows per turn, rows between windings (3 starts)
+
+
+def bar_sweep(stations, zs, end_cut=None, close0=True, close1=True):
+    """The guard bar as one flat-faced sweep: at each station (col, top, bottom) an 8-sided section with a flat top,
+    a small chamfer, the flat front face, the chamfered underside and the flat bottom; the back the same."""
+    zt, zf, zb = zs
+    rings = []
+    for k, (c, t, b) in enumerate(stations):
+        f = t + FOLD * (b - t)
+        sec = [(t, -zt), (t, zt), (t + 2.5, zf), (f, zf), (b, zb), (b, -zb), (f, -zf), (t + 2.5, -zf)]
+        ring = np.array([[c, -r, z] for r, z in sec], float)
+        if end_cut is not None and k == len(stations) - 1:
+            (xt, rt_), (xb, rb_) = end_cut
+            fr = (ring[:, 1] - (-t)) / ((-b) - (-t))
+            ring[:, 0] = xt + (xb - xt) * np.clip(fr, 0, 1)
+        rings.append(ring)
+    return loft(rings, cap0=close0, cap1=close1)
+
+
+def star_mesh(cx, cy, ry, rx, ri, z0, zc, back=False):
+    """The four-pointed star on the boss: a low pyramid of 8 flat faces (tips and inner corners at z0, centre zc)."""
+    pts = []
+    for k in range(8):
+        a = np.pi / 2 + k * np.pi / 4
+        if k % 2 == 0:
+            r = ry if k % 4 == 0 else rx
+        else:
+            r = ri
+        pts.append((cx + r * np.cos(a), cy + r * np.sin(a), z0 + (0.4 if k % 2 else 0.0)))
+    V = np.r_[np.array(pts), [[cx, cy, zc]]]
+    F = np.array([[8, k, (k + 1) % 8] for k in range(8)])
+    if back:
+        V[:, 2] *= -1; F = F[:, [0, 2, 1]]
+    F = orient_out(V, F, lambda c: np.c_[c[:, 0], c[:, 1], np.zeros(len(c))])
+    return V, F
+
+
+def octa_loft(prof, cx, q, sides=8, phase=0.5, close=(True, True)):
+    """An n-sided turned block: rings at the profile's rows (row, half width), flat faces between them."""
+    rings = [ring_poly(cx, max(a, 0.3), sides, q, phase, y=-r) for r, a in prof]
+    return loft(rings, *close)
+
+
+def oval_turned(rows, a_fn, cx, q, n_theta, ends=None):
+    """A smooth turned part, oval in section (depth q x width): rings at `rows`, half width a_fn(row)."""
+    th = np.linspace(0, 2 * np.pi, n_theta, endpoint=False)
+    rings = []
+    for r in rows:
+        a = max(float(a_fn(r)), 0.3)
+        rings.append(np.c_[cx + a * np.sin(th), np.full(n_theta, -r), q * a * np.cos(th)])
+    return loft(rings)
+
+
+def crease_fade(V, F, rings=3, angle=12.0):
+    """1 on smooth surface, 0 on a crease between flat faces (and a few points either side): fine relief is kept off
+    the edges so it never bends or blurs them."""
+    import scipy.sparse as sp
+    fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    fa = np.linalg.norm(fn, axis=1); fn = fn / np.maximum(fa, 1e-12)[:, None]
+    vn = L.vertex_normals(V, F)
+    dev = np.zeros(len(V))
+    for k in range(3):
+        np.maximum.at(dev, F[:, k], 1 - np.einsum("ij,ij->i", fn, vn[F[:, k]]))
+    crease = dev > (1 - np.cos(np.radians(angle)))
+    E = np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]
+    A = sp.coo_matrix((np.ones(len(E)), (E[:, 0], E[:, 1])), shape=(len(V), len(V))).tocsr()
+    A = A + A.T
+    w = crease.astype(np.float32); zone = crease.copy(); out = np.ones(len(V), np.float32)
+    for k in range(rings):
+        zone = zone | (A @ zone.astype(np.float32) > 0)
+        out[zone & (out == 1)] = k / rings
+    out[crease] = 0.0
+    return out
+
+
+def inset_squeeze(cx, a_fn, q, inset):
+    """Paint a turned part from a little inside his outline (not from its very edge)."""
+    def sq(Q):
+        row = -Q[:, 1]; A = np.maximum(a_fn(row), 1.0)
+        k = np.clip((A - inset) / A, 0.5, 1.0)
+        return np.c_[cx + k * (Q[:, 0] - cx), Q[:, 1], Q[:, 2]]
+    return sq
+
+
+def make_part(name, Vg, Fg, sculpt_edge, fill, region, relief, groups=None, angle=25.0, sculpt=None, **kw):
+    """A part whose sculpt is its flat-faced game shape divided very finely (so its faces stay flat and its edges
+    crisp, with a bevel one sculpt step wide), and whose game shape keeps separate corner points along its creases."""
+    Vs, Fs = sculpt if sculpt is not None else subdivide(Vg, Fg, sculpt_edge)
+    p = L.Part(name, Vs, Fs, fill=fill, region=region, relief=relief, **kw)
+    g = split_normals(Vg, Fg, groups=groups, angle=angle)
+    p.game = lambda g=g: g
+    p.game_split = True
+    return p
+
+
+def blade_sculpt(B, step):
+    """The blade's million-triangle sculpt: a fine grid over his outline whose height is read off the flat planes of
+    the game blade (so every plane is exactly flat and every crease sits on his line, softened over one grid step),
+    and its back the mirror image."""
+    pts, T, Z = B["pts"], B["T"], B["Z"]
+    k = 4
+    c0, r0 = np.floor(pts.min(0)).astype(int) - 3
+    c1, r1 = np.ceil(pts.max(0)).astype(int) + 3
+    im = Image.new("I", ((c1 - c0) * k, (r1 - r0) * k), -1); d = ImageDraw.Draw(im)
+    for t, (a, b, c) in enumerate(T):
+        d.polygon([tuple((pts[i] - [c0, r0]) * k) for i in (a, b, c)], fill=int(t))
+    tid = np.asarray(im, np.int64)
+    idx = nd.distance_transform_edt(tid < 0, return_distances=False, return_indices=True)
+    tid = tid[idx[0], idx[1]]
+    A_, B_, C_ = pts[T[:, 0]], pts[T[:, 1]], pts[T[:, 2]]
+    def height(col, row):
+        ci = np.clip(np.round((col - c0) * k).astype(int), 0, tid.shape[1] - 1)
+        ri = np.clip(np.round((row - r0) * k).astype(int), 0, tid.shape[0] - 1)
+        t = tid[ri, ci]
+        a, b, c = A_[t], B_[t], C_[t]
+        den = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1])
+        w0 = ((b[:, 1] - c[:, 1]) * (col - c[:, 0]) + (c[:, 0] - b[:, 0]) * (row - c[:, 1])) / den
+        w1 = ((c[:, 1] - a[:, 1]) * (col - c[:, 0]) + (a[:, 0] - c[:, 0]) * (row - c[:, 1])) / den
+        w2 = 1 - w0 - w1
+        return w0 * Z[T[t, 0]] + w1 * Z[T[t, 1]] + w2 * Z[T[t, 2]]
+    geo = B["geo_poly"]
+    r_, c_ = np.nonzero(geo)
+    rr0, cc0 = r_.min() - 4, c_.min() - 4
+    def prof(sd, x, y, e):
+        h = np.maximum(height(x, -y), E0)
+        return np.minimum(h, E0 + 6.0 * sd)          # the back's corner: a wall one grid step wide
+    V, F = L.slab(geo[rr0:r_.max() + 5, cc0:c_.max() + 5], (rr0, cc0), step, prof)
+    V, F = subdivide(V, F, 1.6)                        # points along the back's wall, for its paint
+    return V, F, height
+
+
+def facet_detail(lum, fmap, ids, s1=1.0, s2=4.0):
+    """Fine light-and-dark inside each flat plane, with that plane's own tone taken out (so a lighter plane is not
+    raised, and the steps between planes make no ridges)."""
+    out = np.zeros_like(lum)
+    for f in ids:
+        m = (fmap == f)
+        if m.sum() < 20:
+            continue
+        r_, c_ = np.nonzero(m); y0, y1, x0, x1 = r_.min() - 12, r_.max() + 13, c_.min() - 12, c_.max() + 13
+        y0, x0 = max(y0, 0), max(x0, 0)
+        mm = m[y0:y1, x0:x1].astype(np.float32); ll = lum[y0:y1, x0:x1] * mm
+        g1 = nd.gaussian_filter(ll, s1) / np.maximum(nd.gaussian_filter(mm, s1), 1e-3)
+        g2 = nd.gaussian_filter(ll, s2) / np.maximum(nd.gaussian_filter(mm, s2), 1e-3)
+        sub = out[y0:y1, x0:x1]; sub[mm > 0] = (g1 - g2)[mm > 0]
+    return out
+
+
+def apply_relief_faded(parts):
+    """lib17.apply_relief, with each part's relief faded to nothing on its creases (p.fade) and its own detail maps."""
+    for p in parts:
+        p.smoother = L.seam_smoother(p) if p.fill in ("map", "rot") else None
+        disp = np.zeros(len(p.V))
+        for img, amp in p.relief:
+            disp += amp * L.bilinear(img, p.src[:, 0], p.src[:, 1])
+        if np.any(disp) and p.smoother is not None:
+            disp = p.smoother(disp, 6)
+        fade = getattr(p, "fade", None)
+        if fade is not None:
+            disp = disp * fade
+        if np.any(disp):
+            p.V = p.V + p.N * disp[:, None]
+            p.N = L.vertex_normals(p.V, p.F)
+
+
+def main():
+    t0 = time.time()
+    os.makedirs(SCR, exist_ok=True)
+    P = kit.Pic(NAME + ".png", angle=0.0, center=(512.0, 768.0), pad=0, name=NAME, mask_fn=mask_fn)
+    PIC[0] = P.pic
+    M, rows, cols, h, s, v = P.M, P.rows, P.cols, P.h, P.s, P.v
+    H, W = M.shape
+    # the one view the model is matched to, for the proof sheet (background painted black)
+    one = P.img0[:, :VIEW_COLS].copy(); one[~P.m0[:, :VIEW_COLS]] = 0
+    Image.fromarray(one).save(os.path.join(SCR, "sheet-picture.png"))
+    print(f"  his left view: rows {P.top} to {P.bottom} ({P.bottom - P.top} px point to pommel)")
+    gold = M & (h > 12) & (h < 62) & (v > 0.25)
+    lum = P.R.astype(np.float32) @ np.array([0.3, 0.55, 0.15]) / 255
+    se = 2.6 if DRAFT else 0.75            # the sculpt's step for flat-faced parts (px)
+    nth = 64 if DRAFT else 320
+    parts = []
+
+    # ================= BLADE =================
+    B = blade_mesh(P)
+    gp = np.zeros(M.shape, bool)
+    im = Image.new("L", (W, H), 0); ImageDraw.Draw(im).polygon([tuple(p) for p in B["poly"]], fill=255)
+    B["geo_poly"] = np.asarray(im) > 0
+    Vs, Fs, height = blade_sculpt(B, 2.5 if DRAFT else 0.8)
+    blade_reg = B["vis"]
+    bpart = L.Part("blade", Vs, Fs, fill="through", region=blade_reg, relief=[])
+    gV, gF = split_normals(B["V"], B["F"], groups=B["grp"], angle=40.0)
+    bpart.game = lambda: (gV, gF)
+    nf = B["nfront"]
+    bpart.halves = (nf, 2 * nf)
+    fmap = B["fmap"]
+    crim_ids = [f for f in range(len(B["fband"])) if not B["fband"][f]]
+    band_ids = [f for f in range(len(B["fband"])) if B["fband"][f]]
+    det_c = facet_detail(lum, fmap, crim_ids); det_b = facet_detail(lum, fmap, band_ids)
+    sc_ = np.percentile(np.abs(det_c[blade_reg & (fmap >= 0)]), 98) + 1e-6
+    det_c = np.clip(det_c / sc_, -1.5, 1.5); det_b = np.clip(det_b / sc_, -1.5, 1.5)
+    # the gold design near the base (fine gold lines on the crimson): raised a little
+    crimpx = blade_reg & np.isin(fmap, crim_ids)
+    eng = nd.gaussian_filter((gold & crimpx & (rows > 760)).astype(np.float32), 0.6)
+    # keep the relief off the creases: distance (px) from any change of plane
+    edge_px = (fmap != np.roll(fmap, 1, 0)) | (fmap != np.roll(fmap, 1, 1)) | (fmap != np.roll(fmap, -1, 0)) | (fmap != np.roll(fmap, -1, 1))
+    dcr = nd.distance_transform_edt(~edge_px)
+    fade_px = np.clip((dcr - 0.8) / 2.0, 0, 1).astype(np.float32)
+    bpart.relief = [(det_c * fade_px, 0.22), (det_b * fade_px, 0.12), (eng * np.clip(dcr / 1.5, 0, 1), 0.35)]
+    parts.append(bpart)
+
+    # ================= GUARD =================
+    gt_px = np.interp(cols, GUARD_TOP[:, 0], GUARD_TOP[:, 1])
+    greg = M & gold & (rows >= gt_px - 3) & (rows < 1050)
+    xy = lambda poly: np.array([(c, -r) for c, r in poly], float)
+    Vb_, Fb_ = bar_sweep(BAR_L, BAR_Z)
+    parts.append(make_part("bar_l", Vb_, Fb_, se, "through", greg, [(P.det, 0.5)]))
+    Vb_, Fb_ = bar_sweep(BAR_R, BAR_Z, end_cut=BAR_END)
+    parts.append(make_part("bar_r", Vb_, Fb_, se, "through", greg, [(P.det, 0.5)]))
+    Vk, Fk = prism(xy(BLOCK), [(2.5, BLOCK_Z), (0, BLOCK_Z - 2.5), (0, -(BLOCK_Z - 2.5)), (2.5, -BLOCK_Z)])
+    parts.append(make_part("block", Vk, Fk, se, "through", greg, [(P.det, 0.5)]))
+    Vk, Fk = prism(xy(BAND), [(1.6, BAND_Z), (0, BAND_Z - 1.6), (0, -(BAND_Z - 1.6)), (1.6, -BAND_Z)])
+    parts.append(make_part("strap", Vk, Fk, se, "through", greg, [(P.det, 0.4)]))
+    for nm, poly, (zc, hz) in (("fin2", FIN2, FIN_Z[0]), ("fin1", FIN1, FIN_Z[1])):
+        Vk, Fk = prism(xy(poly), [(1.4, hz), (0, hz - 1.4), (0, -(hz - 1.4)), (1.4, -hz)], z0=zc)
+        parts.append(make_part(nm, Vk, Fk, se * 0.8, "through", greg, [(P.det, 0.4)]))
+    bw, bf, brim = BOSS_Z
+    Vk, Fk = prism(xy(BOSS), [(brim, bf), (0, bw), (0, -bw), (brim, -bf)])
+    boss_reg = M & gold & (rows > 960) & (rows < 1040) & (np.abs(cols - 278) < 24)
+    parts.append(make_part("boss", Vk, Fk, se * 0.8, "through", boss_reg, [(P.det, 0.35)]))
+    for nm, back in (("star_f", False), ("star_b", True)):
+        Vk, Fk = star_mesh(STAR_C[0], -STAR_C[1], STAR_R[0], STAR_R[1], STAR_R[2], bf + 0.05, bf + 3.2, back=back)
+        parts.append(make_part(nm, Vk, Fk, 0.35, "through", boss_reg, [(P.det, 0.15)], angle=10.0))
+
+    # ================= COLLARS AND GRIP (turned) =================
+    def prof_fn(pr):
+        pr = np.asarray(pr, float)
+        return lambda row: np.interp(row, pr[:, 0], pr[:, 1])
+    def turned_part(name, pr, cx, q, region, relief, fill="rot", inset=2.0, n_game=16, rows_s=None):
+        a_fn = prof_fn(pr)
+        rs = rows_s if rows_s is not None else np.unique(np.r_[np.arange(pr[0][0], pr[-1][0], 2.5 if DRAFT else 0.5), [p_[0] for p_ in pr]])
+        Vs_, Fs_ = oval_turned(rs, a_fn, cx, q, nth)
+        Vg_, Fg_ = oval_turned([p_[0] for p_ in pr], a_fn, cx, q, n_game)
+        p = make_part(name, Vg_, Fg_, None, fill, region, relief, sculpt=(Vs_, Fs_),
+                      axis=(np.array([cx, 0.0, 0.0]), np.array([0, 1.0, 0])))
+        p.squeeze = inset_squeeze(cx, a_fn, q, inset)
+        p.a_fn = a_fn
+        return p
+    ct = [(1019, 30.5), (1022, 34.5), (1033, 34.5), (1035, 33.0), (1037, 34.5), (1046, 34.0), (1048, 31.0)]
+    creg = M & gold & (rows >= 1017) & (rows <= 1050) & (np.abs(cols - 277.5) < 40)
+    parts.append(turned_part("collar_t", ct, 277.5, COLLAR_Q, creg, [(P.det, 0.5)]))
+    g0, g1 = GRIP
+    gr = [(g0, 27.0)] + [(r, 27.6 + 0.9 * np.sin(np.pi * (r - g0) / (g1 - g0))) for r in np.linspace(g0 + 4, g1 - 4, 24)] + [(g1, 27.0)]
+    grip_reg = M & (rows >= g0) & (rows <= g1) & (np.abs(cols - GC) < 36)
+    gpt = turned_part("grip", gr, GC, QZ, grip_reg, [(P.det, 1.0)], fill="map", inset=2.5)
+    a_g = gpt.a_fn
+    def helix_map(Q):
+        """A hidden point of the grip copies the seen point that the spiral carries round to it (3 windings, 156 px a
+        turn), so the winding carries on all the way round instead of being mirrored."""
+        row = -Q[:, 1]; A = np.maximum(a_g(row), 1.0)
+        th = np.arctan2((Q[:, 0] - GC) / A, Q[:, 2] / (QZ * A))
+        c1, c2 = th - 2 * np.pi / 3, th + 2 * np.pi / 3
+        th2 = np.where(np.abs(c1) < np.abs(c2), c1, c2)
+        th2 = np.where(np.abs(th2) < np.abs(th), th2, th)
+        row2 = row + HELIX_P * (th - th2) / (2 * np.pi)
+        lo, hi = g0 + 4, g1 - 4
+        row2 = np.where(row2 > hi, row2 - HELIX_V * np.ceil((row2 - hi) / HELIX_V), row2)
+        row2 = np.where(row2 < lo, row2 + HELIX_V * np.ceil((lo - row2) / HELIX_V), row2)
+        A2 = np.maximum(a_g(row2), 1.0); k = np.clip((A2 - 2.5) / A2, 0.5, 1)
+        return np.c_[GC + k * A2 * np.sin(th2), -row2, QZ * A2 * np.cos(th2)]
+    gpt.mapfn = helix_map
+    gpt.game = (lambda g=oval_turned([p_[0] for p_ in gr], a_g, GC, QZ, 16): split_normals(*g, angle=25.0))
+    parts.append(gpt)
+    cp = [(1346, 30.0), (1349, 32.0), (1365, 32.5), (1370, 35.0), (1379, 37.0)]
+    preg = M & gold & (rows >= 1344) & (rows <= 1381)
+    parts.append(turned_part("collar_p", cp, 278.5, QZ, preg, [(P.det, 0.5)]))
+
+    # ================= POMMEL =================
+    Vk, Fk = octa_loft(POMMEL, POMMEL_C, QZ)
+    pom_reg = M & (rows >= 1372) & (rows <= 1490)
+    pp = make_part("pommel", Vk, Fk, se, "rot", pom_reg, [(P.det, 0.6)], angle=20.0,
+                   axis=(np.array([POMMEL_C, 0.0, 0.0]), np.array([0, 1.0, 0])))
+    pp.squeeze = inset_squeeze(POMMEL_C, prof_fn(POMMEL), QZ, 2.0)
+    parts.append(pp)
+    b0, b1, ba = BELT
+    Vk, Fk = octa_loft([(b0, ba - 3.5), (b0 + 2.0, ba), (b1 - 2.0, ba), (b1, ba - 3.5)], POMMEL_C, QZ)
+    belt_reg = M & (rows >= b0 - 1) & (rows <= b1 + 1)
+    bp = make_part("belt", Vk, Fk, se, "rot", belt_reg, [(P.det, 0.6)], angle=20.0,
+                   axis=(np.array([POMMEL_C, 0.0, 0.0]), np.array([0, 1.0, 0])))
+    bp.squeeze = inset_squeeze(POMMEL_C, lambda r: np.full_like(np.asarray(r, float), ba), QZ, 2.0)
+    parts.append(bp)
+    x0, x1, y0, y1 = BUCKLE_BOX
+    bk = gold & (cols >= x0) & (cols <= x1) & (rows >= y0) & (rows <= y1)
+    bk = nd.binary_opening(bk, iterations=1)
+    lab_, n_ = nd.label(bk); sz = nd.sum(bk, lab_, range(1, n_ + 1)); bk = np.isin(lab_, 1 + np.nonzero(sz >= 25)[0])
+    bk = nd.binary_closing(bk, iterations=1)
+    zb = QZ * ba
+    def slab_at(step):
+        r_, c_ = np.nonzero(bk)
+        V_, F_ = L.slab(bk[r_.min() - 3:r_.max() + 4, c_.min() - 3:c_.max() + 4], (r_.min() - 3, c_.min() - 3), step, kit.round_prof(2.4))
+        V_[:, 2] += zb + 0.4
+        return V_, F_
+    Vk, Fk = slab_at(0.9 if DRAFT else 0.3)
+    Vg_, Fg_ = L.simplify(*slab_at(1.5), 260)
+    bkp = make_part("buckle", Vg_, Fg_, None, "through", bk, [(P.det, 0.4)], sculpt=(Vk, Fk), angle=50.0)
+    parts.append(bkp)
+    print(f"  buckle: {bk.sum()} px of his gold C, on the belt's front face (z {zb:.1f} px)")
+
+    # every part: keep the relief off its creases
+    for p in parts:
+        if p.name != "blade":
+            p.fade = crease_fade(p.V, p.F)
+
+    # ================= paint fixes =================
+    def fix_src(parts):
+        for p in parts:
+            if p.name == "belt":
+                # the back of the belt is plain strap: painted from the plain stretch beside the buckle
+                hid = ~p.vis
+                p.src[hid, 0] = 306.0 + 3.0 * np.sin(p.V[hid, 0] * 0.3)
+                print(f"  belt: {hid.sum()} hidden points painted as plain strap (no buckle on the back)")
+            if p.name == "blade":
+                # the blade's foot behind the guard copies the steel just above it
+                p.src[:, 1] = np.minimum(p.src[:, 1], np.interp(p.src[:, 0], GUARD_TOP[:, 0], GUARD_TOP[:, 1]) - 4)
+                L_ = L.region_index(blade_reg)
+                sc2, sr2 = L.clamp_region(p.src[:, 0], p.src[:, 1], L_)
+                p.src = np.c_[sc2, sr2]
+                p.fade = np.clip(np.abs(p.N[:, 2]) * 2 - 1, 0, 1)      # no relief on the back's wall
+
+    # ================= save =================
+    scale = LENGTH_M / (BUTT - TIP[1])
+    origin = np.array([GC, -GRIP_ROW, 0.0])
+    ROT = np.eye(3)
+    w = lambda p_: [round(float(x), 4) for x in kit.to_world(p_, origin, scale, ROT)]
+    # the blade's middle line, from the guard to the point
+    poly = B["poly"]
+    mr = np.arange(965, 95, -5.0)
+    mid = []
+    for r in mr:
+        xs = np.nonzero(B["geo_poly"][int(r)])[0]
+        mid.append(((xs.min() + xs.max()) / 2.0, r))
+    mid = np.array(mid)
+    mid[:, 0] = nd.uniform_filter1d(mid[:, 0], 9, mode="nearest")
+    curve = np.r_[mid, [TIP]]
+    sl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(curve, axis=0), axis=1))]
+    t16 = np.linspace(0, sl[-1], 16)
+    c16 = np.c_[np.interp(t16, sl, curve[:, 0]), np.interp(t16, sl, curve[:, 1])]
+    curve_m = [w([c, -r, 0.0]) for c, r in c16]
+    base_b = np.array([c16[0, 0], -c16[0, 1], 0.0]); tip_b = np.array([TIP[0], -TIP[1], 0.0])
+    xs = np.nonzero(B["geo_poly"][960])[0]
+    hw_base = (xs.max() - xs.min()) / 2.0
+    cm = lambda px: round(px * scale * 100, 1)
+    ga = float(np.max([a for _, a in gr]))
+    extra = dict(pic_view=dict(roll=0.0), blade_base=w(base_b), tip=w(tip_b),
+                 blade_length_m=round(float(np.linalg.norm(tip_b - base_b) * scale), 4),
+                 blade_half_width_base_m=round(float(hw_base * scale), 4),
+                 blade_curve_m=curve_m, blade_curve_length_m=round(float(sl[-1] * scale), 4),
+                 grip_point=[0.0, 0.0, 0.0], grip_length_m=round(float((g1 - g0) * scale), 4),
+                 catalog_id="X11", owner=None, kind="cleaver sword", group_label="Blades",
+                 origin=("The grip point: the middle of the spiral-bound grip, on its centre line, where the middle of "
+                         "the hand sits. The point is up (+Y); the cutting edge faces +X; his painted side faces +Z."),
+                 size_note=(f"100 cm from the point to the end of the pommel (proposal). Blade {cm(np.linalg.norm(tip_b - base_b))} cm "
+                            f"from the guard to the point, {cm(2 * hw_base)} cm wide at the guard and {cm(191)} cm at the "
+                            f"shoulder, up to {cm(2 * B['Z'].max())} cm thick; guard {cm(434 - 125)} cm wide; grip "
+                            f"{cm(g1 - g0)} cm long, {cm(2 * ga)} x {cm(2 * QZ * ga)} cm."))
+    weights = dict(blade=1.0, bar_l=1.6, bar_r=1.6, block=1.8, strap=1.8, fin1=1.8, fin2=1.8, boss=2.6, star_f=2.6,
+                   star_b=2.6, collar_t=2.0, grip=1.3, collar_p=2.0, pommel=2.4, belt=2.4, buckle=3.0)
+    finish(parts, scale, origin, ROT, {"blade": ["blade"], "hilt": None}, weights, extra, t0, pre_relief=fix_src)
+
+
+def finish(parts, scale, origin, rot, groups, weights, extra, t0, pre_relief=None):
+    """kit.finish_nodes with the changes earlier batches found (colours taken before the relief is raised and the
+    bake looks the sculpt up where it was before raising; texture shared by weight; the blade's front faces baked from
+    the sculpt's front half only and its back from the back half), and the game model's creases kept sharp (each
+    part's game shape has separate corner points along its creases, so the lighting does not round them off)."""
+    tot = sum(p.ntri for p in parts)
+    print(f"  sculpt total {tot:,} triangles")
+    L.paint(parts, L.Camera(), parts[0].region.shape, tol=3.0, log=lambda *a: None)
+    if pre_relief:
+        pre_relief(parts)
+    V0 = [p.V.copy() for p in parts]
+    apply_relief_faded(parts)
+    pic = PIC[0]
+    for p in parts:
+        p.C = L.bilinear(pic.astype(np.float32), p.src[:, 0], p.src[:, 1])
+        if getattr(p, "smoother", None) is not None:
+            p.C = p.smoother(p.C, 8)
+    for p, v0 in zip(parts, V0):
+        p.V = v0
+    GV, GF, GL = L.build_game(parts, log=lambda *a: None)
+    GVs = GV.copy()
+    for li, p in enumerate(parts):
+        vi = np.unique(GF[GL == li])
+        if len(vi):
+            c = GV[vi].mean(0)
+            GVs[vi] = c + (GV[vi] - c) * np.sqrt(weights.get(p.name, 1.0))
+    layout = L.uv_layout(GVs, GF, 1024)
+    class Half:
+        def __init__(self, p, sel):
+            self.V, self.C, self.N, self.emissive = p.V[sel], p.C[sel], p.N[sel], False
+    b = parts[0]; nf, nb = b.halves
+    bparts = list(parts) + [Half(b, b.V[:, 2] >= -1e-6), Half(b, b.V[:, 2] <= 1e-6)]
+    GLb = GL.copy()
+    bi = np.nonzero(GL == 0)[0]
+    GLb[bi[:nf]] = len(parts); GLb[bi[nf:nb]] = len(parts) + 1
+    g = L.bake(bparts, GV, GF, GLb, 1024, layout=layout)
+    print(f"  texture coverage {g['coverage'] * 100:.0f}%")
+    M = np.asarray(rot, float) * scale
+    g2 = L.transform_game(g, M, -(M @ np.asarray(origin, float)))
+    names = [p.name for p in parts]
+    taken = set(n for vv in groups.values() if vv for n in vv)
+    gidx = {k: [names.index(n) for n in (vv if vv else [n for n in names if n not in taken])] for k, vv in groups.items()}
+    path = os.path.join(kit.OUTROOT, NAME + ".glb")
+    kb = L.write_glb_nodes(path, g2, GL, TITLE, gidx, normal_px=1024) / 1024
+    bb = g2["V"].max(0) - g2["V"].min(0)
+    node_tris = {k: int(np.isin(GL, vv).sum()) for k, vv in gidx.items()}
+    info = dict(id=NAME, name=TITLE, group="blades", file=NAME + ".glb", sculpt_triangles=int(tot),
+                triangles=int(len(GF)), node_triangles=node_tris, kb=round(kb),
+                size_m=[round(float(x), 4) for x in bb], seconds=round(time.time() - t0))
+    info.update(extra)
+    os.makedirs(kit.STATS, exist_ok=True)
+    json.dump(info, open(os.path.join(kit.STATS, NAME + ".json"), "w"), indent=1)
+    json.dump({p.name: [int(p.ntri), int(p.game_tris)] for p in parts}, open(os.path.join(SCR, "parts.json"), "w"), indent=1)
+    Image.fromarray(g["color"]).save(os.path.join(SCR, "texture.jpg"), quality=90)
+    Image.fromarray(g["normal"]).save(os.path.join(SCR, "normal.jpg"), quality=90)
+    print({k: info[k] for k in ("sculpt_triangles", "triangles", "node_triangles", "kb", "size_m", "seconds")})
+    return info
+
+
+PIC = [None]
+
+if __name__ == "__main__":
+    main()
