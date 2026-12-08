@@ -1,9 +1,10 @@
 """Build the effects page as a FOLDER (index.html + lib/ + models/) for publishing as a live page on claude.ai.
 
 The single-file page (build_effects_viewer.py) packs everything into one HTML file for a phone. A published page may
-load its own files instead, so here three.js, the effects code and each model are separate files: republishing after
-a new model only sends that model and the small index.html. The page host does not serve .glb files, so each model
-is wrapped as models/<id>.json ({"glb": the GLB file as base64 text}) and unwrapped in the page.
+load its own files instead, so here three.js, the effects code (lib/weapon-effects.js, lib/dangle.js) and each
+model are separate files: republishing after a new model only sends that model and the small index.html. The page
+host does not serve .glb files, so each model is wrapped as models/<id>.json ({"glb": the GLB file as base64 text})
+and unwrapped in the page.
 
 Run:  python3 -I tools/effects/build_live_page.py out_folder status.json collection:id [collection:id ...]
 status.json describes the round being worked on, shown behind a small button under the title:
@@ -45,8 +46,10 @@ def main():
     gl = open(L + "jsm/loaders/GLTFLoader.js").read().replace("'../utils/BufferGeometryUtils.js'", "'bgu'")
     open(os.path.join(out, "lib", "GLTFLoader.js"), "w").write(gl)
     shutil.copy(os.path.join(V.REPO, "effects", "weapon-effects.js"), os.path.join(out, "lib", "weapon-effects.js"))
+    shutil.copy(os.path.join(V.REPO, "effects", "dangle.js"), os.path.join(out, "lib", "dangle.js"))
     imap = {"imports": {"three": "./lib/three.module.min.js", "bgu": "./lib/BufferGeometryUtils.js",
-                        "gltf": "./lib/GLTFLoader.js", "orbit": "./lib/OrbitControls.js", "fx": "./lib/weapon-effects.js"}}
+                        "gltf": "./lib/GLTFLoader.js", "orbit": "./lib/OrbitControls.js", "fx": "./lib/weapon-effects.js",
+                        "dangle": "./lib/dangle.js"}}
     items = V.items_for(picks)
     files = []
     for it in items:

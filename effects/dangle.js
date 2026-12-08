@@ -16,8 +16,10 @@
 // Nothing has to be set up by hand. When it loads, the charm is rigged automatically:
 //   1. every point of the charm gets its distance from the pivot measured ALONG the material (through the mesh, and
 //      across small gaps between separate pieces), so a curled ribbon or a loop of cord is measured like a rope;
-//   2. the charm is cut into bands by that distance; each piece of a band becomes one particle; particles of pieces
-//      that touch are tied together, which gives chains, forks (two tails) and closed loops;
+//   2. the charm is cut into bands by that distance; each piece of a band becomes one particle; particles that
+//      touch are tied together, which gives chains, forks (two tails) and closed loops. Separate pieces of the mesh
+//      (each feather, ribbon tail, cord) keep separate particles and are tied only where one hangs from the other,
+//      so they swing apart below that;
 //   3. thick lumps (a bell, a lantern, a bead, a knot) become one rigid particle each; thin parts bend, by ties
 //      between particles two steps apart along the cord, as stiff as each piece is thick for its length;
 //   4. a cheap shape of the weapon (slices along its length, each piece of a slice an ellipse) is made from the other
@@ -691,10 +693,17 @@ export class Dangle {
       const A = C.ax[e] + r, B = C.az[e] + r, dx = x - C.cx[e], dz = z - C.cz[e];
       let nx, nz, dr;
       if (q < 1e-6) { if (A < B) { nx = C.cx[e] + A * allow; nz = z; dr = A * allow; } else { nx = x; nz = C.cz[e] + B * allow; dr = B * allow; } }
-      else { const f = allow / q; nx = C.cx[e] + dx * f; nz = C.cz[e] + dz * f; dr = Math.hypot(dx, dz) * (f - 1); }
+      else {                                     // straight out across the ellipse's edge (along its normal), so a point
+        let gx = dx / (A * A), gz = dz / (B * B);  // by the face of a flat piece goes out of the face, not along it
+        const gl = Math.hypot(gx, gz); gx /= gl; gz /= gl;
+        const qa = (gx / A) ** 2 + (gz / B) ** 2, qb = 2 * (dx * gx / (A * A) + dz * gz / (B * B)), qc = q * q - allow * allow;
+        const t = (-qb + Math.sqrt(Math.max(0, qb * qb - 4 * qa * qc))) / (2 * qa);
+        nx = x + gx * t; nz = z + gz * t; dr = t;
+      }
       const w = pass === 0 ? way : 0;
       if (allow >= 1 && w !== 1) {               // out through the top or bottom face
-        const inside = k => k >= 0 && k < C.n && this._depth(x, C.y0 + (k + 0.5) * C.hs, z, r) < 1;
+        // (a slice where the point is only just inside counts as outside: its own small push sees to that)
+        const inside = k => k >= 0 && k < C.n && this._depth(x, C.y0 + (k + 0.5) * C.hs, z, r) < 0.9;
         let k = j + 1; while (inside(k) && C.y0 + k * C.hs - y < dr) k++;
         const up = C.y0 + k * C.hs + r - y;
         k = j - 1; while (inside(k) && y - (C.y0 + (k + 1) * C.hs) < dr) k--;
@@ -808,12 +817,10 @@ export class Dangle {
     for (let k = 0; k < np; k++) {
       if (this.pin[k]) { v[3 * k] = v[3 * k + 1] = v[3 * k + 2] = 0; continue; }
       if (!touch[k]) continue;
-      // against the weapon: the push gives no speed (no bounce), no speed is left going into it (no sinking in),
-      // and friction slows the rest
+      // against the weapon: no speed along the push (no bounce, no sinking in), and friction slows the rest
       const i = 3 * k, L = Math.hypot(push[i], push[i + 1], push[i + 2]);
-      if (L > 1e-12) { v[i] -= push[i] * ih; v[i + 1] -= push[i + 1] * ih; v[i + 2] -= push[i + 2] * ih;
-                       const nx = push[i] / L, ny = push[i + 1] / L, nz = push[i + 2] / L, vn = v[i] * nx + v[i + 1] * ny + v[i + 2] * nz;
-                       if (vn < 0) { v[i] -= vn * nx; v[i + 1] -= vn * ny; v[i + 2] -= vn * nz; } }
+      if (L > 1e-12) { const nx = push[i] / L, ny = push[i + 1] / L, nz = push[i + 2] / L, vn = v[i] * nx + v[i + 1] * ny + v[i + 2] * nz;
+                       v[i] -= vn * nx; v[i + 1] -= vn * ny; v[i + 2] -= vn * nz; }
       v[i] *= fr; v[i + 1] *= fr; v[i + 2] *= fr;
     }
   }
@@ -832,7 +839,9 @@ export class Dangle {
       const i = 3 * k;
       toW(p, i, o3); toW(x, i, pr);
       let ax, ay, az, ix, iy, iz, iw;
-      if (!this._pushOut(o3, this.rad[k], this.allow[k], this.allow[k] >= 1 ? this._wayIn(pr, o3, this.rad[k]) : 0)) continue;
+      const wy = this.allow[k] >= 1 ? this._wayIn(pr, o3, this.rad[k]) : 0;
+      const wn = this._pushOut(o3, this.rad[k], this.allow[k], wy);
+      if (!wn) continue;
       this.touch[k] = 1;
       ax = o3[0]; ay = o3[1]; az = o3[2];             // back to the world
       ix = Q.w * ax + Q.y * az - Q.z * ay; iy = Q.w * ay + Q.z * ax - Q.x * az; iz = Q.w * az + Q.x * ay - Q.y * ax; iw = -Q.x * ax - Q.y * ay - Q.z * az;
