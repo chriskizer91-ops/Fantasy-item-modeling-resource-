@@ -381,7 +381,7 @@ The night version: no moon on this one, only stars.
 A fantasy knife with exactly this shape: a curved clipped-point blade, a flat-ground wedge with a sharp curved edge and a rounded spine; a short cross-guard with two small curled horns and a round faceted gemstone set in its centre; a straight round grip with crossing cloth wraps and two metal bands; an eight-sided pommel with a small creature in relief. This version: the blade is black steel with a faint violet sheen and small scattered stars engraved; the guard is dark silver with an amethyst; the grip is ebony with plum wraps; a raven with folded wings on the pommel. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
 ```
 
-## Realistic swords and knives (R1-R10)
+## Realistic swords, knives, spears, pikes and staffs (R1-R19)
 
 Real-world shapes and materials, made to look powerful rather than magic. These use a realistic style line instead of the painted one, so they match the plain pictures (P1-P5).
 
@@ -483,4 +483,94 @@ Held in the off hand, it catches what the sword misses.
 
 ```
 A realistic main-gauche parrying dagger: a stiff straight blade with a strong ricasso and a row of small notches along the spine for catching a blade; very long straight quillons; a wide triangular steel shell guard that curls around to cover the knuckles; a side ring on the guard; a grip of brown leather with fine iron wire; a small round pommel. Fine, functional, a fencer's tool. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R11. The Boar Spear
+
+*Spear · anyone · 200 cm*
+
+The two lugs below the blade stop a charging boar, or anything else, from running up the shaft.
+
+```
+A realistic boar spear: a broad leaf-shaped spearhead with a strong raised mid-rib; two short iron lugs sticking out sideways just below the blade like a small crossbar; a long socket nailed onto a thick ash shaft; two bands of rough leather wrapped around the shaft where the hands go; a small iron butt cap. Heavy, honest, made for the hunt. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R12. The Ash-and-Iron War Spear
+
+*Spear · anyone · 230 cm*
+
+Ten thousand of these have held a line. This one held it longest.
+
+```
+A realistic war spear: a long narrow leaf-shaped spearhead with a diamond cross-section; two long iron strips (langets) running down from the socket and nailed into the shaft; a long straight shaft of pale ash with faint grain and hand wear; a single band of dark leather at the balance point; a pointed iron butt spike. Lean and dangerous. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R13. The Barbed Angon
+
+*Throwing spear · anyone · 180 cm*
+
+Once it sticks in a shield, the shield is no longer worth carrying.
+
+```
+A realistic barbed throwing spear: a small sharp barbed head like a harpoon on a very long thin iron shank, as long as an arm, ending in a socket; a short wooden shaft of dark oak bound to the iron with iron rings; a leather grip wrap behind the balance point. Dark forged iron with fine hammer marks. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R14. The Long Pike
+
+*Pike · anyone · 420 cm*
+
+Alone it is a stick. In a wall of them it is a hedge of iron nobody walks through.
+
+```
+A realistic long infantry pike: a small, sharp, square-section spike head on a socket; two very long iron langets running a forearm's length down the shaft; an extremely long straight ash shaft, slightly tapering toward the tip; a short leather grip wrap near the butt; a small iron butt cap. Shown whole, very long and thin. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R15. The Gatekeeper Halberd
+
+*Halberd · anyone · 210 cm*
+
+Axe, spear and hook on one pole: there is an answer for every question it is asked.
+
+```
+A realistic halberd: a broad slightly curved axe blade on one side, a sharp downward-curving hook spike on the other, and a long straight thrusting spike on top; long iron langets riveted down the shaft; a straight dark oak shaft with brass rivets and a leather grip band; an iron butt cap. Weathered steel with a few old nicks. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R16. The Raven's Beak
+
+*War hammer polearm (bec de corbin) · anyone · 190 cm*
+
+The flat face knocks; the beak gets an answer through the armour.
+
+```
+A realistic bec de corbin polearm: a head with a heavy curved beak spike shaped like a raven's beak on one side, a small square hammer face with four short teeth on the other side, and a short stiff spike on top; a round rondel disc just below the head to protect the hands; long iron langets; a straight dark wood shaft with iron studs and a leather grip. Grim and purposeful. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R17. The Iron-Shod Quarterstaff
+
+*Quarterstaff · anyone · 200 cm*
+
+No edge, no point, no mercy. The oldest weapon there is.
+
+```
+A realistic fighting quarterstaff: a straight thick staff of dense dark hardwood, polished where the hands slide; both ends capped with plain iron ferrules held by iron nails; two worn bands of leather wrap a third of the way from each end; small dents and scuffs along its length. Simple, solid, real. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R18. The Pilgrim's Staff
+
+*Walking staff · anyone · 180 cm*
+
+It has walked further than most people ever will, and it remembers each road.
+
+```
+A realistic pilgrim's walking staff: a tall straight staff of pale weathered wood with a rounded carved knob at the top; a few brass bands spaced down its length, each stamped with a small worn mark; a short leather thong and a small brass bell tied below the knob; an iron spike ferrule at the foot. Travel-worn, lovingly kept. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R19. The Gnarled Oak Staff
+
+*Staff · anyone · 175 cm*
+
+Cut from a lightning-struck oak. It looks like it is waiting for something.
+
+```
+A realistic gnarled oak staff: a long staff of dark oak with natural twists and knots, polished smooth by hands; the top is a twisted, knotted root ball wrapped around an empty hollow, as if a stone could sit inside it; thin copper wire wound in a few bands below the head, turned green in places; a plain iron cap at the foot. Old, strong and quiet. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
 ```

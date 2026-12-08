@@ -18,7 +18,7 @@ COLS = os.path.join(REPO, "collections")
 COLLECTIONS = {
     "fantasy-weapons": ("Fantasy Weapons",
                         "Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, "
-                        "plain realistic extras (P), ten realistic swords and knives (R), and six colour variants of the "
+                        "plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), and six colour variants of the "
                         "Bog Oak Knife (B)."),
     "ritual-items": ("Ritual Items",
                      "Ritual knives and scythes, bangles, necklaces, a ring, a bell and altar pieces. All 17 are modeled."),

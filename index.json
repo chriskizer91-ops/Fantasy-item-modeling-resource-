@@ -5,7 +5,7 @@
   {
    "id": "fantasy-weapons",
    "title": "Fantasy Weapons",
-   "description": "Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), ten realistic swords and knives (R), and six colour variants of the Bog Oak Knife (B).",
+   "description": "Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), and six colour variants of the Bog Oak Knife (B).",
    "folder": "collections/fantasy-weapons/",
    "items": [
     {
@@ -400,7 +400,7 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "140",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r1-the-highland-claymore.png",
      "model": null,
      "lore": "Too heavy to be pretty and too good to be plain. It ends arguments."
     },
@@ -411,7 +411,7 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "85",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r2-the-toll-bridge-falchion.png",
      "model": null,
      "lore": "Built to cut through a gate's worth of trouble on a narrow bridge."
     },
@@ -422,7 +422,7 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "95",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r3-the-bladesmiths-messer.png",
      "model": null,
      "lore": "A long knife by law, a sword in every other way."
     },
@@ -466,7 +466,7 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "125",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r7-the-mail-breaker-estoc.png",
      "model": null,
      "lore": "No edge to speak of. It was never meant to cut; it was meant to get through."
     },
@@ -488,7 +488,7 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "170",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r9-the-flamberge-greatsword.png",
      "model": null,
      "lore": "The wavy edge rings like a bell when it parries. Few stay to hear it twice."
     },
@@ -499,9 +499,108 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "50",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r10-the-shell-guard-main-gauche.png",
      "model": null,
      "lore": "Held in the off hand, it catches what the sword misses."
+    },
+    {
+     "id": "R11",
+     "name": "The Boar Spear",
+     "kind": "Spear",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "200",
+     "picture": null,
+     "model": null,
+     "lore": "The two lugs below the blade stop a charging boar, or anything else, from running up the shaft."
+    },
+    {
+     "id": "R12",
+     "name": "The Ash-and-Iron War Spear",
+     "kind": "Spear",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "230",
+     "picture": null,
+     "model": null,
+     "lore": "Ten thousand of these have held a line. This one held it longest."
+    },
+    {
+     "id": "R13",
+     "name": "The Barbed Angon",
+     "kind": "Throwing spear",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "180",
+     "picture": null,
+     "model": null,
+     "lore": "Once it sticks in a shield, the shield is no longer worth carrying."
+    },
+    {
+     "id": "R14",
+     "name": "The Long Pike",
+     "kind": "Pike",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "420",
+     "picture": null,
+     "model": null,
+     "lore": "Alone it is a stick. In a wall of them it is a hedge of iron nobody walks through."
+    },
+    {
+     "id": "R15",
+     "name": "The Gatekeeper Halberd",
+     "kind": "Halberd",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "210",
+     "picture": null,
+     "model": null,
+     "lore": "Axe, spear and hook on one pole: there is an answer for every question it is asked."
+    },
+    {
+     "id": "R16",
+     "name": "The Raven's Beak",
+     "kind": "War hammer polearm (bec de corbin)",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "190",
+     "picture": null,
+     "model": null,
+     "lore": "The flat face knocks; the beak gets an answer through the armour."
+    },
+    {
+     "id": "R17",
+     "name": "The Iron-Shod Quarterstaff",
+     "kind": "Quarterstaff",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "200",
+     "picture": null,
+     "model": null,
+     "lore": "No edge, no point, no mercy. The oldest weapon there is."
+    },
+    {
+     "id": "R18",
+     "name": "The Pilgrim's Staff",
+     "kind": "Walking staff",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "180",
+     "picture": null,
+     "model": null,
+     "lore": "It has walked further than most people ever will, and it remembers each road."
+    },
+    {
+     "id": "R19",
+     "name": "The Gnarled Oak Staff",
+     "kind": "Staff",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "175",
+     "picture": null,
+     "model": null,
+     "lore": "Cut from a lightning-struck oak. It looks like it is waiting for something."
     },
     {
      "id": "B1",
