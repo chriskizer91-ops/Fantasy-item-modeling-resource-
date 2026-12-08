@@ -10,7 +10,7 @@ status.json describes the round being worked on, shown behind a small button und
   {"title": "Knives", "updated": "Dec 8, 15:40",
    "rows": [{"name": "Faire Cutler's Knife", "state": "ready", "id": "01-faire-cutlers-knife"},
             {"name": "Owl-Hush Knife", "state": "being built"}]}
-Rows with "ready" and an id jump to that model when tapped. Pass "-" for no status.
+Rows with an id that is on the page jump to that model when tapped, whatever their state. Pass "-" for no status.
 """
 import base64, json, os, shutil, sys
 
@@ -82,7 +82,7 @@ def main():
         "  for (const row of ROUND.rows) {\n"
         "    const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');\n"
         "    a.textContent = row.name; const at = ITEMS.findIndex(x => x.id === row.id);\n"
-        "    b.textContent = at >= 0 ? 'ready · view ›' : row.state; li.append(a, b);\n"
+        "    b.textContent = at >= 0 ? `${row.state} · view ›` : row.state; li.append(a, b);\n"
         "    if (at >= 0) { li.className = 'ready'; li.onclick = () => { sh.classList.remove('open'); idx = at; show(); }; }\n"
         "    ul.append(li);\n"
         "  }\n"

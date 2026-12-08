@@ -50,7 +50,8 @@ import kit, lib17 as L
 from cutout import make_mask
 
 NAME, TITLE = "r6-the-mountain-kukri", "The Mountain Kukri"
-LENGTH_M = 0.45                 # proposal: point to the end of the cap, straight line
+LENGTH_M = 0.40                 # chosen by the coordinator (Dec 8): point to the end of the cap, straight line
+OVAL = 0.7                      # grip, rings, bolster, lip and cap: as wide as painted, 0.7 as deep front to back
 ANG, CEN, PAD = -106.8, (900, 500), 500
 SCR = "/home/claude/work/fw04/r6-the-mountain-kukri"
 DRAFT = os.environ.get("SCULPT_LIN", "1") != "1"
@@ -68,7 +69,7 @@ BEVEL = np.array([[1340, 165], [1292, 232], [1283, 260], [1278, 300], [1274, 360
                   [1438, 960], [1441, 1000], [1440, 1040], [1438, 1100], [1438, 1260]], float)
 # spine thickness (full, mm) along the blade
 TS_ROWS = [165, 230, 300, 450, 700, 1000, 1150]
-TS_MM = [0.9, 1.8, 2.6, 3.8, 5.8, 7.2, 7.5]
+TS_MM = [0.9, 1.7, 2.4, 3.5, 5.4, 6.7, 7.0]
 EDGE_MM = 0.3
 # how far the tilted view moves the front of a turned part down the picture, per px out of the centre line
 TILT_ROWS = [1100, 1123, 1365, 1558, 1700, 1800]
@@ -178,7 +179,7 @@ def blade_game_mesh(geo, H, bevel_line, shoulder, out_step=9.0, crease_step=10.0
     return V, np.r_[Ff, Fb, Fw]
 
 
-def finish(parts, scale, origin, rot, groups, weights, extra, t0, pre_relief=None):
+def finish(parts, scale, origin, rot, groups, weights, extra, t0, pre_relief=None, reshape=None):
     """kit.finish_nodes with three changes (each from batch 2): pre_relief may move where points are painted from;
     colours are taken before the relief is raised and the bake looks the sculpt up at its un-raised place (so the
     thin blade and the raised rings keep their colour); the texture is shared out by weight (busy parts get more)."""
@@ -188,6 +189,13 @@ def finish(parts, scale, origin, rot, groups, weights, extra, t0, pre_relief=Non
     L.paint(parts, L.Camera(), shape, tol=3.0, log=lambda *a: None)
     if pre_relief:
         pre_relief(parts)
+    if reshape:              # parts painted round are now flattened to their real (oval) section
+        for p in parts:
+            fn = reshape.get(p.name)
+            if fn is not None:
+                p.V = fn(p.V); p.N = L.vertex_normals(p.V, p.F)
+                g0 = p.game
+                p.game = (lambda g0=g0, fn=fn: (lambda V, F: (fn(np.asarray(V, float)), F))(*g0()))
     V0 = [p.V.copy() for p in parts]
     L.apply_relief(parts)
     L.colours(parts, parts[0].pic)
@@ -354,7 +362,11 @@ def main():
     lip_part.game = lambda: L.simplify(*L.slab(lip[lr_.min() - 4:lr_.max() + 5, lc_.min() - 4:lc_.max() + 5],
                                                (lr_.min() - 4, lc_.min() - 4), 1.5, lip_prof), 420)
     # painted from where the tilted view shows it: the front of the tongue lower down the picture
-    lip_part.squeeze = lambda V: np.c_[V[:, 0], V[:, 1] - tilt(-V[:, 1]) * V[:, 2], V[:, 2]]
+    # (back and front alike, and a few px in from the outline, as the collar is: so lip and collar match at the join)
+    def lip_sq(V):
+        row = -V[:, 1]; Rb = bol_R(row)
+        return np.c_[cen(row) + (V[:, 0] - cen(row)) * (Rb - 4) / Rb, V[:, 1] - tilt(row) * np.abs(V[:, 2]), V[:, 2]]
+    lip_part.squeeze = lip_sq
     parts.append(lip_part)
 
     # ---------------- grip: base radius read row by row (the rings taken out), then the ring beads put back
@@ -405,6 +417,7 @@ def main():
     print(f"  pin: {np.degrees(phi):.0f} deg right of the front, at row {prow:.0f} (painted at {PIN_PIC[1]:.0f})")
     slope = (cap_R0(prow + 4) - cap_R0(prow - 4)) / 8.0             # how fast the cap flares there
     pin_reg = cap_reg & (np.hypot(cols - PIN_PIC[0], rows - PIN_PIC[1]) < PIN_R - 1)
+    pin_move = {}
     for side, ph in (("front", phi), ("back", phi + np.pi)):
         Rr = float(cap_R(prow))
         c = np.array([cen(prow) + Rr * np.sin(ph), -prow, Rr * np.cos(ph)])
@@ -420,6 +433,13 @@ def main():
                 Q = np.c_[2 * cen(-Q[:, 1]) - Q[:, 0], Q[:, 1], -Q[:, 2]]
             return pin_sq(Q)
         pp.mapfn = pmap
+        # after painting, the pin is moved (turned and shifted, not squashed) onto the flattened cap
+        c1 = np.array([cen(prow) + Rr * np.sin(ph), -prow, OVAL * Rr * np.cos(ph)])
+        e2 = np.array([OVAL * np.sin(ph), np.cos(ph)]); e2 /= np.linalg.norm(e2)
+        n1 = L.normalize(np.array([e2[0], -slope, e2[1]]))
+        vv = np.cross(nrm, n1); sn = np.linalg.norm(vv); cs_ = float(nrm @ n1)
+        Rm = np.eye(3) if sn < 1e-9 else L.rot_axis(vv, np.arctan2(sn, cs_))
+        pin_move[f"pin_{side}"] = (lambda V, c=c, c1=c1, Rm=Rm: (V - c) @ Rm.T + c1)
         if side == "front":
             pp.squeeze = pin_sq
         parts.append(pp)
@@ -430,6 +450,10 @@ def main():
     # the cap's end face (hidden from the picture) is painted from the plain brass just above its lip
     def fix_src(parts):
         for p in parts:
+            if p.name == "blade":     # the foot of the blade, where the bolster's rim is painted: steel mirrored from just above
+                rw = -p.V[:, 1]; low = rw > 1098
+                p.src[low, 1] = 2 * 1098 - rw[low]
+                print(f"  blade foot: {low.sum()} points painted from the steel just above")
             if p.name == "cap":
                 endf = (p.N[:, 1] < -0.75) & (-p.V[:, 1] > CAP_END - 4)
                 x = cen(CAP_END) + dx_cap(CAP_END) + (p.V[:, 0] - cen(CAP_END)) * 0.55
@@ -470,6 +494,13 @@ def main():
     curve16 = np.c_[np.interp(pick, np.arange(len(curve)), curve[:, 0]), np.interp(pick, np.arange(len(curve)), curve[:, 1])]
     np.save(os.path.join(SCR, "curve16.npy"), curve16)
 
+    # ---------------- check: the blade sits inside the bolster's top face with brass all round it
+    xs_ = np.arange(int(left[int(BOL_TOP)]), int(right[int(BOL_TOP)]) + 1)
+    coll_d = OVAL * np.sqrt(np.clip(bol_R(BOL_TOP) ** 2 - (xs_ - cen(BOL_TOP)) ** 2, 0, None))
+    lip_d = OVAL * np.interp(xs_, hv[:, 0], hv[:, 1], left=0.0)
+    margin = np.maximum(coll_d, lip_d) - H[int(BOL_TOP), xs_]
+    print(f"  brass round the blade at the bolster's top: at least {margin.min() * px_mm:.1f} mm each side")
+
     # ---------------- save
     scale = px_mm / 1000.0
     lean = -np.arctan(cfit[0])
@@ -493,15 +524,18 @@ def main():
                  catalog_id="R6", owner=None, kind="kukri", group_label="Knives",
                  origin=("The grip point: on the grip's centre line halfway between the two horn rings, the middle of "
                          "the hand. The grip is upright (+Y), blade at the top; the cutting edge faces +X; his painted "
-                         "side faces -Z."),
-                 size_note=(f"45 cm from the point to the end of the brass cap, in a straight line (proposal). Blade "
+                         "side faces -Z. The oval grip's wider way lies in the plane of the blade."),
+                 size_note=(f"40 cm from the point to the end of the brass cap, in a straight line (proposal). Blade "
                             f"{cm(np.linalg.norm(tip_b - base_b))} cm from the bolster to the point, "
                             f"{cm(right[int(BOL_TOP) - 3] - left[int(BOL_TOP) - 3])} cm wide at the bolster and "
-                            f"{cm(bend_w)} cm across the belly, 7.5 mm thick at the spine. Grip "
-                            f"{cm(2 * base_R(1230))} to {cm(2 * base_R(1460))} cm thick, as painted."))
+                            f"{cm(bend_w)} cm across the belly, 7 mm thick at the spine. Oval grip "
+                            f"{cm(2 * base_R(1230))} to {cm(2 * base_R(1460))} cm wide (as painted), "
+                            f"{cm(2 * OVAL * base_R(1230))} to {cm(2 * OVAL * base_R(1460))} cm deep."))
+    flat = lambda V: V * np.array([1.0, 1.0, OVAL])
+    reshape = dict(bolster=flat, lip=flat, grip=flat, cap=flat, **pin_move)
     finish(parts, scale, origin, ROT, {"blade": ["blade"], "hilt": None},
            {"blade": 1.6, "bolster": 1.4, "lip": 1.4, "cap": 1.5, "pin_front": 2.0, "pin_back": 1.0, "grip": 0.9},
-           extra, t0, pre_relief=fix_src)
+           extra, t0, pre_relief=fix_src, reshape=reshape)
 
 
 if __name__ == "__main__":

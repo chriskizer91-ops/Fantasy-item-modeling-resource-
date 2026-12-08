@@ -1,24 +1,24 @@
 """R4 The Broken-Back Seax: sculpt, paint, bake.
 
 How his picture was read (the picture is turned 109.2 degrees clockwise so the point is straight up and
-the iron cap at the bottom; all numbers below are pixels of that turned picture, where 1 px = 0.27 mm):
-  blade      one piece of steel, single-edged, 27.2 cm from the brass collar to the point and 4.8 cm wide.
+the iron cap at the bottom; all numbers below are pixels of that turned picture, where 1 px = 0.22 mm):
+  blade      one piece of steel, single-edged, 21.8 cm from the brass collar to the point and 3.8 cm wide.
              The cutting edge (on the left as painted) runs nearly straight, then curves in to the point.
              The back runs straight down from the collar for most of the blade, then breaks and runs in a
              straight line down to the point (the "broken back").
              How thick it is, read from the painted facets:
                - the pattern panel and the strip of steel above it along the back are the thick part:
-                 5.5 mm at the collar, 4.5 mm where the panel ends near the point;
+                 4.5 mm at the collar, 3.7 mm where the panel ends near the point;
                - the plain grey steel below the panel is a long flat bevel down to a sharp edge;
                - the broken back has its own narrow bevel (the lighter strip between the upper brass line
                  and the back). A crease runs from the point up to where the brass lines meet: there the
-                 bevel and the clip's bevel meet. The back along the clip is about 1.3 mm thick, thinning
+                 bevel and the clip's bevel meet. The back along the clip is about 1.1 mm thick, thinning
                  to the point; the straight back is square with softened corners;
                - near the collar the edge stops at a small notch; between the notch and the collar the
                  blade is left full thickness (a short unsharpened stretch), and the bevel ends in a
                  small step there, as painted (the slanted line from the notch up to the lower brass line).
              The pattern panel: nested chevrons of light and dark twisted steel, framed by two thin brass
-             lines that meet in a point near the tip. The chevrons are raised 0.3 mm (light) and sunk (dark)
+             lines that meet in a point near the tip. The chevrons are raised 0.25 mm (light) and sunk (dark)
              from the picture's own light and dark; the brass lines stay flush. The pitting and fine
              scratches of the plain steel are raised from the picture too, fading out at the very edge.
              The cutout's edge wobbled by up to 3 px (JPEG noise where his thin dark edge bevel meets the black);
@@ -26,23 +26,29 @@ the iron cap at the bottom; all numbers below are pixels of that turned picture,
              and the notch are kept) and built as a smooth line between pixels.
              Only one flat is painted; the other flat is its mirror image (the same panel and brass
              lines), since such a blade is patterned right through.
-  collar     a plain brass ring, 4.8 cm across and 2.7 cm long, a little wider than the grip; small dents
-             raised from the picture.
-  grip       polished antler, round, read row by row: 4.5 cm across at the collar, swelling to 5.6 cm in
-             the palm, narrowing to 5.1 cm, then flaring to 5.5 cm at the cap. Its dark brown furrows are
-             sunk and its pale ridges raised, from the picture.
-  cap        dark iron, a short flat-ended cylinder 1.3 cm long, 5.7 to 6.1 cm across, slightly wider than
-             the antler. Its lower half is in deep shadow in his picture, so the cutout takes it from the
-             cap's own rounded outline (the plain cutout lost it in the black).
+  hilt       oval, not round (the coordinator's choice, as Christopher left the grips to him): each part is
+             as wide as painted, which is all his picture shows, and 0.73 as deep front to back. The wide
+             sides face the flats of the blade, as a hand holds it.
+  collar     a plain brass ring, 3.8 cm wide, 2.8 cm deep and 2.2 cm long, a little bigger than the grip;
+             small dents raised from the picture.
+  grip       polished antler, read row by row: 3.6 cm wide (2.7 deep) at the collar, swelling to 4.5 cm
+             (3.3 deep) in the palm, narrowing to 4.1 cm, then flaring to 4.4 cm at the cap. Its dark brown
+             furrows are sunk and its pale ridges raised, from the picture.
+  cap        dark iron, a short flat-ended oval ring 1.1 cm long, 4.6 to 4.8 cm wide and 3.4 to 3.5 cm deep,
+             slightly bigger than the antler. Its lower half is in deep shadow in his picture, so the cutout
+             takes it from the cap's own rounded outline (the plain cutout lost it in the black).
 The viewpoint: the picture looks at the knife a little from the point's end, more so toward the cap (the
-round parts show their rims as curves: 10 degrees at the collar, 30 at the cap). The knife is built
-straight-on, as every item so far; the round parts are painted as if seen from that angle, so the collar's
-top face, the antler's front and the cap's band each take their colours from where his picture shows them.
+round parts show their rims as curves). The knife is built straight-on, as every item so far; the oval
+parts are painted as if seen from that angle (steeper on the flatter section, so each rim still lands where
+he painted it), so the collar's top face, the antler's front and the cap's band each take their colours
+from where his picture shows them.
 Nothing hangs. Nothing glows.
-Size (proposal): 45 cm from the point to the end of the iron cap. At that size the grip is 4.5 to 5.6 cm thick,
-as painted: thicker than most knife grips (2 to 3.5 cm). The blade is 4.8 cm wide and 5.5 mm thick at the back.
+Size (proposal): 36 cm from the point to the end of the iron cap, chosen by the coordinator (first proposed at
+45 cm, where the round grip came out 4.6 to 5.6 cm thick). Every proportion of his picture is kept; the whole
+knife is smaller. The blade is 3.8 cm wide and 4.5 mm thick at the back.
 Origin: the grip point is 0,0,0: on the grip's centre line halfway between the collar and the cap, the middle
-of the hand. The knife is upright: point up (+Y), the line from the cap's end to the point exactly vertical.
+of the hand (the antler is 11 cm long). The knife is upright: point up (+Y), the line from the cap's end to the
+point exactly vertical.
 As painted the cutting edge faces -X, so, like the hook knife and the axe, the model is turned half round: the
 cutting edge faces +X and his painted side faces -Z (the proof sheet looks at it from behind).
 Nodes: "blade" (the steel only), "hilt" (collar, grip, cap).
