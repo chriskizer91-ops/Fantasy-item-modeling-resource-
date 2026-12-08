@@ -56,7 +56,9 @@ import kit, lib17 as L
 from cutout import make_mask
 
 NAME, TITLE = "r4-the-broken-back-seax", "The Broken-Back Seax"
-LENGTH_M = 0.45                # proposal: point to the end of the iron cap
+LENGTH_M = 0.36                # proposal: point to the end of the iron cap (the coordinator's choice; was 0.45)
+SQ = 0.73                      # the collar, grip and cap are oval: 0.73 as deep (front to back) as they are wide
+THK = 1.03                     # blade thickness scale: 4.5 mm at the back by the collar at 36 cm
 ANG, CEN, PAD = -109.2, (896, 504), 500
 SCR = "/home/claude/work/fw04/r4-the-broken-back-seax"
 
@@ -137,9 +139,9 @@ def main():
     K = panel | ricasso
     clipf = blade_geo & ~K & (cols > ridge_col(rows)) & (rows < 600)          # the broken back's own bevel
     bevel = blade_geo & ~K & ~clipf                                           # the long plain bevel to the edge
-    TK = lambda r: np.interp(r, [BRASS_POINT[1], 1140.0], [8.2, 10.0])        # half thickness of the thick part
-    TR = lambda r: np.interp(r, [TIP[1], BRASS_POINT[1]], [0.4, 8.2])         # half thickness along the crease
-    C0 = lambda r: np.interp(r, [TIP[1], 300.0, 450.0, 560.0, 600.0], [0.35, 1.6, 2.5, 6.5, 9.0])  # clip back
+    TK = lambda r: THK * np.interp(r, [BRASS_POINT[1], 1140.0], [8.2, 10.0])        # half thickness of the thick part
+    TR = lambda r: THK * np.interp(r, [TIP[1], BRASS_POINT[1]], [0.4, 8.2])         # half thickness along the crease
+    C0 = lambda r: THK * np.interp(r, [TIP[1], 300.0, 450.0, 560.0, 600.0], [0.35, 1.6, 2.5, 6.5, 9.0])  # clip back
 
     crest = panel | ridge
     Tc = np.where(ridge & ~panel, TR(rows), TK(rows)).astype(np.float32)
@@ -227,14 +229,15 @@ def main():
           f"{2 * grad(1640):.0f} below, {2 * grad(1720):.0f} at the cap")
 
     def picture_view(p, rad, inset):
-        """Paint a turned part as his picture sees it: a point z in front of the axis shows tilt(row) * z lower
-        in the picture; take the paint a little inside the outline (past his rim light); the hidden back copies
+        """Paint a turned part as his picture sees it: a point z in front of the axis shows tilt(row) * z / SQ lower
+        in the picture (tilt is measured on his picture as the rim's curve over the half width; the section is only
+        SQ as deep as it is wide, so the angle is that much steeper); take the paint a little inside the outline (past his rim light); the hidden back copies
         the front (mirror image)."""
         def sq(Q):
             row = -Q[:, 1]; c = axc(row); r = np.maximum(rad(row), 1.0)
             k = np.clip((r - inset) / r, 0.4, 1.0)
             z = Q[:, 2]
-            return np.c_[c + k * (Q[:, 0] - c), -(row + tilt(row) * z), z]
+            return np.c_[c + k * (Q[:, 0] - c), -(row + tilt(row) / SQ * z), z]
         p.squeeze = sq
         p.fill = "map"
         p.mapfn = lambda Q: sq(np.c_[Q[:, 0], Q[:, 1], np.abs(Q[:, 2])])
@@ -248,7 +251,7 @@ def main():
     det_g1 = L.detail_map(P.R, grip_reg, 0.8, 3.5)
     det_g2 = L.detail_map(P.R, grip_reg, 1.5, 9.0)
     grip = kit.turned("grip", 1234.0, 1748.0, axc, grad, grip_reg, 2000, [(det_g1, 0.8), (det_g2, 2.0)],
-                      ends=(0.0, 0.0), n_theta=384, step=0.6, game_theta=24)
+                      ends=(0.0, 0.0), n_theta=384, step=0.6, game_theta=24, squash=SQ)
     parts.append(picture_view(grip, grad, 4.0))
 
     caprad = lambda row: np.interp(row, [CAP[0], CAP[1]], [105.0, 111.0])
@@ -289,11 +292,13 @@ def main():
                  grip_point=[0.0, 0.0, 0.0], grip_length_m=round(float((CAP[0] - COLLAR[1]) * scale), 4),
                  catalog_id="R4", owner=None, kind="seax (single-edged knife)", group_label="Knives",
                  origin=("The grip point: on the grip's centre line halfway between the brass collar and the iron cap, "
-                         "the middle of the hand. Point up (+Y); the cutting edge faces +X; his painted side faces -Z."),
-                 size_note=(f"45 cm from the point to the end of the iron cap (proposal). Blade {cm(COLLAR[0] - TIP[1])} cm "
-                            f"long, {cm(176)} cm wide, 5.5 mm thick at the back; collar {cm(174)} cm across; antler grip "
-                            f"{cm(2 * grad(1262))} to {cm(2 * hw.max())} cm thick, as painted (thick for a knife: a smaller "
-                            f"seax would shrink it); cap {cm(2 * 111)} cm across."))
+                         "the middle of the hand (the oval grip's wide sides face the flats of the blade). Point up (+Y); the "
+                         "cutting edge faces +X; his painted side faces -Z."),
+                 size_note=(f"36 cm from the point to the end of the iron cap (proposal), his proportions kept. Blade "
+                            f"{cm(COLLAR[0] - TIP[1])} cm long, {cm(176)} cm wide, 4.5 mm thick at the back. Oval hilt, 0.73 as "
+                            f"deep as wide: antler grip {cm(2 * grad(1262))} to {cm(2 * hw.max())} cm wide, "
+                            f"{cm(2 * grad(1262) * SQ)} to {cm(2 * hw.max() * SQ)} cm deep; collar {cm(174)} x {cm(174 * SQ)} cm; "
+                            f"cap {cm(2 * 111)} x {cm(2 * 111 * SQ)} cm."))
     finish_weighted(NAME, TITLE, "blades", parts, L.Camera(), M.shape, P.pic, scale, origin,
                     groups={"blade": ["blade"], "hilt": None},
                     weights={"blade": 2.3, "collar": 1.6, "grip": 1.0, "cap": 1.3}, rot=ROT, t0=t0, extra=extra,
@@ -325,6 +330,7 @@ def ring_part(name, r0, r1, rad, ct, cb, region, budget, relief, n_theta=384, ga
         rt, yt = ring_profile(r0, r1, rad, ct, cb, ss, fs)
         V, F = L.lathe(rt, -yt, None, np.zeros(3), axis=(0, 1, 0), ref=(0, 0, 1), n_theta=nt)
         V[:, 0] += axc(-V[:, 1])
+        V[:, 2] *= SQ                                  # oval, like the grip
         return V, F
     V, F = make(side_step / L._lin(), face_step / L._lin(), n_theta)
     nprof = max(6, budget // (2 * game_theta))

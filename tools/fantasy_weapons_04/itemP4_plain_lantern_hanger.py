@@ -17,9 +17,9 @@ point to the far end of the pommel cap):
   rim          the raised lip along the top of the bolster where the blade comes out: a 4 mm band that
                stands 1 mm proud of the collar all round.
   lantern mark the small lantern with a ring on top on the bolster's flat: cut 0.7 mm into the brass and
-               dark, as painted (its two window panes are brass, level with the face). The picture shows
-               one side only; a maker's mark is usually struck on one side, so the back of the bolster is
-               plain hammered brass (copied from the plain brass beside the mark).
+               dark, as painted (its two window panes are brass, level with the face). Christopher decided
+               the mark goes on both sides, so the same stamp is struck again on the back face, right behind
+               the front one, cut and darkened the same, reading the right way round from the back.
   knuckle bow  the brass strap that leaves the lower (cutting-edge) side of the bolster, sweeps out and
                round in a D and joins the pommel cap. Cut from the picture's outline as one solid piece,
                so the opening between the bow and the grip is open (you see through it from both sides).
@@ -185,34 +185,32 @@ def main():
             return T * (1 - (1 - np.minimum(sd, R) / R) ** pw) ** (1 / pw) * (sd > 0)
         return f
     bolster = kit.plate("bolster", bol, bol_prof(BOL_T, 34.0), 0.8, bol_reg, 900, [(P.det, 0.9), (markr, -2.7)])
-    # the back of the bolster copies plain brass beside the mark, not the mark
+    # the same stamp struck again on the back face: the back takes its paint and its 0.7 mm cut from the front mark
+    # turned left for right about the mark's own middle column, so it sits right behind the front one and, seen
+    # from the back, reads the right way round (not a see-through mirror image)
+    XM = float(cols[mark].mean())
     mk_box = nd.binary_dilation(mark, iterations=7)
     def bol_sq(Q):
         x, row = Q[:, 0].copy(), -Q[:, 1]
         back = Q[:, 2] < 0
-        ci = np.clip(np.round(x).astype(int), 0, M.shape[1] - 1); ri = np.clip(np.round(row).astype(int), 0, M.shape[0] - 1)
+        xm = 2 * XM - x
+        ci = np.clip(np.round(xm).astype(int), 0, M.shape[1] - 1); ri = np.clip(np.round(row).astype(int), 0, M.shape[0] - 1)
         hit = back & mk_box[ri, ci]
-        x[hit] = 1512.0 + (x[hit] - 1388.0) * 0.45        # the plain brass right of the mark, same rows
+        x[hit] = xm[hit]
         return np.c_[x, Q[:, 1], Q[:, 2]]
-    bolster.squeeze = bol_sq          # (this moves the back's relief off the mark)
-    # and the back's colour there: the brass round the mark, smoothed in, with the hammered texture of the plain
-    # brass beside it laid over, blended softly into the rest of the back
+    bolster.squeeze = bol_sq
+    # round the stamp, the turned-over brass is blended softly into the back's own brass (no hard seam)
     pic_f = P.pic.astype(np.float32)
-    keep = (bol_reg & ~nd.binary_dilation(mark, iterations=12)).astype(np.float32)
-    low = np.stack([nd.gaussian_filter(pic_f[..., k] * keep, 10) for k in range(3)], -1) / \
-        np.maximum(nd.gaussian_filter(keep, 10), 1e-3)[..., None]
-    hp = pic_f - np.stack([nd.gaussian_filter(pic_f[..., k], 4) for k in range(3)], -1)
-    soft = np.clip(nd.gaussian_filter(nd.binary_dilation(mark, iterations=12).astype(np.float32), 3) * 1.25, 0, 1)
+    soft = np.clip(nd.gaussian_filter(nd.binary_dilation(mark, iterations=13).astype(np.float32), 3) * 1.25, 0, 1)
     def back_colour(parts):
         for q in parts:
             if q.name != "bolster":
                 continue
             back = q.V[:, 2] < 0
             x, row = q.V[back, 0], -q.V[back, 1]
-            xs = 1512.0 + (x - 1388.0) * 0.45
-            col2 = L.bilinear(low, x, row) + L.bilinear(hp, xs, row)
-            wgt = L.bilinear(soft, x, row)[:, None]
-            q.C[back] = q.C[back] * (1 - wgt) + col2 * wgt
+            xm = 2 * XM - x
+            wgt = L.bilinear(soft, xm, row)[:, None]
+            q.C[back] = L.bilinear(pic_f, x, row) * (1 - wgt) + L.bilinear(pic_f, xm, row) * wgt
     parts.append(bolster)
     rim = bol & (rows < RIM_LINE(cols) + 18)
     rim = kit.largest(rim)

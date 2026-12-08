@@ -19,16 +19,18 @@ point at the top; all numbers below are pixels of that upright picture, where th
              point's side, so its top face shows as a band (rows 1057 to 1084) above its front edge (rows
              1084 to 1104). Both are built as real faces and painted from their own strips; the plate is
              8.5 cm from end to end (the spine-side arm 2.4 cm past the blade, squarer; the edge-side arm
-             2.2 cm, rounder) and 3.5 cm across. The painted guard leans 1.9 degrees; it is built square to
+             2.2 cm, rounder) and 3.0 cm across (front to back), just covering the collar. The painted guard leans 1.9 degrees; it is built square to
              the blade and painted along the painted lean.
   collar     the short brass collar under the guard, flaring into the plate's underside, oval like the grip.
   spacers    a black ring, a thin brass ring and a black ring between the collar and the leather; a black
              ring, a brass ring and a black ring between the leather and the pommel.
   grip       stacked leather washers, warm brown, with four deep grooves that leave FIVE broad ribs (the
-             brief said about six; the upright picture shows five). As painted it is 4.2 cm wide; it is made
-             oval, 0.82 as deep as it is wide (3.4 cm). The washer lines are raised from the picture.
-  pommel     a brass butt cap with a rounded end, slightly flared, with a real lanyard hole 7 mm across
-             going straight through it front to back, 0.9 cm toward the edge side of the centre (as painted).
+             brief said about six; the upright picture shows five). As painted it is 4.4 cm wide; front to back
+             it is made 3.0 cm deep, a flat oval (the coordinator's choice: Christopher left grips to the
+             coordinator). The collar, spacers and pommel follow the same oval. The washer lines are raised
+             from the picture.
+  pommel     a brass butt cap with a rounded end, slightly flared, with a real lanyard hole 8 mm across
+             going straight through it front to back, 0.8 cm toward the edge side of the centre (as painted).
   lanyard    a braided brown leather cord, 6 mm thick as painted (the brief guessed 4 mm), in one closed
              loop: out of the front of the hole, along the lower strand to the knot, back along the upper
              strand, round behind the pommel and in at the back of the hole. The two strands are apart, so
@@ -64,7 +66,7 @@ SCR = "/home/claude/work/fw04/r5-the-ironwood-camp-knife"
 
 TIP = np.array([1321.0, 95.0])      # the point
 BUTT = 1736.0                       # end of the pommel
-QZ = 0.82                           # grip, spacers, collar and pommel: depth / width
+QZ = 0.69                           # grip, spacers, collar and pommel: depth / width (grip 4.4 x 3.0 cm)
 GC = 1314.5                         # grip centre line (column)
 # the grind line (bright line on the blade): from the point down the clip, then straight to the ricasso
 G_PTS = np.array([[1321, 97], [1338, 310], [1355, 525], [1353, 600], [1352, 985], [1352, 1003]], float)
@@ -80,7 +82,7 @@ GUARD_FACE = (1060.0, 1084.0)       # painted top-face band (back edge, front ed
 GUARD_EDGE = (1084.0, 1104.0)       # painted front edge strip
 GUARD_SLOPE = -0.033                # painted lean of the guard (rows per column)
 GUARD_X = (1128.0, 1495.0)
-GUARD_HZ = 75.0                     # half the plate's depth (px): 3.5 cm across
+GUARD_HZ = 64.0                     # half the plate's depth (px): 3.0 cm across, covering the collar
 COLLAR = (1098.0, 1140.0)
 RINGS_G = [("ring_g1", 1140.0, 1158.0, "black"), ("ring_g2", 1158.0, 1163.5, "brass"), ("ring_g3", 1163.5, 1169.0, "black")]
 GRIP = (1169.0, 1584.0)
@@ -572,10 +574,10 @@ def main():
                          "own origin at the pommel's lanyard hole."),
                  size_note=(f"38 cm from the point to the end of the pommel (proposal); the lanyard is extra. Blade "
                             f"{cm(np.linalg.norm(tip_b - BLADE_BASE))} cm long, {cm(2 * hwb)} cm wide, 5 mm thick at the "
-                            f"spine; guard {cm(xg1 - xg0)} cm end to end; grip {cm(GRIP[1] - GRIP[0])} cm long, "
-                            f"{cm(2 * float(env.max()))} x {cm(2 * QZ * float(env.max()))} cm (oval), as painted; "
+                            f"spine; guard {cm(xg1 - xg0)} x {cm(2 * GUARD_HZ)} cm; grip {cm(GRIP[1] - GRIP[0])} cm long, "
+                            f"{cm(2 * float(env.max()))} x {cm(2 * QZ * float(env.max()))} cm (flat oval; width as painted); "
                             f"cord {cm(2 * CORD_R)} cm thick."))
-    weights = {"blade": 1.5, "guard": 2.2, "collar": 2.2, "grip": 1.5, "pommel": 2.2, "cord": 2.6, "knot": 2.8}
+    weights = {"blade": 1.5, "guard": 3.0, "collar": 2.2, "grip": 1.5, "pommel": 2.2, "cord": 2.6, "knot": 2.8}
     weights.update({nm: 2.0 for nm, *_ in RINGS_G + RINGS_P})
     finish(NAME, TITLE, "blades", parts, L.Camera(), M.shape, P.pic, scale, origin, rot=ROT,
            groups={"blade": ["blade"], "charm": ["cord", "knot"], "hilt": None}, weights=weights,

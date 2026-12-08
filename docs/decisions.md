@@ -2,6 +2,30 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 8, 2026 (late night, after the six knives)
+
+Asked four questions about the knives, he answered (his words, as typed by voice):
+"Okay so yes they count as knives for the next round going to adjust grips and ratios if you think that's appropriate.
+The owl hush knife just what do you think? Looks better do that. The lantern hanger lantern Mark should be on both
+sides and also we have to figure out how to make the dangly bits of each of these pieces dangle and behave
+appropriately in relation to a downward gravitational pull or movement"
+
+- **The daggers and the messer count as knives.** So P5 Plain Jester Rondel, R10 The Shell-Guard Main-Gauche and
+  R3 The Bladesmith's Messer are the next round.
+- **Grips and ratios: the coordinator's call** ("going to adjust grips and ratios" is read as "go ahead and adjust").
+  What the coordinator chose, all still proposals he can change:
+    - Nothing he painted is reshaped: every outline stays as in his picture.
+    - A grip that was built round becomes oval: as wide as painted, thinner front to back (the picture cannot show
+      that depth).
+    - Lengths change so the grips fit a hand: seax 45 to 36 cm, kukri 45 to 40 cm. The camp knife stays 38 cm with a
+      thinner grip front to back (3.6 to 3.0 cm). The Lantern Hanger stays as it is (its grip is 11 cm round, which a
+      hand holds).
+- **Owl-Hush Knife: "what do you think? Looks better do that."** The coordinator chose a longer knife, 27 to 32 cm,
+  with every proportion kept, so the grip becomes 2.1 to 2.5 cm and the knife stays slender as painted.
+- **The Lantern Hanger's lantern mark goes on both sides.**
+- **Hanging parts must dangle:** they should hang and move as gravity and the weapon's movement would make them.
+  This is new effect code (`effects/`), for every weapon with a `charm` part.
+
 ## December 8, 2026 (night)
 
 - **Continue, knives first.** After seeing the two weapons built from words: "Let's continue starting with The rest of
