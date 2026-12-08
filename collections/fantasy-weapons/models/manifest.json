@@ -1404,6 +1404,232 @@
   }
  },
  {
+  "id": "p5-plain-jester-rondel",
+  "name": "Plain Jester Rondel",
+  "group": "blades",
+  "file": "p5-plain-jester-rondel.glb",
+  "sculpt_triangles": 2918208,
+  "triangles": 8416,
+  "kb": 573,
+  "size_m": [
+   0.0683,
+   0.32,
+   0.0683
+  ],
+  "pic_view": {
+   "roll": -120.717,
+   "tilt": 18.0
+  },
+  "blade_base": [
+   0.0,
+   0.066,
+   0.0
+  ],
+  "tip": [
+   0.0,
+   0.2274,
+   0.0
+  ],
+  "blade_length_m": 0.1614,
+  "blade_half_width_base_m": 0.0104,
+  "blade_thickness_base_m": 0.0129,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_length_m": 0.0839,
+  "grip_width_m": 0.0289,
+  "grip_depth_m": 0.0217,
+  "length_for_grip_3_2cm_m": 0.354,
+  "catalog_id": "P5",
+  "owner": "anyone",
+  "kind": "rondel dagger",
+  "group_label": "Knives",
+  "origin": "The grip point: on the grip's centre line halfway between the steel ring under the guard and the bottom collar, the middle of the hand. The point is up (+Y). There is no single cutting edge; his painted side (the pommel's masks) faces +Z.",
+  "size_note": "32 cm from the point to the far edge of the pommel (proposal). Blade 16.1 cm long, 1.7 cm wide below the neck, 1.0 cm thick; guard disc 6.9 cm across, 0.5 cm thick; grip 8.4 cm long, 2.9 x 2.2 cm (oval); pommel 4.2 cm across, 0.8 cm thick.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0342,
+    -0.0926,
+    -0.0342
+   ],
+   [
+    0.0342,
+    0.2274,
+    0.0342
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 664
+   },
+   "hilt": {
+    "triangles": 7752
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": null
+  }
+ },
+ {
+  "id": "r3-the-bladesmiths-messer",
+  "name": "The Bladesmith's Messer",
+  "group": "blades",
+  "file": "r3-the-bladesmiths-messer.glb",
+  "sculpt_triangles": 2468688,
+  "triangles": 5868,
+  "kb": 532,
+  "size_m": [
+   0.1489,
+   0.9475,
+   0.0398
+  ],
+  "pic_view": {
+   "roll": -121.8,
+   "back": 1
+  },
+  "blade_base": [
+   -0.0005,
+   0.0922,
+   0.0
+  ],
+  "tip": [
+   -0.0578,
+   0.83,
+   0.0
+  ],
+  "blade_length_m": 0.74,
+  "blade_curve_m": [
+   [
+    -0.0005,
+    0.0922,
+    0.0
+   ],
+   [
+    -0.0002,
+    0.1417,
+    0.0
+   ],
+   [
+    -0.0001,
+    0.1912,
+    0.0
+   ],
+   [
+    -0.0001,
+    0.2408,
+    0.0
+   ],
+   [
+    -0.0003,
+    0.2903,
+    0.0
+   ],
+   [
+    -0.0011,
+    0.3399,
+    0.0
+   ],
+   [
+    -0.0022,
+    0.3894,
+    0.0
+   ],
+   [
+    -0.0039,
+    0.4389,
+    0.0
+   ],
+   [
+    -0.0061,
+    0.4884,
+    0.0
+   ],
+   [
+    -0.0092,
+    0.5379,
+    0.0
+   ],
+   [
+    -0.0131,
+    0.5873,
+    0.0
+   ],
+   [
+    -0.0187,
+    0.6365,
+    0.0
+   ],
+   [
+    -0.0265,
+    0.6854,
+    0.0
+   ],
+   [
+    -0.0325,
+    0.7346,
+    0.0
+   ],
+   [
+    -0.0417,
+    0.7832,
+    0.0
+   ],
+   [
+    -0.0578,
+    0.83,
+    0.0
+   ]
+  ],
+  "blade_curve_length_m": 0.7432,
+  "blade_half_width_base_m": 0.0211,
+  "blade_thickness_base_m": 0.0055,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_length_m": 0.1615,
+  "grip_width_m": 0.0432,
+  "grip_depth_m": 0.0302,
+  "catalog_id": "R3",
+  "owner": "anyone",
+  "kind": "long knife (messer)",
+  "group_label": "Knives",
+  "origin": "The grip point: on the grip's centre line halfway between the guard and the hilt cap, by the middle rivet (the middle of the hand). The grip is upright (+Y), point at the top; the cutting edge faces +X; his painted side (with the nail) faces -Z.",
+  "size_note": "95 cm from the point to the far end of the hilt cap (proposal). Blade 74.0 cm from the guard to the point, 4.2 cm wide, 5.5 mm thick at the spine. Guard 14.9 cm. Grip 16.1 cm long, 4.3 x 3.0 cm, as painted; about 3.2 cm wide at 70 cm overall.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0718,
+    -0.1175,
+    -0.0219
+   ],
+   [
+    0.0771,
+    0.83,
+    0.0179
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 3372
+   },
+   "hilt": {
+    "triangles": 2496
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": null
+  }
+ },
+ {
   "id": "r4-the-broken-back-seax",
   "name": "The Broken-Back Seax",
   "group": "blades",
