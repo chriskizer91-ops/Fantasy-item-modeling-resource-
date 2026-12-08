@@ -145,3 +145,47 @@ picture. Two were made (`collections/fantasy-weapons/descriptions.md`, scripts i
   see-through mirror image.
 - **A helper can change its own model** if it is resumed with its notes still in mind: all five changes were accepted
   at the first hand-back.
+
+## What the faceted weapons taught (four of his low-poly designs: greatsword, hammer, cleaver, sickle)
+
+A faceted picture is crystal and metal cut into flat planes that meet at crisp edges. The planes must be real shape,
+not paint, and that turns the usual order round.
+
+- **Decide the flat faces first.** Then make the game model from those faces, and make the million-triangle sculpt by
+  finely dividing the same faces. Never thin a sculpt down for a faceted part: thinning rounds every edge and decides
+  for itself where the edges go.
+- **Four ways to get the faces,** each right for a different kind of part:
+    - **Solid blocks and cut stones** (the hammer): each block, crystal, spike and band is the hull of a few points
+      measured off the views. Stars, X marks and gems are fans from a raised centre, so every point is a real ridge.
+    - **Traced facets on a crystal** (the sickle): find his painted facet lines by where the colour changes, take the
+      points where three facets meet, join them into triangles, then solve for the heights so every facet is exactly
+      flat. Keep facets bigger than about 140 pixels of his picture.
+    - **Straight-edged planes on a blade** (the cleaver): trace each painted line as a straight run between named
+      corner points (curved lines force two planes to be one), and tilt each plane by how light or dark he painted
+      it. Solve all the planes together, softly, so neighbours meet without cracks.
+    - **A roof raised from an outline** (the greatsword's guard, pommel and gold): points round the outline and along
+      its middle line, each face sloping up to a ridge, so arms become pyramids and straps become ridges. A piece laid
+      on another adds its height; a piece another runs into takes the higher of the two.
+- **Split the game model's corners along every facet edge,** so each flat face keeps its own direction. `lib17` gives
+  each corner one rounded direction, which melts the edge. Faces within about 3 degrees of each other count as one.
+- **Let the normal map carry only the fine detail and a sub-millimetre soft edge.** Take each facet's average out of
+  the picture's light and dark before raising relief, and fade the relief near each crease. A facet painted lighter
+  is a plane facing the light, not a bump.
+- **Paint each face from the view that sees it most squarely.** Seams then fall on facet edges. Fill a face no view
+  shows by turning a seen face of the same part onto it, keeping clear of raised marks or ghost stars appear.
+- **Use every view he gives.** A turnaround sheet gives depths from its side view and the back's own paint from its
+  back view; a two-view picture gives real depths (measure the turned view's real angle: it was 40 degrees where the
+  coordinator said 30). Where views disagree, the front wins for the outline; say what differed. Text, frames, rulers
+  and guide lines are not the weapon.
+- **A background that isn't black needs its own mask** (colour distance from the background). A glow round a crystal
+  is peeled back to his dark outline. For the sheet, the item script saves the one matched view with its background
+  painted black (`sheet-picture.png`).
+- **Finding parts by colour fails on gold and gems** (their highlights are white or pink). Measure their corners by
+  hand and draw them back over his picture to check.
+- **Look under a raking side light early.** The viewer's usual light hides whether a face is flat or curved.
+- **The effects take their points from the `blade` part's corners,** so a head made of a few big faces gives off
+  smoke only at its corners. Divide its flat faces into triangles of a few centimetres.
+- **File size follows the number of split corners.** About 6,500 triangles came to 1.1 MB; keep small gold pieces
+  coarse. A mirrored back can share the front's texture.
+- **What it doesn't solve:** his finest facets stay paint on bigger real planes; faint lines in dark areas are a
+  best guess; crystal doesn't look deep, because the models have one plain material.

@@ -1374,3 +1374,265 @@ owl's feathers a little softer); they are in a small table in `tools/effects/bui
     - Should the spear's feathers and the owl knife's beads be rebuilt as separate pieces so each moves on its own?
     - Should hanging parts stir in a light breeze when the weapon is still?
 - All sizes, origins and grip points are proposals until he confirms them.
+
+# Fantasy Weapons, batch 5: report (the faceted ones)
+
+Made Dec 8, 2026, with Opus 5.5 at high effort. Christopher said: "I want to do some of the faceted ones. I want to
+see what those look like". The faceted pictures are his own designs X4 to X13, in a low-poly style: crystal and metal
+cut into flat planes that meet at crisp edges. He named none, so the coordinator picked four of different kinds (a
+proposal he can add to or swap): **X4 The Starfold Greatsword** (one view), **X7 The Cosmic Voidhammer** (a
+turnaround sheet: front, side, back and three-quarter views), **X11 The Crimson Cleaver** and **X13 The Crescent Moon
+Sickle** (two views each on a grey background). Four helpers built them at the same time, one each. Each wrote its
+own part of this report; the coordinator saved it here, and the coordinator's check is at the end. The scripts are in
+`tools/fantasy_weapons_05/`.
+
+![His pictures beside the game models](models-sheet-5.jpg)
+
+## What the faceted style showed
+
+- **The facets are real shape, not paint.** In every one of the four, each plane he painted is a truly flat face and
+  the faces meet in sharp edges, in the game model too, so the light breaks on them from any side.
+- **Four helpers found four ways to do it,** all starting from the same idea: decide the flat faces first, make the
+  game model from those faces, and make the million-triangle sculpt by finely dividing the same faces. Thinning a
+  sculpt down, as the painted and realistic weapons do, would round every edge.
+    - The hammer is built from solid blocks and cut stones measured off the views.
+    - The sickle's 79 crystal facets were traced from his painted lines, then solved so each is exactly flat.
+    - The cleaver's 16 blade faces are straight-edged planes whose tilt comes from how light or dark he painted each.
+    - The greatsword's border is laid out by hand on his main fold lines, and its guard, pommel and gold are raised
+      automatically from their outlines into ridges and pyramids.
+- **Several views help a great deal.** The hammer's turnaround sheet gave every depth and the back's own paint: it is
+  the first model here whose back is painted from his picture and not copied from the front. The two-view pictures
+  gave real depths for the blade, guard and grip. The one-view greatsword had to guess every depth.
+- **What the style does not get from one picture:** his finest painted facets stay paint on top of bigger real
+  planes; where his lines are faint the facets are a best guess; and a crystal doesn't look deep or see-through,
+  because the models have one plain material.
+
+## What was made
+
+| Item | Sculpt | Game model | File | Size (proposal) | Origin |
+|---|---:|---:|---:|---|---|
+| The Starfold Greatsword | 2,799,726 triangles | 6,486 (blade 2,404, hilt 4,082) | 1,140 KB | 150 cm from the point to the end of the pommel. Blade 89 cm from the guard, 30 cm wide, 2.2 cm thick at its border and 1.6 cm at the panel. Guard 69 cm tip to tip. Grip 22.6 cm long, 6.6 to 6.8 cm wide with its studs, three quarters as deep. | The middle of the studded grip, on the centre line. The point is up (+Y). Two-edged, so it isn't turned: his painted side faces +Z. |
+| The Cosmic Voidhammer | 2,334,722 triangles | 9,044 (blade 5,438, hilt 3,606) | 920 KB | 110 cm from the tip of the top crystal spike to the tip of the pommel crystal. Head 43 cm across, 23 cm tall, 22 cm deep at the striking ends. Haft 5.8 cm across. Grip 18.5 cm long and 5.9 cm across. | The middle of the purple wrapped grip, on the haft's centre line. Head up (+Y), the head along X (striking crystals face +X and -X), the gold star faces +Z (his front view). |
+| The Crimson Cleaver | 2,867,258 triangles | 5,624 (blade 1,832, hilt 3,792) | 643 KB | 100 cm from the point to the end of the pommel. Blade 65 cm from the guard to the point, 11.7 cm wide at the guard and 13.1 cm at the shoulder, up to 0.9 cm thick. Guard 21.2 cm wide. Grip 20.7 cm long, 3.9 x 3.5 cm. | The middle of the spiral-bound grip, halfway between the two gold collars. The point is up (+Y), the cutting edge faces +X, his painted side faces +Z. |
+| The Crescent Moon Sickle | 2,499,005 triangles | 5,694 (blade 1,892, hilt 3,802) | 753 KB | 90 cm from the top of the crescent to the point of the butt knob. Crescent 28.9 cm across and up to 2.0 cm thick. Hoop bar 1.3 cm. Red orb 3.8 cm. Faceted haft 4.0 cm wide and as deep. | The middle of the cloth wrap, on the haft's centre line. The crescent is up (+Y), its sharp inner curve faces +X, his painted side faces +Z. |
+
+All the files are in `collections/fantasy-weapons/models/`:
+- **Game models:** `x4-the-starfold-greatsword.glb`, `x7-the-cosmic-voidhammer.glb`, `x11-the-crimson-cleaver.glb` and
+  `x13-the-crescent-moon-sickle.glb`. Each has a 1024 px colour picture (JPEG quality 85) and a 1024 px normal map
+  (JPEG quality 80). Three have a glow map: the greatsword's galaxy panel and centre amethyst, the hammer's crystals,
+  and the tiny stars inside the sickle's crescent.
+- **Named parts, for live effects:** `blade` is the business end (the sword blades, the hammer's whole head, the
+  sickle's crystal crescent), `hilt` is everything else. Nothing hangs on these four.
+- **`manifest.json`:** now twenty-one weapons. Every size is marked "proposal": true.
+- **`cutouts/`:** for each, the one view the model is matched to, with a see-through background.
+- **`models-sheet-5.jpg`:** for each weapon, that view of his picture beside the model from the same angle, then five
+  more views and the numbers.
+- **`effects-viewer.html`:** all twenty-one weapons in one offline phone page. Previews: `effects-preview-<id>.jpg`.
+
+## Each weapon
+
+### X4 The Starfold Greatsword
+
+Blade points: blade_base 0, 0.3531, 0 (where the blade comes out of the guard); tip -0.0076, 1.2454, 0. 0.892 m long.
+Half-width at the base 0.1511.
+
+**How the picture was read.**
+- **Viewpoint:** one view only, treated as straight-on. In his painting the blade leans 8.9 degrees and the hilt 7.0, so the sword is straightened at the guard, and each half is painted from its own straightened copy of his picture. At 150 cm, 1 px is 0.84 mm.
+- **Blade:** 89 cm from the guard to the point and 30 cm wide.
+  - The outline is his: a raised pyramid shoulder at each corner by the guard, straight edges, a small wing on each side near the end, then a blunt angular point.
+  - The crimson border is real flat faces laid out by hand on his facet lines: one row of big triangles meeting the edge every 19 to 21 cm, and a steeper narrow row up to the frame. Every other corner is tipped a little, so faces catch the light differently.
+  - It is sharp at the edge and 2.2 cm thick at the top of the border.
+- **Frame:** a gold strip 7.6 mm wide, ridged along its middle.
+- **Panel:** sunken 3 mm (the blade is 1.6 cm thick there), flat, painted with his galaxy, glowing a little.
+- **Gold on the panel:** his stars (the large eight-pointed one stands 1.2 cm high), the star by the guard, the star in the chevron near the point, and the branches from the guard are cut from his gold and raised as faceted ridges. The tiny sparkle stars are paint only.
+- **Guard:** 69 cm from tip to tip, cut from his outline as one faceted piece whose faces slope up to a ridge along every arm and spike, so the arrowhead ends are real points. Up to 6.3 cm thick. Its gold straps and the small gold spikes are faceted ridges on top.
+- **Gems:**
+  - The centre amethyst is a cut stone 12.5 cm across, with an eight-sided girdle, six-sided table and crown facets. Its table is 1.7 cm above the girdle, about 1 cm proud of the guard. It glows a little.
+  - The two small purple diamonds on the arms and the pommel's square gem are low cut stones.
+- **Grip:** as wide as painted, 6.6 to 6.8 cm with its studs, and 0.75 as deep (4.6 cm, or 5.8 cm over the studs).
+  - It is six-sided, matching the three rows of studs he painted, with every face covered in 6 mm four-sided pyramid studs.
+  - A small tooth at each stud along the sides follows his serrated outline.
+  - Its two ends run inside the pommel and the guard.
+- **Pommel:** a faceted gold cage with corner points, cut from his outline (6.1 cm thick), with its gem standing proud.
+- **Back:** there is no second view, so the back is the front copied straight through (a mirror image). It shares the front's texture.
+- **Grip point:** the middle of the studded grip. Point up (+Y), his painted side +Z.
+
+**What still doesn't match.**
+- The hilt is straightened to line up with the blade, so the pommel is about 2 degrees off his picture at his angle.
+- The gold is cut from colour and comes out fragmented in places: some branch segments and strap pieces are paint only, and tiny sparkle stars are not raised.
+- The guard's and pommel's facets are made automatically (sloping from the outline to a ridge). They are the same style as his, but not his exact facet lines; his finer facets show as paint.
+- The blade border's facets follow his main lines only; his smaller painted facets are paint.
+- Gold and crimson can't shine differently (one material for the whole model), so gold looks flat and the warm viewer light tints everything slightly orange.
+- The lower row of grip studs keeps his painted shadow, so the grip looks half in shadow face-on.
+- Small dark gaps show where the pommel's edge sits on the grip.
+- At 150 cm the grip is 6.6 to 6.8 cm wide, which is thick for a hand. The width is as painted; a smaller sword would fix it.
+- Every depth is a proposal: blade 2.2 / 1.6 cm, guard 6.3 cm, pommel 6.1 cm, centre gem 7.1 cm overall.
+- The back is a mirror of the front.
+
+**Time.**
+- About 90 minutes of helper work, most of it reading the picture and building the faceted method (first faceted weapon).
+- 17 to 19 seconds of computer time per full build.
+
+**Weakest three:** the hilt straightened against his bent painting; the gold cut from colour, patchy in places; the
+facets matching his in style, not line for line.
+
+**In the three looks.** No page errors. Shadow and Fate stay on the blade. The whole sword is in frame.
+
+### X7 The Cosmic Voidhammer
+
+Blade points: blade_base -0.214, 0.6823, 0 and tip 0.214, 0.6823, 0, the middles of the two striking crystals' flat tops. That is 0.428 m straight; the half-width is 0.117 (half the head's height). On this hammer the effects' line runs across the head from striking face to striking face.
+
+**How the picture was read.** His picture is a turnaround sheet: front, side, back and three-quarter views, a call-out of the head and a grey wireframe, on a dark blue-grey background with a grid, guide lines, a ruler and captions. Only the hammer was used. The three straight views share the same rows, so heights match across them. The front view gave the outline and the front's paint, the side view every depth and the paint of the ends, and the back view the back's paint. The three-quarter views were used to check how the parts join. The background was found by colour, and the purple glow round the crystals was peeled off down to his ink outline.
+- **Side blocks:** eight-sided dark iron blocks, 23 cm tall and 22 cm deep, as the side view's octagon shows. Their long edges are cut at 45 degrees (the light strip along each top in the front view) and both ends are bevelled. Two raised gold X marks and a raised purple diamond gem sit on the front face. The back view paints the backs plain, so they are plain.
+- **Striking crystals:** a cushion-cut purple gem at each end, set in the block's bevelled iron frame. It has a flat top, eight sloping faces and eight star faces, and stands 3.4 cm proud. It glows a little.
+- **Middle block:** a box 17 x 18 cm with all edges cut at 45 degrees. Its depth (17.8 cm) is not shown in any view and is a choice. The front carries a raised gold star with four long points and four short, each a ridge with a light and a dark face. The back carries a raised gold cross strap cut to the back view's gold, with four diamond studs.
+- **Gold bands and spikes:** two eight-sided gold bands sit between the blocks. A large purple double-pointed spike on an eight-sided gold plate sits on top. Each side block has a small spike on top and one underneath.
+- **Neck:** eight-sided dark iron with its flat faces front, back and sides: a tapering throat, a gold band, a collar with a gold diamond stud on each face, a gold band, an iron length with purple gems, and a gold ring.
+- **Haft:** brown wood, eight-sided, 5.8 cm across, with the grain raised a little.
+- **Grip:** purple leather with criss-cross brown straps, 18.5 cm long and 5.9 cm across, between two gold rings. The straps are raised where every view paints them brown.
+- **Pommel:** a gold collar with four diamond studs, a short iron neck, then an eight-sided purple crystal point. It is 11.9 cm across the front and 10.2 cm front to back, as the narrower side view shows.
+- **Faceted style:** every part is real flat faces meeting in crisp edges, in the game model too, because each face keeps its own direction. Each face is painted from the view that sees it most squarely. Tops and undersides copy a seen face of the same part.
+- **Grip point (proposal):** the middle of the wrapped grip, where the middle of two hands sits.
+
+**What still doesn't match.**
+- **Where the views disagree:**
+  - The back view shows the side blocks' backs plain, while the side view shows bumps on both edges and the brief said marks front and back. The back view was followed.
+  - The side view shows a gem on the side faces of the neck, but the front view's outline shows no bump there. Those two gems are kept low (3 mm); the front and back gems stand 1 cm proud, as the side view shows.
+  - The 3/4 view paints the pommel crystal grey; the other three views paint it purple. It is purple.
+- **Striking crystals:** the built facets don't line up exactly with his painted facet lines.
+- **Hidden faces:** the middle block's top has a faintly streaked strip across its middle, and the gold bands' hidden faces are streaky. No view shows these faces.
+- **Colour:** under the viewer's warm light the gold reads brownish and the iron warmer than his cool grey. The crystals glow less than his painting.
+- **Grip thickness:** at 110 cm the grip is 5.9 cm across, thick for a hand. A 75 cm hammer would bring it to 4 cm. His call.
+- **Middle block depth:** it is a choice; no view shows it.
+
+**Weakest three:** the striking crystals' facet lines against his painting, the warm-tinted gold and duller glow, and the streaks on the hidden top faces.
+
+**In the three looks.** Shadow's smoke and haze hug the head only. Fate's veins, arcs and sparks cover the blocks and crystals, and the release ring spreads round the head. Nothing runs down the haft. The whole hammer is in frame with the star side facing.
+
+**Time.** About 70 minutes of the helper's work: reading the four views, measuring and checking the outlines, building and checking. One full build takes 21 seconds.
+
+### X11 The Crimson Cleaver
+
+Blade points: blade_base -0.0123, 0.159, 0; tip 0.0898, 0.8005, 0. 0.650 m straight, 0.667 m along the middle of the
+blade (16 points). Half-width at the base 0.0583.
+
+**How the picture was read.**
+- Views: the left view is flat-on and gives the outline and the paint. The right view gives the depth; it is turned about 40 degrees, not 30.
+- Scale: the point is at row 29 and the pommel's end at row 1488. 1,459 px is 100 cm, so 1 px is about 0.685 mm.
+- Blade:
+  - I traced his facet lines as straight edges between 21 corner points. That gives 16 flat faces: 13 crimson and 3 gold.
+  - Each face is a real flat plane. Its tilt (0.1 to 5.3 degrees) comes from its painted tone, light from the upper right.
+  - The edge is 0.2 mm thick and the back up to 4.6 mm, so the blade is 0.9 cm through at most.
+  - The gold band is 14 px (about 1 cm) wide along the cutting edge and runs up into the swept gold point.
+  - The shoulder on the back is at about 28% of the length (row 403), not a third.
+  - The point also has a short gold false edge on its back.
+- Star design: his fine gold lines, raised 0.35 px, on both faces.
+- Guard:
+  - The bar is eight-sided in section and sags towards the middle, as drawn. The left end is a block with a band round it. The right end has two thin fins above a cut bar end (three points in all).
+  - The boss is six-sided and stands in front of the collar. What looks like a diamond on it is a four-pointed star, raised on both sides.
+- Grip:
+  - The leather is oval, 3.9 x 3.5 cm, and slightly barrel-shaped. The depth comes from the right view (56 px against 54 px wide).
+  - The gold spiral has three strands, 156 px a turn and 52 px between windings. It runs all the way round.
+  - There are gold collars at both ends.
+- Pommel:
+  - An eight-sided block with a crimson strap down the middle and a gold belt round it.
+  - A C buckle on the front only (as proposed), with studs and a faceted lower end.
+
+**What still doesn't match.**
+- The facet tilts and the blade's thickness are guessed from the tone and the depth view; his picture doesn't give them.
+- The back is a mirrored copy of the front. The belt's back is plain strap; the spiral's back is worked out, not drawn.
+- The guard fins are plates on the bar, not grown from it; there is a thin dark gap under the lower fin.
+- The edges of his facets were curved slightly in places. They were straightened between the corners: flat planes need straight shared edges.
+- There is slight stair-stepping on the back edge near the shoulder at very close range.
+
+**Time.** 27 s per full build; the rendering checks took a few minutes.
+
+**Weakest three:** the facet tilts, which are worked out from his light and dark, not shown; the back, which is the
+front mirrored, with a worked-out spiral and a plain belt; the guard's fins, which are thin plates laid on the bar.
+
+**In the three looks.** No page errors. Shadow and Fate stay on the blade and follow its curve.
+
+### X13 The Crescent Moon Sickle
+
+Blade points: blade_base 0.0009, 0.2578, 0 (where the neck enters the socket); tip 0.127, 0.51, 0 (the upper horn's point). 0.282 m straight, 0.504 m along the middle of the crescent. Half-width at the base 0.0439. blade_curve_m has 16 points from the socket to the upper horn.
+
+**How the picture was read.**
+- **Two views:** the picture holds two views side by side on a flat warm-grey background. The left view is flat-on and upright; it gives the outline and all the paint. The right, turned view is not an exact turn of the left one, so it was used only to judge depths. Because the background is grey, the cutout is made by colour distance from it. 1 px is 0.62 mm.
+- **Crescent (the blade):** one piece of violet and deep-blue crystal. Its sharp edge is the inner curve, and its outer rim is blunt, about 3 mm. It is thickest (2.0 cm) nearer the outer rim.
+- **Facets:** the lines and tone changes he painted were traced into 79 facets. Each facet is built as one truly flat plane. Neighbouring planes meet along his painted line in a straight, crisp crease (flat to within about 0.15 mm on average). Each facet has its own corner points in the game model, so it is shaded flat. The normal map carries only the fine relief.
+- **Crystal paint:** the nebula and the tiny stars are paint. The 553 tiny white stars glow faintly; nothing else glows. The gold constellation is paint with a little relief.
+- **Hoop:** an eight-sided bronze bar, 1.3 cm thick. It leaves the socket on the right and swings up round the opening. It ends in a point set into the crystal at the root of the upper horn, so crescent and hoop make a ring round a really open space. There are three eight-sided clamps on the bar.
+- **Orb:** a cut red stone 3.8 cm across, built as a ball of 80 flat faces. It sits in a bronze cup ring round its lower-left half.
+- **Socket:** a bronze block with a shield-shaped front plate (raised rim, eight-pointed star) and a peaked top. A riveted eight-sided band goes round the top of the haft. The block's hidden top and sides are painted from the shield's plain rim.
+- **Haft:** rough-hewn wood in nine long chisel planes, so it is faceted, not round. It is as wide as painted on each row and a little crooked as painted.
+- **Wrap:** dark-blue cloth wound a little over two turns going up, each turn over the one below. The gold stitching, star and sprigs are paint.
+- **Butt:** an eight-sided bronze cap with four rivets and a faceted knob ending in a point.
+- **The back:** a mirrored copy of the front, so the constellation, the socket's star and the wrap's star are on both sides (a proposal). The wrap's back is painted from the same place on the band in front. Nothing hangs.
+
+**What still doesn't match.**
+- **Back:** the back is not in his picture. It is the front mirrored, with the same facets and marks.
+- **Facets:** where his lines are faint (the dark-blue middle), the facets are a best guess of the same size.
+- **Crystal depth:** with the game model's one material, the crystal doesn't look deep or see-through.
+- **Haft paint:** the wood grain is blocky in close-ups, because it is at the limit of the picture's pixels.
+- **Wrap:** the cloth's ends make a straight seam visible from the side and back. Its turns are evenly spaced, where his vary slightly.
+- **Socket:** tiny tan flecks show just under the shield's lower corners.
+- **Bar tip:** the hoop's end is built as a point set into the crystal; in the picture it may only touch.
+- **Haft depth:** a choice (equal to its width), not something the picture shows.
+- **Bronze colour:** under the viewer's warm light it reads more orange than painted.
+- **Release flash:** in Fate's release, the ring of light spreads through the open hoop.
+
+**Weakest three:** the blocky haft wood in close-ups, the guessed facets in the dark middle, and the wrap's seam.
+
+**In the three looks.** Shadow's smoke and motes hug the crystal crescent only. Fate's veins cover the crescent, arcs crackle along its edges, and the release ring spreads in its plane. Nothing reaches along the haft.
+
+**Time.** The helper's work was long; the session ran out of notes once. Most of it went into tracing the facets and measuring the hoop's path. The model builds in 21 seconds.
+
+## What the helpers found in the shared tools
+
+Not fixed in the shared files; each helper worked round it in its own script.
+- **`cutout.py` expects a black background.** A grey background, or a dark blue one with a glow round the crystals,
+  needs its own mask by colour distance from the background. A soft purple glow has to be peeled back to his dark
+  outline.
+- **`make_sheet.py` finds his picture's edges by distance from pure black.** A near-black background that isn't
+  black (the greatsword's is a dark grey) throws the model's size off on the sheet. Saving the view with its
+  background painted black (`sheet-picture.png`, new in this batch) fixes it for one-view pictures too.
+- **`lib17` gives each corner of the game model one rounded direction,** which melts a crisp edge. All four split
+  the corners along the facet edges in their own scripts, and two wrote their own bake.
+- **A thin blade's edge still bakes as bright fuzz** (the sickle and the cleaver bake front and back from separate
+  halves, the messer's trick).
+- **Runs with `python3 -I` leave a `__pycache__` folder** in the tools folder. `run_all.sh` now removes it.
+- **Memory:** twice, with four sculpts being built and another helper's pictures being shot, the machine stopped a
+  process for lack of memory. No build was lost. The build lock holds one sculpt at a time, but not the picture taking.
+
+## What was used
+
+- python3 with numpy, scipy, scikit-image and Pillow; trimesh, fast-simplification, xatlas, pygltflib and manifold3d.
+- Headless Chrome with three.js, read from his Cast of Five repo, which was not changed. No Blender.
+- The million-triangle sculpts stayed in memory and in `/home/claude/work/fw05/`.
+
+## The coordinator's check (Dec 8, 2026)
+
+- **Made its own sheet and close-ups for each weapon as it was handed back,** and read them at full size beside his
+  picture before putting the weapon on the live page. All four were accepted at the first hand-back.
+    - **Voidhammer:** reads as his from the front, side and back: the star, the X marks and gems, the gold cross on
+      the back, the cushion-cut end crystals, the spikes, the banded neck, the wrapped grip, the crystal pommel.
+      Blocks and crystals are crisp from every side.
+    - **Greatsword:** reads as his: the folded crimson border, the galaxy panel in its gold frame, the raised gold
+      stars, the spiked cross guard with the amethyst, the studded grip, the caged pommel. In the viewer's light the
+      crimson is browner and darker than his, most on the lower half. Edge-on it is a real blade, thin at the edges.
+    - **Sickle:** reads as his: the faceted crescent with its constellation, the hoop with three clamps and the red
+      orb, the really open ring, the shield socket, the chisel-cut haft, the blue wrap, the butt cap. The crystal is
+      paler and more lilac than his deep blue in the viewer's light.
+    - **Cleaver:** reads as his: the slanting crimson facets, the gold edge and swept point, the star design, the
+      guard with its block and fins, the spiral grip, the belted pommel. The back is a believable mirror.
+- **Rebuilt all four from their scripts** with `run_all.sh` (1 minute 55 seconds). All four files came out byte for
+  byte the same as the helpers'.
+- **Shot the effects page** for all twenty-one weapons in the four looks: no page errors, every weapon in frame on a
+  phone screen, effects on the `blade` part only. The page is 21.6 MB.
+- **Not re-measured:** the sculpt triangle counts and the sizes inside each weapon, which are the helpers' numbers.
+- **Questions for Christopher from this batch:**
+    - Sizes: at 110 cm the hammer's grip is 5.9 cm across, and at 150 cm the greatsword's is 6.6 to 6.8 cm with its
+      studs. Both are thick for a hand. Giant weapons, or smaller ones (the hammer at 75 cm has a 4 cm grip)?
+    - The backs of the greatsword, cleaver and sickle are the front mirrored, with the same marks. Is that right?
+    - Which faceted ones next? Left: X5, X6, X8, X9, X10, X12.
+- All sizes, origins and grip points are proposals until he confirms them.

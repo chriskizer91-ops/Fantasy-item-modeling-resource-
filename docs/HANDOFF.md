@@ -2,12 +2,12 @@
 
 Read this first, then `CLAUDE.md`. Update this page at the end of every session (keep it one page).
 
-## Last updated: December 8, 2026 (late night: knives finished, hanging parts move, faceted round started)
+## Last updated: December 8, 2026 (late night: knives finished, hanging parts move, four faceted weapons done)
 
 ### Done
 - **Ritual Items** (`collections/ritual-items/`): 17 pictures, 17 models, phone viewer. Finished.
-- **Fantasy Weapons** (`collections/fantasy-weapons/`): 76 rows in `catalog.csv`, 47 with his pictures, 17 modeled
-  (see `models/REPORT.md`, batches 1 to 4 and batch 4's second round):
+- **Fantasy Weapons** (`collections/fantasy-weapons/`): 76 rows in `catalog.csv`, 47 with his pictures, 21 modeled
+  (see `models/REPORT.md`, batches 1 to 5):
     - Batch 1: R1 The Highland Claymore, 02 Peat-Cutter's Hook Knife (`tools/fantasy_weapons_01/`).
     - Batch 2: 18 The Heron Queen's Spear, M7 The Witching Hour, P1 Plain Bearded Axe, R19 The Gnarled Oak Staff
       (`tools/fantasy_weapons_02/`).
@@ -17,7 +17,11 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
       P4, R4, R5, R6, then P5 Plain Jester Rondel, R3 The Bladesmith's Messer, R10 The Shell-Guard Main-Gauche. After
       he saw the first six, five were changed on his word (`docs/decisions.md`): oval grips, seax 36 cm, kukri 40 cm,
       Owl-Hush Knife 32 cm, the Lantern Hanger's mark on both sides.
-    - `models/effects-viewer.html`: all seventeen, each in Plain, Shadow and Fate, with Turn and Swing buttons.
+    - Batch 5, the faceted ones (`tools/fantasy_weapons_05/`, `models-sheet-5.jpg`): X4 The Starfold Greatsword,
+      X7 The Cosmic Voidhammer, X11 The Crimson Cleaver, X13 The Crescent Moon Sickle. He said "some of the faceted
+      ones" and named none; these four were the coordinator's pick. Facets are built as real flat planes with crisp
+      edges, and every view on a two-view picture or a turnaround sheet is used (`docs/technique.md`, last section).
+    - `models/effects-viewer.html`: all twenty-one, each in Plain, Shadow and Fate, with Turn and Swing buttons.
 - **Hanging parts move** (`effects/dangle.js`, see `effects/README.md`): every feather, ribbon, cord, chain and bell
   swings under gravity and the weapon's movement, on the seven weapons that have a `charm` part. Proof pictures:
   `models/dangle-<id>.jpg` and `models/swing-<id>.gif`. What is still wrong is in the report ("Hanging parts that move").
@@ -28,24 +32,18 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   viewer with a button listing the round's models. Only he can see it. Its 3D view could not be checked from here.
 - **Effects** (`effects/weapon-effects.js`): Shadow and Fate, live on any model.
 
-### In progress when this was written
-- **Batch 5, the faceted weapons** (`tools/fantasy_weapons_05/`). He said: "I want to do some of the faceted ones. I
-  want to see what those look like". The faceted pictures are X4 to X13; he named none, so the coordinator picked
-  four (a proposal): X4 The Starfold Greatsword, X7 The Cosmic Voidhammer, X11 The Crimson Cleaver, X13 The Crescent
-  Moon Sickle. One helper each. If their GLBs are in `models/` but their catalog rows still say `not yet`, the round
-  was not finished: check each sheet beside his picture, then do step 3 below. What is new for this style: facets
-  are built as real flat planes with crisp edges, and every view on a two-view picture or a turnaround sheet is used.
-
 ### Waiting on Christopher
-- **Which faceted ones.** The four above were the coordinator's pick. He may add or swap any of X4 to X13.
+- **His word on the four faceted weapons,** and which faceted ones next (left: X5, X6, X8, X9, X10, X12; X6, X8 and
+  X12 have bells that hang). Their sizes: at 110 cm the hammer's grip is 5.9 cm across, and at 150 cm the greatsword's
+  is 6.6 to 6.8 cm. Giant weapons, or smaller? The backs of the greatsword, cleaver and sickle are the front mirrored.
 - **From the knives' second round:** the messer's nail (as painted, lying along the guard, or standing out from the
   flat as on a real messer?); whether the oval grips and new lengths are right.
 - **From the hanging parts:** rebuild the spear's feathers and the owl knife's beads as separate pieces so each moves
   on its own? A light breeze when the weapon is still?
 - **His word on the two weapons built from words** (D1, D2): keep them? more made that way?
 - **His hand-drawn blades.** He said he is "hand drawing a few blades to have those 3D modeled". Not sent yet.
-- **Pictures with no model** (he picks): 13, 14, 19, 20, M1, M2, M3, P2, P3, R2, R7, R8, R9, R17, B1, B4, B5, B6, X1
-  to X13 (less the four being built). `18b` is a second picture of the spear that is already modeled. The four B
+- **Pictures with no model** (he picks): 13, 14, 19, 20, M1, M2, M3, P2, P3, R2, R7, R8, R9, R17, B1, B4, B5, B6, X1,
+  X2, X3, X5, X6, X8, X9, X10, X12. `18b` is a second picture of the spear that is already modeled. The four B
   pictures share one shape with each other (not the Bog Oak Knife's), so one script could make all four.
 - **"Three different levels of power".** Read as the three looks (Plain, Shadow, Fate). Not confirmed.
 - **Sizes from batch 2:** the axe's haft is 4.6 to 5.6 cm thick at 80 cm; the spear's shaft 4.2 cm; the staff's 6 to
@@ -59,6 +57,8 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
 - **Every weapon:** the viewer's warm light makes steel, iron, bronze, pearl and pale wood look tan or orange.
 - **Every weapon:** metal is matte (one material per model). A real fix is a roughness and metal map in
   `lib17.write_glb_nodes` plus a sky reflection in the viewers. Offered to him, not done.
+- **Faceted weapons:** his finest facets are paint on bigger real planes; crystal doesn't look deep or see-through
+  (one plain material); the greatsword's gold is patchy and its crimson browner than his in the viewer's light.
 - **Each model's own list** is in `models/REPORT.md` under "What doesn't match". The ones he is most likely to see:
   rims and rings run straight where his tilted camera curves them; guards look thinner than his from his angle (camp
   knife, messer); the main-gauche's shell is dark and streaky from behind; the owl head's back is a mirrored pattern.

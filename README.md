@@ -32,8 +32,9 @@ collections/<collection>/
 - **How the models are made:** [`docs/technique.md`](docs/technique.md), with the scripts in
   [`tools/items_01_17/`](tools/items_01_17/) (ritual items), [`tools/fantasy_weapons_01/`](tools/fantasy_weapons_01/)
   (the first weapons), [`tools/fantasy_weapons_02/`](tools/fantasy_weapons_02/) (spear, glaive, axe, staff),
-  [`tools/fantasy_weapons_03/`](tools/fantasy_weapons_03/) (two weapons built from words, with no picture) and
-  [`tools/fantasy_weapons_04/`](tools/fantasy_weapons_04/) (nine knives).
+  [`tools/fantasy_weapons_03/`](tools/fantasy_weapons_03/) (two weapons built from words, with no picture),
+  [`tools/fantasy_weapons_04/`](tools/fantasy_weapons_04/) (nine knives) and
+  [`tools/fantasy_weapons_05/`](tools/fantasy_weapons_05/) (four faceted weapons).
 - **Decisions so far:** [`docs/decisions.md`](docs/decisions.md). **Where the work stands:** [`docs/HANDOFF.md`](docs/HANDOFF.md).
 - **After adding pictures or models:** update the collection's `catalog.csv`, then run
   `python3 tools/build_index.py` to rebuild `index.json`, the galleries and the contact sheets.

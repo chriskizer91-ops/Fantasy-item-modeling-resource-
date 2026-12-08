@@ -76,6 +76,23 @@ cut from the outline, the `.jpg` cutout traps). The list is in `docs/technique.m
 brief, describe each part as you read it, but say that the picture wins where your reading is wrong: in the knives
 round the helpers corrected the coordinator's reading on four of six knives.
 
+## Extra rules for a faceted (low-poly style) picture
+
+Add these to the brief for his faceted designs (batch 5, `tools/fantasy_weapons_05/`).
+
+- Read `docs/technique.md`, "What the faceted weapons taught", and the batch 5 item scripts: the hammer for blocks and
+  cut stones, the sickle for traced crystal facets, the cleaver for a faceted blade, the greatsword for parts raised
+  from an outline.
+- Facets are real shape, not paint: flat planes, crisp edges, from every side and in more than one light. Decide the
+  faces first; make the game model and the sculpt from the same faces; split the game model's corners along the
+  facet edges. The sculpt is still 1 to 3 million triangles.
+- Use every view in the picture. Never edit his file: cut the views out of a copy. Save the one view the model is
+  matched to, background painted black, as `/home/claude/work/<batch>/<id>/sheet-picture.png`.
+- Make your own mask when the background isn't black.
+- `blade` is the business end the effects run along (a hammer's whole head, a sickle's crescent).
+- Glow only where the picture shows a part lit from inside, and keep it modest.
+- Report every depth the picture doesn't show as a proposal, and the grip's width and depth at the proposed size.
+
 ## For the coordinator: describing a picture
 
 Say what each part is and how thick it should be, but let the helper choose how to build it. In batch 2 the brief told
