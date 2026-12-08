@@ -245,5 +245,524 @@
    "normal": "1024 px JPEG q80",
    "emissive": null
   }
+ },
+ {
+  "id": "18-the-heron-queens-spear",
+  "name": "The Heron Queen's Spear",
+  "group": "blades",
+  "file": "18-the-heron-queens-spear.glb",
+  "sculpt_triangles": 2963174,
+  "triangles": 8504,
+  "kb": 844,
+  "size_m": [
+   0.2451,
+   1.9997,
+   0.1857
+  ],
+  "pic_view": {
+   "roll": -41.76
+  },
+  "blade_base": [
+   -0.0,
+   0.6654,
+   0.0
+  ],
+  "tip": [
+   0.0,
+   1.0992,
+   0.0
+  ],
+  "blade_length_m": 0.4338,
+  "blade_half_width_base_m": 0.0501,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "charm_pivot": [
+   -0.0,
+   0.5908,
+   0.0
+  ],
+  "charm_rest_direction": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "butt_tip": [
+   -0.0,
+   -0.9008,
+   0.0
+  ],
+  "catalog_id": "18",
+  "owner": null,
+  "kind": "spear",
+  "group_label": "Blades",
+  "origin": "The grip point: the middle of the corded stretch of shaft between the second and third silver bands, 54% of the way down from the point (the middle of the shaft, where a spear this long is carried). The point is up (+Y); the flat of the head faces +Z, his painted side; the edges face +X and -X. The feathers (charm) have their own origin at the binding under the pearls, where they are tied.",
+  "size_note": "200 cm from the point to the tip of the butt spike (proposal). The head is 43 cm to the gold collar; the shaft is 4.2 cm thick, as painted; the feathers reach 30 cm down from the binding.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.1295,
+    -0.9008,
+    -0.0929
+   ],
+   [
+    0.1156,
+    1.0989,
+    0.0928
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 1498
+   },
+   "charm": {
+    "triangles": 2398,
+    "origin_m": [
+     -0.0,
+     0.5908,
+     0.0
+    ]
+   },
+   "hilt": {
+    "triangles": 4608
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": null
+  }
+ },
+ {
+  "id": "m7-the-witching-hour",
+  "name": "The Witching Hour",
+  "group": "blades",
+  "file": "m7-the-witching-hour.glb",
+  "sculpt_triangles": 2935210,
+  "triangles": 8994,
+  "kb": 882,
+  "size_m": [
+   0.4863,
+   2.0003,
+   0.1444
+  ],
+  "catalog_id": "M7",
+  "owner": null,
+  "kind": "glaive",
+  "group_label": "Glaives",
+  "origin": "The middle of the plum laced wrap, where the main hand holds it (the second hand goes on the dark shaft above). The blade points up (+Y), the cutting edge faces +X, the flat faces +Z/-Z; his painted side faces -Z.",
+  "size_note": "200 cm from the blade's point to the end of the pommel, keeping the picture's proportions: 47 cm of bare steel above the gold, a 19 cm clock, a 5 cm thick shaft (proposal).",
+  "pic_view": {
+   "roll": -44.11,
+   "back": 1
+  },
+  "blade_base": [
+   0.05,
+   1.1975,
+   0.0
+  ],
+  "tip": [
+   -0.0742,
+   1.6471,
+   0.0
+  ],
+  "blade_length_m": 0.4664,
+  "blade_curve_m": [
+   [
+    0.05,
+    1.1975,
+    0.0
+   ],
+   [
+    0.0353,
+    1.2266,
+    0.0
+   ],
+   [
+    0.0241,
+    1.2569,
+    0.0
+   ],
+   [
+    0.0185,
+    1.2889,
+    0.0
+   ],
+   [
+    0.0236,
+    1.3208,
+    0.0
+   ],
+   [
+    0.0301,
+    1.3527,
+    0.0
+   ],
+   [
+    0.0329,
+    1.3852,
+    0.0
+   ],
+   [
+    0.0322,
+    1.4178,
+    0.0
+   ],
+   [
+    0.0279,
+    1.4501,
+    0.0
+   ],
+   [
+    0.0225,
+    1.4822,
+    0.0
+   ],
+   [
+    0.0154,
+    1.514,
+    0.0
+   ],
+   [
+    0.0028,
+    1.544,
+    0.0
+   ],
+   [
+    -0.0141,
+    1.5718,
+    0.0
+   ],
+   [
+    -0.0341,
+    1.5976,
+    0.0
+   ],
+   [
+    -0.0511,
+    1.6251,
+    0.0
+   ],
+   [
+    -0.0742,
+    1.6471,
+    0.0
+   ]
+  ],
+  "blade_curve_length_m": 0.489,
+  "blade_half_width_base_m": 0.0408,
+  "blade_thickness_base_m": 0.0064,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_length_m": 0.2823,
+  "second_hand_m": [
+   -0.0,
+   0.5712,
+   0.0
+  ],
+  "clock_centre_m": [
+   0.0034,
+   1.0833,
+   0.0
+  ],
+  "clock_radius_m": 0.0945,
+  "charm_pivot": [
+   0.0798,
+   0.9794,
+   0.0
+  ],
+  "charm_rest_direction": [
+   0.696,
+   -0.718,
+   0.0
+  ],
+  "glow_note": "the clock hands glow violet-white, their halo on the dial faintly, and the red heart jewel glints; the warm light on the blade's edge is paint, not glow",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.153,
+    -0.3526,
+    -0.0606
+   ],
+   [
+    0.3333,
+    1.6477,
+    0.0838
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 1598
+   },
+   "charm": {
+    "triangles": 1578,
+    "origin_m": [
+     0.0798,
+     0.9794,
+     0.0
+    ]
+   },
+   "hilt": {
+    "triangles": 5818
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": "1024 px JPEG q85 (the clock hands glow violet-white, their halo on the dial faintly, and the red heart jewel glints; the warm light on the blade's edge is paint, not glow)"
+  }
+ },
+ {
+  "id": "p1-plain-bearded-axe",
+  "name": "Plain Bearded Axe",
+  "group": "blades",
+  "file": "p1-plain-bearded-axe.glb",
+  "sculpt_triangles": 2340352,
+  "triangles": 6420,
+  "kb": 585,
+  "size_m": [
+   0.2618,
+   0.8001,
+   0.0498
+  ],
+  "part_triangles": {
+   "head": [
+    1089024,
+    3000
+   ],
+   "stud_front": [
+    16128,
+    80
+   ],
+   "stud_back": [
+    16128,
+    80
+   ],
+   "collar": [
+    56832,
+    336
+   ],
+   "haft": [
+    874240,
+    1804
+   ],
+   "rope": [
+    288000,
+    1120
+   ]
+  },
+  "pic_view": {
+   "roll": -59.227,
+   "back": 1
+  },
+  "blade_base": [
+   0.1434,
+   0.4281,
+   0.0
+  ],
+  "tip": [
+   0.0846,
+   0.68,
+   0.0
+  ],
+  "blade_length_m": 0.2587,
+  "blade_curve_m": [
+   [
+    0.1434,
+    0.4281,
+    0.0
+   ],
+   [
+    0.1553,
+    0.4456,
+    0.0
+   ],
+   [
+    0.1652,
+    0.4648,
+    0.0
+   ],
+   [
+    0.1729,
+    0.4851,
+    0.0
+   ],
+   [
+    0.1785,
+    0.506,
+    0.0
+   ],
+   [
+    0.1817,
+    0.5275,
+    0.0
+   ],
+   [
+    0.1827,
+    0.549,
+    0.0
+   ],
+   [
+    0.1813,
+    0.5707,
+    0.0
+   ],
+   [
+    0.1773,
+    0.5919,
+    0.0
+   ],
+   [
+    0.1699,
+    0.6123,
+    0.0
+   ],
+   [
+    0.1601,
+    0.6316,
+    0.0
+   ],
+   [
+    0.1469,
+    0.6488,
+    0.0
+   ],
+   [
+    0.1304,
+    0.6628,
+    0.0
+   ],
+   [
+    0.1114,
+    0.6731,
+    0.0
+   ],
+   [
+    0.0905,
+    0.6789,
+    0.0
+   ],
+   [
+    0.0846,
+    0.68,
+    0.0
+   ]
+  ],
+  "blade_curve_length_m": 0.3257,
+  "blade_half_width_base_m": 0.0061,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "catalog_id": "P1",
+  "owner": null,
+  "kind": "bearded axe",
+  "group_label": "Fantasy weapons",
+  "origin": "The grip point: on the haft's centre line 4.7 cm above the rope wrap, the middle of a hand whose little finger rests on the rope. The haft is upright (+Y), head at the top; the cutting edge faces +X; his painted side faces -Z.",
+  "size_note": "80 cm from the top horn to the butt (proposal). Head 26.2 cm from edge to poll, cutting edge 25.9 cm from beard point to top horn; eye and poll 4.5 cm thick; haft 5.6 x 3.8 cm at the head, 4.6 x 3.7 cm low down (oval). For an axe, blade_base, tip and blade_curve_m follow the cutting edge (beard point to top horn).",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0786,
+    -0.1198,
+    -0.0249
+   ],
+   [
+    0.1831,
+    0.6802,
+    0.0249
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 3496
+   },
+   "hilt": {
+    "triangles": 2924
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": null
+  }
+ },
+ {
+  "id": "r19-the-gnarled-oak-staff",
+  "name": "The Gnarled Oak Staff",
+  "group": "blades",
+  "file": "r19-the-gnarled-oak-staff.glb",
+  "sculpt_triangles": 2605724,
+  "triangles": 7586,
+  "kb": 733,
+  "size_m": [
+   0.2841,
+   1.7425,
+   0.1033
+  ],
+  "pic_view": {
+   "roll": -30.188
+  },
+  "blade_base": [
+   0.0172,
+   0.2561,
+   0.0
+  ],
+  "tip": [
+   0.0172,
+   0.5699,
+   0.0
+  ],
+  "blade_length_m": 0.3138,
+  "blade_half_width_base_m": 0.0432,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "crown_opening_centre_m": [
+   0.0538,
+   0.4043,
+   0.0121
+  ],
+  "crown_opening_diameter_m": 0.1102,
+  "catalog_id": "R19",
+  "owner": null,
+  "kind": "staff",
+  "group_label": "Staffs",
+  "origin": "The grip point: the middle of the shaft 118 cm above the foot, about chest height, where the main hand holds a walking staff (a slightly narrower stretch just above the shaft's first swelling). The staff stands up +Y, crown at the top; the crown's ring opening faces +Z (his painted side).",
+  "size_note": "175 cm from the top of the crown to the bottom of the iron cap (proposal). The crown is about 30 cm across and 8 cm deep, its opening about 10 cm across; the shaft is 6 to 8 cm thick, as painted. On a staff the \"blade\" (where the live effects play) is the crown: everything above the metal binding.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.1039,
+    -1.1763,
+    -0.0509
+   ],
+   [
+    0.1802,
+    0.5663,
+    0.0524
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 3946
+   },
+   "hilt": {
+    "triangles": 3640
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": null
+  }
  }
 ]
