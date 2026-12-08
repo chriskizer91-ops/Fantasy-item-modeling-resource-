@@ -2,6 +2,18 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 8, 2026 (late night, while the hanging parts were being made to move)
+
+The coordinator kept writing "the dangling" as if it were one thing. He corrected that (his words, typed by voice):
+"So you're using the word dangling as if it's a single object and I meant all of the objects that hang from their
+weapon. Like those feathers there's ribbons and they should be flowing and acting realistically"
+
+- **Every object that hangs from a weapon moves, each on its own:** each feather, each ribbon tail, each cord, bead,
+  bell and key, on every weapon that has them (seven weapons so far).
+- **They flow and act realistically:** ribbons flow like cloth, feathers like feathers, and they hang toward the
+  ground however the weapon is held or swung.
+- In writing to him, name the things ("the feathers", "the ribbons"), not "the dangling".
+
 ## December 8, 2026 (late night, after the six knives)
 
 Asked four questions about the knives, he answered (his words, as typed by voice):

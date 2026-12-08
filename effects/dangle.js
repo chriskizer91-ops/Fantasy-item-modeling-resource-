@@ -18,24 +18,34 @@
 //      across small gaps between separate pieces), so a curled ribbon or a loop of cord is measured like a rope;
 //   2. the charm is cut into bands by that distance; each piece of a band becomes one particle; particles of pieces
 //      that touch are tied together, which gives chains, forks (two tails) and closed loops;
-//   3. thick lumps (a bell, a lantern, a bead, a knot) become one rigid particle each; thin parts bend, with a
-//      stiffness that comes from how thick each piece is compared with its length;
-//   4. a cheap shape of the weapon (slices along its length, each an ellipse) is made from the other meshes (the
-//      nodes "blade" and "hilt" when there are any) and the particles and the charm's points are kept out of it.
+//   3. thick lumps (a bell, a lantern, a bead, a knot) become one rigid particle each; thin parts bend, by ties
+//      between particles two steps apart along the cord, as stiff as each piece is thick for its length;
+//   4. a cheap shape of the weapon (slices along its length, each piece of a slice an ellipse) is made from the other
+//      meshes (the nodes "blade" and "hilt" when there are any) and the particles and the charm's points are kept
+//      out of it; parts that start inside it (a cord through a hole, a knot round a neck) are left alone.
 // The particles move in the world (so swinging the weapon throws them about), with gravity, air drag, bending and the
-// weapon pushing them; the charm's mesh follows its particles every frame, normals included.
+// weapon pushing them; the charm's mesh follows its particles every frame, normals included (each particle also
+// carries a turn, passed down the cord and fitted to its neighbours, so ribbons and thongs twist instead of pinch).
+// Once the weapon has been held still for a few seconds (`sleep`) the charm is brought to rest and no longer
+// simulated until the weapon moves again; a sudden jump of the weapon (a teleport, a big snap) carries it along.
 //
 // Options (all optional): gravity [0,-9.81,0] (metres per second squared, world direction, in the weapon's own
 // metres), damping 2.5 (air drag per second), stiffness 1 (multiplies how stiff the thin parts are), segments 10
 // (bands along the charm), lumpRatio 2 (how much thicker than the cord a piece must be to count as a rigid lump),
-// rigid false (true: the whole charm is one rigid piece), step 1/120 (seconds per physics step), iterations 8,
-// settle 1.5 (seconds simulated by reset() so the charm starts hanging), maxSpeed 15 (metres per second),
-// collide true, charm (the node, instead of the one named "charm"), colliders (array of nodes to keep out of).
+// rigid false (true: the whole charm is one rigid piece), flat null (a number 0..1: the stiffness of flat pieces,
+// feathers and ribbons, instead of the automatic one), clamp 0 (0..1: how firmly the parts at the root keep their
+// angle to the weapon, for feathers bound round a shaft; above 1 it also counts more in their twist), friction 0.5
+// (how much a part touching the weapon is slowed each step), step 1/120 (seconds per physics step), iterations 8, settle 1.5 (seconds simulated by reset()
+// so the charm starts hanging), maxSpeed 15 (metres per second), still 0.01 (metres per second: below this the
+// charm is braked to rest), sleep 3 (seconds the weapon must be still before the charm stops; 0 never), collide
+// true, slices 240 (of the weapon's shape), charm (the node, instead of the one named "charm"), colliders (array of
+// nodes to keep out of). A model's manifest may hold these as charm_dangle.
 
 const DEFAULTS = {
   charm: null, charmName: 'charm', colliders: null, pivot: null, restDirection: [0, -1, 0],
   gravity: [0, -9.81, 0], damping: 2.5, stiffness: 1, segments: 10, lumpRatio: 2, rigid: false,
-  step: 1 / 120, iterations: 8, settle: 1.5, maxSpeed: 15, collide: true, slices: 240, flat: null, clamp: 0, friction: 0.5, still: 0.01,
+  step: 1 / 120, iterations: 8, settle: 1.5, maxSpeed: 15, collide: true, slices: 240, flat: null, clamp: 0,
+  friction: 0.5, still: 0.01, sleep: 3,
 };
 
 export class Dangle {
@@ -65,7 +75,14 @@ export class Dangle {
     this._prevW.t.copy(this._curW.t); this._prevW.q.copy(this._curW.q);
     this._weaponNow();
     const W0 = this._prevW, W1 = this._curW;
+    const moved = W0.q.angleTo(W1.q) > 1e-6 || W0.t.distanceToSquared(W1.t) > 1e-14;
     if (W0.q.angleTo(W1.q) > 0.8 || W0.t.distanceTo(W1.t) > 4 * this.len + 0.5) this._carry(W0, W1);
+    // once the weapon has been held still for `sleep` seconds the charm is still too: brought gently to rest over
+    // the last second, then not simulated at all (nothing left to shiver, and it costs nothing) until the weapon moves
+    this.idle = moved ? 0 : this.idle + dt;
+    if (o.sleep > 0 && this.idle >= o.sleep) { this.time += dt; this.asleep = true; return; }
+    this.asleep = false;
+    this._hush = o.sleep > 0 ? 40 * Math.min(1, Math.max(0, this.idle - (o.sleep - 1))) : 0;
     const n = Math.max(1, Math.min(12, Math.ceil(dt / o.step - 1e-6))), h = dt / n;
     const t0 = performance.now();
     for (let s = 1; s <= n; s++) {
@@ -74,7 +91,7 @@ export class Dangle {
     }
     this.stepMs = (performance.now() - t0) / n;
     this.time += dt;
-    this._frames(); this._skin();
+    this._frames(dt); this._skin();
   }
 
   reset() {
@@ -98,9 +115,12 @@ export class Dangle {
       this.q[4 * i] = r.x; this.q[4 * i + 1] = r.y; this.q[4 * i + 2] = r.z; this.q[4 * i + 3] = r.w;
     }
     const n = Math.round(o.settle / o.step);
+    this.idle = 0; this._hush = 0; this.asleep = false; this.peak = 0;
     for (let s = 0; s < n; s++) this._step(o.step, Math.max(o.damping, 10));
     this.v.fill(0);
-    this._frames(); this._skin();
+    if (this._tw) this._tw.fill(0);
+    if (this._vprev) { this._vprev.fill(NaN); this._vway.fill(0); }
+    this._frames(0); this._skin();
   }
 
   dispose() {
@@ -602,41 +622,46 @@ export class Dangle {
     for (let e = C.off[j]; e < C.off[j + 1]; e++) q = Math.min(q, Math.hypot((x - C.cx[e]) / (C.ax[e] + r), (z - C.cz[e]) / (C.az[e] + r)));
     return q;
   }
-  // push a point (weapon space, in out[]) out of the weapon to depth `allow`; returns true when it moved. It goes
-  // out the way it came in (`prev`, where it was before this step, when given): sideways if it came from the side,
-  // through the end of the piece if it came from beyond the end; otherwise by the shortest way
-  _pushOut(out, r, allow, prev) {
+  // push a point (weapon space, in out[]) out of the weapon to depth `allow`. `way` says which way out: 1 sideways,
+  // 2 through the upper end of the piece, 3 through the lower end, 0 the shortest of those. Returns the way it went
+  // (0 when it was not inside)
+  _pushOut(out, r, allow, way = 0) {
     const C = this.col;
-    let moved = false;
+    let went = 0;
     for (let pass = 0; pass < 2; pass++) {
       const x = out[0], y = out[1], z = out[2], j = Math.floor((y - C.y0) / C.hs);
-      if (j < 0 || j >= C.n) return moved;
+      if (j < 0 || j >= C.n) return went;
       let e = -1, q = 9;
       for (let k = C.off[j]; k < C.off[j + 1]; k++) {
         const qk = Math.hypot((x - C.cx[k]) / (C.ax[k] + r), (z - C.cz[k]) / (C.az[k] + r)); if (qk < q) { q = qk; e = k; }
       }
-      if (e < 0 || q >= allow) return moved;
+      if (e < 0 || q >= allow) return went;
       const A = C.ax[e] + r, B = C.az[e] + r, dx = x - C.cx[e], dz = z - C.cz[e];
       let nx, nz, dr;
       if (q < 1e-6) { if (A < B) { nx = C.cx[e] + A * allow; nz = z; dr = A * allow; } else { nx = x; nz = C.cz[e] + B * allow; dr = B * allow; } }
       else { const f = allow / q; nx = C.cx[e] + dx * f; nz = C.cz[e] + dz * f; dr = Math.hypot(dx, dz) * (f - 1); }
-      moved = true;
-      const side = prev && pass === 0 && Math.hypot((prev[0] - C.cx[e]) / A, (prev[2] - C.cz[e]) / B) >= 1;
-      if (allow >= 1 && !side) {                 // or out through the top or bottom face, when that is nearer
+      const w = pass === 0 ? way : 0;
+      if (allow >= 1 && w !== 1) {               // out through the top or bottom face
         const inside = k => k >= 0 && k < C.n && this._depth(x, C.y0 + (k + 0.5) * C.hs, z, r) < 1;
         let k = j + 1; while (inside(k) && C.y0 + k * C.hs - y < dr) k++;
         const up = C.y0 + k * C.hs + r - y;
         k = j - 1; while (inside(k) && y - (C.y0 + (k + 1) * C.hs) < dr) k--;
         const dn = y - (C.y0 + (k + 1) * C.hs) + r;
-        const from = prev && pass === 0 ? (prev[1] > y ? 1 : -1) : 0;    // came from beyond an end
-        if (from > 0 && up < dr) { out[1] = y + up; continue; }
-        if (from < 0 && dn < dr) { out[1] = y - dn; continue; }
-        if (!from && up < dr && up <= dn) { out[1] = y + up; continue; }
-        if (!from && dn < dr) { out[1] = y - dn; continue; }
+        if (up < dr && (w === 2 || (w === 0 && up <= dn))) { out[1] = y + up; went = went || 2; continue; }
+        if (dn < dr && (w === 3 || w === 0)) { out[1] = y - dn; went = went || 3; continue; }
       }
-      out[0] = nx; out[2] = nz;
+      out[0] = nx; out[2] = nz; went = went || 1;
     }
-    return moved;
+    return went;
+  }
+  // which way a point that was at `prev` (weapon space) before this step came into the weapon: see _pushOut
+  _wayIn(prev, out, r) {
+    if (this._depth(prev[0], prev[1], prev[2], r) < 1) return 0;     // it was already inside: the shortest way
+    const C = this.col, j = Math.floor((out[1] - C.y0) / C.hs);
+    if (j < 0 || j >= C.n) return 0;
+    for (let k = C.off[j]; k < C.off[j + 1]; k++)
+      if (Math.hypot((prev[0] - C.cx[k]) / (C.ax[k] + r), (prev[2] - C.cz[k]) / (C.az[k] + r)) < 1) return prev[1] > out[1] ? 2 : 3;
+    return 1;
   }
 
   // parts that start inside the weapon's shape are where the charm is tied on (a knot round a neck, a cord through a
@@ -655,7 +680,7 @@ export class Dangle {
     const W = this._W, Q = W.q, Tt = W.t;
     // air drag, and once nothing has moved faster than `still` for half a second, a firm brake so it stays at rest
     const calm = (this.peak || 0) < o.still;
-    const gx = o.gravity[0], gy = o.gravity[1], gz = o.gravity[2], drag = Math.exp(-(damping + (calm ? 40 : 0)) * h);
+    const gx = o.gravity[0], gy = o.gravity[1], gz = o.gravity[2], drag = Math.exp(-(damping + Math.max(calm ? 40 : 0, this._hush || 0)) * h);
     // the root rides on the weapon
     const qx = Q.x, qy = Q.y, qz = Q.z, qw = Q.w;
     const rot = (ax, ay, az, out, k) => {   // out[k..] = Q * (ax, ay, az) + T
@@ -677,7 +702,9 @@ export class Dangle {
     const push = this.push || (this.push = new Float64Array(3 * np));
     touch.fill(0); push.fill(0);
     for (let it = 0; it < o.iterations; it++) {
-      for (let c = 0; c < cons.length; c += 2) {
+      const back = it & 1;                          // every other pass runs backwards, so the order adds no drift
+      for (let cc = 0; cc < cons.length; cc += 2) {
+        const c = back ? cons.length - 2 - cc : cc;
         const a = 3 * cons[c], b = 3 * cons[c + 1], wa = w[cons[c]], wb = w[cons[c + 1]];
         const dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2], d = Math.hypot(dx, dy, dz);
         if (d < 1e-12 || wa + wb === 0) continue;
@@ -686,7 +713,8 @@ export class Dangle {
         p[b] -= wb * s * dx; p[b + 1] -= wb * s * dy; p[b + 2] -= wb * s * dz;
       }
       const B = this.bend, BR = this.bendRest, BA = this.bendA;
-      for (let c = 0; c < B.length; c += 2) {
+      for (let cc = 0; cc < B.length; cc += 2) {
+        const c = back ? B.length - 2 - cc : cc;
         const a = 3 * B[c], b = 3 * B[c + 1], wa = w[B[c]], wb = w[B[c + 1]];
         const dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2], d = Math.hypot(dx, dy, dz);
         if (d < 1e-12 || wa + wb === 0) continue;
@@ -741,7 +769,7 @@ export class Dangle {
       const i = 3 * k;
       toW(p, i, o3); toW(x, i, pr);
       let ax, ay, az, ix, iy, iz, iw;
-      if (!this._pushOut(o3, this.rad[k], this.allow[k], pr)) continue;
+      if (!this._pushOut(o3, this.rad[k], this.allow[k], this.allow[k] >= 1 ? this._wayIn(pr, o3, this.rad[k]) : 0)) continue;
       this.touch[k] = 1;
       ax = o3[0]; ay = o3[1]; az = o3[2];             // back to the world
       ix = Q.w * ax + Q.y * az - Q.z * ay; iy = Q.w * ay + Q.z * ax - Q.x * az; iz = Q.w * az + Q.x * ay - Q.y * ax; iw = -Q.x * ax - Q.y * ay - Q.z * az;
@@ -777,26 +805,42 @@ export class Dangle {
     for (const j of mem) add(m[j], c0[3 * j] - R.cm[0], c0[3 * j + 1] - R.cm[1], c0[3 * j + 2] - R.cm[2], x[3 * j] - cx, x[3 * j + 1] - cy, x[3 * j + 2] - cz);
     for (let n = 0; n < A.length; n += 3) add(R.am, A[n] - R.cm[0], A[n + 1] - R.cm[1], A[n + 2] - R.cm[2], an[n] - cx, an[n + 1] - cy, an[n + 2] - cz);
     const L = Math.hypot(S, C), sp = N / (F + 1e-30);       // sp: how far the neighbours spread across the cord
-    if (sp < 0.15 || L < 1e-9 * N) return 0;
+    if (sp < 0.3 || L < 1e-9 * N) return 0;
     const cl = t => Math.min(1, Math.max(0, t));
-    const sure = cl((sp - 0.15) / 0.2) * cl((L / N - 0.3) / 0.4) * cl((C / L + 0.5) / 0.5);
+    const sure = cl((sp - 0.3) / 0.3) * cl((L / N - 0.4) / 0.4) * cl((C / L + 0.5) / 0.5);
     const ang = Math.atan2(S, C) * sure;
     out.setFromAxisAngle(b, ang);
     return ang;
   }
 
   // ---------- each particle's turn, then the mesh ----------
-  _frames() {
-    // each particle's turn. Carried down the cord: the parent's turn, swung so the cord's direction here (from the
-    // parent to the children) points where it now does, then twisted to fit the neighbours (_twist). Where the cord
-    // has folded back on itself that swing is ill-defined (any small move flips it), so there the particle's own turn
-    // from the last frame, swung the little way to now, takes over (fully past 140 degrees)
+  _frames(dt) {
+    // each particle's turn. Its own turn from the last frame, swung the little way so the cord's direction here (from
+    // the parent to the children) points where it now does; then turned about that direction so it is twisted like
+    // its parent (compared across the cord, which stays well defined even where the cord folds back on itself); then
+    // twisted to fit its neighbours (_twist)
     const T = this.T, x = this.x, c0 = this.c0, q = this.q, Q = this._curW.q, par = this.par;
-    const a = this._fa || (this._fa = new T.Vector3()), b = this._fb || (this._fb = new T.Vector3()), a2 = this._fa2 || (this._fa2 = new T.Vector3());
-    const r = this._fq || (this._fq = new T.Quaternion()), own = this._fo || (this._fo = new T.Quaternion());
+    const a = this._fa || (this._fa = new T.Vector3()), b = this._fb || (this._fb = new T.Vector3());
+    const u = this._fu || (this._fu = new T.Vector3()), w = this._fw || (this._fw = new T.Vector3());
+    const r = this._fq || (this._fq = new T.Quaternion()), pr = this._fp || (this._fp = new T.Quaternion());
     const turn = this._ft || (this._ft = new T.Quaternion());
+    const tw0 = this._tw || (this._tw = new Float64Array(this.np)), lim = dt > 0 ? 4 * dt : Infinity;   // 4 radians a second
     for (let k = 0; k < this.np; k++) if (this.pin[k]) { q[4 * k] = Q.x; q[4 * k + 1] = Q.y; q[4 * k + 2] = Q.z; q[4 * k + 3] = Q.w; }
     if (!this._regOf) { this._regOf = new Array(this.np).fill(null); for (const R of this.reg) this._regOf[R.k] = R; }
+    if (!this._across) {                       // two directions across the cord at each particle, at rest
+      this._across = new Float64Array(6 * this.np);
+      for (const k of this.order) {
+        const j = par[k], ks = this.kids[k];
+        let ax = 0, ay = 0, az = 0;
+        if (ks.length) { for (const c of ks) { ax += c0[3 * c]; ay += c0[3 * c + 1]; az += c0[3 * c + 2]; } ax /= ks.length; ay /= ks.length; az /= ks.length; }
+        else { ax = c0[3 * k]; ay = c0[3 * k + 1]; az = c0[3 * k + 2]; }
+        a.set(ax - c0[3 * j], ay - c0[3 * j + 1], az - c0[3 * j + 2]).normalize();
+        u.set(1, 0, 0); if (Math.abs(a.x) > 0.8) u.set(0, 1, 0);
+        u.addScaledVector(a, -u.dot(a)).normalize(); w.crossVectors(a, u);
+        this._across.set([u.x, u.y, u.z, w.x, w.y, w.z], 6 * k);
+      }
+    }
+    const AC = this._across;
     for (const k of this.order) {
       const j = par[k], ks = this.kids[k];
       let ax = 0, ay = 0, az = 0, bx = 0, by = 0, bz = 0;
@@ -804,18 +848,26 @@ export class Dangle {
         for (const c of ks) { ax += c0[3 * c]; ay += c0[3 * c + 1]; az += c0[3 * c + 2]; bx += x[3 * c]; by += x[3 * c + 1]; bz += x[3 * c + 2]; }
         ax /= ks.length; ay /= ks.length; az /= ks.length; bx /= ks.length; by /= ks.length; bz /= ks.length;
       } else { ax = c0[3 * k]; ay = c0[3 * k + 1]; az = c0[3 * k + 2]; bx = x[3 * k]; by = x[3 * k + 1]; bz = x[3 * k + 2]; }
-      r.set(q[4 * j], q[4 * j + 1], q[4 * j + 2], q[4 * j + 3]);
-      own.set(q[4 * k], q[4 * k + 1], q[4 * k + 2], q[4 * k + 3]);
-      a.set(ax - c0[3 * j], ay - c0[3 * j + 1], az - c0[3 * j + 2]);
-      a2.copy(a).applyQuaternion(own); a.applyQuaternion(r);
+      r.set(q[4 * k], q[4 * k + 1], q[4 * k + 2], q[4 * k + 3]);
+      pr.set(q[4 * j], q[4 * j + 1], q[4 * j + 2], q[4 * j + 3]);
+      a.set(ax - c0[3 * j], ay - c0[3 * j + 1], az - c0[3 * j + 2]).applyQuaternion(r);
       b.set(bx - x[3 * j], by - x[3 * j + 1], bz - x[3 * j + 2]);
       if (a.lengthSq() > 1e-18 && b.lengthSq() > 1e-18) {
-        a.normalize(); b.normalize(); a2.normalize();
-        const back = Math.min(1, Math.max(0, (-0.17 - a.dot(b)) / 0.6));      // 0 below 100 degrees, 1 past 140
+        a.normalize(); b.normalize();
         turn.setFromUnitVectors(a, b); r.premultiply(turn);
-        if (back > 0) { turn.setFromUnitVectors(a2, b); own.premultiply(turn); r.slerp(own, back * back * (3 - 2 * back)); }
-        const R = this._regOf[k];
-        if (R && R.mem.length + R.anc.length / 3 >= 3 && this._twist(R, r, b, turn)) r.premultiply(turn);
+        // twist like the parent: the two directions across the cord, as this particle and as the parent carry them
+        let S = 0, C = 0;
+        for (let t = 0; t < 2; t++) {
+          u.set(AC[6 * k + 3 * t], AC[6 * k + 3 * t + 1], AC[6 * k + 3 * t + 2]); w.copy(u);
+          u.applyQuaternion(r); u.addScaledVector(b, -u.dot(b));
+          w.applyQuaternion(pr); w.addScaledVector(b, -w.dot(b));
+          C += u.dot(w); S += u.cross(w).dot(b);
+        }
+        if (S * S + C * C > 1e-12) { turn.setFromAxisAngle(b, Math.atan2(S, C)); r.premultiply(turn); }
+        // and the neighbours' twist, followed at a limited pace so it can never flick from one frame to the next
+        const R = this._regOf[k], want = R && R.mem.length + R.anc.length / 3 >= 3 ? this._twist(R, r, b, turn) : 0;
+        const tw = tw0[k] += Math.max(-lim, Math.min(lim, want - tw0[k]));
+        if (tw) { turn.setFromAxisAngle(b, tw); r.premultiply(turn); }
         r.normalize();
       }
       q[4 * k] = r.x; q[4 * k + 1] = r.y; q[4 * k + 2] = r.z; q[4 * k + 3] = r.w;
@@ -854,12 +906,24 @@ export class Dangle {
       const W = this._curW, Q = W.q, Tt = W.t, o3 = this._o3v || (this._o3v = new Float64Array(3));
       const iq = this._iq || (this._iq = new T.Quaternion()), vv = this._vv || (this._vv = new T.Vector3());
       iq.copy(Q).invert();
+      // each point goes out the way it came in, and keeps going out that way while it stays in (no flicking between).
+      // Only points just under the surface are pushed (fully from 80% of the way out): a point deep inside is left
+      // where it is, since pushing it across a wide piece would make it leap about
+      const VP = this._vprev || (this._vprev = new Float64Array(3 * nv).fill(NaN)), pv = this._pv || (this._pv = new Float64Array(3));
+      const VW = this._vway || (this._vway = new Int8Array(nv));
       for (let i = 0; i < nv; i++) {
         if (this.vallow[i] < 1) continue;
         vv.set(out[3 * i] - Tt.x, out[3 * i + 1] - Tt.y, out[3 * i + 2] - Tt.z).applyQuaternion(iq);
         o3[0] = vv.x; o3[1] = vv.y; o3[2] = vv.z;
-        if (!this._pushOut(o3, this.vmargin, 1)) continue;
-        vv.set(o3[0], o3[1], o3[2]).applyQuaternion(Q);
+        const had = VP[3 * i] === VP[3 * i]; pv[0] = VP[3 * i]; pv[1] = VP[3 * i + 1]; pv[2] = VP[3 * i + 2];
+        VP[3 * i] = vv.x; VP[3 * i + 1] = vv.y; VP[3 * i + 2] = vv.z;
+        const dep = this._depth(o3[0], o3[1], o3[2], this.vmargin), f = Math.min(1, Math.max(0, (dep - 0.5) / 0.3));
+        if (dep >= 1 || f <= 0) { VW[i] = 0; continue; }
+        const way = VW[i] || (had ? this._wayIn(pv, o3, this.vmargin) : 0);
+        const x0 = o3[0], y0 = o3[1], z0 = o3[2];
+        VW[i] = this._pushOut(o3, this.vmargin, 1, way);
+        if (!VW[i]) continue;
+        vv.set(x0 + f * (o3[0] - x0), y0 + f * (o3[1] - y0), z0 + f * (o3[2] - z0)).applyQuaternion(Q);
         out[3 * i] = vv.x + Tt.x; out[3 * i + 1] = vv.y + Tt.y; out[3 * i + 2] = vv.z + Tt.z;
       }
     }
