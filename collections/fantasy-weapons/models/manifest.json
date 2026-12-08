@@ -297,7 +297,7 @@
   "catalog_id": "18",
   "owner": null,
   "kind": "spear",
-  "group_label": "Blades",
+  "group_label": "Polearms",
   "origin": "The grip point: the middle of the corded stretch of shaft between the second and third silver bands, 54% of the way down from the point (the middle of the shaft, where a spear this long is carried). The point is up (+Y); the flat of the head faces +Z, his painted side; the edges face +X and -X. The feathers (charm) have their own origin at the binding under the pearls, where they are tied.",
   "size_note": "200 cm from the point to the tip of the butt spike (proposal). The head is 43 cm to the gold collar; the shaft is 4.2 cm thick, as painted; the feathers reach 30 cm down from the binding.",
   "proposal": true,
@@ -351,7 +351,7 @@
   "catalog_id": "M7",
   "owner": null,
   "kind": "glaive",
-  "group_label": "Glaives",
+  "group_label": "Polearms",
   "origin": "The middle of the plum laced wrap, where the main hand holds it (the second hand goes on the dark shaft above). The blade points up (+Y), the cutting edge faces +X, the flat faces +Z/-Z; his painted side faces -Z.",
   "size_note": "200 cm from the blade's point to the end of the pommel, keeping the picture's proportions: 47 cm of bare steel above the gold, a 19 cm clock, a 5 cm thick shaft (proposal).",
   "pic_view": {
@@ -663,7 +663,7 @@
   "catalog_id": "P1",
   "owner": null,
   "kind": "bearded axe",
-  "group_label": "Fantasy weapons",
+  "group_label": "Axes",
   "origin": "The grip point: on the haft's centre line 4.5 cm above the rope wrap, the middle of a hand whose little finger rests on the rope. The haft is upright (+Y), head at the top; the cutting edge faces +X; his painted side faces -Z.",
   "size_note": "80 cm from the top horn to the butt (proposal). Head 26.2 cm from edge to poll, cutting edge 25.9 cm from beard point to top horn; eye and poll 4.5 cm thick; haft 5.6 x 3.8 cm at the head, 4.6 x 3.7 cm low down (oval). For an axe, blade_base, tip and blade_curve_m follow the cutting edge (beard point to top horn).",
   "proposal": true,
@@ -698,62 +698,62 @@
   "name": "The Gnarled Oak Staff",
   "group": "blades",
   "file": "r19-the-gnarled-oak-staff.glb",
-  "sculpt_triangles": 2605724,
-  "triangles": 7586,
-  "kb": 704,
+  "sculpt_triangles": 2571948,
+  "triangles": 7516,
+  "kb": 707,
   "size_m": [
-   0.2841,
-   1.7425,
-   0.1033
+   0.2852,
+   1.7489,
+   0.0988
   ],
   "pic_view": {
    "roll": -30.188
   },
   "blade_base": [
    0.0172,
-   0.2561,
+   0.2573,
    0.0
   ],
   "tip": [
    0.0172,
-   0.5699,
+   0.5697,
    0.0
   ],
-  "blade_length_m": 0.3138,
-  "blade_half_width_base_m": 0.0432,
+  "blade_length_m": 0.3124,
+  "blade_half_width_base_m": 0.0434,
   "grip_point": [
    0.0,
    0.0,
    0.0
   ],
   "crown_opening_centre_m": [
-   0.0538,
-   0.4043,
+   0.0539,
+   0.406,
    0.0121
   ],
-  "crown_opening_diameter_m": 0.1102,
+  "crown_opening_diameter_m": 0.1106,
   "catalog_id": "R19",
   "owner": null,
   "kind": "staff",
   "group_label": "Staffs",
   "origin": "The grip point: the middle of the shaft 118 cm above the foot, about chest height, where the main hand holds a walking staff (a slightly narrower stretch just above the shaft's first swelling). The staff stands up +Y, crown at the top; the crown's ring opening faces +Z (his painted side).",
-  "size_note": "175 cm from the top of the crown to the bottom of the iron cap (proposal). The crown is about 30 cm across and 8 cm deep, its opening about 10 cm across; the shaft is 6 to 8 cm thick, as painted. On a staff the \"blade\" (where the live effects play) is the crown: everything above the metal binding.",
+  "size_note": "175 cm from the top of the crown to the bottom of the iron cap (proposal). The crown is about 28 cm across and 9 cm deep, its opening about 11 cm across; the shaft is 6 to 8 cm thick, as painted. On a staff the \"blade\" (where the live effects play) is the crown: everything above the metal binding.",
   "proposal": true,
   "bounds_m": [
    [
-    -0.1039,
-    -1.1763,
-    -0.0509
+    -0.1043,
+    -1.1803,
+    -0.0461
    ],
    [
-    0.1802,
-    0.5663,
-    0.0524
+    0.1809,
+    0.5686,
+    0.0526
    ]
   ],
   "nodes": {
    "blade": {
-    "triangles": 3946
+    "triangles": 3876
    },
    "hilt": {
     "triangles": 3640

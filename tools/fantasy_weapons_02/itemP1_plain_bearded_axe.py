@@ -265,7 +265,7 @@ def main():
                  blade_curve_length_m=round(float(seg[-1] * scale), 4),
                  blade_half_width_base_m=round(float(12.0 * scale), 4),
                  grip_point=[0.0, 0.0, 0.0],
-                 catalog_id="P1", owner=None, kind="bearded axe", group_label="Fantasy weapons",
+                 catalog_id="P1", owner=None, kind="bearded axe", group_label="Axes",
                  origin=("The grip point: on the haft's centre line 4.5 cm above the rope wrap, the middle of a hand "
                          "whose little finger rests on the rope. The haft is upright (+Y), head at the top; the "
                          "cutting edge faces +X; his painted side faces -Z."),

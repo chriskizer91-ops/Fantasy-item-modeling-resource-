@@ -79,6 +79,8 @@ def main():
         render(pre + "_p", glb, ["pic"], size=900, **pv)
         render(pre + "_v", glb, ["front", "right", "back", "top", "three"], size=420)
         pic = Image.open(os.path.join(ART, i + ".png")).convert("RGB")
+        side = max(pic.size)             # keep his picture's shape: pad it to a square with black, don't squash it
+        sq = Image.new("RGB", (side, side), (0, 0, 0)); sq.paste(pic, ((side - pic.width) // 2, (side - pic.height) // 2)); pic = sq
         ren = Image.open(pre + "_p_pic.png").convert("RGB")
         left = pic.resize((530, 530), Image.LANCZOS)
         right = matched(pic, ren, 530)

@@ -447,7 +447,7 @@ def main():
     print(f"  charm hanging straight down: closest to the socket/shaft {clear[inband].min() * 1000:.1f} mm "
           f"({(clear[inband] < 0).sum()} sculpt points inside)")
 
-    extra = dict(catalog_id="M7", owner=None, kind="glaive", group_label="Glaives",
+    extra = dict(catalog_id="M7", owner=None, kind="glaive", group_label="Polearms",
                  origin="The middle of the plum laced wrap, where the main hand holds it (the second hand goes on the "
                         "dark shaft above). The blade points up (+Y), the cutting edge faces +X, the flat faces +Z/-Z; "
                         "his painted side faces -Z.",

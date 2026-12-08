@@ -65,7 +65,10 @@ const loader = new GLTFLoader(), cache = new Map();
 function size() {
   const w = innerWidth, h = innerHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
   const half = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
-  cam.position.setLength(Math.max(0.7 / (half * cam.aspect), 0.85 / half)); ctl.maxDistance = cam.position.length() * 2;
+  const fw = cur ? cur.fitW : 0.7, fh = cur ? cur.fitH : 0.85;   // fit this weapon's own box, so a 2 m spear fills the height
+  const d = Math.max(fw / (half * cam.aspect), fh / half);
+  ctl.target.set(0, -0.05 * d * half, 0);   // look a little low, so the weapon sits between the title and the buttons
+  cam.position.sub(ctl.target).setLength(d).add(ctl.target); ctl.maxDistance = d * 2;
   if (fx) fx.setViewport(h * r.getPixelRatio(), cam.fov);
 }
 addEventListener('resize', size);
@@ -92,7 +95,11 @@ async function show() {
       charm.quaternion.copy(pw.clone().invert().multiply(world)); charm.userData.rest = charm.quaternion.clone();
     }
     const fxo = new WeaponEffects(THREE, g, { base: m.blade_base, tip: m.tip, halfWidth: m.blade_half_width, length: m.length });
-    e = { holder, fx: fxo, charm }; cache.set(m.key, e);
+    // half the weapon's width as it turns, plus room for the effects; its height with room for the title and buttons
+    holder.updateMatrixWorld(true);
+    const hb = new THREE.Box3().setFromObject(holder);   // measured with the charm hanging
+    const hx = Math.max(-hb.min.x, hb.max.x), hz = Math.max(-hb.min.z, hb.max.z), hy = Math.max(-hb.min.y, hb.max.y);
+    e = { holder, fx: fxo, charm, fitW: Math.hypot(hx, hz) + 0.1, fitH: hy / 0.68 }; cache.set(m.key, e);
   }
   if (cur) scene.remove(cur.holder);
   cur = e; scene.add(cur.holder); fx = cur.fx; size(); fx.set(fxName); chips();
@@ -133,6 +140,8 @@ def main():
         mdir = os.path.join(REPO, "collections", col, "models")
         m = next(x for x in json.load(open(os.path.join(mdir, "manifest.json"))) if x["id"] == mid)
         b = {**BLADES.get(mid, {}), **{k: m[k] for k in ("blade_base", "tip", "blade_half_width") if k in m}}
+        if "blade_half_width_base_m" in m:
+            b["blade_half_width"] = m["blade_half_width_base_m"]
         if "blade_curve_length_m" in m:
             b["length"] = m["blade_curve_length_m"]
         if "charm_rest_direction" in m:

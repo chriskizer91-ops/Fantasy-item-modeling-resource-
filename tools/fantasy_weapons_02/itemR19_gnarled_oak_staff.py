@@ -9,9 +9,10 @@ crown's strands were traced in his picture as it is, then turned the same way):
                  ring       the thickest root: it rises out of the neck on the right, arches over the
                             top, comes down the left side, passes BEHIND the diagonal root and runs
                             back into the neck from the lower left. Its middle is the big round
-                            opening (about 10 cm across), which stays open.
-                 knot root  a thinner root with a knot on it, lying along the inside of the ring's top
-                            and right side, a little in front of the ring.
+                            opening (about 11 cm across), which stays open.
+                 knot root  a thinner root with a knot on it: its free end lies across the top of the
+                            opening (a thin black gap shows above it), then it runs down the inside of the
+                            ring's right side, a little in front of the ring.
                  diagonal   the root that runs from the cut stub on the far left, IN FRONT of the
                             ring's left side, across the bottom of the opening, then tucks behind the
                             right side as it goes into the neck.
@@ -19,11 +20,15 @@ crown's strands were traced in his picture as it is, then turned the same way):
                             stubby cut twig ends sticking out (flat cut ends), and small rootlets
                             between them; the gaps between them, where black shows through, stay
                             open. The outer branches curve back a little, so the crown is a rounded
-                            tangle (about 8 cm deep), not a flat plate.
-               Whatever wood of the crown the traced strands do not cover is filled with rounded
-               pieces cut to the picture's outline, so nothing painted goes missing. The bark is raised
-               from the picture's own light and dark.
-  binding      just below the crown: a band of old grey-green metal (about 6 cm tall) with six turns
+                            tangle (about 9 cm deep), not a flat plate.
+               The points were traced by hand, then each was nudged (5 px on average, never more than
+               6 px) so the strand sits on the picture's wood and off the black. The strands then cover
+               92% of the crown's painted wood; the rest is the outline's soft fringe. (Any solid
+               leftover would be filled with a rounded piece cut to the outline; none was needed.)
+               The bark is raised from the picture's own light and dark. The picture's black shadow
+               cracks between strands are not painted onto the strands as black: there they take the
+               colour of the wood round them, a little darker.
+  binding      just below the crown: a band of old grey-green metal (about 7 cm tall) with six turns
                of copper wire wound over it, crossing each other. Each wire turn is a round wire
                (about 5 mm) on a tilted loop, read from where the picture shows it crossing the front;
                the wires stand proud of the band.
@@ -33,6 +38,8 @@ crown's strands were traced in his picture as it is, then turned the same way):
                picture). The two knot eyes half way down swell out a little.
   foot         a plain iron cap (ferrule), 10 cm long, with a flat end; the pitting is raised from the
                picture.
+Hidden sides: round each strand and round the shaft, the picture is used for the front band (up to
+50 degrees either side); the sides and back copy that band, mirrored, so the paint never smears.
 Nothing glows and nothing hangs, so there is no glow map and no charm.
 Size (proposal): 175 cm from the top of the crown to the bottom of the iron cap.
 Nodes: on a staff the "blade" (where the live effects play) is the crown: everything above the
@@ -251,7 +258,43 @@ def end_shape(rad, path, ends):
     return np.maximum(r, 0.3)
 
 
-def strand_part(name, spec, region, relief, budget_per_px=1.0):
+FOLD = np.radians(50.0)
+
+
+def fold_angle(phi):
+    """Where round a strand or the shaft a point is painted from: the picture shows the front well up to
+    about 50 degrees either side; beyond that (the sides, which the picture only shows squeezed, and the
+    back) the paint folds back into that front band, mirrored, so nothing is smeared."""
+    a = np.abs(phi)
+    return np.sign(phi) * np.where(a <= FOLD, a, FOLD - (a - FOLD) * FOLD / (np.pi - FOLD))
+
+
+def tube_squeeze(path):
+    from scipy.spatial import cKDTree
+    tree = cKDTree(path); T = L.normalize(np.gradient(path, axis=0))
+    def sq(V):
+        k = tree.query(V)[1]; Pc, t = path[k], T[k]
+        d = V - Pc; along = np.einsum("ij,ij->i", d, t)
+        ez = np.array([0, 0, 1.0]) - t * t[:, 2:3]
+        bad = np.linalg.norm(ez, axis=1) < 0.2
+        ez[bad] = np.cross(t[bad], [1.0, 0, 0]); ez = L.normalize(ez)
+        nin = L.normalize(np.cross(t, ez))
+        dp = d - along[:, None] * t
+        u, w = np.einsum("ij,ij->i", dp, nin), np.einsum("ij,ij->i", dp, ez)
+        r, ph = np.hypot(u, w), fold_angle(np.arctan2(u, w))
+        return Pc + along[:, None] * t + r[:, None] * (np.sin(ph)[:, None] * nin + np.cos(ph)[:, None] * ez)
+    return sq
+
+
+def turned_squeeze(cen):
+    def sq(V):
+        c = cen(-V[:, 1]); u, w = V[:, 0] - c, V[:, 2]
+        r, ph = np.hypot(u, w), fold_angle(np.arctan2(u, w))
+        return np.c_[c + r * np.sin(ph), V[:, 1], r * np.cos(ph)]
+    return sq
+
+
+def strand_part(name, spec, region, relief):
     path, rad = strand_path(spec["pts"], 0.7)
     r = end_shape(rad, path, spec["ends"])
     na = int(np.clip(2 * np.pi * rad.max() / 0.75, 36, 200))
@@ -262,6 +305,7 @@ def strand_part(name, spec, region, relief, budget_per_px=1.0):
     p = L.Part(name, V, F, fill="through", region=region, relief=relief, budget=10 ** 6,
                game=lambda: L.tube(gpath, gr, n_around=gna, up=[0, 0, 1]))
     p.centre_path, p.rad = path, rad
+    p.squeeze = tube_squeeze(path)
     return p
 
 
@@ -291,8 +335,10 @@ def turned_free(name, r0, r1, cen, radius, region, budget, relief, step=0.6, n_t
         return V, F
     V, F = make(np.arange(r0, r1 + step, step), n_theta)
     gr = np.linspace(r0, r1, game_rows)
-    return L.Part(name, V, F, fill=fill, region=region, budget=budget, relief=relief,
-                  game=lambda: make(gr, game_theta))
+    p = L.Part(name, V, F, fill=fill, region=region, budget=budget, relief=relief,
+               game=lambda: make(gr, game_theta))
+    p.squeeze = turned_squeeze(cen)
+    return p
 
 
 def capped(r, row, r0, r1, ea, eb):
@@ -323,22 +369,29 @@ def main(mode="build"):
     def rad0(row):
         row = np.asarray(row, float)
         k = np.clip((row - 590) / 70.0, 0, 1)
-        return (neck_r(row) - 3.0) * (1 - k) + rad_s(np.maximum(row, 650)) * k
+        inner = neck_r(row) - np.interp(row, [500, 533, 560], [10.0, 5.0, 3.0])   # the core inside the roots
+        return inner * (1 - k) + rad_s(np.maximum(row, 650)) * k
 
     # ---- the crown
     crown_reg = M & (rows < BIND0 + 4)
     wire_zone = (rows > BIND0 - 6) & (rows < 660)
     gro = L.detail_map(P.R, P.M, 2.0, 9.0)            # the bigger bark grooves
     fitted = fit_strands(P.m0)
-    crown = [strand_part(n, sp, crown_reg, [(P.det, 1.4), (gro, 2.6)]) for n, sp in fitted.items()]
+    crown = [strand_part(n, sp, crown_reg, [(P.det, 2.2), (gro, 4.0)]) for n, sp in fitted.items()]
     cov = tube_cover(crown, M.shape)
     resid = crown_reg & ~nd.binary_dilation(cov, iterations=2) & (rows < BIND0 - 2)
     resid = nd.binary_opening(resid, iterations=2)
     lab, n = nd.label(resid); sz = nd.sum(resid, lab, range(1, n + 1))
-    big = [k + 1 for k in range(n) if sz[k] > 60 and nd.distance_transform_edt(lab == k + 1).max() > 3.0]
+    # pieces left over: only solid ones, and none along the edge of the big opening (thin slivers there
+    # would float in the opening)
+    hl = nd.binary_fill_holes(M) & ~M; hlab, hn = nd.label(hl)
+    opening = hlab == (1 + np.argmax(nd.sum(hl, hlab, range(1, hn + 1))))
+    near_open = nd.binary_dilation(opening, iterations=4)
+    big = [k + 1 for k in range(n) if sz[k] > 120 and nd.distance_transform_edt(lab == k + 1).max() > 4.0
+           and not (near_open & (lab == k + 1)).any()]
     resid = np.isin(lab, big)
     print(f"  crown: {len(crown)} traced strands cover {100 * (cov & crown_reg).sum() / crown_reg.sum():.0f}% of the "
-          f"crown's wood; {resid.sum()} px left over, filled with rounded pieces")
+          f"crown's wood; {resid.sum()} px of solid leftovers to fill with rounded pieces")
 
     if mode == "overlay":
         x0, y0, x1, y1 = 590, 200, 905, 680
@@ -371,7 +424,7 @@ def main(mode="build"):
         z0 = float(dome(cc_.mean(), rr_.mean()))
         sdmax = float(nd.distance_transform_edt(mk).max())
         prof = kit.round_prof(max(3.0, min(9.0, sdmax * 1.2)))
-        pp = kit.plate(f"fill{k}", mk, prof, 0.6, crown_reg, int(np.clip(mk.sum() / 18, 24, 160)), [(P.det, 1.2), (gro, 2.0)])
+        pp = kit.plate(f"fill{k}", mk, prof, 0.6, crown_reg, int(np.clip(mk.sum() / 18, 24, 160)), [(P.det, 1.8), (gro, 3.0)])
         pp.V[:, 2] += z0
         crown.append(pp)
 
@@ -384,7 +437,7 @@ def main(mode="build"):
         knots.append((float(kr), float(np.arcsin(np.clip((kc - cen(kr)) / rk, -1, 1)))))
     print("  knot eyes at rows " + ", ".join(f"{k[0]:.0f} ({np.degrees(k[1]):.0f} deg round from the front)" for k in knots))
     PITCH = 520.0
-    SH0, SH1 = 486.0, FER0 + 8
+    SH0, SH1 = 522.0, FER0 + 8
 
     def shaft_r(row, T):
         base = rad0(row) - 0.8
@@ -392,10 +445,10 @@ def main(mode="build"):
         for kr, kt in knots:
             dT = np.angle(np.exp(1j * (T - kt)))
             r = r + 6.0 * np.exp(-((row - kr) ** 2 + (base * dT) ** 2) / (2 * 14.0 ** 2))
-        return capped(r, row, SH0, SH1, 22.0, 0.0)
+        return capped(r, row, SH0, SH1, 10.0, 0.0)
     shaft_reg = M & (rows > BIND1) & (rows < FER0)
     parts = list(crown)
-    parts.append(turned_free("shaft", SH0, SH1, cen, shaft_r, shaft_reg, 1900, [(P.det, 1.3), (gro, 3.0)],
+    parts.append(turned_free("shaft", SH0, SH1, cen, shaft_r, shaft_reg, 1900, [(P.det, 1.8), (gro, 3.5)],
                              step=1.0, n_theta=360, game_rows=70, game_theta=14))
 
     # ---- the metal band under the wires
@@ -441,8 +494,18 @@ def main(mode="build"):
     cop_col = np.median(P.R[cop].astype(float), 0)
     print(f"  copper colour read from {cop.sum()} px of the wire: {cop_col.round()}")
 
+    band_px = M & (rows > BIND0 + 4) & (rows < BIND1 - 4) & (s < 0.33) & (v > 0.22)
+    band_col = np.median(P.R[band_px].astype(float), 0)
+    print(f"  grey-green band colour read from {band_px.sum()} px: {band_col.round()}")
+
     def post(parts):
         for p in parts:
+            if p.name == "band":       # the band shows between the wires: where the picture behind a band
+                C = p.C.astype(float)  # point is wire or wood, it takes the band's own grey-green
+                mx, mn = C.max(1), C.min(1)
+                grey = (mx - mn) / np.maximum(mx, 1) < 0.36
+                k = np.clip((C @ [0.3, 0.55, 0.15]) / (band_col @ [0.3, 0.55, 0.15]), 0.6, 1.3)[:, None]
+                p.C = np.where(grey[:, None], C, band_col[None] * k)
             if p.name.startswith("wire"):
                 C = p.C.astype(float)
                 lum = C @ [0.3, 0.55, 0.15]
@@ -458,13 +521,18 @@ def main(mode="build"):
     lean = -np.arctan(la)
     print(f"  straight line through the whole staff leans {np.degrees(lean):.2f} degrees in the turned picture")
     ROT = np.array([[np.cos(lean), -np.sin(lean), 0], [np.sin(lean), np.cos(lean), 0], [0, 0, 1.0]])
-    scale = LENGTH_M / (BOT - TOP)
-    GRIP_ROW = float(BOT - 1.18 / scale)
+    # 175 cm is measured on the model itself, from the top of the crown to the flat end of the iron cap
+    ally = np.concatenate([(p.V @ ROT.T)[:, 1] for p in parts])
+    scale = LENGTH_M / float(ally.max() - ally.min())
+    foot_row = -float(np.concatenate([p.V[:, 1] for p in parts]).min())
+    GRIP_ROW = float(foot_row - 1.18 / scale)
     origin = np.array([float(cen(GRIP_ROW)), -GRIP_ROW, 0.0])
     w = lambda p: [round(float(x), 4) for x in kit.to_world(p, origin, scale, ROT)]
     axis_col = lambda row: la * row + lb
     base_b = np.array([axis_col(BIND0), -BIND0, 0.0])
-    tip_b = np.array([axis_col(TOP), -float(TOP), 0.0])
+    crown_top = float(np.concatenate([(p.V @ ROT.T)[:, 1] for p in crown]).max())   # top of the crown (turned upright)
+    tx = float(axis_col(TOP))
+    tip_b = np.array([tx, (crown_top - ROT[1, 0] * tx) / ROT[1, 1], 0.0])      # on the staff's line, at the crown's top
     ring_c = np.r_[o2u(*RING_C), 0.0]; ring_c[1] *= -1; ring_c[2] = float(dome(*o2u(*RING_C)))
     crown_names = [p.name for p in crown]
     extra = dict(pic_view=dict(roll=round(ANG + float(np.degrees(lean)), 3)),
@@ -480,7 +548,7 @@ def main(mode="build"):
                         "swelling). The staff stands up +Y, crown at the top; the crown's ring opening faces +Z "
                         "(his painted side).",
                  size_note="175 cm from the top of the crown to the bottom of the iron cap (proposal). The crown is "
-                           "about 30 cm across and 8 cm deep, its opening about 10 cm across; the shaft is 6 to 8 cm "
+                           "about 28 cm across and 9 cm deep, its opening about 11 cm across; the shaft is 6 to 8 cm "
                            "thick, as painted. On a staff the \"blade\" (where the live effects play) is the crown: "
                            "everything above the metal binding.")
     # ---- the paint for the crown: the picture's black shadow cracks between the strands would paint

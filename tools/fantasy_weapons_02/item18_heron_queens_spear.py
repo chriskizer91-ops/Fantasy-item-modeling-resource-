@@ -377,7 +377,7 @@ def main():
                  grip_point=[0.0, 0.0, 0.0],
                  charm_pivot=w(pivot), charm_rest_direction=[0.0, -1.0, 0.0],
                  butt_tip=w(butt_b),
-                 catalog_id="18", owner=None, kind="spear", group_label="Blades",
+                 catalog_id="18", owner=None, kind="spear", group_label="Polearms",
                  origin="The grip point: the middle of the corded stretch of shaft between the second and third "
                         "silver bands, 54% of the way down from the point (the middle of the shaft, where a spear "
                         "this long is carried). The point is up (+Y); the flat of the head faces +Z, his painted "
