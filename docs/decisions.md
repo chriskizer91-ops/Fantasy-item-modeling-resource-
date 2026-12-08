@@ -2,6 +2,15 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 8, 2026 (later)
+
+- **Next weapons to model.** Asked which of the 22 pictures without models to build, he said: "Let's do one of each
+  weapon type that hasn't been 3D modeled yet. Show them to me and then I'll say continue". Read as: a sword and a
+  knife are done, so one spear, one glaive, one axe and one staff (18 The Heron Queen's Spear, M7 The Witching Hour,
+  P1 Plain Bearded Axe, R19 The Gnarled Oak Staff). The choice of which spear and which staff was the coordinator's,
+  not his. The rest wait for his "continue".
+- **Who builds.** "Using Opus 5.5 effort high subagents": one helper per weapon, working at the same time.
+
 ## December 8, 2026
 
 - **First weapons to model.** "R1 Highland Claymore" and "02 Peat-Cutter's Hook Knife" (picked from choices offered).
