@@ -35,7 +35,7 @@
 const DEFAULTS = {
   charm: null, charmName: 'charm', colliders: null, pivot: null, restDirection: [0, -1, 0],
   gravity: [0, -9.81, 0], damping: 2.5, stiffness: 1, segments: 10, lumpRatio: 2, rigid: false,
-  step: 1 / 120, iterations: 8, settle: 1.5, maxSpeed: 15, collide: true, slices: 240,
+  step: 1 / 120, iterations: 8, settle: 1.5, maxSpeed: 15, collide: true, slices: 240, flat: null, clamp: 0,
 };
 
 export class Dangle {
@@ -395,10 +395,19 @@ export class Dangle {
       let s = 1; for (const j of mem) if (!this.pin[j]) s = Math.min(s, this.stiff[j]);
       if (this.lump[k]) s = Math.min(1, ...nbr[k].filter(j => !this.pin[j]).map(j => this.stiff[j]));
       const a = 1 - Math.pow(1 - s, 1 / o.iterations);
+      // clamp: next to the root, the charm also keeps its angle to the weapon (feathers bound round a shaft), by
+      // three points fixed to the weapon around each root particle joining in the shape
+      const anc = [];
+      if (o.clamp) for (const j of mem) if (this.pin[j]) {
+        const L = Math.hypot(this.c0[3 * k] - this.c0[3 * j], this.c0[3 * k + 1] - this.c0[3 * j + 1], this.c0[3 * k + 2] - this.c0[3 * j + 2]);
+        for (let t = 0; t < 3; t++) anc.push(this.c0[3 * j] + (t === 0 ? L : 0), this.c0[3 * j + 1] + (t === 1 ? L : 0), this.c0[3 * j + 2] + (t === 2 ? L : 0));
+      }
+      const am = anc.length ? this.mass[k] * (+o.clamp || 1) : 0;
       let M = 0; const cm = [0, 0, 0];
       for (const j of mem) { M += this.mass[j]; for (let t = 0; t < 3; t++) cm[t] += this.mass[j] * this.c0[3 * j + t]; }
+      for (let n = 0; n < anc.length; n += 3) { M += am; for (let t = 0; t < 3; t++) cm[t] += am * anc[n + t]; }
       for (let t = 0; t < 3; t++) cm[t] /= M;
-      this.reg.push({ k, mem: Int32Array.from(mem), cm, M, a });
+      this.reg.push({ k, mem: Int32Array.from(mem), cm, M, a, anc: Float64Array.from(anc), am, ancNow: new Float64Array(anc.length) });
     }
     // skinning: each point follows its own particle, blended with the neighbouring ones by how near it is to them
     // (along the cord and across a wide piece alike); a lump's points follow only the lump, and the points of a cord
@@ -608,7 +617,7 @@ export class Dangle {
         p[a] += wa * s * dx; p[a + 1] += wa * s * dy; p[a + 2] += wa * s * dz;
         p[b] -= wb * s * dx; p[b + 1] -= wb * s * dy; p[b + 2] -= wb * s * dz;
       }
-      for (const R of this.reg) if (R.mem.length >= 3) this._match(R, true);
+      for (const R of this.reg) if (R.mem.length + R.anc.length >= 3) this._match(R, true);
       if (o.collide) this._collideAll(p);
     }
     // nothing ends up further from the root than it is along the cord
@@ -647,11 +656,26 @@ export class Dangle {
     const p = move ? this.p : this.x, c0 = this.c0, m = this.mass, mem = R.mem, q = move ? this.qs : this.q, k4 = 4 * R.k;
     let cx = 0, cy = 0, cz = 0;
     for (const j of mem) { cx += m[j] * p[3 * j]; cy += m[j] * p[3 * j + 1]; cz += m[j] * p[3 * j + 2]; }
+    const A = R.anc, An = R.ancNow;
+    if (A.length) {                                   // the clamp's points, where the weapon carries them now
+      const W = move ? this._W : this._curW, Q = W.q, v = this._av || (this._av = new this.T.Vector3());
+      for (let n = 0; n < A.length; n += 3) {
+        v.set(A[n], A[n + 1], A[n + 2]).applyQuaternion(Q).add(W.t); An[n] = v.x; An[n + 1] = v.y; An[n + 2] = v.z;
+        cx += R.am * v.x; cy += R.am * v.y; cz += R.am * v.z;
+      }
+    }
     cx /= R.M; cy /= R.M; cz /= R.M;
     let a00 = 0, a01 = 0, a02 = 0, a10 = 0, a11 = 0, a12 = 0, a20 = 0, a21 = 0, a22 = 0;
     for (const j of mem) {
       const px = p[3 * j] - cx, py = p[3 * j + 1] - cy, pz = p[3 * j + 2] - cz;
       const rx = c0[3 * j] - R.cm[0], ry = c0[3 * j + 1] - R.cm[1], rz = c0[3 * j + 2] - R.cm[2], mj = m[j];
+      a00 += mj * px * rx; a01 += mj * px * ry; a02 += mj * px * rz;
+      a10 += mj * py * rx; a11 += mj * py * ry; a12 += mj * py * rz;
+      a20 += mj * pz * rx; a21 += mj * pz * ry; a22 += mj * pz * rz;
+    }
+    for (let n = 0; n < A.length; n += 3) {
+      const px = An[n] - cx, py = An[n + 1] - cy, pz = An[n + 2] - cz, mj = R.am;
+      const rx = A[n] - R.cm[0], ry = A[n + 1] - R.cm[1], rz = A[n + 2] - R.cm[2];
       a00 += mj * px * rx; a01 += mj * px * ry; a02 += mj * px * rz;
       a10 += mj * py * rx; a11 += mj * py * ry; a12 += mj * py * rz;
       a20 += mj * pz * rx; a21 += mj * pz * ry; a22 += mj * pz * rz;
@@ -707,7 +731,7 @@ export class Dangle {
       if (a.lengthSq() > 1e-18 && b.lengthSq() > 1e-18) { turn.setFromUnitVectors(a.normalize(), b.normalize()); r.premultiply(turn).normalize(); }
       q[4 * k] = r.x; q[4 * k + 1] = r.y; q[4 * k + 2] = r.z; q[4 * k + 3] = r.w;
       const R = this._regOf[k];
-      if (R && R.mem.length >= 3) this._match(R, false, 6);   // a twist only where the neighbours show one
+      if (R && R.mem.length + R.anc.length >= 3) this._match(R, false, 6);   // a twist only where the neighbours show one
     }
   }
 
