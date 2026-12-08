@@ -7,9 +7,10 @@ at the top; all numbers below are pixels of that upright picture):
                beard's point (row 638), 25 cm from point to point; a deep hollow curve between the beard
                and the haft, and another sweeping down from the top horn to the poll. So both corners
                hook: the top horn reaches higher above the eye than the beard hangs below it. The brighter
-               ground bevel along the edge is about 24 px (1.2 cm) deep. The head is a wedge: 0.7 mm at
-               the edge, about 5 mm behind the bevel, 4 mm in the thin beard, 9 mm near the neck, then the
-               neck swells to the eye and poll block, 4.5 cm thick, so the eye wraps right round the haft.
+               ground bevel along the edge is about 24 px (1.2 cm) deep. The head is a wedge: under half a
+               millimetre at the edge, about 3 mm just behind the bevel, 4 mm in the thin beard, 9 mm near
+               the neck, then the neck swells to the eye and poll block, 4.5 cm thick, so the eye wraps
+               right round the haft.
                Its scratches are raised from the picture's own light and dark.
   poll and     the squared block on the back of the eye. The picture sees it a little from the end and
   its faces    from below, so its end face shows as a 15 px light strip and its underside as a 26 px
@@ -19,8 +20,10 @@ at the top; all numbers below are pixels of that upright picture):
                cheeks. Painted from the iron round it.
   stud         the small round amber stud on the cheek near the neck, 1.4 cm across, domed. It is a rivet
                through the head, so the back cheek has one too.
-  haft         dark oak, straight, read row by row (4.9 cm across at the head, 4.6 to 4.7 cm lower down,
-               as painted), oval: 0.8 as deep as it is wide. Strong grain raised from the picture.
+  haft         dark oak, straight, read row by row: it tapers from 5.6 cm across at the head to 4.6 cm lower
+               down, as painted. Oval: 0.8 as deep as it is wide, but never deeper than 3.8 cm, so it fits the
+               eye (near the head it is 5.6 x 3.8 cm, shaped to the eye as real hafts are). Strong grain raised
+               from the picture.
   butt         a flat cut end. The picture sees it from below as an oval face 38 px tall; the end is put
                at the middle of that oval and the end face is painted from it.
   rope         five tight turns of pale three-strand rope near the butt (rows 1562 to 1645), real round
@@ -29,7 +32,7 @@ at the top; all numbers below are pixels of that upright picture):
                rope; the middle turn is painted wider); its ends tuck under at the back.
 Nothing glows and nothing hangs.
 Size (proposal): 80 cm from the top horn to the butt.
-Origin: the grip point is 0,0,0: on the haft's centre line 4.7 cm above the rope, where the middle of a hand
+Origin: the grip point is 0,0,0: on the haft's centre line 4.5 cm above the rope, where the middle of a hand
 sits when the little finger rests on the rope (a one-hand axe is held low; the rope stops it slipping).
 The haft is upright (+Y up, head at the top). As painted the cutting edge faces -X, so, like the hook
 knife, the finished model is turned half round: the cutting edge faces +X and his painted side faces -Z
@@ -259,7 +262,7 @@ def main():
                  blade_half_width_base_m=round(float(12.0 * scale), 4),
                  grip_point=[0.0, 0.0, 0.0],
                  catalog_id="P1", owner=None, kind="bearded axe", group_label="Fantasy weapons",
-                 origin=("The grip point: on the haft's centre line 4.7 cm above the rope wrap, the middle of a hand "
+                 origin=("The grip point: on the haft's centre line 4.5 cm above the rope wrap, the middle of a hand "
                          "whose little finger rests on the rope. The haft is upright (+Y), head at the top; the "
                          "cutting edge faces +X; his painted side faces -Z."),
                  size_note=(f"80 cm from the top horn to the butt (proposal). Head {cm(1337 - 826)} cm from edge to poll, "
