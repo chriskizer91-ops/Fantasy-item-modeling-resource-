@@ -742,7 +742,7 @@
      "magic": false,
      "size_cm_proposal": "150",
      "picture": "collections/fantasy-weapons/art/x4-the-starfold-greatsword.jpg",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/x4-the-starfold-greatsword.glb",
      "lore": "His own design, low-poly style: a crimson faceted blade with a swirling galaxy inlay and gold stars, an amethyst in the guard."
     },
     {
@@ -775,7 +775,7 @@
      "magic": false,
      "size_cm_proposal": "110",
      "picture": "collections/fantasy-weapons/art/x7-the-cosmic-voidhammer.jpg",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/x7-the-cosmic-voidhammer.glb",
      "lore": "His own design (the name is from the picture): dark iron head with faceted purple crystal faces and a gold star. A turnaround sheet: front, side, back and three-quarter views, which helps a model match from every side."
     },
     {
@@ -819,7 +819,7 @@
      "magic": false,
      "size_cm_proposal": "100",
      "picture": "collections/fantasy-weapons/art/x11-the-crimson-cleaver.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/x11-the-crimson-cleaver.glb",
      "lore": "His own design, low-poly style: a broad faceted crimson blade with a gold edge and a star burst, a buckled pommel. Two views side by side on a grey background."
     },
     {
@@ -841,7 +841,7 @@
      "magic": false,
      "size_cm_proposal": "90",
      "picture": "collections/fantasy-weapons/art/x13-the-crescent-moon-sickle.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/x13-the-crescent-moon-sickle.glb",
      "lore": "His own design, low-poly style: a crescent blade of starry violet crystal, a bronze ring with a red orb, a wooden haft. Two views side by side on a grey background."
     }
    ]

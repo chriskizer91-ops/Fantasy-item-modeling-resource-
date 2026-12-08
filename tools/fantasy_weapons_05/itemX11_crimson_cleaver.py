@@ -422,8 +422,8 @@ def blade_outline(M):
     cs = cs * (1 - w[:, None]) + c * w[:, None]; cs[k] = TIP
     cs = np.roll(cs, -k, 0)
     poly = measure.approximate_polygon(np.r_[cs, cs[:1]], 0.45)[:-1]
-    # never let a straight run go longer than 18 px (the outline carries the paint along its wall)
-    poly = resample_max(poly, 18.0)
+    # never let a straight run go longer than 10 px (the outline carries the paint along its wall)
+    poly = resample_max(poly, 10.0)
     return poly, vis, geo, (rr, nd.uniform_filter1d(np.nan_to_num(rt, nan=r0), 5))
 
 
@@ -814,7 +814,7 @@ def main():
     print(f"  his left view: rows {P.top} to {P.bottom} ({P.bottom - P.top} px point to pommel)")
     gold = M & (h > 12) & (h < 62) & (v > 0.25)
     lum = P.R.astype(np.float32) @ np.array([0.3, 0.55, 0.15]) / 255
-    se = 2.6 if DRAFT else 0.75            # the sculpt's step for flat-faced parts (px)
+    se = 2.6 if DRAFT else 0.9            # the sculpt's step for flat-faced parts (px)
     nth = 64 if DRAFT else 320
     parts = []
 
@@ -860,7 +860,7 @@ def main():
     parts.append(make_part("strap", Vk, Fk, se, "through", greg, [(P.det, 0.4)]))
     for nm, poly, (zc, hz) in (("fin2", FIN2, FIN_Z[0]), ("fin1", FIN1, FIN_Z[1])):
         Vk, Fk = prism(xy(poly), [(1.4, hz), (0, hz - 1.4), (0, -(hz - 1.4)), (1.4, -hz)], z0=zc)
-        parts.append(make_part(nm, Vk, Fk, se * 0.8, "through", greg, [(P.det, 0.4)]))
+        parts.append(make_part(nm, Vk, Fk, se, "through", greg, [(P.det, 0.4)]))
     bw, bf, brim = BOSS_Z
     Vk, Fk = prism(xy(BOSS), [(brim, bf), (0, bw), (0, -bw), (brim, -bf)])
     boss_reg = M & gold & (rows > 960) & (rows < 1040) & (np.abs(cols - 278) < 24)
@@ -873,7 +873,7 @@ def main():
     def prof_fn(pr):
         pr = np.asarray(pr, float)
         return lambda row: np.interp(row, pr[:, 0], pr[:, 1])
-    def turned_part(name, pr, cx, q, region, relief, fill="rot", inset=2.0, n_game=16, rows_s=None):
+    def turned_part(name, pr, cx, q, region, relief, fill="rot", inset=2.0, n_game=24, rows_s=None):
         a_fn = prof_fn(pr)
         rs = rows_s if rows_s is not None else np.unique(np.r_[np.arange(pr[0][0], pr[-1][0], 2.5 if DRAFT else 0.5), [p_[0] for p_ in pr]])
         Vs_, Fs_ = oval_turned(rs, a_fn, cx, q, nth)
@@ -887,7 +887,7 @@ def main():
     creg = M & gold & (rows >= 1017) & (rows <= 1050) & (np.abs(cols - 277.5) < 40)
     parts.append(turned_part("collar_t", ct, 277.5, COLLAR_Q, creg, [(P.det, 0.5)]))
     g0, g1 = GRIP
-    gr = [(g0, 27.0)] + [(r, 27.6 + 0.9 * np.sin(np.pi * (r - g0) / (g1 - g0))) for r in np.linspace(g0 + 4, g1 - 4, 24)] + [(g1, 27.0)]
+    gr = [(g0, 27.0)] + [(r, 27.6 + 0.9 * np.sin(np.pi * (r - g0) / (g1 - g0))) for r in np.linspace(g0 + 4, g1 - 4, 38)] + [(g1, 27.0)]
     grip_reg = M & (rows >= g0) & (rows <= g1) & (np.abs(cols - GC) < 36)
     gpt = turned_part("grip", gr, GC, QZ, grip_reg, [(P.det, 1.0)], fill="map", inset=2.5)
     a_g = gpt.a_fn
@@ -906,7 +906,7 @@ def main():
         A2 = np.maximum(a_g(row2), 1.0); k = np.clip((A2 - 2.5) / A2, 0.5, 1)
         return np.c_[GC + k * A2 * np.sin(th2), -row2, QZ * A2 * np.cos(th2)]
     gpt.mapfn = helix_map
-    gpt.game = (lambda g=oval_turned([p_[0] for p_ in gr], a_g, GC, QZ, 16): split_normals(*g, angle=25.0))
+    gpt.game = (lambda g=oval_turned([p_[0] for p_ in gr], a_g, GC, QZ, 28): split_normals(*g, angle=25.0))
     parts.append(gpt)
     cp = [(1346, 30.0), (1349, 32.0), (1365, 32.5), (1370, 35.0), (1379, 37.0)]
     preg = M & gold & (rows >= 1344) & (rows <= 1381)

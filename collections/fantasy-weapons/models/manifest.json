@@ -2006,6 +2006,156 @@
   }
  },
  {
+  "id": "x11-the-crimson-cleaver",
+  "name": "The Crimson Cleaver",
+  "group": "blades",
+  "file": "x11-the-crimson-cleaver.glb",
+  "sculpt_triangles": 2867258,
+  "triangles": 5624,
+  "kb": 643,
+  "size_m": [
+   0.2108,
+   1.0,
+   0.0686
+  ],
+  "pic_view": {
+   "roll": 0.0
+  },
+  "blade_base": [
+   -0.0123,
+   0.159,
+   0.0
+  ],
+  "tip": [
+   0.0898,
+   0.8005,
+   0.0
+  ],
+  "blade_length_m": 0.6496,
+  "blade_half_width_base_m": 0.0583,
+  "blade_curve_m": [
+   [
+    -0.0123,
+    0.159,
+    0.0
+   ],
+   [
+    0.0016,
+    0.2008,
+    0.0
+   ],
+   [
+    -0.0003,
+    0.2452,
+    0.0
+   ],
+   [
+    -0.001,
+    0.2897,
+    0.0
+   ],
+   [
+    -0.0014,
+    0.3341,
+    0.0
+   ],
+   [
+    -0.0014,
+    0.3786,
+    0.0
+   ],
+   [
+    -0.0017,
+    0.4231,
+    0.0
+   ],
+   [
+    -0.0027,
+    0.4676,
+    0.0
+   ],
+   [
+    -0.0062,
+    0.5119,
+    0.0
+   ],
+   [
+    -0.0104,
+    0.5559,
+    0.0
+   ],
+   [
+    -0.002,
+    0.5996,
+    0.0
+   ],
+   [
+    0.0086,
+    0.6428,
+    0.0
+   ],
+   [
+    0.0258,
+    0.6838,
+    0.0
+   ],
+   [
+    0.0479,
+    0.7223,
+    0.0
+   ],
+   [
+    0.0695,
+    0.7609,
+    0.0
+   ],
+   [
+    0.0898,
+    0.8005,
+    0.0
+   ]
+  ],
+  "blade_curve_length_m": 0.6672,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_length_m": 0.207,
+  "catalog_id": "X11",
+  "owner": null,
+  "kind": "cleaver sword",
+  "group_label": "Blades",
+  "origin": "The grip point: the middle of the spiral-bound grip, on its centre line, where the middle of the hand sits. The point is up (+Y); the cutting edge faces +X; his painted side faces +Z.",
+  "size_note": "100 cm from the point to the end of the pommel (proposal). Blade 65.0 cm from the guard to the point, 11.7 cm wide at the guard and 13.1 cm at the shoulder, up to 0.9 cm thick; guard 21.2 cm wide; grip 20.7 cm long, 3.9 x 3.5 cm.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.1042,
+    -0.1995,
+    -0.0333
+   ],
+   [
+    0.1066,
+    0.8005,
+    0.0353
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 1832
+   },
+   "hilt": {
+    "triangles": 3792
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": null
+  }
+ },
+ {
   "id": "x13-the-crescent-moon-sickle",
   "name": "The Crescent Moon Sickle",
   "group": "blades",

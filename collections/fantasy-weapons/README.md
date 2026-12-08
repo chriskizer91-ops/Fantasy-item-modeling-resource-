@@ -2,7 +2,7 @@
 
 Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), six colour variants of the Bog Oak Knife (B), two weapons designed in words with no picture (D), and his own extra designs (X), several of them faceted, low-poly style.
 
-**76 items · 47 pictures · 17 3D models (2 of them built from words, with no picture).** Every item, with its paths, is also in the repo's `index.json`.
+**76 items · 47 pictures · 21 3D models (2 of them built from words, with no picture).** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -76,13 +76,13 @@ Also here: [the picture prompts](prompts.md) and [the weapons designed in words]
 | <img src="art/x1-the-wrens-nest-sword.jpg" width="120" alt="The Wren's Nest Sword"> | X1 | The Wren's Nest Sword | Sword (vine basket hilt) | 100 cm | not yet |
 | <img src="art/x2-the-lantern-crook.jpg" width="120" alt="The Lantern Crook"> | X2 | The Lantern Crook | Staff (crook) | 170 cm | not yet |
 | <img src="art/x3-the-falcon-scimitar.jpg" width="120" alt="The Falcon Scimitar"> | X3 | The Falcon Scimitar | Scimitar | 85 cm | not yet |
-| <img src="art/x4-the-starfold-greatsword.jpg" width="120" alt="The Starfold Greatsword"> | X4 | The Starfold Greatsword | Greatsword | 150 cm | not yet |
+| <img src="art/x4-the-starfold-greatsword.jpg" width="120" alt="The Starfold Greatsword"> | X4 | The Starfold Greatsword | Greatsword | 150 cm | [GLB](models/x4-the-starfold-greatsword.glb) |
 | <img src="art/x5-the-stormheart-staff.jpg" width="120" alt="The Stormheart Staff"> | X5 | The Stormheart Staff | Staff | 170 cm | not yet |
 | <img src="art/x6-the-jesters-twin-daggers.jpg" width="120" alt="The Jester's Twin Daggers"> | X6 | The Jester's Twin Daggers | Pair of daggers | 35 each cm | not yet |
-| <img src="art/x7-the-cosmic-voidhammer.jpg" width="120" alt="The Cosmic Voidhammer"> | X7 | The Cosmic Voidhammer | War hammer | 110 cm | not yet |
+| <img src="art/x7-the-cosmic-voidhammer.jpg" width="120" alt="The Cosmic Voidhammer"> | X7 | The Cosmic Voidhammer | War hammer | 110 cm | [GLB](models/x7-the-cosmic-voidhammer.glb) |
 | <img src="art/x8-the-jesters-eclipse-scythe.jpg" width="120" alt="The Jester's Eclipse Scythe"> | X8 | The Jester's Eclipse Scythe | Scythe | 170 cm | not yet |
 | <img src="art/x9-the-eldritch-witch-staff.jpg" width="120" alt="The Eldritch Witch Staff"> | X9 | The Eldritch Witch Staff | Staff | 170 cm | not yet |
 | <img src="art/x10-the-voidreaver-greatsword.jpg" width="120" alt="The Voidreaver Greatsword"> | X10 | The Voidreaver Greatsword | Greatsword | 140 cm | not yet |
-| <img src="art/x11-the-crimson-cleaver.png" width="120" alt="The Crimson Cleaver"> | X11 | The Crimson Cleaver | Cleaver sword | 100 cm | not yet |
+| <img src="art/x11-the-crimson-cleaver.png" width="120" alt="The Crimson Cleaver"> | X11 | The Crimson Cleaver | Cleaver sword | 100 cm | [GLB](models/x11-the-crimson-cleaver.glb) |
 | <img src="art/x12-the-chiming-staff.png" width="120" alt="The Chiming Staff"> | X12 | The Chiming Staff | Staff | 160 cm | not yet |
-| <img src="art/x13-the-crescent-moon-sickle.png" width="120" alt="The Crescent Moon Sickle"> | X13 | The Crescent Moon Sickle | Sickle staff | 90 cm | not yet |
+| <img src="art/x13-the-crescent-moon-sickle.png" width="120" alt="The Crescent Moon Sickle"> | X13 | The Crescent Moon Sickle | Sickle staff | 90 cm | [GLB](models/x13-the-crescent-moon-sickle.glb) |
