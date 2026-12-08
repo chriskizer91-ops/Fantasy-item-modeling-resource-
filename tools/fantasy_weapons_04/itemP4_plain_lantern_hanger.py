@@ -195,7 +195,8 @@ def main():
         back = Q[:, 2] < 0
         xm = 2 * XM - x
         ci = np.clip(np.round(xm).astype(int), 0, M.shape[1] - 1); ri = np.clip(np.round(row).astype(int), 0, M.shape[0] - 1)
-        hit = back & mk_box[ri, ci]
+        c0 = np.clip(np.round(x).astype(int), 0, M.shape[1] - 1)
+        hit = back & (mk_box[ri, ci] | mk_box[ri, c0])     # (where the front mark itself lies behind, too: no ghost)
         x[hit] = xm[hit]
         return np.c_[x, Q[:, 1], Q[:, 2]]
     bolster.squeeze = bol_sq
@@ -209,7 +210,7 @@ def main():
             back = q.V[:, 2] < 0
             x, row = q.V[back, 0], -q.V[back, 1]
             xm = 2 * XM - x
-            wgt = L.bilinear(soft, xm, row)[:, None]
+            wgt = np.maximum(L.bilinear(soft, xm, row), L.bilinear(soft, x, row))[:, None]
             q.C[back] = L.bilinear(pic_f, x, row) * (1 - wgt) + L.bilinear(pic_f, xm, row) * wgt
     parts.append(bolster)
     rim = bol & (rows < RIM_LINE(cols) + 18)

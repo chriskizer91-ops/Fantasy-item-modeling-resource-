@@ -351,9 +351,11 @@ def main():
     def lip_prof(sd, x, y, e):
         hh = np.interp(x, hv[:, 0], hv[:, 1], left=0.0)
         coll = np.sqrt(np.clip(LRr ** 2 - (x - LC) ** 2, 0, None))        # the collar's own depth there
-        hh = np.where((x > LC - LRr) & (hh - coll < 1.0), coll - 5.0, hh)   # past the tongue: just inside the collar
+        # past the tongue it runs on just inside the collar, easing out of it (no step at the join)
+        d = hh - coll
+        hh = np.where(x > LC - LRr, coll - 5.0 + (d + 5.0) * np.clip(d / 8.0, 0, 1), hh)
         f = np.clip((-y - 1148.0) / 42.0, 0, 1)                            # lower down, the tongue sinks into the collar
-        hh = hh * (1 - f) + np.minimum(hh, coll) * f
+        hh = hh * (1 - f) + np.minimum(hh, coll - 3.0) * f
         R = 7.0; p = 2.5
         return hh * (1 - (1 - np.minimum(sd, R) / R) ** p) ** (1 / p)
     lip_part = kit.plate("lip", lip, lip_prof, 0.4, M & brass & (rows >= 1110) & (rows <= 1205) & (cols < 1400),

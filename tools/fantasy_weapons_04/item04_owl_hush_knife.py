@@ -59,7 +59,8 @@ from scipy import ndimage as nd
 import kit, lib17 as L
 
 NAME, TITLE = "04-owl-hush-knife", "Owl-Hush Knife"
-LENGTH_M = 0.27               # proposal: point to the bottom of the owl's head
+LENGTH_M = 0.32               # proposal (his "looks better do that", Dec 8): point to the bottom of the owl's head
+MM = LENGTH_M / (1957.0 - 86.0) * 1000   # millimetres per picture pixel (0.171)
 ANG, CEN, PAD = -116.0, (900, 450), 600
 SCR = "/home/claude/work/fw04/04-owl-hush-knife"
 DRAFT = os.environ.get("SCULPT_LIN", "1") != "1"
@@ -69,11 +70,11 @@ TIP_ROW = 86.0
 BASE_ROW = 1095.0            # where the bare blade leaves the collar at its sides
 NOTCH_ROW = 945.0            # the left edge is sharp above this, a rounded flat below
 GRIP_ROWS = (1240.0, 1696.0) # ferrule bottom to the top of the neck wrap
-KNOT = np.array([1388.0, 1723.0])   # the charm's origin: where the cords leave the knot (its outer side)
+KNOT = np.array([1386.0, 1718.0])   # the charm's origin: where the cords leave the knot (its outer side)
 EYES = [((1503.0, 1847.0), 16.0), ((1446.0, 1892.0), 14.5)]
 BEAK = [(1419, 1813), (1432, 1818), (1446, 1830), (1459, 1846), (1458, 1861), (1446, 1856), (1435, 1846), (1426, 1830)]
 DISCS = [((1505.0, 1849.0), 58.0), ((1449.0, 1900.0), 52.0)]
-Z_A, Z_B = -110.0, -97.0      # how far behind the middle plane the two feathers lie (px; 6.93 px = 1 mm)
+Z_A, Z_B = -4.0, 4.0          # the two feathers lie in the middle plane, 0.7 mm either side of it, so they never touch
 
 
 def smoothstep(x):
@@ -275,7 +276,7 @@ def main():
     blade = kit.plate("blade", blade_geo, blade_prof, 0.8, blade_vis, 1300, [(det_b, 0.35), (fea_relief, 1.1)])
     blade.game = walled_game(blade_geo, 5.0, lambda sd, x, y, e: blade_wedge(x, -y), 1300)
     parts.append(blade)
-    print(f"  blade: sharp edge {sharp.sum()} px of {outl.sum()} px of outline; widest {2 * D.max() * 0.1443:.1f} mm")
+    print(f"  blade: sharp edge {sharp.sum()} px of {outl.sum()} px of outline; widest {2 * D.max() * MM:.1f} mm")
 
     # ---------------- guard: both wings and the collar, one rounded piece cut from the outline
     lim = np.where(np.abs(cols - HC) < 74, 1222, 1238)
@@ -314,7 +315,7 @@ def main():
     strap = nd.gaussian_filter((plum & grip_reg).astype(np.float32), 1.3)
     parts.append(inset_paint(kit.turned("grip", 1236, 1752, hc, grad, grip_reg, 900, [(P.det, 1.3), (strap, 6.5)],
                                         ends=(0.0, 0.0), step=0.7, n_theta=320, game_theta=18), hc, grad, 9.0))
-    print(f"  grip: {2 * grad(1300) * 0.1443:.1f} to {2 * base.max() * 0.1443:.1f} mm across the bark, straps 0.9 mm proud")
+    print(f"  grip: {2 * grad(1300) * MM:.1f} to {2 * base.max() * MM:.1f} mm across the bark, straps {6.5 * MM:.1f} mm proud")
     rg_c, rg_r = kit.row_table(P, 1746, 1796, colmask=(cols > 1392) & (cols < 1600), smooth_c=1, smooth_r=5)
     ring_r = lambda r: np.clip(rg_r(r), 76.0, 90.0)
     ring_reg = M & (rows >= 1748) & (rows <= 1794) & (np.abs(cols - HC) < 86) & ~((cols < 1440) & (rows < 1752))
@@ -322,7 +323,7 @@ def main():
                                         ends=(2.5, 2.0), step=0.4, n_theta=360, game_theta=20), hc, ring_r, 3.0))
 
     # ---------------- knot: one rounded lump cut from the outline
-    knot = kit.largest(M & (rows >= 1694) & (rows <= 1752) & (cols >= 1378) & (cols <= 1440) &
+    knot = kit.largest(M & (rows >= 1694) & (rows <= 1752) & (cols >= 1386) & (cols <= 1440) &
                        ~((cols > 1426) & (np.abs(cols - HC) < grad(rows) - 2)))
     kn = kit.plate("knot", knot, kit.round_prof(21.0), 0.5, knot, 160, [(P.det, 1.2)], fill="through")
     parts.append(edge_paint(kn, knot, lambda x, row: np.full_like(x, 21.0), 4.0))
@@ -356,18 +357,38 @@ def main():
     Vh, Fh = head_make(np.arange(1782, 1957.01, 0.4), 400)
     head_reg = M & (rows >= 1794) & (rows <= 1958) & (cols > 1380) & (cols < 1600)
 
-    def head_map(Q):                 # hidden points: barred feathers of the head's right-hand rim, ring by ring
-        x, row, z = Q[:, 0], -Q[:, 1], Q[:, 2]
-        phi = np.arctan2(x - HC, z)
-        a = np.abs(phi)
-        q = (a - np.pi / 2) / 0.4 + 0.35 * np.sin(row / 11.0) + 0.2 * np.sin(phi * 5.0)   # not too regular
-        pp = np.abs((q % 2) - 1)                       # ping-pong 0..1
-        row2 = np.clip(row + 6.0 * np.sin(3 * phi), 1798, 1924)
-        band = np.interp(row2, [1798, 1830, 1860, 1900, 1924], [18.0, 17.0, 14.0, 13.0, 13.0])   # width of the barred rim
-        inset = 5.0 + (band - 5.0) * (1 - pp)
-        inset = np.where(row > 1930, 9.0, inset)       # round the bottom: one ring, no star
-        col = HC + np.maximum(hrad(row2) - inset, 4.0)
-        return np.c_[col, -row2, z]
+    HCY = 1872.0                     # the head's middle (picture row)
+    angs = np.radians(np.arange(-180.0, 180.5, 1.0)); Rout = []
+    for a_ in angs:                  # distance from the middle to the outline, all round
+        t_ = np.arange(0, 140, 0.5)
+        cc_ = np.clip(np.round(HC + t_ * np.cos(a_)).astype(int), 0, M.shape[1] - 1)
+        rr2 = np.clip(np.round(HCY - t_ * np.sin(a_)).astype(int), 0, M.shape[0] - 1)
+        ins = head_reg[rr2, cc_]
+        Rout.append(t_[ins].max() if ins.any() else 80.0)
+    Rout = nd.uniform_filter1d(np.array(Rout), 5, mode="wrap")
+    Rf = lambda a_: np.interp(a_, angs, Rout)
+    PS0, SPAN = np.radians(-44.0), np.radians(90.0)   # the barred stretch of the right-hand rim (360/90 even: no seam)
+
+    def head_map(Q):                 # hidden points: rings of the rim's barred feathers round the back of the head
+        dx, dy, dz = Q[:, 0] - HC, Q[:, 1] + HCY, Q[:, 2]
+        n = np.sqrt(dx ** 2 + dy ** 2 + dz ** 2) + 1e-9
+        th = np.arccos(np.clip(-dz / n, -1, 1))        # 0 at the middle of the back, 90 degrees at the outline
+        psi = np.arctan2(dy, dx)                        # round the outline, as in the picture
+        f = (psi - PS0) / SPAN
+        ps2 = PS0 + SPAN * (1 - np.abs((f % 2) - 1))     # every direction copies the barred stretch (mirrored)
+        pc = PS0 + 0.5 * SPAN
+        ps2 = pc + (ps2 - pc) * np.clip(th / (np.pi / 2), 0, 1) ** 1.4   # the rings close at the middle of the back
+        q = (np.pi / 2 - th) / 0.32 + 0.3 * np.sin(3 * psi) * np.clip(th / 0.8, 0, 1)
+        inset = 5.0 + 10.0 * (1 - np.abs((q % 2) - 1))  # ring by ring, between the rim light and the facial disc
+        r2 = np.maximum(Rf(ps2) - inset, 4.0)
+        return np.c_[HC + r2 * np.cos(ps2), r2 * np.sin(ps2) - HCY, dz]
+
+    def head_sq(Q):                  # seen points near the outline: paint from 7 px inside (his rim light is there)
+        dx, dy = Q[:, 0] - HC, Q[:, 1] + HCY
+        r = np.hypot(dx, dy) + 1e-9
+        zf = np.clip(Q[:, 2] / (SQZ * np.maximum(hrad(-Q[:, 1]), 1.0)), 0, 1)
+        k = np.clip((r - 7.0 * (1 - np.clip(zf / 0.45, 0, 1))) / r, 0.5, 1.0)
+        return np.c_[HC + dx * k, dy * k - HCY, Q[:, 2]]
     ys_, xs_ = rows, cols
     dish = np.zeros(M.shape, np.float32); eyes = np.zeros(M.shape, np.float32)
     for (cx, cy), rd in DISCS:
@@ -381,13 +402,14 @@ def main():
                   relief=[(P.det, 1.2), (dish * M, 5.0), (eyes * M, 7.0), (beak * M, 15.0)],
                   game=lambda: head_make(np.linspace(1782, 1957, 30), 22))
     head.mapfn = head_map
+    head.squeeze = head_sq
     parts.append(head)
 
     # ---------------- charm: cords, beads with caps, two feathers
     charm = []
     BEADS = {"A": (np.array([1288.0, 1706.0]), 15.5, Z_A), "B": (np.array([1339.0, 1685.0]), 16.5, Z_B)}
-    CORDS = {"A": [(1392, 1724), (1385, 1723), (1360, 1721), (1335, 1718), (1308, 1714)],
-             "B": [(1392, 1712), (1384, 1706), (1372, 1699), (1357, 1693)]}
+    CORDS = {"A": [(1387, 1723), (1380, 1723), (1360, 1721), (1335, 1718), (1308, 1714)],
+             "B": [(1387, 1712), (1381, 1706), (1372, 1699), (1357, 1693)]}
     TIPS = {"A": np.array([1062.0, 1462.0]), "B": np.array([1155.0, 1455.0])}
     cord_m = np.zeros(M.shape, bool)
     for k in "AB":
@@ -398,11 +420,13 @@ def main():
         tt_ = np.clip((pts[0, 0] - cu[:, 0]) / (pts[0, 0] - pts[-1, 0]), 0, 1)
         zz = bz * tt_ ** 0.7                       # the cords leave the knot heading back at once
         path = np.c_[cu[:, 0], -cu[:, 1], zz]
+        into = np.linspace(path[-1], np.array([bc[0], -bc[1], bz]), 30)[1:]       # the cord runs on into the bead
+        path = np.r_[path, into]
         reg = M & (np.min([seg_dist(cols, rows, a, b) for a, b in zip(pts[:-1], pts[1:])], axis=0) < 6) & (cols < 1395)
         cord_m |= reg
         Vc, Fc = L.tube(path, 5.6, n_around=40)
         p = L.Part(f"cord_{k}", Vc, Fc, fill="nearest", region=reg, budget=110, relief=[(P.det, 0.7)],
-                   game=lambda path=path: L.tube(path[::40], 5.6, n_around=7))
+                   game=lambda path=path: L.tube(np.r_[path[:-1:40], path[-1:]], 5.6, n_around=7))
         parts.append(p); charm.append(p.name)
         # bead: a gold ball on the cord's line, with a gold cap at each end
         dvec = L.normalize(np.array([pts[-1, 0] - pts[-2, 0], -(pts[-1, 1] - pts[-2, 1]), 0.0]))
@@ -426,7 +450,7 @@ def main():
                         relief=[], game=lambda cpath=cpath, rr_cap=rr_cap: L.tube(cpath[[0, -1]], rr_cap, n_around=8))
             parts.append(pk); charm.append(pk.name)
 
-    # feathers: split between the two quills; each a thin flat piece behind the knife's middle plane
+    # feathers: split between the two quills; each a thin flat piece in the knife's middle plane
     fm = M & (cols < 1360) & (rows > 1430) & (rows < 1716) & (P.R.max(-1) > 32) & ~cord_m
     for k in "AB":
         bc, br, _ = BEADS[k]
@@ -437,13 +461,15 @@ def main():
         m = kit.largest(nd.binary_opening(m, iterations=1))
         m = nd.binary_fill_holes(m)
         bc, br, bz = BEADS[k]
+        stub = (seg_dist(cols, rows, bc, TIPS[k]) < 3.0) & (np.hypot(cols - bc[0], rows - bc[1]) < br + 5.0)
+        mg = m | stub                                  # the quill runs on into the bead (connected material)
         quill = np.exp(-(seg_dist(cols, rows, bc, TIPS[k]) / 2.2) ** 2).astype(np.float32) * m
         tip_fade = np.clip(np.hypot(cols - TIPS[k][0], rows - TIPS[k][1]) / 40.0, 0, 1)
         prof = lambda sd, x, y, e: 3.4 * np.sqrt(np.clip(1 - (1 - np.minimum(sd, 2.5) / 2.5) ** 2, 0, 1))
-        pf = kit.plate(f"feather_{k}", m, prof, 0.7, m, 380, [(P.det * m, 0.8), (quill * tip_fade, 2.4)], z0=bz)
-        pf.game = walled_game(m, 4.0, lambda sd, x, y, e: np.full_like(sd, 3.0), 380, zoff=bz)
+        pf = kit.plate(f"feather_{k}", mg, prof, 0.7, m, 380, [(P.det * m, 0.8), (quill * tip_fade, 2.4)], z0=bz)
+        pf.game = walled_game(mg, 4.0, lambda sd, x, y, e: np.full_like(sd, 3.0), 380, zoff=bz)
         parts.append(pf); charm.append(pf.name)
-        print(f"  feather {k}: {m.sum()} px, lies {-bz / 6.93:.1f} mm behind the middle plane")
+        print(f"  feather {k}: {m.sum()} px, {bz * MM:+.1f} mm from the middle plane")
 
     # ---------------- after painting: move the blade and guard onto the grip line; the eyes glow
     moved = ["blade", "guard"]
@@ -494,11 +520,12 @@ def main():
                  origin=("The grip point: on the grip's middle line halfway between the bronze ferrule and the neck "
                          "wrap, the middle of the strapped grip where the hand closes. The point is up (+Y); the flat "
                          "of the blade faces +Z, his painted side; the gold-lit edge faces +X. The cords, beads and "
-                         "feathers (charm) hang from the knot on the neck."),
-                 size_note=(f"27 cm from the point to the bottom of the owl's head (proposal), feathers extra. "
-                            f"Blade {cm(BASE_ROW - TIP_ROW)} cm long, {cm(2 * hw)} cm wide at the guard, 4.4 mm thick; "
-                            f"wings {cm(1719 - 1244)} cm across, 7 mm thick; grip {cm(2 * grad(1300))} cm across "
-                            f"(as painted); owl head {cm(2 * hd_r.max())} cm; feathers {cm(np.linalg.norm(TIPS['A'] - BEADS['A'][0]))} cm."))
+                         "feathers (charm) hang from the knot on the neck, where the cords leave it."),
+                 size_note=(f"32 cm from the point to the bottom of the owl's head (proposal), feathers extra; his "
+                            f"proportions kept. Blade {cm(BASE_ROW - TIP_ROW)} cm long, {cm(2 * hw)} cm wide, "
+                            f"{2 * 15.2 * MM:.1f} mm thick; wings {cm(1719 - 1244)} cm across, {2 * 24.5 * MM:.1f} mm thick; "
+                            f"grip {cm(2 * grad(1300))} to {cm(2 * base.max())} cm across the bark; owl head "
+                            f"{cm(2 * hd_r.max())} cm; feathers {cm(np.linalg.norm(TIPS['A'] - BEADS['A'][0]))} cm."))
     weights = {"blade": 1.6, "guard": 2.4, "ferrule": 1.5, "grip": 1.1, "ring": 2.2, "knot": 1.4, "owl_head": 3.2,
                "feather_A": 1.7, "feather_B": 1.7, "cord_A": 1.0, "cord_B": 1.0, "bead_A": 1.8, "bead_B": 1.8}
     finish_weighted(NAME, TITLE, "blades", parts, L.Camera(), M.shape, P.pic, scale, origin,

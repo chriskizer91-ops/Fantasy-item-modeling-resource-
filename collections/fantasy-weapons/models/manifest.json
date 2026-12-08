@@ -1135,42 +1135,42 @@
   "name": "Owl-Hush Knife",
   "group": "blades",
   "file": "04-owl-hush-knife.glb",
-  "sculpt_triangles": 2789958,
-  "triangles": 7742,
-  "kb": 813,
+  "sculpt_triangles": 2792704,
+  "triangles": 7800,
+  "kb": 810,
   "size_m": [
-   0.0925,
-   0.2701,
-   0.0307
+   0.1096,
+   0.3201,
+   0.0308
   ],
   "pic_view": {
    "roll": -116.0
   },
   "blade_base": [
    -0.0003,
-   0.0538,
+   0.0638,
    0.0
   ],
   "tip": [
-   -0.0002,
-   0.1994,
+   -0.0003,
+   0.2364,
    0.0
   ],
-  "blade_length_m": 0.1456,
-  "blade_half_width_base_m": 0.0113,
+  "blade_length_m": 0.1726,
+  "blade_half_width_base_m": 0.0134,
   "grip_point": [
    0.0,
    0.0,
    0.0
   ],
   "charm_pivot": [
-   -0.0136,
-   -0.0368,
+   -0.0165,
+   -0.0428,
    0.0
   ],
   "charm_rest_direction": [
-   -0.814,
-   0.581,
+   -0.822,
+   0.57,
    0.0
   ],
   "glow_note": "the owl's two amber eyes",
@@ -1178,19 +1178,19 @@
   "owner": null,
   "kind": "dagger",
   "group_label": "Knives",
-  "origin": "The grip point: on the grip's middle line halfway between the bronze ferrule and the neck wrap, the middle of the strapped grip where the hand closes. The point is up (+Y); the flat of the blade faces +Z, his painted side; the gold-lit edge faces +X. The cords, beads and feathers (charm) hang from the knot on the neck.",
-  "size_note": "27 cm from the point to the bottom of the owl's head (proposal), feathers extra. Blade 14.6 cm long, 2.3 cm wide at the guard, 4.4 mm thick; wings 6.9 cm across, 7 mm thick; grip 1.8 cm across (as painted); owl head 2.9 cm; feathers 4.8 cm.",
+  "origin": "The grip point: on the grip's middle line halfway between the bronze ferrule and the neck wrap, the middle of the strapped grip where the hand closes. The point is up (+Y); the flat of the blade faces +Z, his painted side; the gold-lit edge faces +X. The cords, beads and feathers (charm) hang from the knot on the neck, where the cords leave it.",
+  "size_note": "32 cm from the point to the bottom of the owl's head (proposal), feathers extra; his proportions kept. Blade 17.3 cm long, 2.7 cm wide, 5.2 mm thick; wings 8.1 cm across, 8.4 mm thick; grip 2.2 to 2.5 cm across the bark; owl head 3.4 cm; feathers 5.7 cm.",
   "proposal": true,
   "bounds_m": [
    [
-    -0.0612,
-    -0.0706,
-    -0.018
+    -0.0725,
+    -0.0836,
+    -0.0158
    ],
    [
-    0.0313,
-    0.1995,
-    0.0127
+    0.037,
+    0.2364,
+    0.0151
    ]
   ],
   "nodes": {
@@ -1198,10 +1198,10 @@
     "triangles": 1300
    },
    "charm": {
-    "triangles": 1326,
+    "triangles": 1384,
     "origin_m": [
-     -0.0136,
-     -0.0368,
+     -0.0165,
+     -0.0428,
      0.0
     ]
    },
@@ -1222,7 +1222,7 @@
   "file": "p4-plain-lantern-hanger.glb",
   "sculpt_triangles": 2442924,
   "triangles": 7898,
-  "kb": 615,
+  "kb": 618,
   "size_m": [
    0.1134,
    0.4445,
@@ -1410,51 +1410,51 @@
   "file": "r4-the-broken-back-seax.glb",
   "sculpt_triangles": 2745560,
   "triangles": 6190,
-  "kb": 595,
+  "kb": 607,
   "size_m": [
-   0.0617,
-   0.4504,
-   0.0606
+   0.0494,
+   0.3603,
+   0.0354
   ],
   "pic_view": {
    "roll": -108.445,
    "back": 1
   },
   "blade_base": [
-   -0.0026,
-   0.0959,
+   -0.0021,
+   0.0767,
    0.0
   ],
   "tip": [
-   0.0029,
-   0.3681,
+   0.0023,
+   0.2945,
    0.0
   ],
-  "blade_length_m": 0.2722,
-  "blade_half_width_base_m": 0.0206,
+  "blade_length_m": 0.2178,
+  "blade_half_width_base_m": 0.0165,
   "grip_point": [
    0.0,
    0.0,
    0.0
   ],
-  "grip_length_m": 0.1371,
+  "grip_length_m": 0.1097,
   "catalog_id": "R4",
   "owner": null,
   "kind": "seax (single-edged knife)",
   "group_label": "Knives",
-  "origin": "The grip point: on the grip's centre line halfway between the brass collar and the iron cap, the middle of the hand. Point up (+Y); the cutting edge faces +X; his painted side faces -Z.",
-  "size_note": "45 cm from the point to the end of the iron cap (proposal). Blade 27.2 cm long, 4.8 cm wide, 5.5 mm thick at the back; collar 4.8 cm across; antler grip 4.6 to 5.6 cm thick, as painted (thick for a knife: a smaller seax would shrink it); cap 6.1 cm across.",
+  "origin": "The grip point: on the grip's centre line halfway between the brass collar and the iron cap, the middle of the hand (the oval grip's wide sides face the flats of the blade). Point up (+Y); the cutting edge faces +X; his painted side faces -Z.",
+  "size_note": "36 cm from the point to the end of the iron cap (proposal), his proportions kept. Blade 21.8 cm long, 3.8 cm wide, 4.5 mm thick at the back. Oval hilt, 0.73 as deep as wide: antler grip 3.6 to 4.5 cm wide, 2.7 to 3.3 cm deep; collar 3.8 x 2.8 cm; cap 4.8 x 3.5 cm.",
   "proposal": true,
   "bounds_m": [
    [
-    -0.0286,
-    -0.0823,
-    -0.0303
+    -0.0229,
+    -0.0659,
+    -0.0177
    ],
    [
-    0.0332,
-    0.3681,
-    0.0303
+    0.0265,
+    0.2945,
+    0.0177
    ]
   ],
   "nodes": {
@@ -1476,13 +1476,13 @@
   "name": "The Ironwood Camp Knife",
   "group": "blades",
   "file": "r5-the-ironwood-camp-knife.glb",
-  "sculpt_triangles": 2929972,
+  "sculpt_triangles": 2888774,
   "triangles": 8032,
-  "kb": 648,
+  "kb": 647,
   "size_m": [
    0.1187,
    0.3801,
-   0.0404
+   0.0362
   ],
   "pic_view": {
    "roll": -112.683,
@@ -1522,18 +1522,18 @@
   "kind": "camp knife",
   "group_label": "Knives",
   "origin": "The grip point: on the grip's centre line halfway along the leather (the middle of the third of five ribs), where the middle of the hand sits. The point is up (+Y); the cutting edge faces +X; the flat faces +Z and -Z, his painted side -Z. The lanyard (charm) has its own origin at the pommel's lanyard hole.",
-  "size_note": "38 cm from the point to the end of the pommel (proposal); the lanyard is extra. Blade 22.8 cm long, 3.8 cm wide, 5 mm thick at the spine; guard 8.5 cm end to end; grip 9.6 cm long, 4.4 x 3.6 cm (oval), as painted; cord 0.6 cm thick.",
+  "size_note": "38 cm from the point to the end of the pommel (proposal); the lanyard is extra. Blade 22.8 cm long, 3.8 cm wide, 5 mm thick at the spine; guard 8.5 x 3.0 cm; grip 9.6 cm long, 4.4 x 3.0 cm (flat oval; width as painted); cord 0.6 cm thick.",
   "proposal": true,
   "bounds_m": [
    [
     -0.0418,
     -0.0832,
-    -0.0199
+    -0.0177
    ],
    [
     0.0769,
     0.2969,
-    0.0205
+    0.0185
    ]
   ],
   "nodes": {
@@ -1565,135 +1565,135 @@
   "file": "r6-the-mountain-kukri.glb",
   "sculpt_triangles": 2162058,
   "triangles": 5442,
-  "kb": 486,
+  "kb": 494,
   "size_m": [
-   0.1041,
-   0.446,
-   0.0621
+   0.0926,
+   0.3965,
+   0.0387
   ],
   "pic_view": {
    "roll": -106.602,
    "back": 1
   },
   "blade_base": [
-   0.0025,
-   0.0944,
+   0.0022,
+   0.0839,
    0.0
   ],
   "tip": [
-   0.0625,
-   0.3616,
+   0.0555,
+   0.3214,
    0.0
   ],
-  "blade_length_m": 0.2739,
+  "blade_length_m": 0.2435,
   "blade_curve_m": [
    [
-    0.0025,
-    0.0944,
+    0.0022,
+    0.0839,
     0.0
    ],
    [
-    0.0028,
-    0.1129,
+    0.0025,
+    0.1004,
+    0.0
+   ],
+   [
+    0.0013,
+    0.1168,
     0.0
    ],
    [
     0.0015,
-    0.1314,
+    0.1333,
     0.0
    ],
    [
-    0.0017,
-    0.15,
+    0.0029,
+    0.1497,
     0.0
    ],
    [
-    0.0033,
-    0.1685,
+    0.0041,
+    0.1662,
     0.0
    ],
    [
-    0.0046,
-    0.187,
+    0.0075,
+    0.1823,
     0.0
    ],
    [
-    0.0084,
-    0.205,
+    0.0142,
+    0.1973,
     0.0
    ],
    [
-    0.016,
-    0.222,
+    0.0215,
+    0.2121,
     0.0
    ],
    [
-    0.0242,
-    0.2386,
+    0.0288,
+    0.2269,
     0.0
    ],
    [
-    0.0324,
-    0.2553,
+    0.0357,
+    0.2419,
     0.0
    ],
    [
-    0.0402,
-    0.2721,
+    0.0417,
+    0.2573,
     0.0
    ],
    [
-    0.0469,
-    0.2894,
+    0.0462,
+    0.2731,
     0.0
    ],
    [
-    0.052,
-    0.3073,
+    0.0492,
+    0.2893,
     0.0
    ],
    [
-    0.0554,
-    0.3255,
+    0.0515,
+    0.3057,
     0.0
    ],
    [
-    0.058,
-    0.3439,
-    0.0
-   ],
-   [
-    0.0625,
-    0.3616,
+    0.0555,
+    0.3214,
     0.0
    ]
   ],
-  "blade_curve_length_m": 0.2784,
-  "blade_half_width_base_m": 0.0228,
-  "blade_thickness_base_m": 0.0075,
+  "blade_curve_length_m": 0.2475,
+  "blade_half_width_base_m": 0.0202,
+  "blade_thickness_base_m": 0.007,
   "grip_point": [
    0.0,
    0.0,
    0.0
   ],
-  "grip_length_m": 0.1343,
+  "grip_length_m": 0.1194,
   "catalog_id": "R6",
   "owner": null,
   "kind": "kukri",
   "group_label": "Knives",
-  "origin": "The grip point: on the grip's centre line halfway between the two horn rings, the middle of the hand. The grip is upright (+Y), blade at the top; the cutting edge faces +X; his painted side faces -Z.",
-  "size_note": "45 cm from the point to the end of the brass cap, in a straight line (proposal). Blade 27.4 cm from the bolster to the point, 4.6 cm wide at the bolster and 7.3 cm across the belly, 7.5 mm thick at the spine. Grip 4.9 to 5.6 cm thick, as painted.",
+  "origin": "The grip point: on the grip's centre line halfway between the two horn rings, the middle of the hand. The grip is upright (+Y), blade at the top; the cutting edge faces +X; his painted side faces -Z. The oval grip's wider way lies in the plane of the blade.",
+  "size_note": "40 cm from the point to the end of the brass cap, in a straight line (proposal). Blade 24.3 cm from the bolster to the point, 4.0 cm wide at the bolster and 6.5 cm across the belly, 7 mm thick at the spine. Oval grip 4.4 to 5.0 cm wide (as painted), 3.1 to 3.5 cm deep.",
   "proposal": true,
   "bounds_m": [
    [
-    -0.0311,
-    -0.0841,
-    -0.0311
+    -0.0276,
+    -0.0748,
+    -0.0193
    ],
    [
-    0.0731,
-    0.3619,
-    0.0311
+    0.0649,
+    0.3217,
+    0.0193
    ]
   ],
   "nodes": {
