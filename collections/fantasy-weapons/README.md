@@ -2,7 +2,7 @@
 
 Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), and six colour variants of the Bog Oak Knife (B).
 
-**60 items · 18 pictures · 0 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**60 items · 24 pictures · 0 3D models.** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -48,11 +48,11 @@ Also here: [the picture prompts](prompts.md).
 | <img src="art/r1-the-highland-claymore.png" width="120" alt="The Highland Claymore"> | R1 | The Highland Claymore | Two-hand sword | 140 cm | not yet |
 | <img src="art/r2-the-toll-bridge-falchion.png" width="120" alt="The Toll-Bridge Falchion"> | R2 | The Toll-Bridge Falchion | Falchion | 85 cm | not yet |
 | <img src="art/r3-the-bladesmiths-messer.png" width="120" alt="The Bladesmith's Messer"> | R3 | The Bladesmith's Messer | Long knife (messer) | 95 cm | not yet |
-| not yet | R4 | The Broken-Back Seax | Knife (seax) | 45 cm | not yet |
-| not yet | R5 | The Ironwood Camp Knife | Knife (camp knife) | 38 cm | not yet |
-| not yet | R6 | The Mountain Kukri | Knife (kukri) | 45 cm | not yet |
+| <img src="art/r4-the-broken-back-seax.jpg" width="120" alt="The Broken-Back Seax"> | R4 | The Broken-Back Seax | Knife (seax) | 45 cm | not yet |
+| <img src="art/r5-the-ironwood-camp-knife.jpg" width="120" alt="The Ironwood Camp Knife"> | R5 | The Ironwood Camp Knife | Knife (camp knife) | 38 cm | not yet |
+| <img src="art/r6-the-mountain-kukri.jpg" width="120" alt="The Mountain Kukri"> | R6 | The Mountain Kukri | Knife (kukri) | 45 cm | not yet |
 | <img src="art/r7-the-mail-breaker-estoc.png" width="120" alt="The Mail-Breaker Estoc"> | R7 | The Mail-Breaker Estoc | Estoc | 125 cm | not yet |
-| not yet | R8 | The Basket-Hilt Broadsword | Broadsword | 95 cm | not yet |
+| <img src="art/r8-the-basket-hilt-broadsword.jpg" width="120" alt="The Basket-Hilt Broadsword"> | R8 | The Basket-Hilt Broadsword | Broadsword | 95 cm | not yet |
 | <img src="art/r9-the-flamberge-greatsword.png" width="120" alt="The Flamberge Greatsword"> | R9 | The Flamberge Greatsword | Greatsword (flamberge) | 170 cm | not yet |
 | <img src="art/r10-the-shell-guard-main-gauche.png" width="120" alt="The Shell-Guard Main-Gauche"> | R10 | The Shell-Guard Main-Gauche | Parrying dagger | 50 cm | not yet |
 | not yet | R11 | The Boar Spear | Spear | 200 cm | not yet |
@@ -61,9 +61,9 @@ Also here: [the picture prompts](prompts.md).
 | not yet | R14 | The Long Pike | Pike | 420 cm | not yet |
 | not yet | R15 | The Gatekeeper Halberd | Halberd | 210 cm | not yet |
 | not yet | R16 | The Raven's Beak | War hammer polearm (bec de corbin) | 190 cm | not yet |
-| not yet | R17 | The Iron-Shod Quarterstaff | Quarterstaff | 200 cm | not yet |
+| <img src="art/r17-the-iron-shod-quarterstaff.png" width="120" alt="The Iron-Shod Quarterstaff"> | R17 | The Iron-Shod Quarterstaff | Quarterstaff | 200 cm | not yet |
 | not yet | R18 | The Pilgrim's Staff | Walking staff | 180 cm | not yet |
-| not yet | R19 | The Gnarled Oak Staff | Staff | 175 cm | not yet |
+| <img src="art/r19-the-gnarled-oak-staff.png" width="120" alt="The Gnarled Oak Staff"> | R19 | The Gnarled Oak Staff | Staff | 175 cm | not yet |
 | not yet | B1 | Bog Oak Knife: Ember | Knife | 31 cm | not yet |
 | not yet | B2 | Bog Oak Knife: Frost | Knife | 31 cm | not yet |
 | not yet | B3 | Bog Oak Knife: Tide | Knife | 31 cm | not yet |

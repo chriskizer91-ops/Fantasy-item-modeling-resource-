@@ -37,11 +37,11 @@ P5,Plain Jester Rondel,Rondel dagger,plain,anyone,,32,no,art/p5-plain-jester-ron
 R1,The Highland Claymore,Two-hand sword,realistic,anyone,,140,no,art/r1-the-highland-claymore.png,yes,not yet,prompts.md,Too heavy to be pretty and too good to be plain. It ends arguments.
 R2,The Toll-Bridge Falchion,Falchion,realistic,anyone,,85,no,art/r2-the-toll-bridge-falchion.png,yes,not yet,prompts.md,Built to cut through a gate's worth of trouble on a narrow bridge.
 R3,The Bladesmith's Messer,Long knife (messer),realistic,anyone,,95,no,art/r3-the-bladesmiths-messer.png,yes,not yet,prompts.md,"A long knife by law, a sword in every other way."
-R4,The Broken-Back Seax,Knife (seax),realistic,anyone,,45,no,art/r4-the-broken-back-seax.png,not yet,not yet,prompts.md,"The oldest shape of knife in the north, and still the meanest."
-R5,The Ironwood Camp Knife,Knife (camp knife),realistic,anyone,,38,no,art/r5-the-ironwood-camp-knife.png,not yet,not yet,prompts.md,Clears brush by day and keeps the fire company by night.
-R6,The Mountain Kukri,Knife (kukri),realistic,anyone,,45,no,art/r6-the-mountain-kukri.png,not yet,not yet,prompts.md,Shaped to fall forward into the cut like a hatchet.
+R4,The Broken-Back Seax,Knife (seax),realistic,anyone,,45,no,art/r4-the-broken-back-seax.jpg,yes,not yet,prompts.md,"The oldest shape of knife in the north, and still the meanest."
+R5,The Ironwood Camp Knife,Knife (camp knife),realistic,anyone,,38,no,art/r5-the-ironwood-camp-knife.jpg,yes,not yet,prompts.md,Clears brush by day and keeps the fire company by night.
+R6,The Mountain Kukri,Knife (kukri),realistic,anyone,,45,no,art/r6-the-mountain-kukri.jpg,yes,not yet,prompts.md,Shaped to fall forward into the cut like a hatchet.
 R7,The Mail-Breaker Estoc,Estoc,realistic,anyone,,125,no,art/r7-the-mail-breaker-estoc.png,yes,not yet,prompts.md,No edge to speak of. It was never meant to cut; it was meant to get through.
-R8,The Basket-Hilt Broadsword,Broadsword,realistic,anyone,,95,no,art/r8-the-basket-hilt-broadsword.png,not yet,not yet,prompts.md,The cage around the hand is the reason its owner still has one.
+R8,The Basket-Hilt Broadsword,Broadsword,realistic,anyone,,95,no,art/r8-the-basket-hilt-broadsword.jpg,yes,not yet,prompts.md,The cage around the hand is the reason its owner still has one.
 R9,The Flamberge Greatsword,Greatsword (flamberge),realistic,anyone,,170,no,art/r9-the-flamberge-greatsword.png,yes,not yet,prompts.md,The wavy edge rings like a bell when it parries. Few stay to hear it twice.
 R10,The Shell-Guard Main-Gauche,Parrying dagger,realistic,anyone,,50,no,art/r10-the-shell-guard-main-gauche.png,yes,not yet,prompts.md,"Held in the off hand, it catches what the sword misses."
 R11,The Boar Spear,Spear,realistic,anyone,,200,no,art/r11-the-boar-spear.png,not yet,not yet,prompts.md,"The two lugs below the blade stop a charging boar, or anything else, from running up the shaft."
@@ -50,9 +50,9 @@ R13,The Barbed Angon,Throwing spear,realistic,anyone,,180,no,art/r13-the-barbed-
 R14,The Long Pike,Pike,realistic,anyone,,420,no,art/r14-the-long-pike.png,not yet,not yet,prompts.md,Alone it is a stick. In a wall of them it is a hedge of iron nobody walks through.
 R15,The Gatekeeper Halberd,Halberd,realistic,anyone,,210,no,art/r15-the-gatekeeper-halberd.png,not yet,not yet,prompts.md,"Axe, spear and hook on one pole: there is an answer for every question it is asked."
 R16,The Raven's Beak,War hammer polearm (bec de corbin),realistic,anyone,,190,no,art/r16-the-ravens-beak.png,not yet,not yet,prompts.md,The flat face knocks; the beak gets an answer through the armour.
-R17,The Iron-Shod Quarterstaff,Quarterstaff,realistic,anyone,,200,no,art/r17-the-iron-shod-quarterstaff.png,not yet,not yet,prompts.md,"No edge, no point, no mercy. The oldest weapon there is."
+R17,The Iron-Shod Quarterstaff,Quarterstaff,realistic,anyone,,200,no,art/r17-the-iron-shod-quarterstaff.png,yes,not yet,prompts.md,"No edge, no point, no mercy. The oldest weapon there is."
 R18,The Pilgrim's Staff,Walking staff,realistic,anyone,,180,no,art/r18-the-pilgrims-staff.png,not yet,not yet,prompts.md,"It has walked further than most people ever will, and it remembers each road."
-R19,The Gnarled Oak Staff,Staff,realistic,anyone,,175,no,art/r19-the-gnarled-oak-staff.png,not yet,not yet,prompts.md,Cut from a lightning-struck oak. It looks like it is waiting for something.
+R19,The Gnarled Oak Staff,Staff,realistic,anyone,,175,no,art/r19-the-gnarled-oak-staff.png,yes,not yet,prompts.md,Cut from a lightning-struck oak. It looks like it is waiting for something.
 B1,Bog Oak Knife: Ember,Knife,bog-oak-variants,anyone,,31,no,art/b1-bog-oak-knife-ember.png,not yet,not yet,prompts.md,"The bog oak knife after a hearth fire: the same blade, tempered in coals."
 B2,Bog Oak Knife: Frost,Knife,bog-oak-variants,anyone,,31,no,art/b2-bog-oak-knife-frost.png,not yet,not yet,prompts.md,Carried through the long winter; frost never quite leaves it.
 B3,Bog Oak Knife: Tide,Knife,bog-oak-variants,anyone,,31,no,art/b3-bog-oak-knife-tide.png,not yet,not yet,prompts.md,"Lost overboard and found again a year later, coloured by the sea."

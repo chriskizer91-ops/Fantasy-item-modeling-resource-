@@ -433,7 +433,7 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "45",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r4-the-broken-back-seax.jpg",
      "model": null,
      "lore": "The oldest shape of knife in the north, and still the meanest."
     },
@@ -444,7 +444,7 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "38",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r5-the-ironwood-camp-knife.jpg",
      "model": null,
      "lore": "Clears brush by day and keeps the fire company by night."
     },
@@ -455,7 +455,7 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "45",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r6-the-mountain-kukri.jpg",
      "model": null,
      "lore": "Shaped to fall forward into the cut like a hatchet."
     },
@@ -477,7 +477,7 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "95",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r8-the-basket-hilt-broadsword.jpg",
      "model": null,
      "lore": "The cage around the hand is the reason its owner still has one."
     },
@@ -576,7 +576,7 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "200",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r17-the-iron-shod-quarterstaff.png",
      "model": null,
      "lore": "No edge, no point, no mercy. The oldest weapon there is."
     },
@@ -598,7 +598,7 @@
      "group": "realistic",
      "magic": false,
      "size_cm_proposal": "175",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/r19-the-gnarled-oak-staff.png",
      "model": null,
      "lore": "Cut from a lightning-struck oak. It looks like it is waiting for something."
     },
