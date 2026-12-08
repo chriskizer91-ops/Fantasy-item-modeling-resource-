@@ -19,7 +19,8 @@ COLLECTIONS = {
     "fantasy-weapons": ("Fantasy Weapons",
                         "Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, "
                         "plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), six colour variants of the "
-                        "Bog Oak Knife (B), and two weapons designed in words with no picture (D)."),
+                        "Bog Oak Knife (B), two weapons designed in words with no picture (D), and his own extra designs (X), "
+                        "several of them faceted, low-poly style."),
     "ritual-items": ("Ritual Items",
                      "Ritual knives and scythes, bangles, necklaces, a ring, a bell and altar pieces. All 17 are modeled."),
 }

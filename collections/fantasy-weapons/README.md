@@ -1,8 +1,8 @@
 # Fantasy Weapons
 
-Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), six colour variants of the Bog Oak Knife (B), and two weapons designed in words with no picture (D).
+Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), six colour variants of the Bog Oak Knife (B), two weapons designed in words with no picture (D), and his own extra designs (X), several of them faceted, low-poly style.
 
-**62 items · 24 pictures · 17 3D models (2 of them built from words, with no picture).** Every item, with its paths, is also in the repo's `index.json`.
+**76 items · 47 pictures · 17 3D models (2 of them built from words, with no picture).** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -28,11 +28,11 @@ Also here: [the picture prompts](prompts.md) and [the weapons designed in words]
 | not yet | 16 | The Bare Crown | Great axe | 150 cm | not yet |
 | not yet | 17 | Breakwater | Great axe | 140 cm | not yet |
 | <img src="art/18-the-heron-queens-spear.png" width="120" alt="The Heron Queen's Spear"> | 18 | The Heron Queen's Spear | Spear | 200 cm | [GLB](models/18-the-heron-queens-spear.glb) |
-| not yet | 19 | Skylark Wing Spear | Winged spear | 190 cm | not yet |
-| not yet | 20 | Thornroot Partisan | Polearm | 210 cm | not yet |
-| not yet | M1 | Lunara's Answer | Staff | 170 cm | not yet |
-| not yet | M2 | Envoi's Quill | Lance-staff | 180 cm | not yet |
-| not yet | M3 | Sealed Fate | Scythe | 190 cm | not yet |
+| <img src="art/19-skylark-wing-spear.jpg" width="120" alt="Skylark Wing Spear"> | 19 | Skylark Wing Spear | Winged spear | 190 cm | not yet |
+| <img src="art/20-thornroot-partisan.jpg" width="120" alt="Thornroot Partisan"> | 20 | Thornroot Partisan | Polearm | 210 cm | not yet |
+| <img src="art/m1-lunaras-answer.jpg" width="120" alt="Lunara's Answer"> | M1 | Lunara's Answer | Staff | 170 cm | not yet |
+| <img src="art/m2-envois-quill.jpg" width="120" alt="Envoi's Quill"> | M2 | Envoi's Quill | Lance-staff | 180 cm | not yet |
+| <img src="art/m3-sealed-fate.jpg" width="120" alt="Sealed Fate"> | M3 | Sealed Fate | Scythe | 190 cm | not yet |
 | not yet | M4 | The Cresset and the Taper | Pair of swords | 90 each cm | not yet |
 | not yet | M5 | The Hollow Star | Long sword | 105 cm | not yet |
 | not yet | M6 | Gnaw-Bane | Greatsword | 150 cm | not yet |
@@ -64,11 +64,25 @@ Also here: [the picture prompts](prompts.md) and [the weapons designed in words]
 | <img src="art/r17-the-iron-shod-quarterstaff.png" width="120" alt="The Iron-Shod Quarterstaff"> | R17 | The Iron-Shod Quarterstaff | Quarterstaff | 200 cm | not yet |
 | not yet | R18 | The Pilgrim's Staff | Walking staff | 180 cm | not yet |
 | <img src="art/r19-the-gnarled-oak-staff.png" width="120" alt="The Gnarled Oak Staff"> | R19 | The Gnarled Oak Staff | Staff | 175 cm | [GLB](models/r19-the-gnarled-oak-staff.glb) |
-| not yet | B1 | Bog Oak Knife: Ember | Knife | 31 cm | not yet |
+| <img src="art/b1-bog-oak-knife-ember.jpg" width="120" alt="Bog Oak Knife: Ember"> | B1 | Bog Oak Knife: Ember | Knife | 31 cm | not yet |
 | not yet | B2 | Bog Oak Knife: Frost | Knife | 31 cm | not yet |
 | not yet | B3 | Bog Oak Knife: Tide | Knife | 31 cm | not yet |
-| not yet | B4 | Bog Oak Knife: Thorn | Knife | 31 cm | not yet |
-| not yet | B5 | Bog Oak Knife: Sun | Knife | 31 cm | not yet |
-| not yet | B6 | Bog Oak Knife: Raven | Knife | 31 cm | not yet |
+| <img src="art/b4-bog-oak-knife-thorn.jpg" width="120" alt="Bog Oak Knife: Thorn"> | B4 | Bog Oak Knife: Thorn | Knife | 31 cm | not yet |
+| <img src="art/b5-bog-oak-knife-sun.jpg" width="120" alt="Bog Oak Knife: Sun"> | B5 | Bog Oak Knife: Sun | Knife | 31 cm | not yet |
+| <img src="art/b6-bog-oak-knife-raven.jpg" width="120" alt="Bog Oak Knife: Raven"> | B6 | Bog Oak Knife: Raven | Knife | 31 cm | not yet |
 | none: [built from words](descriptions.md) | D1 | The Comet-Tail Falchion | Falchion | 78 cm | [GLB](models/d1-the-comet-tail-falchion.glb) |
 | none: [built from words](descriptions.md) | D2 | The Bell-Ringer's War Hammer | War hammer | 68 cm | [GLB](models/d2-the-bell-ringers-war-hammer.glb) |
+| <img src="art/18b-the-heron-queens-spear-2.jpg" width="120" alt="The Heron Queen's Spear (second picture)"> | 18b | The Heron Queen's Spear (second picture) | Spear | 200 cm | not yet |
+| <img src="art/x1-the-wrens-nest-sword.jpg" width="120" alt="The Wren's Nest Sword"> | X1 | The Wren's Nest Sword | Sword (vine basket hilt) | 100 cm | not yet |
+| <img src="art/x2-the-lantern-crook.jpg" width="120" alt="The Lantern Crook"> | X2 | The Lantern Crook | Staff (crook) | 170 cm | not yet |
+| <img src="art/x3-the-falcon-scimitar.jpg" width="120" alt="The Falcon Scimitar"> | X3 | The Falcon Scimitar | Scimitar | 85 cm | not yet |
+| <img src="art/x4-the-starfold-greatsword.jpg" width="120" alt="The Starfold Greatsword"> | X4 | The Starfold Greatsword | Greatsword | 150 cm | not yet |
+| <img src="art/x5-the-stormheart-staff.jpg" width="120" alt="The Stormheart Staff"> | X5 | The Stormheart Staff | Staff | 170 cm | not yet |
+| <img src="art/x6-the-jesters-twin-daggers.jpg" width="120" alt="The Jester's Twin Daggers"> | X6 | The Jester's Twin Daggers | Pair of daggers | 35 each cm | not yet |
+| <img src="art/x7-the-cosmic-voidhammer.jpg" width="120" alt="The Cosmic Voidhammer"> | X7 | The Cosmic Voidhammer | War hammer | 110 cm | not yet |
+| <img src="art/x8-the-jesters-eclipse-scythe.jpg" width="120" alt="The Jester's Eclipse Scythe"> | X8 | The Jester's Eclipse Scythe | Scythe | 170 cm | not yet |
+| <img src="art/x9-the-eldritch-witch-staff.jpg" width="120" alt="The Eldritch Witch Staff"> | X9 | The Eldritch Witch Staff | Staff | 170 cm | not yet |
+| <img src="art/x10-the-voidreaver-greatsword.jpg" width="120" alt="The Voidreaver Greatsword"> | X10 | The Voidreaver Greatsword | Greatsword | 140 cm | not yet |
+| <img src="art/x11-the-crimson-cleaver.png" width="120" alt="The Crimson Cleaver"> | X11 | The Crimson Cleaver | Cleaver sword | 100 cm | not yet |
+| <img src="art/x12-the-chiming-staff.png" width="120" alt="The Chiming Staff"> | X12 | The Chiming Staff | Staff | 160 cm | not yet |
+| <img src="art/x13-the-crescent-moon-sickle.png" width="120" alt="The Crescent Moon Sickle"> | X13 | The Crescent Moon Sickle | Sickle staff | 90 cm | not yet |
