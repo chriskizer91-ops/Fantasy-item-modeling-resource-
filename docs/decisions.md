@@ -2,6 +2,12 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 7, 2026 (late night)
+
+- **License.** Not chosen yet: "I don't know you are part artist we will come back to that".
+- **Realistic blades.** "I do want you to design 10 more realistic but powerful looking swords and knives." (R1 to R10
+  in the weapons catalog.)
+
 ## December 7, 2026 (night)
 
 - **What the repo is for.** "I want it organize my art and 3D models so other people, agents or whatever can find it

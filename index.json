@@ -5,7 +5,7 @@
   {
    "id": "fantasy-weapons",
    "title": "Fantasy Weapons",
-   "description": "Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), and six colour variants of the Bog Oak Knife (B).",
+   "description": "Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), ten realistic swords and knives (R), and six colour variants of the Bog Oak Knife (B).",
    "folder": "collections/fantasy-weapons/",
    "items": [
     {
@@ -392,6 +392,116 @@
      "picture": "collections/fantasy-weapons/art/p5-plain-jester-rondel.png",
      "model": null,
      "lore": "A plain, realistic weapon from his own picture (not from the prompt list)."
+    },
+    {
+     "id": "R1",
+     "name": "The Highland Claymore",
+     "kind": "Two-hand sword",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "140",
+     "picture": null,
+     "model": null,
+     "lore": "Too heavy to be pretty and too good to be plain. It ends arguments."
+    },
+    {
+     "id": "R2",
+     "name": "The Toll-Bridge Falchion",
+     "kind": "Falchion",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "85",
+     "picture": null,
+     "model": null,
+     "lore": "Built to cut through a gate's worth of trouble on a narrow bridge."
+    },
+    {
+     "id": "R3",
+     "name": "The Bladesmith's Messer",
+     "kind": "Long knife (messer)",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "95",
+     "picture": null,
+     "model": null,
+     "lore": "A long knife by law, a sword in every other way."
+    },
+    {
+     "id": "R4",
+     "name": "The Broken-Back Seax",
+     "kind": "Knife (seax)",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "45",
+     "picture": null,
+     "model": null,
+     "lore": "The oldest shape of knife in the north, and still the meanest."
+    },
+    {
+     "id": "R5",
+     "name": "The Ironwood Camp Knife",
+     "kind": "Knife (camp knife)",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "38",
+     "picture": null,
+     "model": null,
+     "lore": "Clears brush by day and keeps the fire company by night."
+    },
+    {
+     "id": "R6",
+     "name": "The Mountain Kukri",
+     "kind": "Knife (kukri)",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "45",
+     "picture": null,
+     "model": null,
+     "lore": "Shaped to fall forward into the cut like a hatchet."
+    },
+    {
+     "id": "R7",
+     "name": "The Mail-Breaker Estoc",
+     "kind": "Estoc",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "125",
+     "picture": null,
+     "model": null,
+     "lore": "No edge to speak of. It was never meant to cut; it was meant to get through."
+    },
+    {
+     "id": "R8",
+     "name": "The Basket-Hilt Broadsword",
+     "kind": "Broadsword",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "95",
+     "picture": null,
+     "model": null,
+     "lore": "The cage around the hand is the reason its owner still has one."
+    },
+    {
+     "id": "R9",
+     "name": "The Flamberge Greatsword",
+     "kind": "Greatsword (flamberge)",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "170",
+     "picture": null,
+     "model": null,
+     "lore": "The wavy edge rings like a bell when it parries. Few stay to hear it twice."
+    },
+    {
+     "id": "R10",
+     "name": "The Shell-Guard Main-Gauche",
+     "kind": "Parrying dagger",
+     "group": "realistic",
+     "magic": false,
+     "size_cm_proposal": "50",
+     "picture": null,
+     "model": null,
+     "lore": "Held in the off hand, it catches what the sword misses."
     },
     {
      "id": "B1",

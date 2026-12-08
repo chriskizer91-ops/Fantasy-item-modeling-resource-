@@ -380,3 +380,107 @@ The night version: no moon on this one, only stars.
 ```
 A fantasy knife with exactly this shape: a curved clipped-point blade, a flat-ground wedge with a sharp curved edge and a rounded spine; a short cross-guard with two small curled horns and a round faceted gemstone set in its centre; a straight round grip with crossing cloth wraps and two metal bands; an eight-sided pommel with a small creature in relief. This version: the blade is black steel with a faint violet sheen and small scattered stars engraved; the guard is dark silver with an amethyst; the grip is ebony with plum wraps; a raven with folded wings on the pommel. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
 ```
+
+## Realistic swords and knives (R1-R10)
+
+Real-world shapes and materials, made to look powerful rather than magic. These use a realistic style line instead of the painted one, so they match the plain pictures (P1-P5).
+
+### R1. The Highland Claymore
+
+*Two-hand sword · anyone · 140 cm*
+
+Too heavy to be pretty and too good to be plain. It ends arguments.
+
+```
+A realistic two-handed Highland claymore: a long straight double-edged blade with a short fuller near the hilt and faint forge marks; long quillons sloping toward the blade, each ending in a four-lobed quatrefoil of iron rings; two iron langets running down onto the blade; a long grip of dark leather over wood bound with twisted iron wire; a heavy round wheel pommel; a red-brown leather rain guard at the base of the blade. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R2. The Toll-Bridge Falchion
+
+*Falchion · anyone · 85 cm*
+
+Built to cut through a gate's worth of trouble on a narrow bridge.
+
+```
+A realistic heavy falchion: a broad single-edged blade that widens toward a clipped, cleaver-like tip, with a thick straight spine and a hard grind line along the edge; dark forge scale left near the spine; a simple straight brass cross-guard; a grip of tight brown leather wrapping; a flat iron disc pommel with a stamped maker's mark of a bridge arch. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R3. The Bladesmith's Messer
+
+*Long knife (messer) · anyone · 95 cm*
+
+A long knife by law, a sword in every other way.
+
+```
+A realistic German messer: a long gently curved single-edged blade with a slight clip near the point and an even fuller along the spine; a straight cross-guard with a small nail-shaped side guard sticking out from the crossbar; a grip of two dark walnut slabs held by three bright iron rivets; a curved iron hilt cap at the end that bends toward the edge. Well used, carefully sharpened. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R4. The Broken-Back Seax
+
+*Knife (seax) · anyone · 45 cm*
+
+The oldest shape of knife in the north, and still the meanest.
+
+```
+A realistic broken-back seax: a thick single-edged blade whose spine runs straight and then angles sharply down to the point; a band of twisted pattern-welded steel along the spine with thin inlaid brass lines; no guard, just a brass ferrule; a grip of polished antler with a small iron cap at the end. Heavy, simple, brutal. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R5. The Ironwood Camp Knife
+
+*Knife (camp knife) · anyone · 38 cm*
+
+Clears brush by day and keeps the fire company by night.
+
+```
+A realistic large camp knife: a wide clip-point blade with a long flat grind, a darker forge-finished band along the spine and a deep sharpening bevel; a solid brass double guard; a grip of stacked leather washers with thin brass and black spacers near each end; a brass butt cap with a lanyard hole and a short leather loop. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R6. The Mountain Kukri
+
+*Knife (kukri) · anyone · 45 cm*
+
+Shaped to fall forward into the cut like a hatchet.
+
+```
+A realistic kukri: a heavy forward-curving blade, broad toward the tip, with a hard polished edge and a dark forge finish on the flats; a small notch cut into the edge near the handle; a brass bolster; a grip of dark water-buffalo horn with raised rings; a brass end cap with a single pin. Sturdy and work-worn. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R7. The Mail-Breaker Estoc
+
+*Estoc · anyone · 125 cm*
+
+No edge to speak of. It was never meant to cut; it was meant to get through.
+
+```
+A realistic estoc: a long stiff blade with a sharp diamond cross-section and no cutting edge, narrowing to a needle point; a long straight iron cross-guard with slightly flared ends; a long grip of black leather over wood for two hands; a tall faceted pommel shaped like a scent-stopper. Plain, cold and deadly. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R8. The Basket-Hilt Broadsword
+
+*Broadsword · anyone · 95 cm*
+
+The cage around the hand is the reason its owner still has one.
+
+```
+A realistic basket-hilted broadsword: a straight double-edged blade with two narrow fullers near the hilt; a full iron basket hilt of welded bars and pierced plates covering the hand, with a faint crimson leather liner visible inside; a grip of grey shagreen bound with twisted silver wire; a round iron pommel. Weathered steel, some old pitting. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R9. The Flamberge Greatsword
+
+*Greatsword (flamberge) · anyone · 170 cm*
+
+The wavy edge rings like a bell when it parries. Few stay to hear it twice.
+
+```
+A realistic flamberge two-handed greatsword: a very long blade with a wavy, flame-shaped edge along most of its length and a straight unsharpened section near the hilt wrapped in leather; two small curved parrying hooks where the wavy edge begins; a wide straight cross-guard with ring-shaped side guards; a long two-hand grip of black leather with iron bands; a pear-shaped iron pommel. Imposing and real. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```
+
+### R10. The Shell-Guard Main-Gauche
+
+*Parrying dagger · anyone · 50 cm*
+
+Held in the off hand, it catches what the sword misses.
+
+```
+A realistic main-gauche parrying dagger: a stiff straight blade with a strong ricasso and a row of small notches along the spine for catching a blade; very long straight quillons; a wide triangular steel shell guard that curls around to cover the knuckles; a side ring on the guard; a grip of brown leather with fine iron wire; a small round pommel. Fine, functional, a fencer's tool. Style: realistic game-ready weapon art, true-to-life materials and proportions, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Soft warm key light from upper left, faint cool rim light. Real worn steel, iron, brass, leather and wood with honest wear, sharp fine detail, crisp clean silhouette. No glow, no magic, no text, no hands, no props, no ground shadow.
+```

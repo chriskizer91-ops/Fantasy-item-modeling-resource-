@@ -1,8 +1,8 @@
 # Fantasy Weapons
 
-Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), and six colour variants of the Bog Oak Knife (B).
+Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), ten realistic swords and knives (R), and six colour variants of the Bog Oak Knife (B).
 
-**41 items · 12 pictures · 0 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**51 items · 12 pictures · 0 3D models.** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -45,6 +45,16 @@ Also here: [the picture prompts](prompts.md).
 | <img src="art/p3-plain-arming-sword.png" width="120" alt="Plain Arming Sword"> | P3 | Plain Arming Sword | Arming sword | 90 cm | not yet |
 | <img src="art/p4-plain-lantern-hanger.png" width="120" alt="Plain Lantern Hanger"> | P4 | Plain Lantern Hanger | Curved knife | 45 cm | not yet |
 | <img src="art/p5-plain-jester-rondel.png" width="120" alt="Plain Jester Rondel"> | P5 | Plain Jester Rondel | Rondel dagger | 32 cm | not yet |
+| not yet | R1 | The Highland Claymore | Two-hand sword | 140 cm | not yet |
+| not yet | R2 | The Toll-Bridge Falchion | Falchion | 85 cm | not yet |
+| not yet | R3 | The Bladesmith's Messer | Long knife (messer) | 95 cm | not yet |
+| not yet | R4 | The Broken-Back Seax | Knife (seax) | 45 cm | not yet |
+| not yet | R5 | The Ironwood Camp Knife | Knife (camp knife) | 38 cm | not yet |
+| not yet | R6 | The Mountain Kukri | Knife (kukri) | 45 cm | not yet |
+| not yet | R7 | The Mail-Breaker Estoc | Estoc | 125 cm | not yet |
+| not yet | R8 | The Basket-Hilt Broadsword | Broadsword | 95 cm | not yet |
+| not yet | R9 | The Flamberge Greatsword | Greatsword (flamberge) | 170 cm | not yet |
+| not yet | R10 | The Shell-Guard Main-Gauche | Parrying dagger | 50 cm | not yet |
 | not yet | B1 | Bog Oak Knife: Ember | Knife | 31 cm | not yet |
 | not yet | B2 | Bog Oak Knife: Frost | Knife | 31 cm | not yet |
 | not yet | B3 | Bog Oak Knife: Tide | Knife | 31 cm | not yet |

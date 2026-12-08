@@ -9,7 +9,7 @@ triangles) with colour and surface detail baked from a 1 to 4 million triangle s
 
 | Collection | What's in it | Pictures | 3D models |
 | --- | --- | ---: | ---: |
-| [Fantasy Weapons](collections/fantasy-weapons/) | Knives, daggers, swords, axes, spears and magic weapons; plain realistic extras; Bog Oak Knife variants | 12 of 41 | 0 |
+| [Fantasy Weapons](collections/fantasy-weapons/) | Knives, daggers, swords, axes, spears and magic weapons; realistic swords and knives; Bog Oak Knife variants | 12 of 51 | 0 |
 | [Ritual Items](collections/ritual-items/) | Ritual knives and scythes, bangles, necklaces, a ring, a bell, altar pieces | 17 of 17 | 17 |
 
 Each collection folder has the same layout:
