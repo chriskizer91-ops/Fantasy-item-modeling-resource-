@@ -22,6 +22,9 @@ COLLECTIONS = {
                         "Bog Oak Knife (B)."),
     "ritual-items": ("Ritual Items",
                      "Ritual knives and scythes, bangles, necklaces, a ring, a bell and altar pieces. All 17 are modeled."),
+    "altar-pieces-and-places": ("Altar Pieces and Places",
+                                "Candle arrangements, charms and books for altars, and the outsides and insides of nomad "
+                                "tents and ruins. Prompts written; pictures and models to come."),
 }
 FIELDS = ["id", "name", "kind", "group", "carried_by", "land_or_tie", "size_cm_proposal", "magic", "art_file",
           "picture", "model", "model_file", "game_triangles", "sculpt_triangles", "prompt", "lore"]
