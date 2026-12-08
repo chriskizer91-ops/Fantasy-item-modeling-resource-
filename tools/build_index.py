@@ -24,7 +24,8 @@ COLLECTIONS = {
                      "Ritual knives and scythes, bangles, necklaces, a ring, a bell and altar pieces. All 17 are modeled."),
     "altar-pieces-and-places": ("Altar Pieces and Places",
                                 "Candle arrangements, charms and books for altars, and the outsides and insides of nomad "
-                                "tents and ruins. Prompts written; pictures and models to come."),
+                                "tents and ruins, with reference packs and props for the ruins. The first building "
+                                "model is the Old Stone House."),
 }
 FIELDS = ["id", "name", "kind", "group", "carried_by", "land_or_tie", "size_cm_proposal", "magic", "art_file",
           "picture", "model", "model_file", "game_triangles", "sculpt_triangles", "prompt", "lore"]
@@ -80,8 +81,9 @@ def gallery(key, title, desc, rows, folder):
     extras = []
     if os.path.exists(os.path.join(folder, "prompts.md")):
         extras.append("[the picture prompts](prompts.md)")
-    if os.path.exists(os.path.join(folder, "models", "items-viewer.html")):
-        extras.append("[a phone viewer of the models](models/items-viewer.html) (download it, then open it)")
+    for viewer in ("items-viewer.html", "ruins-viewer.html"):
+        if os.path.exists(os.path.join(folder, "models", viewer)):
+            extras.append(f"[a phone viewer of the models](models/{viewer}) (download it, then open it)")
     if extras:
         lines += ["Also here: " + " and ".join(extras) + ".", ""]
     lines += ["| Picture | # | Name | Kind | Size (proposal) | 3D model |", "|---|---|---|---|---|---|"]

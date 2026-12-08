@@ -2,6 +2,13 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 8, 2026 (evening)
+
+- **First building to model.** "I want you to make one of the ruins buildings pick one that you think would be easiest
+  to model from what we have. Use the modeling techniques available." The pick was left to Claude: U3 The Old Stone
+  House (a plain box; every wall has a straight-on picture, outside and inside). Its size, its origin, the part names
+  and the triangle and texture budget for a building are proposals until he confirms them.
+
 ## December 8, 2026
 
 - **First weapons to model.** "R1 Highland Claymore" and "02 Peat-Cutter's Hook Knife" (picked from choices offered).
