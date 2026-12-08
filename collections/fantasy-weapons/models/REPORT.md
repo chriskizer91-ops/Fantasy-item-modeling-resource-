@@ -642,7 +642,7 @@ coordinator saved it here, and the coordinator's check is at the end. The script
 **Changed since (same day):** after he saw these six, five of them were changed (the Owl-Hush Knife is now 32 cm, the
 seax 36 cm and the kukri 40 cm; round grips became oval; the Lantern Hanger's mark is on both sides) and three more
 knives were built. What follows is the first round as it was handed back; where the two differ, the **second round**
-section after it is the one that matches the files, and the sheet below shows all nine knives as they are now.
+section after it is the one that matches the files, and the sheet below shows these six as they are now.
 
 ![His pictures beside the game models](models-sheet-4.jpg)
 
@@ -1086,7 +1086,10 @@ be adjusted "if you think that's appropriate"; for the Owl-Hush Knife, "what do 
 lantern hanger lantern Mark should be on both sides"; and the hanging parts must dangle (that part is in
 `effects/README.md`, and the coordinator's check of it is at the end of this section). Three new helpers built the
 three new knives, and the five helpers who built the earlier knives each changed their own. The scripts are in
-`tools/fantasy_weapons_04/`, and `models-sheet-4.jpg` now shows all nine knives.
+`tools/fantasy_weapons_04/`. `models-sheet-4.jpg` now shows the first six knives as changed, and `models-sheet-4b.jpg`
+the three new ones (nine on one sheet is too tall to open).
+
+![The three new knives: his pictures beside the game models](models-sheet-4b.jpg)
 
 ## What the coordinator chose for the grips (proposals)
 

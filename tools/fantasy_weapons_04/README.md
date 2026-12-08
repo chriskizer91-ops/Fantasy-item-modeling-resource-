@@ -37,7 +37,7 @@ effects). What is different in this batch:
 | `make_manifest.py` | Adds this batch to `manifest.json` (keeps the other weapons). |
 | `make_sheet.py` | The proof sheet: his picture beside the model from the same angle, then five more views. |
 | `check.py`, `phone_picture.py` | Quick checks and one phone-shaped picture per model (into the scratch folder). |
-| `run_all.sh` | Rebuilds all nine models, the manifest, the sheet and the phone pictures. |
+| `run_all.sh` | Rebuilds all nine models, the manifest, the two sheets (`models-sheet-4.jpg`, `models-sheet-4b.jpg`) and the phone pictures. |
 
 Each item script says at the top, in plain words, how its picture was read.
 
