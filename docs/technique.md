@@ -65,3 +65,29 @@ with the numbers for every item, is `collections/ritual-items/models/REPORT.md`.
   edge), a staff's crown.
 - **One helper per weapon, at the same time,** works if each writes only its own item script and the manifest step adds
   rather than rewrites. Four weapons took about 25 to 60 minutes each, side by side.
+
+## What the words-only experiment taught (falchion and war hammer, no picture)
+
+Christopher asked for an experiment: describe a weapon in words, in enough detail that a helper can model it with no
+picture. Two were made (`collections/fantasy-weapons/descriptions.md`, scripts in `tools/fantasy_weapons_03/`).
+
+- **It works.** With numbers for every part, the helper builds the shape from formulas instead of tracing, and paints
+  it by rules from colour codes. Every stated size came back exact, and the back is as real as the front (a picture
+  only ever shows one side).
+- **The shape comes easily; the surface does not.** A picture carries thousands of small decisions about wear, shine
+  and grain that words leave out. The first falchion looked like a technical drawing: right, and plain. The
+  description has to ask for the finish in as much detail as the shape: how the metal is worked, where it is worn
+  bright, where dirt sits, how a crystal's faces differ from each other.
+- **Words can describe things that cannot be built.** Each first description had five such places: a collar too small
+  to go round its spike, a cup smaller than its crystal, turns of a strap that could not overlap. A picture cannot
+  make that mistake. Before sending a description, check it like a drawing:
+    - give each part's start and end along the length, and see that they add up to the whole;
+    - whatever wraps, holds or surrounds another part must be bigger than it, in both directions;
+    - turns times showing width must equal the wrapped length;
+    - say how parts join (what sits in what, how deep, what is level with what);
+    - give a curve as a radius or an end angle, not "like a quarter circle";
+    - give ornament as a count and a shape, not "a band of waves".
+- **Corrections go back into the description.** After the build, the description is rewritten to what was built
+  (version 2), with the helper's own choices written in, so words and model agree.
+- **Limits that words do not lift:** the game model's one material cannot make metal shine or a crystal look deep, and
+  the viewer's warm light still turns cool steel and bronze tan and orange.

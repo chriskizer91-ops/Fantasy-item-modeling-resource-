@@ -73,3 +73,12 @@ manifest under a lock) and gives each helper these rules:
 Say what each part is and how thick it should be, but let the helper choose how to build it. In batch 2 the brief told
 the staff's helper to build the crown from round tubes; that was wrong for a thick ring and cost a second round. When a
 model comes back, put his picture and the model side by side at the same angle and send it back with what differs.
+
+## For the coordinator: a weapon described in words (no picture)
+
+The brief for a described weapon is the usual one with three changes: the source is the item's section of
+`descriptions.md`; shapes come from its numbers and colours from its colour codes by rules, on every side; the check
+is a line-by-line list of the description's numbers against the measured model. Ask the helper to list every place
+the description could not be built as written and every choice it had to make, then rewrite the description to match
+what was built. Before sending a description, run the checks in `docs/technique.md` ("What the words-only experiment
+taught"). Ask for the surface finish as carefully as for the shape, or the model comes back correct and plain.
