@@ -4,6 +4,12 @@ What Christopher has decided, newest first, in his words. Anything he hasn't con
 
 ## December 8, 2026 (evening)
 
+- **Buildings can be walked through.** "Built into the script for writing the models of a building. We have to have
+  an ability to walk through the 3D model so they can just be like a camera's POV ... we can rotate the building and
+  then go inside and like rotate the camera." Read as: every building's viewer has an outside view (turn the building)
+  and a walk view (a camera at eye height that walks in through the door and looks round), made by the building
+  scripts for every building, not by hand for one. How it is steered (a thumb stick to walk, drag to look) is a
+  proposal.
 - **First building to model.** "I want you to make one of the ruins buildings pick one that you think would be easiest
   to model from what we have. Use the modeling techniques available." The pick was left to Claude: U3 The Old Stone
   House (a plain box; every wall has a straight-on picture, outside and inside). Its size, its origin, the part names
