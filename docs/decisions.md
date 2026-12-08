@@ -2,6 +2,17 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 8, 2026 (evening)
+
+- **An experiment: models from words, no picture.** "I want to do an experiment before you do any more of the images I
+  want you to like verbally describe a weapon in enough detail that an Opus 5.5 sub agent can 3D model something
+  without a reference photo. Your decision on how it looks you have full creative license for this I'm going to say two
+  different items". So: two weapons designed by the coordinator in words (`collections/fantasy-weapons/descriptions.md`,
+  catalog rows D1 and D2), each built by an Opus 5.5 helper from the words alone. For these two only, his rule "painted
+  from his picture" cannot apply: the colours come from the description. No more of his pictures are modeled until this
+  is done and he says so.
+- **He is hand-drawing blades** to have modeled later ("hand drawing a few blades to have those 3D modeled").
+
 ## December 8, 2026 (later)
 
 - **Next weapons to model.** Asked which of the 22 pictures without models to build, he said: "Let's do one of each
