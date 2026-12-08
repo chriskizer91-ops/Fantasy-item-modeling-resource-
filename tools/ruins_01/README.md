@@ -1,0 +1,50 @@
+# Ruins, batch 1: the scripts
+
+These scripts turn Christopher's pictures of a building in `collections/altar-pieces-and-places/art/` (the main
+painting, and the reference pack in `art/refs/<building>/`) into a 3D game model in
+`collections/altar-pieces-and-places/models/`. They are the item method of `tools/fantasy_weapons_01/` (cut out,
+sculpt in fine detail, paint from his pictures, thin to a game model and bake, save and check), stretched to a
+building. The first one is U3 The Old Stone House.
+
+What is new for buildings:
+
+- **Rulers, not one camera.** His straight-on views (front, rear, left, right, inside walls) are not drawn to one
+  scale, so each gets its own ruler from metres to pixels, set by the wall ends, the ground and the eaves.
+- **Walls with thickness.** Each wall is an outer and an inner face, painted from the outside and inside
+  pictures; the hidden sides of each opening and the wall tops are painted by folding the two faces round the
+  edge and blending in the middle; where two views meet at a corner the colours are evened out.
+- **Timbers from swatches.** Each beam is painted from a straight stretch of timber in one of his pictures.
+- **Texel painting.** Flat faces remember how they were painted, so the bake paints every texel straight from
+  his picture (sharper than the sculpt's points) and makes the normal map from the same relief heights.
+- **Named parts and two materials.** The GLB has the nodes `house`, `roof`, `door` (its own origin on the hinge,
+  so it can swing), `props` and `ground`; an `outside` and an `inside` texture set.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `u3_old_stone_house.py` | The Old Stone House: how each picture was read, its size, every part, the bake. |
+| `bld.py` | Building tools: pictures with relief, rulers, flat faces with holes, strips, beams, swatch paint, thatch slabs, corner levelling, the texel bake, the GLB writer with nodes and two materials. |
+| `lib17.py`, `kit.py` | The item tools, copied from `fantasy_weapons_01` (paths changed in `kit.py`). |
+| `cutout.py` | Cuts his pictures out of their plain backgrounds (small copies go in `models/cutouts/`). |
+| `render.py` | Draws the model from set views (front, rear, left, right, top, three-quarter, inside) with headless Chrome and three.js. `--door=95` opens the door. |
+| `make_manifest.py` | Writes `manifest.json`: sizes, origin, nodes, door hinge, inside floor, window glow point. |
+| `make_sheet.py` | The tall proof sheet for a phone: each of his pictures beside the model from the same side. |
+| `viewer_template.html`, `build_viewer.py` | The phone viewer (one finger turns, pinch zooms, "Step inside", "Open the door"), packed into one offline file. |
+| `shoot_viewer.py` | Checks the built viewer at phone size (412 x 915): loads, turns, door, inside. |
+| `run_all.sh` | Rebuilds everything (about 2 minutes). |
+
+## Run them
+
+```
+pip install --break-system-packages trimesh fast-simplification xatlas pygltflib manifold3d   # once
+cd tools/ruins_01
+./run_all.sh
+QUICK=1 TEX=1024 python3 u3_old_stone_house.py      # a fast, coarse check while working (about 15 s)
+```
+
+The building script saves its numbers to `/home/claude/work/ruins01/<id>.json`, which `make_manifest.py` reads,
+and some check pictures (the thatch outline, the painted ground plan) to the same folder. The 2-million-triangle
+sculpt is never saved in the repo; only its triangle count is kept. three.js is read from his Cast of Five repo
+(`lib/three`), read only. For a new building, copy `u3_old_stone_house.py`, set its pictures and rulers, and add
+its pictures to `PAIRS` in `make_sheet.py`.

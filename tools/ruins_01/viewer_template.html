@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d1626">
+<title>Ruins viewer · The Old Stone House</title>
+<style>
+/* VOICE: standing in front of an old ruin at dusk; nothing between you and the house
+   PICTURE: the house in the middle of the screen, turning with one finger
+   COLOUR and TYPE: night plum like the item sheets, parchment text, gold for the pressed button
+   LAYOUT: name on top, house in the middle, two big buttons at the thumb */
+:root{--bg:#1d1626;--card:#2c2338;--ink:#f3e8d6;--soft:#bfae99;--gold:#e7b96a;--line:#4a3c5a;--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,'Iowan Old Style',serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+header{position:fixed;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0;text-align:center;pointer-events:none;text-shadow:0 1px 3px #000,0 0 10px #1d1626}
+#name{font-size:26px;margin:0}
+#nums{margin:4px 0 0;color:var(--soft);font:14px system-ui,sans-serif}
+nav{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(14px + var(--sb));display:flex;flex-direction:column;gap:8px;align-items:center}
+#hint{color:var(--soft);font:14px system-ui,sans-serif;transition:opacity .6s;text-shadow:0 1px 3px #000}
+.row{display:flex;gap:10px;width:min(520px,100%)}
+.row button{flex:1;min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px system-ui,sans-serif;cursor:pointer}
+.row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241a10}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#msg{position:fixed;inset:0;display:grid;place-items:center;color:var(--soft);font:15px system-ui,sans-serif;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="The house. Drag to walk round it, pinch to come closer."></canvas>
+<header><h1 id="name">&nbsp;</h1><p id="nums"></p></header>
+<div id="msg">Loading…</div>
+<nav>
+  <div id="hint">Drag to walk round · pinch to come closer</div>
+  <div class="row">
+    <button id="inside" aria-pressed="false">Step inside</button>
+    <button id="door" aria-pressed="false">Open the door</button>
+  </div>
+</nav>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './lib/three/jsm/loaders/GLTFLoader.js';
+import { OrbitControls } from './lib/three/jsm/controls/OrbitControls.js';
+
+const q = new URLSearchParams(location.search);
+const still = q.has('still');                 // for screenshots: draw once and stop
+const cv = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: still });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#1d1626');
+const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+const ctl = new OrbitControls(cam, cv);
+ctl.enableDamping = true; ctl.enablePan = false;
+// the same lights as the proof sheet: sky light, a key light that follows you round, a cool rim
+scene.add(new THREE.HemisphereLight('#f4efff', '#3a2a4a', 1.7));
+const key = new THREE.DirectionalLight('#fff0dc', 2.0); scene.add(key);
+const rim = new THREE.DirectionalLight('#a9bbff', 0.9); scene.add(rim);
+
+// outside: walk round the house. inside: stand in the middle of the room, clear of the open door, facing the fireplace.
+const OUT_TARGET = new THREE.Vector3(0, 1.5, 0.4);
+const IN_EYE = new THREE.Vector3(-0.3, 1.6, 0.2), IN_LOOK = new THREE.Vector3(2.3, 1.25, -0.15);
+let inside = false, outDist = 14, outDir = new THREE.Vector3(Math.sin(0.44) * Math.cos(0.35), Math.sin(0.35), Math.cos(0.44) * Math.cos(0.35));
+let door = null, doorAim = 0, doorNow = 0, man = null;
+
+function fitDist() {
+  // back off until the house (about 8 m across with its garden wall, 4.5 m tall) fits between the name and the buttons
+  const half = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+  return Math.max(3.7 / (half * cam.aspect), 3.4 / half);
+}
+function size() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  if (!inside) { outDist = fitDist(); ctl.minDistance = 4; ctl.maxDistance = outDist * 1.6; cam.position.copy(OUT_TARGET).addScaledVector(outDir, outDist); }
+}
+function goOutside() {
+  inside = false; cam.fov = 40;
+  ctl.target.copy(OUT_TARGET); ctl.rotateSpeed = 1; ctl.enableZoom = true;
+  ctl.minPolarAngle = 0.15; ctl.maxPolarAngle = 1.48;          // never under the ground
+  size();
+}
+function goInside() {
+  inside = true; ctl.autoRotate = false; cam.fov = cam.aspect < 1 ? 92 : 70; cam.updateProjectionMatrix();
+  // look round from one spot: the controls turn round a point a hair in front of your eyes
+  const d = IN_LOOK.clone().sub(IN_EYE).normalize();
+  cam.position.copy(IN_EYE); ctl.target.copy(IN_EYE).addScaledVector(d, 0.01);
+  ctl.minDistance = ctl.maxDistance = 0.01; ctl.enableZoom = false; ctl.rotateSpeed = -0.45;
+  ctl.minPolarAngle = 0.6; ctl.maxPolarAngle = 2.3;
+}
+addEventListener('resize', size);
+
+const btnIn = document.getElementById('inside'), btnDoor = document.getElementById('door');
+btnIn.onclick = () => {
+  if (inside) goOutside(); else goInside();
+  btnIn.textContent = inside ? 'Step outside' : 'Step inside'; btnIn.setAttribute('aria-pressed', inside);
+  document.getElementById('hint').textContent = inside ? 'Drag to look round' : 'Drag to walk round · pinch to come closer';
+  if (still) draw();
+};
+btnDoor.onclick = () => {
+  doorAim = doorAim ? 0 : 1;
+  btnDoor.textContent = doorAim ? 'Close the door' : 'Open the door'; btnDoor.setAttribute('aria-pressed', !!doorAim);
+  if (still) { doorNow = doorAim; draw(); }
+};
+cv.addEventListener('pointerdown', () => { ctl.autoRotate = false; document.getElementById('hint').style.opacity = 0.35; });
+
+function draw() {
+  if (door) door.rotation.y = doorNow * THREE.MathUtils.degToRad(man.door.open_degrees || 95);
+  const dir = cam.position.clone().sub(ctl.target).setY(0).normalize();
+  const side = new THREE.Vector3(dir.z, 0, -dir.x);
+  key.position.copy(dir).multiplyScalar(2.5).addScaledVector(side, 1.5).add(new THREE.Vector3(0, 2, 0));
+  rim.position.copy(dir).multiplyScalar(-2).addScaledVector(side, -2).add(new THREE.Vector3(0, 1, 0));
+  renderer.render(scene, cam);
+  if (still) document.body.dataset.ready = '1';
+}
+
+(async () => {
+  let list;
+  try { list = await (await fetch('collections/altar-pieces-and-places/models/manifest.json')).json(); }
+  catch (e) { document.getElementById('msg').textContent = 'Could not load the list.'; return; }
+  man = list.find(m => m.id === (q.get('id') || 'u3-the-old-stone-house')) || list[0];
+  document.getElementById('name').textContent = man.name;
+  const w = man.walls_m;
+  document.getElementById('nums').textContent = `${w.length} × ${w.depth} m · ${man.triangles.toLocaleString()} triangles`;
+  const g = (await new GLTFLoader().loadAsync('collections/altar-pieces-and-places/models/' + man.file)).scene;
+  scene.add(g);
+  door = g.getObjectByName('door');
+  document.getElementById('msg').textContent = '';
+  goOutside();
+  if (q.get('mode') === 'inside') btnIn.onclick();
+  if (q.get('door') === 'open') { btnDoor.onclick(); doorNow = 1; }
+  ctl.autoRotate = !still && !q.has('noturn'); ctl.autoRotateSpeed = 0.6;
+  if (still) { ctl.update(); draw(); return; }
+  renderer.setAnimationLoop(() => {
+    doorNow += (doorAim - doorNow) * 0.08;                    // the door swings over about a second
+    if (Math.abs(doorAim - doorNow) < 0.001) doorNow = doorAim;
+    ctl.update(); draw();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+[
+ {
+  "id": "u3-the-old-stone-house",
+  "name": "The Old Stone House",
+  "file": "u3-the-old-stone-house.glb",
+  "sculpt_triangles": 2350174,
+  "triangles": 15350,
+  "kb": 5396,
+  "size_m": [
+   8.989,
+   4.472,
+   6.899
+  ],
+  "bounds_m": [
+   [
+    -4.398,
+    -0.172,
+    -2.632
+   ],
+   [
+    4.591,
+    4.3,
+    4.267
+   ]
+  ],
+  "walls_m": {
+   "length": 5.8,
+   "depth": 3.25,
+   "thickness": 0.45,
+   "eaves": 2.43,
+   "ridge_ends": 3.88,
+   "ridge_middle": 3.76,
+   "chimney_top": 4.3,
+   "floor": 0.3
+  },
+  "door": {
+   "hinge_point_m": [
+    0.44,
+    0.3,
+    1.305
+   ],
+   "swing_axis": [
+    0,
+    1,
+    0
+   ],
+   "open_degrees": 95,
+   "opens": "inward: turn the door node by +0 to +95 degrees about its own +Y axis",
+   "opening_m": {
+    "x": [
+     0.36,
+     1.66
+    ],
+    "leaf_x": [
+     0.44,
+     1.41
+    ],
+    "bottom": 0.3,
+    "top": 2.3
+   }
+  },
+  "inside": {
+   "floor_rect_m": {
+    "x": [
+     -2.45,
+     2.45
+    ],
+    "z": [
+     -1.175,
+     1.175
+    ],
+    "y": 0.3
+   },
+   "clear_height_m": 2.13,
+   "clear_height_note": "to the wall plates at the walls; about 3.3 m under the ridge beam; the roof is open"
+  },
+  "window_glow_point_m": [
+   -1.15,
+   1.72,
+   1.545
+  ],
+  "textures": {
+   "outside": "2048 px colour JPEG q85, 2048 px normal map JPEG q80, 2048 px glow map (window only)",
+   "inside": "2048 px colour JPEG q85, 2048 px normal map JPEG q80"
+  },
+  "seconds": 34,
+  "catalog_ids": [
+   "U3-out",
+   "U3-in"
+  ],
+  "kind": "ruin (house)",
+  "group": "ruins",
+  "origin": "centre of the house's floor plan at outside ground level (0,0,0); +Y up; the door wall faces +Z; the chimney gable is toward +X; the open timber gable toward -X",
+  "size_note": "Set by the door: the door's planks are 1.9 m tall. Walls 5.8 m long, 3.25 m deep, 0.45 m thick; eaves 2.43 m; ridge 3.88 m at the ends sagging to 3.76 m; chimney top 4.3 m; the floor inside 0.30 m above the outside ground. The whole model (with the garden wall and the ground patch) is size_m.",
+  "proposal": true,
+  "nodes": {
+   "house": {
+    "triangles": 5163
+   },
+   "roof": {
+    "triangles": 5286
+   },
+   "door": {
+    "triangles": 258,
+    "origin_m": [
+     0.44,
+     0.3,
+     1.305
+    ]
+   },
+   "props": {
+    "triangles": 3332
+   },
+   "ground": {
+    "triangles": 1311
+   }
+  }
+ }
+]
