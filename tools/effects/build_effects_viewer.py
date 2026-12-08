@@ -126,15 +126,9 @@ def du(s):
     return "data:text/javascript;base64," + base64.b64encode(s.encode()).decode()
 
 
-def main():
-    out, picks = sys.argv[1], sys.argv[2:]
-    three = open(LIB + "three.module.min.js").read()
-    bgu = open(LIB + "jsm/utils/BufferGeometryUtils.js").read()
-    gl = open(LIB + "jsm/loaders/GLTFLoader.js").read().replace("'../utils/BufferGeometryUtils.js'", "'bgu'")
-    oc = open(LIB + "jsm/controls/OrbitControls.js").read()
-    fx = open(os.path.join(REPO, "effects", "weapon-effects.js")).read()
-    imap = {"imports": {"three": du(three), "bgu": du(bgu), "gltf": du(gl), "orbit": du(oc), "fx": du(fx)}}
-    items, models = [], {}
+def items_for(picks):
+    """One entry per weapon ("collection:id"): its name, size, triangles and blade numbers, plus its file and path."""
+    items = []
     for pick in picks:
         col, mid = pick.split(":", 1)
         mdir = os.path.join(REPO, "collections", col, "models")
@@ -147,10 +141,22 @@ def main():
         if "charm_rest_direction" in m:
             b["charm_rest"] = m["charm_rest_direction"]
         b["yaw"] = 3.14159 if (m.get("pic_view") or {}).get("back") else 0
-        key = f"{col}/{m['file']}"
-        models[key] = base64.b64encode(open(os.path.join(mdir, m["file"]), "rb").read()).decode()
-        items.append({"key": key, "name": m["name"], "triangles": m["triangles"],
-                      "size_cm": round(max(m["size_m"]) * 100), **b})
+        items.append({"key": f"{col}/{m['file']}", "file": m["file"], "path": os.path.join(mdir, m["file"]),
+                      "name": m["name"], "triangles": m["triangles"], "size_cm": round(max(m["size_m"]) * 100), **b})
+    return items
+
+
+def main():
+    out, picks = sys.argv[1], sys.argv[2:]
+    three = open(LIB + "three.module.min.js").read()
+    bgu = open(LIB + "jsm/utils/BufferGeometryUtils.js").read()
+    gl = open(LIB + "jsm/loaders/GLTFLoader.js").read().replace("'../utils/BufferGeometryUtils.js'", "'bgu'")
+    oc = open(LIB + "jsm/controls/OrbitControls.js").read()
+    fx = open(os.path.join(REPO, "effects", "weapon-effects.js")).read()
+    imap = {"imports": {"three": du(three), "bgu": du(bgu), "gltf": du(gl), "orbit": du(oc), "fx": du(fx)}}
+    items, models = items_for(picks), {}
+    for it in items:
+        models[it["key"]] = base64.b64encode(open(it.pop("path"), "rb").read()).decode(); it.pop("file")
     h = (PAGE.replace("IMPORTMAP", json.dumps(imap)).replace("ITEMS_JSON", json.dumps(items))
          .replace("MODELS_JSON", json.dumps(models)))
     open(out, "w").write(h)
