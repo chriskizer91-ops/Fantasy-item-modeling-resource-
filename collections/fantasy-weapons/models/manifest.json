@@ -664,7 +664,7 @@
   "owner": null,
   "kind": "bearded axe",
   "group_label": "Fantasy weapons",
-  "origin": "The grip point: on the haft's centre line 4.7 cm above the rope wrap, the middle of a hand whose little finger rests on the rope. The haft is upright (+Y), head at the top; the cutting edge faces +X; his painted side faces -Z.",
+  "origin": "The grip point: on the haft's centre line 4.5 cm above the rope wrap, the middle of a hand whose little finger rests on the rope. The haft is upright (+Y), head at the top; the cutting edge faces +X; his painted side faces -Z.",
   "size_note": "80 cm from the top horn to the butt (proposal). Head 26.2 cm from edge to poll, cutting edge 25.9 cm from beard point to top horn; eye and poll 4.5 cm thick; haft 5.6 x 3.8 cm at the head, 4.6 x 3.7 cm low down (oval). For an axe, blade_base, tip and blade_curve_m follow the cutting edge (beard point to top horn).",
   "proposal": true,
   "bounds_m": [
@@ -700,7 +700,7 @@
   "file": "r19-the-gnarled-oak-staff.glb",
   "sculpt_triangles": 2605724,
   "triangles": 7586,
-  "kb": 733,
+  "kb": 704,
   "size_m": [
    0.2841,
    1.7425,

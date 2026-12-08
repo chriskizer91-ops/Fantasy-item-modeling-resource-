@@ -27,9 +27,13 @@ at the top; all numbers below are pixels of that upright picture):
   butt         a flat cut end. The picture sees it from below as an oval face 38 px tall; the end is put
                at the middle of that oval and the end face is painted from it.
   rope         five tight turns of pale three-strand rope near the butt (rows 1562 to 1645), real round
-               turns (a little flattened by the pull, 9.8 x 5.9 mm, pressed against each other), the strands twisted into the cord; each
-               turn crosses the front where the picture's turn is (read from the light and dark down the
-               rope; the middle turn is painted wider); its ends tuck under at the back.
+               turns (a little flattened by the pull, 9.8 x 5.9 mm, pressed against each other), the
+               strands twisted into the cord; each turn crosses the front where the picture's turn is (read
+               from the light and dark down the rope; the middle turn is painted wider); its ends tuck under
+               at the back.
+The viewpoint: the picture looks at the axe from about 25 degrees below (from the butt end): the butt's end
+face, the socket's lip and the poll's underside all show, and the rope turns curve. It is treated as
+straight-on, as for every item so far, with those angled faces built as real faces (above).
 Nothing glows and nothing hangs.
 Size (proposal): 80 cm from the top horn to the butt.
 Origin: the grip point is 0,0,0: on the haft's centre line 4.5 cm above the rope, where the middle of a hand
