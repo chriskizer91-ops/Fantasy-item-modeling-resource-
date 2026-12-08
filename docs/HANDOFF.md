@@ -17,7 +17,11 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   own branch: 19, 20, M1, M2, M3, B1, B4, B5, B6, a second picture of 18 (row `18b`), and three of his own designs
   (X1 The Wren's Nest Sword, X2 The Lantern Crook, X3 The Falcon Scimitar). Only `art/` and `catalog.csv` were
   changed, so the gallery, contact sheet, `index.json` and the root README counts were NOT rebuilt (to avoid clashing).
-  After merging batch 2, run `python3 tools/build_index.py` and set the root README to 37 pictures of 64 designs.
+- Later the same morning, 10 more of his own designs, made with several different image generators: X4 to X13. Four
+  of them (X7 Cosmic Voidhammer, X8 Jester's Eclipse Scythe, X9 Eldritch Witch Staff, X10 Voidreaver Greatsword) are
+  turnaround sheets with front, side, back and three-quarter views, the best kind of picture for modeling; X11 to X13
+  show two views on a grey background (the cutout step expects black, so check it).
+  After merging batch 2, run `python3 tools/build_index.py` and set the root README to 47 pictures of 74 designs.
 - The B1, B4, B5 and B6 pictures share one shape with each other (a curled guard and an eight-sided pommel), but not the
   Bog Oak Knife's shape. One modeling script could make all four.
 
