@@ -234,6 +234,28 @@ export class Dangle {
         for (const j of L) if (j > i && comp0[j] !== comp0[i] && dist(i, j) < eps) { link(i, j); uf[find(i)] = find(j); }
       }
     }
+    // separate pieces (each feather, ribbon tail, cord, bead) move on their own. Two shells lying on each other almost
+    // all over (the two faces of one leaf) count as one piece; a scrap of a few triangles joins the piece it touches
+    const pn = new Map(), plo = new Map(), phi = new Map(), touchN = new Map();
+    for (let i = 0; i < nv; i++) {
+      const A = comp0[i]; pn.set(A, (pn.get(A) || 0) + 1);
+      if (!plo.has(A)) { plo.set(A, [1e9, 1e9, 1e9]); phi.set(A, [-1e9, -1e9, -1e9]); }
+      const lo = plo.get(A), hi = phi.get(A); for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], X[3 * i + k]); hi[k] = Math.max(hi[k], X[3 * i + k]); }
+      const seenB = new Set(), L = adj[i];
+      for (let k = 0; k < L.length; k += 2) { const B = comp0[L[k]]; if (B !== A && !seenB.has(B)) { seenB.add(B); const kk = A * 1e6 + B; touchN.set(kk, (touchN.get(kk) || 0) + 1); } }
+    }
+    const puf = new Map(), pfind = a => { while (puf.has(a) && puf.get(a) !== a) a = puf.get(a); return a; };
+    const punion = (a, b) => { a = pfind(a); b = pfind(b); if (a !== b) puf.set(a, b); };
+    const pdiag = A => { const lo = plo.get(A), hi = phi.get(A); return Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]); };
+    const most = new Map();
+    for (const [kk, c] of touchN) {
+      const A = Math.floor(kk / 1e6), B = kk % 1e6;
+      if (c > 0.5 * pn.get(A)) punion(A, B);
+      if (!most.has(A) || most.get(A)[1] < c) most.set(A, [B, c]);
+    }
+    for (const [A, n] of pn) if ((n < 12 || pdiag(A) < 0.08 * extent) && most.has(A)) punion(A, most.get(A)[0]);
+    const pc = new Int32Array(nv); for (let i = 0; i < nv; i++) pc[i] = pfind(comp0[i]);
+    this.piece = pc;
     // the pivot and the points nearest it
     const P = new T.Vector3();
     if (o.pivot) P.set(...o.pivot); else this.charm.getWorldPosition(P).applyMatrix4(inv);
@@ -274,14 +296,14 @@ export class Dangle {
     this.h = h;
     const band = new Int32Array(nv);
     for (let i = 0; i < nv; i++) band[i] = o.rigid ? (dp[i] <= seedR ? 0 : 1) : Math.min(nb, Math.max(0, Math.round((D[i] - dmin) / h)));
-    // pieces of a band: connected within the band
+    // pieces of a band: connected within the band, and one separate piece each
     const cl = new Int32Array(nv).fill(-1), clusters = [];
     for (let i = 0; i < nv; i++) {
       if (cl[i] >= 0) continue;
       const id = clusters.length, mem = [i]; cl[i] = id;
       for (let k = 0; k < mem.length; k++) {
         const A = adj[mem[k]];
-        for (let j = 0; j < A.length; j += 2) { const b = A[j]; if (cl[b] < 0 && band[b] === band[i]) { cl[b] = id; mem.push(b); } }
+        for (let j = 0; j < A.length; j += 2) { const b = A[j]; if (cl[b] < 0 && band[b] === band[i] && pc[b] === pc[i]) { cl[b] = id; mem.push(b); } }
       }
       clusters.push({ mem, band: band[i] });
     }
@@ -384,13 +406,43 @@ export class Dangle {
     // ties between touching particles
     const pt = new Set(), nbr = Array.from({ length: np }, () => []);
     for (let i = 0; i < nv; i++) { const A = adj[i]; for (let k = 0; k < A.length; k += 2) { const a = pid[i], b = pid[A[k]]; if (a !== b) pt.add(a < b ? a * 1e6 + b : b * 1e6 + a); } }
-    const cons = [], rest = [];
+    // two separate pieces are tied only where the one hangs from the other (their first touch, nearest the
+    // pivot), unless one is short (a knot on a cord, a clapper in a bell): two feathers or two ribbon tails that lie
+    // side by side are tied at the top and only kept from passing through each other below that
+    const ppc = Int32Array.from(parts, p => pc[p.mem[0]]), pspan = new Map();
+    for (let i = 0; i < nv; i++) { const e = pspan.get(pc[i]) || [1e9, -1e9]; e[0] = Math.min(e[0], D[i]); e[1] = Math.max(e[1], D[i]); pspan.set(pc[i], e); }
+    const first = new Map(), pkey = (a, b) => { const A = ppc[a], B = ppc[b]; return A < B ? A * 1e6 + B : B * 1e6 + A; };
     for (const t of pt) {
-      const a = Math.floor(t / 1e6), b = t % 1e6; nbr[a].push(b); nbr[b].push(a);
+      const a = Math.floor(t / 1e6), b = t % 1e6; if (ppc[a] === ppc[b]) continue;
+      const kk = pkey(a, b), d = Math.min(this.Dc[a], this.Dc[b]); if (!first.has(kk) || first.get(kk) > d) first.set(kk, d);
+    }
+    const keep = (a, b) => {
+      if (ppc[a] === ppc[b] || this.pin[a] || this.pin[b] || this.lump[a] || this.lump[b]) return true;   // a knot or bead binds
+      const sa = pspan.get(ppc[a]), sb = pspan.get(ppc[b]);
+      if (Math.min(sa[1] - sa[0], sb[1] - sb[0]) < 0.4 * this.len) return true;
+      return Math.min(this.Dc[a], this.Dc[b]) <= first.get(pkey(a, b)) + h;
+    };
+    const cons = [], rest = [], apart = [], apartD = [];
+    for (const t of pt) {
+      const a = Math.floor(t / 1e6), b = t % 1e6;
+      const d0 = Math.hypot(this.c0[3 * a] - this.c0[3 * b], this.c0[3 * a + 1] - this.c0[3 * b + 1], this.c0[3 * a + 2] - this.c0[3 * b + 2]);
+      if (!keep(a, b)) { apart.push(a, b); apartD.push(0.8 * d0); continue; }
+      nbr[a].push(b); nbr[b].push(a);
       if (this.pin[a] && this.pin[b]) continue;
-      cons.push(a, b); rest.push(Math.hypot(this.c0[3 * a] - this.c0[3 * b], this.c0[3 * a + 1] - this.c0[3 * b + 1], this.c0[3 * a + 2] - this.c0[3 * b + 2]));
+      cons.push(a, b); rest.push(d0);
+    }
+    for (;;) {    // anything that would then hang from nothing is tied back where it is nearest the pivot
+      const seen = new Uint8Array(np), st = []; for (let k = 0; k < np; k++) if (this.pin[k]) { seen[k] = 1; st.push(k); }
+      while (st.length) { const a = st.pop(); for (const b of nbr[a]) if (!seen[b]) { seen[b] = 1; st.push(b); } }
+      let best = -1;
+      for (let c = 0; c < apart.length; c += 2) if (seen[apart[c]] !== seen[apart[c + 1]] &&
+        (best < 0 || Math.min(this.Dc[apart[c]], this.Dc[apart[c + 1]]) < Math.min(this.Dc[apart[best]], this.Dc[apart[best + 1]]))) best = c;
+      if (best < 0) break;
+      const a = apart[best], b = apart[best + 1]; nbr[a].push(b); nbr[b].push(a); cons.push(a, b); rest.push(apartD[best >> 1] / 0.8);
+      apart.splice(best, 2); apartD.splice(best >> 1, 1);
     }
     this.cons = Int32Array.from(cons); this.rest = Float64Array.from(rest); this.nbr = nbr;
+    this.apart = Int32Array.from(apart); this.apartD = Float64Array.from(apartD);
     // a tree from the root, so nothing can ever be pulled further from the weapon than its length along the cord
     const par = new Int32Array(np).fill(-1), order = [], seen = new Uint8Array(np);
     for (let k = 0; k < np; k++) if (this.pin[k]) { seen[k] = 1; order.push(k); }
@@ -722,6 +774,15 @@ export class Dangle {
         p[a] += wa * s * dx; p[a + 1] += wa * s * dy; p[a + 2] += wa * s * dz;
         p[b] -= wb * s * dx; p[b + 1] -= wb * s * dy; p[b + 2] -= wb * s * dz;
       }
+      const AA = this.apart, AD = this.apartD;        // side-by-side pieces do not pass through each other
+      for (let c = 0; c < AA.length; c += 2) {
+        const a = 3 * AA[c], b = 3 * AA[c + 1], wa = w[AA[c]], wb = w[AA[c + 1]];
+        const dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2], d = Math.hypot(dx, dy, dz), m = AD[c >> 1];
+        if (d >= m || d < 1e-12 || wa + wb === 0) continue;
+        const s = (d - m) / (d * (wa + wb));
+        p[a] += wa * s * dx; p[a + 1] += wa * s * dy; p[a + 2] += wa * s * dz;
+        p[b] -= wb * s * dx; p[b + 1] -= wb * s * dy; p[b + 2] -= wb * s * dz;
+      }
       const AN = this.ancNow, AP = this.ancP;
       for (let q = 0; q < AP.length; q++) {
         const a = 3 * AP[q], dx = AN[3 * q] - p[a], dy = AN[3 * q + 1] - p[a + 1], dz = AN[3 * q + 2] - p[a + 2], d = Math.hypot(dx, dy, dz);
@@ -747,10 +808,12 @@ export class Dangle {
     for (let k = 0; k < np; k++) {
       if (this.pin[k]) { v[3 * k] = v[3 * k + 1] = v[3 * k + 2] = 0; continue; }
       if (!touch[k]) continue;
-      // against the weapon: no speed along the push (no bounce, no sinking in), and friction slows the rest
+      // against the weapon: the push gives no speed (no bounce), no speed is left going into it (no sinking in),
+      // and friction slows the rest
       const i = 3 * k, L = Math.hypot(push[i], push[i + 1], push[i + 2]);
-      if (L > 1e-12) { const nx = push[i] / L, ny = push[i + 1] / L, nz = push[i + 2] / L, vn = v[i] * nx + v[i + 1] * ny + v[i + 2] * nz;
-                       v[i] -= vn * nx; v[i + 1] -= vn * ny; v[i + 2] -= vn * nz; }
+      if (L > 1e-12) { v[i] -= push[i] * ih; v[i + 1] -= push[i + 1] * ih; v[i + 2] -= push[i + 2] * ih;
+                       const nx = push[i] / L, ny = push[i + 1] / L, nz = push[i + 2] / L, vn = v[i] * nx + v[i + 1] * ny + v[i + 2] * nz;
+                       if (vn < 0) { v[i] -= vn * nx; v[i + 1] -= vn * ny; v[i + 2] -= vn * nz; } }
       v[i] *= fr; v[i + 1] *= fr; v[i + 2] *= fr;
     }
   }
