@@ -70,22 +70,15 @@ GRIP_ROW = (GRIP[0] + GRIP[1]) / 2
 QZ = 0.9                                        # grip, collars, pommel: depth / width
 
 # ---------------------------------------------------------------- the blade's planes, as he painted them
-# the 12 facet lines (picture col, row), top to bottom; each is extended a little past both ends and cut where it
-# meets the outline, the gold band or another line
-FACET_LINES = [
-    [(382, 96), (320, 173), (307, 193)],
-    [(282, 166), (273, 218)],
-    [(307, 193), (273, 218)],
-    [(307, 193), (295, 250), (278, 317), (260, 398), (231, 557), (223, 622), (217, 648), (208, 694), (205, 715), (199, 750)],
-    [(362, 210), (310, 276), (278, 317), (232, 339), (218, 348), (197, 368), (162, 404)],
-    [(273, 218), (246, 273), (218, 348)],
-    [(273, 218), (251, 234), (224, 254), (204, 270)],
-    [(348, 356), (314, 409), (306, 424), (270, 498), (258, 526), (231, 600), (223, 622)],
-    [(324, 391), (310, 446), (280, 566), (280, 1000)],
-    [(342, 538), (303, 588), (281, 630), (236, 741), (224, 773), (214, 808), (207, 832), (201, 856), (193, 880)],
-    [(280, 566), (247, 660), (244, 670), (226, 748), (224, 775)],
-    [(280, 702), (329, 815), (344, 840)],
-]
+# his facet lines, as straight edges between the points where they meet (picture col, row). Each painted line was
+# traced (a line detector, checked by eye) and the meeting points placed so the straight edges follow his lines as
+# closely as they can: a flat plane can only have straight edges, and several of his lines bow a little (up to 6 px).
+FV = dict(A=(382, 96), B=(282, 167), C=(307, 193), D=(273, 218), L1=(204, 270), G=(361, 211), E=(278, 317),
+          F=(219, 348), S=(162, 404), H=(347, 357), Q=(321, 396), V1=(225, 620), Sp1=(199, 752), J=(280, 566),
+          K=(340, 539), Mm=(280, 630), V2=(226, 770), Sp2=(193, 880), Pp=(280, 702), R1=(346, 840), Vb=(280, 1001))
+FACET_EDGES = ["A-C", "B-D", "C-D", "C-E", "E-V1", "V1-Sp1", "G-E", "E-F", "F-S", "D-F", "D-L1", "H-Q", "Q-V1",
+               "Q-J", "J-Mm", "Mm-Pp", "Pp-Vb", "K-Mm", "Mm-V2", "V2-Sp2", "J-V2", "Pp-R1"]
+FACET_LINES = [[FV[a] for a in e.split("-")] for e in FACET_EDGES]
 CAP_LINE = [(384, 92), (318, 140), (300, 150)]          # the gold point's lower edge (crimson below it)
 RIDGE = [(382, 96), (400, 52), (409, 29)]               # the point's middle line, the band's inner line run on
 BAND_W = 14.0                                           # the gold edge band's width (px)
@@ -95,12 +88,12 @@ GUARD_TOP = np.array([(100, 966), (125, 965), (153, 960), (160, 963), (256.7, 98
 # thicknesses (half, px): edge, the gold band's inner line, the back (by row)
 E0, HB = 0.32, 1.8
 HS_ROWS, HS_VALS = [96, 150, 260, 400, 700, 960], [1.2, 2.6, 4.0, 5.2, 5.6, 6.0]
-LIGHT = np.array([0.85, 0.5])
-WPLANE = float(os.environ.get("WPLANE", "25"))
-GREG = float(os.environ.get("GREG", "0.08"))
-WH = float(os.environ.get("WH", "0.04"))
-BULGE = float(os.environ.get("BULGE", "2.5"))                           # his light, in the picture (right, up)
-TONE_K = float(os.environ.get("TONE_K", "2.5"))                                           # how strongly a plane's tone sets its tilt
+LIGHT = np.array([0.85, 0.5])                   # his light, in the picture (right, up)
+WPLANE = float(os.environ.get("WPLANE", "25"))  # how strictly each plane is kept flat
+GREG = float(os.environ.get("GREG", "0.08"))    # how strongly tilts are kept small
+WH = float(os.environ.get("WH", "0.04"))        # how strongly the thickness follows the plan below
+BULGE = float(os.environ.get("BULGE", "2.5"))   # the middle stands this much (half, px) above a straight taper
+TONE_K = float(os.environ.get("TONE_K", "5"))   # how strongly a plane's tone sets its tilt
 
 
 def mask_fn(img):
@@ -481,7 +474,7 @@ def blade_mesh(P, log=print):
     band_line = np.r_[band_line[:-1], [band_line[-1] + [0, 8.0]]]            # run out past the foot
     polys = [(poly, True, "out"), (band_line, False, "band"), (extend(CAP_LINE, 6), False, "cap"),
              (np.asarray(RIDGE, float), False, "ridge")]
-    polys += [(extend(Lp, 5.0), False, "line") for Lp in FACET_LINES]
+    polys += [(extend(Lp, 3.0), False, "line") for Lp in FACET_LINES]
     pts, E = arrangement(polys, snap=1.0)
     ek = list(E.keys()); mids = np.array([(pts[i] + pts[j]) / 2 for i, j in ek])
     keep = in_poly(mids, poly) & (dist_poly(mids, poly) > 0.4)

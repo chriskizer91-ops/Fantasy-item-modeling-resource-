@@ -391,7 +391,7 @@ def dist_to_poly(Q, poly):
 
 
 # =====================================================================================================  the hilt
-def grip_layer(Ph, shape, u0=226.0, u1=516.0, cell=26.5):
+def grip_layer(Ph, shape, u0=204.0, u1=560.0, cell=25.5):
     """The studded grip: a six-sided bar (flat front, two slanting faces each side), every face covered in small
     four-sided pyramid studs, with a tooth at each stud along the sides (his outline is serrated)."""
     R = Ph["grip_R"]
@@ -812,12 +812,12 @@ def main():
     # ---------------------------------------------------------------- pommel and guard (crimson and gold under it)
     POM_END = 238
     pom_m = mh & (cols <= POM_END)
-    pom = roof("pommel", pom_m, "hilt", "hilt", below_fn([grip]), slope=0.95, cap=35.0, step=12.0, rmax=16.0,
+    pom = roof("pommel", pom_m, "hilt", "hilt", below_fn([grip]), slope=0.95, cap=35.0, step=12.0, rmax=16.0, sink=6.0,
                relief=0.3, weight=1.4)
     guard_m = mh & (cols >= 478) & (cols <= 792) & ~((cols > 772) & (rows > 395) & (rows < 605))
     guard_m &= ~(blade_m & (cols > 768) & ((rows < 400) | (rows > 600)))
     guard_m = kit.largest(nd.binary_opening(guard_m, iterations=1)) | (guard_m & (cols < 700))
-    guard = roof("guard", guard_m, "hilt", "hilt", below_fn([blade, grip]), slope=0.7, cap=28.0, step=13.0, rmax=18.0,
+    guard = roof("guard", guard_m, "hilt", "hilt", below_fn([blade, grip]), slope=0.7, cap=28.0, step=13.0, rmax=18.0, sink=6.0,
                  relief=0.35, weight=1.25)
     hh, sh, vh = hsv(pics["hilt"])
     purple = (hh > 245) & (hh < 320) & (sh > 0.25) & (vh > 0.18)

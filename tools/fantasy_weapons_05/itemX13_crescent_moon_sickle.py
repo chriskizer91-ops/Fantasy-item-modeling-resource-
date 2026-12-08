@@ -75,11 +75,14 @@ WRAP_ROWS = (800.0, 1056.0)
 BUTT_ROWS = (1381.0, 1492.0)
 ORB_C, ORB_R = (470.5, 212.5), 30.5
 BAR_A = 10.6                    # the hoop bar: half its thickness (an eight-sided bar)
-# the hoop's centre line, from the hidden end inside the band to its point in the crystal (read off the zoomed picture)
-HOOP = [(348, 585), (351, 562), (360, 542), (376, 522), (400, 506), (428, 490), (455, 471), (478, 450), (496, 425),
-        (509, 398), (517, 370), (520, 340), (518, 305), (511, 278), (501, 256), (490, 240), (470.5, 212.5),
-        (447, 192), (426, 182), (405, 174), (380, 168), (355, 166), (330, 167), (308, 170), (292, 174)]
-CLAMPS = [(389.0, 169.0, 11.0), (489.0, 243.0, 9.0), (511.0, 400.0, 13.0)]    # centre and half length along the bar
+# the hoop's centre line, from the hidden end inside the band to its point in the crystal (measured off the picture:
+# the middle of the bronze bar column by column along the top and bottom, row by row up the right side)
+HOOP = [(342, 590), (346, 575), (352, 560), (362, 546), (375, 537), (390, 532), (400, 528), (410, 523), (420, 519),
+        (430, 513), (440, 506), (450, 499), (460, 487), (470, 475), (480, 462), (490, 450), (497, 437), (507, 420),
+        (511, 400), (516, 375), (519, 355), (520, 338), (518, 318), (514, 300), (509, 285), (503, 270), (496, 255),
+        (488, 240), (470.5, 212.5), (447, 196), (426, 189), (410, 182), (395, 175), (380, 170), (355, 167.5),
+        (330, 165.5), (308, 169), (292, 174)]
+CLAMPS = [(389.0, 172.0, 11.0), (489.0, 243.0, 9.0), (511.0, 400.0, 13.0)]    # centre and half length along the bar
 HMAX = 17.5                     # the crystal's greatest half thickness (px): 2.2 cm thick
 E_SHARP, E_BLUNT = 0.45, 2.4    # half thickness at the sharp edge and at the blunt outer rim (px)
 RIDGE_U = 0.60                  # where across the crescent (0 = sharp edge, 1 = outer rim) it is thickest
@@ -641,7 +644,7 @@ def build(P, t0):
         parts.append(cp)
     # the orb and its cup
     oc = np.array([ORB_C[0], -ORB_C[1], 0.0])
-    d_in = L.normalize(np.array([490 - 447.0, -(240 - 192.0), 0]))       # the bar's way through the orb
+    d_in = L.normalize(np.array([490 - 447.0, -(240 - 196.0), 0]))       # the bar's way through the orb
     perp = np.array([-d_in[1], d_in[0], 0.0])
     if perp[0] < 0:
         perp = -perp                                                    # points up and to the right
