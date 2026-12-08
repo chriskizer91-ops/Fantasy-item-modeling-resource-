@@ -474,17 +474,17 @@ def blade_mesh(P, log=print):
     band_line = np.r_[band_line[:-1], [band_line[-1] + [0, 8.0]]]            # run out past the foot
     polys = [(poly, True, "out"), (band_line, False, "band"), (extend(CAP_LINE, 6), False, "cap"),
              (np.asarray(RIDGE, float), False, "ridge")]
-    polys += [(extend(Lp, 3.0), False, "line") for Lp in FACET_LINES]
+    polys += [(extend(Lp, 10.0), False, "line") for Lp in FACET_LINES]
     pts, E = arrangement(polys, snap=1.0)
     ek = list(E.keys()); mids = np.array([(pts[i] + pts[j]) / 2 for i, j in ek])
-    keep = in_poly(mids, poly) & (dist_poly(mids, poly) > 0.4)
+    keep = in_poly(mids, poly)
     E = {e: E[e] for e, kp in zip(ek, keep) if E[e] == "out" or kp}
     for _ in range(3):           # prune the short stubs left where an extended line ran past what it ends on
         deg = {}
         for (i, j) in E:
             deg[i] = deg.get(i, 0) + 1; deg[j] = deg.get(j, 0) + 1
         E = {e: k for e, k in E.items() if k == "out" or not ((deg[e[0]] == 1 or deg[e[1]] == 1)
-                                                               and np.linalg.norm(pts[e[0]] - pts[e[1]]) < 8.0)}
+                                                               and np.linalg.norm(pts[e[0]] - pts[e[1]]) < 11.0)}
     used = np.unique(np.array(list(E.keys())))
     remap = -np.ones(len(pts), np.int64); remap[used] = np.arange(len(used))
     pts = pts[used]; E = {(remap[i], remap[j]): k for (i, j), k in E.items()}
@@ -561,11 +561,13 @@ def blade_mesh(P, log=print):
             if isband or r_ < 150 and c_ > 300:
                 eq([v], [1.0], E0, 10.0)
             else:
-                eq([v], [1.0], hs(r_), 2.0)
+                eq([v], [1.0], hs(r_), 1.0)
         elif "ridge" in ks:
             eq([v], [1.0], E0 + (HB - E0) * np.clip((r_ - TIP[1]) / (96 - TIP[1]), 0, 1), 4.0)
-        elif "band" in ks or "cap" in ks:
-            eq([v], [1.0], HB, 2.0)
+        elif "band" in ks:
+            eq([v], [1.0], HB, 0.8)
+        elif "cap" in ks:
+            eq([v], [1.0], HB, 0.3)
         else:
             db, dk = d_band[ri, ci], d_back[ri, ci]
             t_ = dk / max(db + dk, 1.0)

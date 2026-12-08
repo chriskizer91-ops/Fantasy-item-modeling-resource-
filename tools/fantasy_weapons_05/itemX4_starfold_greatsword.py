@@ -23,18 +23,19 @@ Every number below is a pixel of those level copies (the sword's centre line is 
              outline), the large star 1.2 cm high. The tiny sparkle stars are paint only.
   guard      a tall cross of crimson faceted spikes, 69 cm from tip to tip, cut from his outline as one faceted piece:
              every face slopes from the outline up to a ridge along the middle of each arm and spike, so the arms
-             are real pyramids and the arrowhead ends real points. Up to 5.4 cm thick at the centre.
+             are real pyramids and the arrowhead ends real points. Up to 6.3 cm thick at the centre.
   gold on    the gold straps, edges and the small gold spikes that fan out round the centre are cut from his
   the guard  picture's gold and raised as faceted ridges on top of the crimson.
-  gems       the large amethyst in the centre (12 cm across, eight-sided girdle, six-sided table) is a cut stone
-             standing 1.9 cm proud of its gold setting; it glows a little, as painted. The two small purple diamonds
+  gems       the large amethyst in the centre (12.5 cm across, eight-sided girdle, six-sided table) is a cut stone:
+             its table 1.7 cm above its girdle and about 1 cm proud of the guard (the sword is 7.1 cm thick there);
+             it glows a little, as painted. The two small purple diamonds
              on the arms are low cut stones. The pommel's square-cut gem likewise.
-  grip       crimson, as wide as painted (6.8 to 7.3 cm with its studs: thick for a hand, see the size note), and 0.75
-             as deep as it is wide. Six-sided: a flat front face and two slanting faces each side, as the three rows
+  grip       crimson, as wide as painted (6.6 to 6.8 cm with its studs: thick for a hand), and 0.75 as deep as it is
+             wide (4.6 cm deep, 5.8 cm over the studs). Six-sided: a flat front face and two slanting faces each side, as the three rows
              of studs he painted show; every face is covered in small four-sided pyramid studs (6 mm high), with a
              little tooth at each stud along the sides, as his serrated outline shows.
   pommel     a faceted gold cage round a square-cut purple gem, with gold pyramid points at its corners, cut from his
-             outline like the guard (5.9 cm thick), the gem standing proud of it.
+             outline like the guard (6.1 cm thick), the gem standing proud of it.
   back       there is no second view: the back is the front copied through the sword (a mirror image), so from behind
              the galaxy, stars and gold read as a mirror of the front.
   depth      not shown in his picture: every depth above is a proposal.
@@ -251,7 +252,7 @@ def ridge_points(m, rmin=4.0, rmax=18.0, k=1.1, dmin=1.6):
 
 
 def roof(name, m, frame, node, below, slope, cap, region=None, closed=None, tol=1.2, step=14.0, rmin=4.0, rmax=18.0,
-         sink=0.4, lift=0.0, relief=0.35, glow=None, weight=1.0, dmin=1.6):
+         sink=0.4, lift=0.0, relief=0.35, glow=None, weight=1.0, dmin=1.6, mode="add"):
     """A faceted piece cut from an outline: every face slopes from the outline up to a ridge along the middle
     (height slope x half-width there, at most cap), on top of whatever lies below it."""
     m = clean(m, open_=0, close=0, min_px=12, hole=0, smooth=0.6)
@@ -264,7 +265,12 @@ def roof(name, m, frame, node, below, slope, cap, region=None, closed=None, tol=
     sdf = L.sdf_of_mask(m, smooth=0.5)
     T, D, keep = delaunay_in(P, lambda Q: L.bilinear(sdf, Q[:, 0], Q[:, 1]))
     b = below(P)
-    Z = np.r_[np.maximum(b[:len(O)] - sink, 0.0), np.maximum(b[len(O):] - sink, 0.0) + lift + np.minimum(slope * d, cap)]
+    own = np.minimum(slope * d, cap)
+    if mode == "max":       # a solid piece the part below runs into: at least 3 px over it, else its own height
+        inner = np.maximum(b[len(O):] + 3.0, own) + lift
+    else:                   # a piece laid on top of the part below
+        inner = np.maximum(b[len(O):] - sink, 0.0) + lift + own
+    Z = np.r_[np.maximum(b[:len(O)] - sink, 0.0), inner]
     if closed is None:
         closed = not (b[:len(O)] > 0.5).any()
     return Layer(name, P, Z, T, frame, node, m if region is None else region, closed=closed, relief=relief,
@@ -391,7 +397,7 @@ def dist_to_poly(Q, poly):
 
 
 # =====================================================================================================  the hilt
-def grip_layer(Ph, shape, u0=204.0, u1=560.0, cell=25.5):
+def grip_layer(Ph, shape, u0=215.0, u1=535.0, cell=26.7):
     """The studded grip: a six-sided bar (flat front, two slanting faces each side), every face covered in small
     four-sided pyramid studs, with a tooth at each stud along the sides (his outline is serrated)."""
     R = Ph["grip_R"]
@@ -445,7 +451,7 @@ def gem_layer(name, girdle, table, below, rise_g, rise_t, frame, region, glow=No
     if mid is not None:          # star facets: points halfway, a little lower than the table
         pts = np.r_[pts, np.asarray(mid, float)]
     b = below(pts)
-    base = np.max(below(G))
+    base = np.mean(below(G))
     Z = np.r_[np.full(len(G), base + rise_g), np.full(len(Tb) + 1, base + rise_t)]
     if mid is not None:
         Z = np.r_[Z, np.full(len(mid), base + 0.5 * (rise_g + rise_t) + 0.15 * (rise_t - rise_g))]
@@ -771,6 +777,10 @@ def main():
     img0 = load(ART)
     m0 = sword_mask(img0)
     save_cutout(NAME, img0, m0)
+    # for the proof sheet: his picture with its dark grey background painted black (the sheet finds the sword's box
+    # by how far it is from black, and his background is a little lighter than that)
+    Image.fromarray(np.where(nd.binary_dilation(m0, iterations=2)[..., None], img0, 0).astype(np.uint8)).save(
+        os.path.join(SCR, "sheet-picture.png"))
     pics = {f: straight(img0, f) for f in FRAMES}
     masks = {f: straight(m0.astype(np.float32), f, order=1) > 0.5 for f in FRAMES}
     dets = {f: L.detail_map(np.clip(pics[f], 0, 255), masks[f], 1.0, 5.0) for f in FRAMES}
@@ -812,12 +822,12 @@ def main():
     # ---------------------------------------------------------------- pommel and guard (crimson and gold under it)
     POM_END = 238
     pom_m = mh & (cols <= POM_END)
-    pom = roof("pommel", pom_m, "hilt", "hilt", below_fn([grip]), slope=0.95, cap=35.0, step=12.0, rmax=16.0, sink=6.0,
+    pom = roof("pommel", pom_m, "hilt", "hilt", below_fn([grip]), slope=0.95, cap=36.0, step=12.0, rmax=16.0, sink=6.0, mode="max",
                relief=0.3, weight=1.4)
     guard_m = mh & (cols >= 478) & (cols <= 792) & ~((cols > 772) & (rows > 395) & (rows < 605))
     guard_m &= ~(blade_m & (cols > 768) & ((rows < 400) | (rows > 600)))
     guard_m = kit.largest(nd.binary_opening(guard_m, iterations=1)) | (guard_m & (cols < 700))
-    guard = roof("guard", guard_m, "hilt", "hilt", below_fn([blade, grip]), slope=0.7, cap=28.0, step=13.0, rmax=18.0, sink=6.0,
+    guard = roof("guard", guard_m, "hilt", "hilt", below_fn([blade, grip]), slope=0.7, cap=30.0, step=13.0, rmax=18.0, sink=6.0, mode="max",
                  relief=0.35, weight=1.25)
     hh, sh, vh = hsv(pics["hilt"])
     purple = (hh > 245) & (hh < 320) & (sh > 0.25) & (vh > 0.18)
@@ -836,7 +846,7 @@ def main():
     cg = np.array([701.0, 500.0])
     TABLE = [cg + 34 * np.array([np.cos(a), np.sin(a)]) for a in np.radians(np.arange(6) * 60 + 30)]
     MID = [cg + 0.5 * (np.asarray(GIRDLE[i]) - cg + np.asarray(GIRDLE[(i + 1) % 8]) - cg) * 0.78 for i in range(8)]
-    gem = gem_layer("gem", GIRDLE, TABLE, below_g, 1.0, 22.0, "hilt", gem_m, weight=1.8, mid=MID)
+    gem = gem_layer("gem", GIRDLE, TABLE, below_g, 1.0, 20.0, "hilt", gem_m, weight=1.8, mid=MID)
     gem_soft = nd.gaussian_filter(gem_m.astype(np.float32), 1.5)
     gem.glow = lambda src: 0.45 * L.bilinear(gem_soft, src[:, 0], src[:, 1])
     gems = roof("arm_gems", arm_gems, "hilt", "hilt", below_g, slope=0.55, cap=6.0, step=8.0, rmax=10.0,

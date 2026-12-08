@@ -338,7 +338,7 @@ class FacetSurface:
         key = {tuple(sorted(t)): True for t in fm["tri"].tolist()}
         for i, t in enumerate(self.d.simplices.tolist()):
             keep[i] = tuple(sorted(t)) in key
-        self.keep = keep
+        self.keep = keep & np.isfinite(self.d.transform).all((1, 2))
 
     def z(self, x, y):
         """Each point takes the plane of the kept triangle it lies in; a point in a sliver left out along the outline
@@ -356,7 +356,8 @@ class FacetSurface:
         bc = np.einsum("nij,nj->ni", T[:, :2], P - T[:, 2])
         bc = np.c_[bc, 1 - bc.sum(1)]
         zz = self.fm["z"][self.d.simplices[tri]]
-        return np.maximum((bc * zz).sum(1), E_SHARP * 0.8)
+        out = (bc * zz).sum(1)
+        return np.maximum(np.where(np.isfinite(out), out, E_SHARP), E_SHARP * 0.8)
 
 
 # ======================================================================== mesh builders
@@ -649,17 +650,17 @@ def build(P, t0):
     if perp[0] < 0:
         perp = -perp                                                    # points up and to the right
     al = np.radians(38)
-    cup_n = L.normalize(perp * np.cos(al) + np.array([0, 0, 1.0]) * np.sin(al) * -1)
+    cup_n = L.normalize(perp * np.cos(al) + np.array([0, 0, 1.0]) * np.sin(al))     # its front half on the lower left
     cup_reg = bron & (np.hypot(cols - ORB_C[0], rows - ORB_C[1]) < ORB_R + 9)
-    cup = L.Part("cup", *ring_loop(oc, cup_n, ORB_R + 2.2, 3.2, int(360 / st), int(32 / st)), fill="through",
+    cup = L.Part("cup", *ring_loop(oc, cup_n, ORB_R + 2.6, 3.7, int(360 / st), int(32 / st)), fill="through",
                  region=cup_reg, budget=0, relief=[(P.det, 0.3)])
-    cup.game = lambda: ring_loop(oc, cup_n, ORB_R + 2.2, 3.2, 24, 8, corners_only=True)
+    cup.game = lambda: ring_loop(oc, cup_n, ORB_R + 2.6, 3.7, 24, 8, corners_only=True)
     cup.gclass, cup.gangle = None, {"default": 20.0}
     parts.append(cup)
     red = M & ((h_ < 16) | (h_ > 335)) & (s_ > 0.28) & (np.hypot(cols - ORB_C[0], rows - ORB_C[1]) < ORB_R)
-    Vo, Fo = icosphere(2)
+    Vo, Fo = icosphere(1)
     Vs, Fs = Vo, Fo
-    for _ in range(3 if not DRAFT else 1):
+    for _ in range(4 if not DRAFT else 2):
         Vs, Fs = midsplit(Vs, Fs)
     orb = L.Part("orb", oc + Vs * ORB_R, Fs, fill="through", region=nd.binary_erosion(red, iterations=1), budget=0, relief=[])
     orb.game = lambda: (oc + Vo * ORB_R, Fo)
@@ -747,7 +748,10 @@ def build(P, t0):
         th = np.linspace(wrap_th0, wrap_th1, nth); vv = np.linspace(-WB / 2, WB / 2, nv)
         TH, VV = np.meshgrid(th, vv, indexing="ij")
         R = wrap_row(TH, VV)
-        base = haft_r(TH.ravel(), R.ravel()).reshape(TH.shape) + 1.0 + 2.2 * (TH - wrap_th0) / (2 * np.pi)
+        # the cloth is stretched over the haft's corners (it does not dip into each flat), so it rests on the
+        # highest point of the wood within a few degrees either side
+        hr_ = np.max([haft_r((TH + dt).ravel(), R.ravel()) for dt in np.linspace(-0.3, 0.3, 7)], 0).reshape(TH.shape)
+        base = hr_ + 0.8 + 2.2 * (TH - wrap_th0) / (2 * np.pi)
         def sheet(off):
             rr = base + off
             return np.stack([cen_fn(R) + rr * np.sin(TH), -R, rr * np.cos(TH)], -1)
@@ -887,9 +891,23 @@ def build(P, t0):
         rv.gclass, rv.gangle = None, {"default": 35.0}
         parts.append(rv)
 
+    def fix_src(parts):
+        """Faces his picture cannot show, painted from plain bronze he did paint: the block's top and sides (from the
+        shield's plain rim strip, row by row), and the band's top and bottom faces (from the middle of its side)."""
+        for p in parts:
+            if p.name == "core":
+                hid = (np.abs(p.N[:, 1]) > 0.6) | (np.abs(p.N[:, 0]) > 0.6)
+                row = np.clip(-p.V[:, 1], 532, 604)
+                p.src[hid] = np.c_[SC - 36.0 + 0.5 * np.sin(p.V[:, 2] * 0.3), row][hid]
+                print(f"  socket block: {hid.sum()} hidden points painted from the shield's plain rim")
+            if p.name == "band":
+                hid = np.abs(p.N[:, 1]) > 0.6
+                p.src[hid] = np.c_[SC + np.clip(p.V[:, 0] - SC, -60, 60) * 0.9, np.full(len(p.V), 590.0)][hid]
+                print(f"  band: {hid.sum()} top and bottom points painted from its side")
+
     for p in parts:
         p.shape = shape
-    info = dict(geo=geo, fm=fm, A=A, B=B, dA=dA, dB=dB, hw_fn=hw_fn, cen_fn=cen_fn, SC=SC, bcen=bcen, glow=glow,
+    info = dict(fix_src=fix_src, geo=geo, fm=fm, A=A, B=B, dA=dA, dB=dB, hw_fn=hw_fn, cen_fn=cen_fn, SC=SC, bcen=bcen, glow=glow,
                 wrap_zone=wrap_zone, lab=lab, tl_img=tl_img)
     return parts, info
 
@@ -916,11 +934,13 @@ def smooth_groups(V, F, cls, angles):
     return connected_components(G, directed=False)[1]
 
 
-def finish(parts, P, scale, origin, weights, extra, t0):
+def finish(parts, P, scale, origin, weights, extra, t0, pre=None):
     tot = sum(p.ntri for p in parts)
     print(f"  sculpt total {tot:,} triangles")
     shape = parts[0].shape
     L.paint(parts, L.Camera(), shape, tol=3.0, log=lambda *a: None)
+    if pre:
+        pre(parts)
     V0 = [p.V.copy() for p in parts]
     L.apply_relief(parts)                         # the fine relief (surface directions) ...
     for p in parts:                               # ... but colours taken where the points were before it
@@ -1072,12 +1092,12 @@ def main():
                             f"across, up to {cm(2 * I['fm']['z'].max())} cm thick; hoop bar {cm(2 * BAR_A)} cm; red orb "
                             f"{cm(2 * ORB_R)} cm; faceted haft {cm(gw)} cm wide and as deep."))
     weights = {"crescent": 1.7, "orb": 1.8, "cup": 1.2, "bar": 0.9, "clamp1": 1.3, "clamp2": 1.3, "clamp3": 1.3,
-               "haft": 0.55, "wrap": 1.4, "core": 0.8, "shield_front": 1.8, "shield_back": 1.2, "band": 1.2,
+               "haft": 0.8, "wrap": 1.4, "core": 0.8, "shield_front": 1.8, "shield_back": 1.2, "band": 1.2,
                "butt": 1.3}
     for p in parts:
         if p.name.startswith("rv_"):
             weights[p.name] = 1.6
-    info = finish(parts, P, scale, origin, weights, extra, t0)
+    info = finish(parts, P, scale, origin, weights, extra, t0, pre=I['fix_src'])
     print(f"  1 px = {px_mm:.3f} mm; haft at the grip {cm(gw)} cm; {time.time() - t0:.0f}s")
 
 
