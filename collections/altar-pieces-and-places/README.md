@@ -2,7 +2,7 @@
 
 Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins. Prompts written; pictures and models to come.
 
-**32 items · 18 pictures · 0 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**47 items · 33 pictures · 0 3D models.** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -42,3 +42,18 @@ Also here: [the picture prompts](prompts.md).
 | <img src="art/u4-in-the-castle-gatehouse.png" width="120" alt="The Castle Gatehouse (inside)"> | U4-in | The Castle Gatehouse (inside) | Ruin, inside |  | not yet |
 | <img src="art/u5-out-the-peat-cutters-hut.png" width="120" alt="The Peat-Cutter's Hut (outside)"> | U5-out | The Peat-Cutter's Hut (outside) | Ruin, outside |  | not yet |
 | <img src="art/u5-in-the-peat-cutters-hut.png" width="120" alt="The Peat-Cutter's Hut (inside)"> | U5-in | The Peat-Cutter's Hut (inside) | Ruin, inside |  | not yet |
+| <img src="art/refs/u1-the-broken-watchtower/objects/brass-sighting-bowl.png" width="120" alt="Brass Sighting Bowl"> | U1-p1 | Brass Sighting Bowl | Prop |  | not yet |
+| <img src="art/refs/u1-the-broken-watchtower/objects/observation-ledger.png" width="120" alt="Observation Ledger"> | U1-p2 | Observation Ledger | Prop |  | not yet |
+| <img src="art/refs/u1-the-broken-watchtower/objects/signal-lantern.png" width="120" alt="Signal Lantern"> | U1-p3 | Signal Lantern | Prop |  | not yet |
+| <img src="art/refs/u2-the-bell-chapel/objects/altar-candlestick.png" width="120" alt="Altar Candlestick"> | U2-p1 | Altar Candlestick | Prop |  | not yet |
+| <img src="art/refs/u2-the-bell-chapel/objects/broken-oak-pew.png" width="120" alt="Broken Oak Pew"> | U2-p2 | Broken Oak Pew | Prop |  | not yet |
+| <img src="art/refs/u2-the-bell-chapel/objects/wildflower-vase.png" width="120" alt="Wildflower Vase"> | U2-p3 | Wildflower Vase | Prop |  | not yet |
+| <img src="art/refs/u3-the-old-stone-house/objects/cracked-slipware-plate.png" width="120" alt="Cracked Slipware Plate"> | U3-p1 | Cracked Slipware Plate | Prop |  | not yet |
+| <img src="art/refs/u3-the-old-stone-house/objects/hearth-kettle.png" width="120" alt="Hearth Kettle"> | U3-p2 | Hearth Kettle | Prop |  | not yet |
+| <img src="art/refs/u3-the-old-stone-house/objects/ladderback-chair.png" width="120" alt="Ladderback Chair"> | U3-p3 | Ladderback Chair | Prop |  | not yet |
+| <img src="art/refs/u4-the-castle-gatehouse/objects/dais-chair.png" width="120" alt="Dais Chair"> | U4-p1 | Dais Chair | Prop |  | not yet |
+| <img src="art/refs/u4-the-castle-gatehouse/objects/feasting-ewer.png" width="120" alt="Feasting Ewer"> | U4-p2 | Feasting Ewer | Prop |  | not yet |
+| <img src="art/refs/u4-the-castle-gatehouse/objects/torn-castle-banner.png" width="120" alt="Torn Castle Banner"> | U4-p3 | Torn Castle Banner | Prop |  | not yet |
+| <img src="art/refs/u5-the-peat-cutters-hut/objects/bog-herb-jar.png" width="120" alt="Bog Herb Jar"> | U5-p1 | Bog Herb Jar | Prop |  | not yet |
+| <img src="art/refs/u5-the-peat-cutters-hut/objects/fen-witch-ward.png" width="120" alt="Fen Witch Ward"> | U5-p2 | Fen Witch Ward | Prop |  | not yet |
+| <img src="art/refs/u5-the-peat-cutters-hut/objects/foxfire-lantern.png" width="120" alt="Foxfire Lantern"> | U5-p3 | Foxfire Lantern | Prop |  | not yet |
