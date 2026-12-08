@@ -1,6 +1,8 @@
 # For AI agents
 
-Start with `index.json`: every item in the repo, with its collection, kind, size and the paths to its picture and
+Where the work stands and what comes next: `docs/HANDOFF.md`.
+
+To find items, start with `index.json`: every item in the repo, with its collection, kind, size and the paths to its picture and
 3D model (`null` when there isn't one yet). Paths are relative to the repo root.
 
 - Collections live in `collections/<collection>/`, each with `catalog.csv` (the source the index is built from),

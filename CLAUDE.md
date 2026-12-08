@@ -2,12 +2,15 @@
 
 Christopher made this repo to keep the item-modeling method, every picture he brings, and every 3D model made from them.
 
+**Start every session by reading `docs/HANDOFF.md`** (where things stand, what's waiting on him, how to resume), and
+update it before you finish.
+
 ## How to talk to him
 
 - He doesn't code. Explain in plain words, and prove each step with pictures (sheets, screenshots) and simple numbers.
 - He works mostly on a Pixel 7a. Anything he looks at should be uncluttered on a phone.
 - A size, an origin or a reading of his picture is a proposal until he confirms it. Write down what he decides, in his
-  words, in `docs/decisions.md` (make it when the first decision comes).
+  words, in `docs/decisions.md`, newest first.
 
 ## How models are made here (his standing rules)
 
@@ -15,8 +18,11 @@ Christopher made this repo to keep the item-modeling method, every picture he br
 - Every model starts as a highly detailed sculpt, a million triangles or more (he said "1 to 3 million ish"), baked onto a
   much lighter game model.
 - The model is painted from his picture, not from invented colours.
-- Follow `docs/technique.md` and `tools/items_01_17/README.md`. Reuse `kit.py` and `lib17.py`; write one script per item
-  that says in plain words how its picture was read.
+- Follow `docs/technique.md`. For weapons, start from `tools/fantasy_weapons_01/` (named `blade`/`hilt`/`charm` parts
+  for effects); `tools/items_01_17/` is the older batch. Reuse `kit.py` and `lib17.py`; write one script per item that
+  says in plain words how its picture was read.
+- Send the modeling to a helper with the brief in `docs/modeling-brief.md`. Helpers can't write `REPORT.md`: they put its
+  text in their hand-back; check their sheet yourself, save the report with your own check at the end.
 
 ## Where things go
 
@@ -36,10 +42,16 @@ branded with one of his games. See `README.md` and `AGENTS.md`.
 - After any new picture or model: update `catalog.csv`, then run `python3 tools/build_index.py` (rebuilds `index.json`,
   each gallery `README.md` and each `contact-sheet.jpg`). Update the counts in the root `README.md` table.
 - He picks which pictures get modeled. Don't model one he hasn't named.
+- `catalog.csv` and `prompts.md` are edited by hand (the script that first wrote them was scratch work and is not
+  kept). Copy the painted or realistic style line from an existing prompt.
+- Effects: `effects/weapon-effects.js` (see its README). After a new weapon model, rebuild the collection's
+  `models/effects-viewer.html` with `tools/effects/build_effects_viewer.py` and check it with `tools/effects/shoot.py`.
 
 ## Things it needs
 
 - `pip install --break-system-packages trimesh fast-simplification xatlas pygltflib manifold3d`
-- three.js for the renders and the viewer: read from `chriskizer91-ops/The-cast-of-five-on-thariea-` (`lib/three`),
-  cloned to `/home/claude/chriskizer91-ops/the-cast-of-five-on-thariea-/`. His other repos are read only.
+- three.js for the renders and the viewers: read from `chriskizer91-ops/The-cast-of-five-on-thariea-` (`lib/three`),
+  cloned to `/home/claude/chriskizer91-ops/the-cast-of-five-on-thariea-/` (the clone command is in `docs/HANDOFF.md`).
+  His other repos are read only.
+- Headless Chrome at `/usr/bin/google-chrome` with Python Playwright, for renders and screenshots.
 - Each viewer page must stay under 100 MB if it is to go into his Hyperdot Arcade.

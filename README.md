@@ -31,7 +31,7 @@ collections/<collection>/
 - **How the models are made:** [`docs/technique.md`](docs/technique.md), with the scripts in
   [`tools/items_01_17/`](tools/items_01_17/) (ritual items) and [`tools/fantasy_weapons_01/`](tools/fantasy_weapons_01/)
   (the first weapons).
-- **Decisions so far:** [`docs/decisions.md`](docs/decisions.md).
+- **Decisions so far:** [`docs/decisions.md`](docs/decisions.md). **Where the work stands:** [`docs/HANDOFF.md`](docs/HANDOFF.md).
 - **After adding pictures or models:** update the collection's `catalog.csv`, then run
   `python3 tools/build_index.py` to rebuild `index.json`, the galleries and the contact sheets.
 
