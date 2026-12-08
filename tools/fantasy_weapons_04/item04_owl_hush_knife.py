@@ -41,7 +41,7 @@ the point to the bottom of the owl's head):
              barred owl feather (bands of brown and cream, a pale quill raised along it). The two feathers are
              separate pieces with the gap between them open; each is 1 mm thick. As built the charm lies as
              painted (picture gravity: down in his picture). The cords run back from the knot so the feathers
-             lie 1.4 cm behind the knife's middle plane: from his angle that looks exactly as painted, and when
+             lie 1.4 to 1.6 cm behind the knife's middle plane: from his angle that looks exactly as painted, and when
              the knife stands upright and the charm swings down it hangs behind the owl's head instead of
              through it. It is the "charm" node, with its origin at the knot.
 Size (proposal): 27 cm from the point to the bottom of the owl's head; the hanging feathers are extra.
@@ -73,7 +73,7 @@ KNOT = np.array([1388.0, 1723.0])   # the charm's origin: where the cords leave 
 EYES = [((1503.0, 1847.0), 16.0), ((1446.0, 1892.0), 14.5)]
 BEAK = [(1419, 1813), (1432, 1818), (1446, 1830), (1459, 1846), (1458, 1861), (1446, 1856), (1435, 1846), (1426, 1830)]
 DISCS = [((1505.0, 1849.0), 58.0), ((1449.0, 1900.0), 52.0)]
-Z_A, Z_B = -104.0, -92.0      # how far behind the middle plane the two feathers lie (px; 6.93 px = 1 mm)
+Z_A, Z_B = -110.0, -97.0      # how far behind the middle plane the two feathers lie (px; 6.93 px = 1 mm)
 
 
 def smoothstep(x):
@@ -360,7 +360,7 @@ def main():
         x, row, z = Q[:, 0], -Q[:, 1], Q[:, 2]
         phi = np.arctan2(x - HC, z)
         a = np.abs(phi)
-        q = (a - np.pi / 2) / 0.4
+        q = (a - np.pi / 2) / 0.4 + 0.35 * np.sin(row / 11.0) + 0.2 * np.sin(phi * 5.0)   # not too regular
         pp = np.abs((q % 2) - 1)                       # ping-pong 0..1
         row2 = np.clip(row + 6.0 * np.sin(3 * phi), 1798, 1924)
         band = np.interp(row2, [1798, 1830, 1860, 1900, 1924], [18.0, 17.0, 14.0, 13.0, 13.0])   # width of the barred rim

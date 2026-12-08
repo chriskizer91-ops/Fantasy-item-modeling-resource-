@@ -514,7 +514,7 @@ def main():
                 top_row = GUARD_FACE[0] + (np.clip(Z, -GUARD_HZ, GUARD_HZ) + GUARD_HZ) / (2 * GUARD_HZ) * (GUARD_FACE[1] - GUARD_FACE[0])
                 # behind the blade the band is hidden: there it copies the top of the front strip, blended in
                 wb = smoothstep((np.minimum(Xc - (RIC_L - 14), (RIC_R + 14) - Xc)) / 12.0)
-                top_row = top_row * (1 - wb) + (GUARD_EDGE[0] + 3.0) * wb
+                top_row = top_row * (1 - wb) + (GUARD_EDGE[0] + 2.0 + (np.clip(Z, -GUARD_HZ, GUARD_HZ) + GUARD_HZ) / (2 * GUARD_HZ) * 13.0) * wb
                 edge_row = GUARD_EDGE[0] + (-Y - GUARD_TOP) / (GUARD_BOT - GUARD_TOP) * (GUARD_EDGE[1] - GUARD_EDGE[0])
                 ny = N[:, 1]
                 topf = np.abs(ny) > 0.55                        # top face (and the hidden bottom face copies it)

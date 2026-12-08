@@ -113,44 +113,68 @@ def turned_part(name, rows_s, rows_g, cen, rad, region, budget, relief, nt, nt_g
     return p
 
 
-def slab_walled(mask, origin_rc, step, profile):
-    """(From the axe script.) Like lib17.slab, but the outline keeps its thickness and front and back are joined by a
-    straight wall: a light game mesh whose sides stay clean. profile(sd, x, y, e) -> half thickness."""
-    sdf = L.sdf_of_mask(mask)
+def blade_game_mesh(geo, H, bevel_line, shoulder, out_step=9.0, crease_step=10.0, grid=30.0):
+    """The game model's blade, built straight from the outline (thinning the million-triangle blade made long
+    slivers fanning in from the edge, which spoiled its surface map): points round the outline, along the bevel
+    line (so the crisp line is a real fold), both sides of the notch's shoulder, and a loose grid on the flats;
+    joined into triangles; front and back as thick as the sculpt; and a straight wall round the outline whose
+    corners are separate points, so the flat faces keep their own surface direction."""
+    from skimage import measure
+    from scipy.spatial import Delaunay
+    sdf = L.sdf_of_mask(geo)
     gy, gx = np.gradient(sdf)
-    H, W = mask.shape
-    rr_ = np.arange(0, H - 1, step); cc_ = np.arange(0, W - 1, step)
-    R, C = np.meshgrid(rr_, cc_, indexing="ij")
-    sv = L.bilinear(sdf, C.ravel(), R.ravel()).reshape(R.shape)
-    inside = sv > 0
-    cin = inside[:-1, :-1] | inside[1:, :-1] | inside[:-1, 1:] | inside[1:, 1:]
-    used = np.zeros_like(inside)
-    used[:-1, :-1] |= cin; used[1:, :-1] |= cin; used[:-1, 1:] |= cin; used[1:, 1:] |= cin
-    idx = -np.ones(R.shape, np.int64); n = used.sum(); idx[used] = np.arange(n)
-    pr, pc, ps = R[used].astype(float), C[used].astype(float), sv[used]
-    out = ps <= 0
-    g_r = L.bilinear(gy, pc[out], pr[out]); g_c = L.bilinear(gx, pc[out], pr[out])
-    gl2 = np.maximum(g_r ** 2 + g_c ** 2, 1e-6)
-    r_s, c_s = pr[out].copy(), pc[out].copy()
-    for _ in range(3):
-        s_ = L.bilinear(sdf, pc[out], pr[out]); pr[out] -= s_ * g_r / gl2; pc[out] -= s_ * g_c / gl2
-    dr, dc = pr[out] - r_s, pc[out] - c_s; dl = np.hypot(dr, dc); k = np.where(dl > 1.5 * step, 1.5 * step / np.maximum(dl, 1e-9), 1.0)
-    pr[out] = r_s + dr * k; pc[out] = c_s + dc * k
-    x = pc + origin_rc[1]; y = -(pr + origin_rc[0])
-    hh = np.maximum(profile(np.maximum(ps, 0), x, y, None), 0.2)
-    V = np.r_[np.c_[x, y, hh], np.c_[x, y, -hh]]
-    a = idx[:-1, :-1][cin]; b = idx[:-1, 1:][cin]; c = idx[1:, :-1][cin]; d = idx[1:, 1:][cin]
-    Ff = np.r_[np.c_[a, c, b], np.c_[b, c, d]]
-    Ff = Ff[(Ff[:, 0] != Ff[:, 1]) & (Ff[:, 1] != Ff[:, 2]) & (Ff[:, 0] != Ff[:, 2])]
-    cen = V[Ff].mean(1); cs = L.bilinear(sdf, cen[:, 0] - origin_rc[1], -cen[:, 1] - origin_rc[0])
-    Ff = Ff[~(out[Ff].all(1) & (cs < 0))]
-    ar = np.linalg.norm(np.cross(V[Ff[:, 1]] - V[Ff[:, 0]], V[Ff[:, 2]] - V[Ff[:, 0]]), axis=1)
-    Ff = Ff[ar > 1e-6]
-    Fb = Ff[:, [0, 2, 1]] + n
-    E = np.r_[Ff[:, [0, 1]], Ff[:, [1, 2]], Ff[:, [2, 0]]]
-    key = np.sort(E, 1); _, inv, cnt = np.unique(key, axis=0, return_inverse=True, return_counts=True)
-    bd = E[cnt[inv.ravel()] == 1]
-    Fw = np.r_[np.c_[bd[:, 1], bd[:, 0], bd[:, 0] + n], np.c_[bd[:, 1], bd[:, 0] + n, bd[:, 1] + n]]
+    cs = max(measure.find_contours(geo.astype(np.float32), 0.5), key=len)       # (row, col)
+    seg = np.r_[0, np.cumsum(np.hypot(*np.diff(cs, axis=0).T))]
+    k = np.interp(np.arange(0, seg[-1], out_step), seg, np.arange(len(cs)))
+    O = np.c_[np.interp(k, np.arange(len(cs)), cs[:, 1]), np.interp(k, np.arange(len(cs)), cs[:, 0])]   # (col, row)
+    bl = np.asarray(bevel_line, float)
+    sb = np.r_[0, np.cumsum(np.hypot(*np.diff(bl, axis=0).T))]
+    kb = np.interp(np.arange(0, sb[-1], crease_step), sb, np.arange(len(bl)))
+    C = np.c_[np.interp(kb, np.arange(len(bl)), bl[:, 0]), np.interp(kb, np.arange(len(bl)), bl[:, 1])]
+    C = C[L.bilinear(sdf, C[:, 0], C[:, 1]) > 5]
+    sx, sr = shoulder
+    t = np.linspace(0, 1, 7)[1:-1]
+    sh = np.c_[sx[0] + t * (sx[1] - sx[0]), sr[0] + t * (sr[1] - sr[0])]
+    S = np.r_[sh + [0, -2.0], sh + [0, 2.0]]
+    S = S[L.bilinear(sdf, S[:, 0], S[:, 1]) > 1.5]
+    yy, xx = np.mgrid[0:geo.shape[0]:grid * 0.866, 0:geo.shape[1]:grid]
+    xx = xx + (np.arange(xx.shape[0])[:, None] % 2) * grid / 2
+    G = np.c_[xx.ravel(), yy.ravel()]
+    G = G[L.bilinear(sdf, G[:, 0], G[:, 1]) > 8]
+    from scipy.spatial import cKDTree
+    G = G[cKDTree(np.r_[C, S]).query(G)[0] > 10]
+    Pall = np.r_[O, C, S, G]
+    tri = Delaunay(Pall).simplices
+    cen = Pall[tri].mean(1)
+    ok = L.bilinear(sdf, cen[:, 0], cen[:, 1]) > 0
+    for a, b in ((0, 1), (1, 2), (2, 0)):
+        m = (Pall[tri[:, a]] + Pall[tri[:, b]]) / 2
+        ok &= L.bilinear(sdf, m[:, 0], m[:, 1]) > -0.8
+    tri = tri[ok]
+    nO = len(O)
+    # thickness: inside points from the sculpt's map; outline points from 2 px inside
+    gl = np.maximum(np.hypot(L.bilinear(gx, O[:, 0], O[:, 1]), L.bilinear(gy, O[:, 0], O[:, 1])), 1e-6)
+    inx = O[:, 0] + 2 * L.bilinear(gx, O[:, 0], O[:, 1]) / gl; iny = O[:, 1] + 2 * L.bilinear(gy, O[:, 0], O[:, 1]) / gl
+    hz = L.bilinear(H, Pall[:, 0], Pall[:, 1])
+    hz[:nO] = L.bilinear(H, inx, iny)
+    hz = np.maximum(hz, 0.25)
+    n = len(Pall)
+    Vf = np.c_[Pall[:, 0], -Pall[:, 1], hz]
+    Vb = np.c_[Pall[:, 0], -Pall[:, 1], -hz]
+    e1 = Vf[tri[:, 1]] - Vf[tri[:, 0]]; e2 = Vf[tri[:, 2]] - Vf[tri[:, 0]]
+    tri = np.where((np.cross(e1, e2)[:, 2] < 0)[:, None], tri[:, [0, 2, 1]], tri)
+    Ff = tri; Fb = tri[:, [0, 2, 1]] + n
+    # the wall round the outline, with its own points
+    i = np.arange(nO); j = (i + 1) % nO
+    Wf = Vf[:nO].copy(); Wb = Vb[:nO].copy()
+    base = 2 * n
+    Fw = np.r_[np.c_[base + i, base + nO + i, base + j], np.c_[base + j, base + nO + i, base + nO + j]]
+    V = np.r_[Vf, Vb, Wf, Wb]
+    mid = (V[Fw[:, 0]] + V[Fw[:, 1]] + V[Fw[:, 2]]) / 3
+    fn = np.cross(V[Fw[:, 1]] - V[Fw[:, 0]], V[Fw[:, 2]] - V[Fw[:, 0]])
+    outward = np.c_[-L.bilinear(gx, mid[:, 0], -mid[:, 1]), L.bilinear(gy, mid[:, 0], -mid[:, 1]), np.zeros(len(mid))]
+    if (np.einsum("ij,ij->i", fn, outward) < 0).mean() > 0.5:
+        Fw = Fw[:, [0, 2, 1]]
     return V, np.r_[Ff, Fb, Fw]
 
 
@@ -291,13 +315,7 @@ def main():
     step_b = 0.8
     parts = []
     blade = kit.plate("blade", blade_geo, blade_prof, step_b, blade_paint, 2600, [(bdet, 0.55)])
-    r_, c_ = np.nonzero(blade_geo); r0_, c0_ = r_.min() - 4, c_.min() - 4
-    def blade_full(sd, x, y, e):
-        return np.maximum(L.bilinear(H, x, -y), 0.25)
-    def blade_game():
-        Vg, Fg = slab_walled(blade_geo[r0_:r_.max() + 5, c0_:c_.max() + 5], (r0_, c0_), 3.0, blade_full)
-        return L.simplify(Vg, Fg, 2600)
-    blade.game = blade_game
+    blade.game = lambda: blade_game_mesh(blade_geo, H, bl, SHOULDER)
     parts.append(blade)
 
     # ---------------- bolster and its lip
