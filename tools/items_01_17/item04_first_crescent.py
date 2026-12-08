@@ -95,7 +95,7 @@ def main():
                             M & (rows >= 1262) & (rows <= 1290) & ~gold, 200, [(P.det, 1.0)], ends=(0, 0)))
     # colours of the star: the painted pommel's gold, with the two pentagrams' lines in the two
     # golds of the detail picture (light for the point-up one, deep for the point-down one)
-    det_img = np.asarray(Image.open(kit.os.path.join(kit.REPO, "assets/2d/item-art-01-17/Modeling-detail/04-First-Crescent-double-pentagram.png")).convert("RGB")).reshape(-1, 3)
+    det_img = np.asarray(Image.open(kit.os.path.join(kit.REPO, "collections/ritual-items/art/Modeling-detail/04-First-Crescent-double-pentagram.png")).convert("RGB")).reshape(-1, 3)
     bright = det_img[det_img.max(1) > 150].astype(float)
     tsum = bright.sum(1); cut = (tsum.min() + tsum.max()) / 2
     light = bright[tsum > cut].mean(0); deep = bright[tsum <= cut].mean(0)

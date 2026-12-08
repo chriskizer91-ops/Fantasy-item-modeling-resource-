@@ -1,7 +1,7 @@
 # Item models 01 to 17: the scripts
 
-These scripts turn Christopher's pictures in `assets/2d/item-art-01-17/` into 3D game models in
-`assets/3d/items-01-17/`. In plain words, each item goes through the same five steps:
+These scripts turn Christopher's pictures in `collections/ritual-items/art/` into 3D game models in
+`collections/ritual-items/models/`. In plain words, each item goes through the same five steps:
 
 1. **Cut it out.** The picture's black background is removed (`cutout.py`). Big openings, like the
    middle of a ring, stay open. The flame glow on the candles fades softly.
@@ -45,8 +45,8 @@ python3 item12_oakleaf_ring.py
 python3 item16_drip_candles.py
 python3 make_manifest.py
 ./run_all.sh                                                         # all seventeen + manifest
-python3 -I make_sheet.py ../../assets/3d/items-01-17/items-sheet --all    # items-sheet-1.jpg, -2, -3
-python3 build_viewer.py ../../assets/3d/items-01-17/items-viewer.html     # all seventeen, one file
+python3 -I make_sheet.py ../../collections/ritual-items/models/items-sheet --all    # items-sheet-1.jpg, -2, -3
+python3 build_viewer.py ../../collections/ritual-items/models/items-viewer.html     # all seventeen, one file
 ```
 
 The item scripts save their numbers to `/home/claude/work/items17/<id>.json`, which `make_manifest.py`

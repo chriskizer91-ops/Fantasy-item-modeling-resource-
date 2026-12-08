@@ -1,0 +1,14 @@
+# Decisions
+
+What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
+
+## December 7, 2026 (night)
+
+- **What the repo is for.** "I want it organize my art and 3D models so other people, agents or whatever can find it
+  easily or future me asking agents to find it can find it and it's all organized." He is working toward open source.
+- **The name.** "We have to call all of this something unrelated to coven of thariea ... let's just call it fantasy
+  weapons for now." (The weapons collection is `collections/fantasy-weapons/`.)
+- **Which to model.** He gives all of his ChatGPT pictures, then says which ones to model.
+- **Model detail.** "a 1 to 3 million ish triangle baked onto a much lighter" model.
+- **More of the first knife.** "I also want to make more of the first io knife" (the Bog Oak Knife). Read as: versions
+  of it with the same shape and new colours and decorations (B1 to B6 in the weapons catalog). Not yet confirmed.

@@ -1,4 +1,4 @@
-"""Write assets/3d/items-01-17/manifest.json from the numbers each item script saved.
+"""Write collections/ritual-items/models/manifest.json from the numbers each item script saved.
 
 Run after the item scripts:  python3 make_manifest.py
 Every size and origin is a PROPOSAL for Christopher to confirm.
@@ -7,7 +7,7 @@ import json, os, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(REPO, "assets", "3d", "items-01-17")
+OUT = os.path.join(REPO, "collections", "ritual-items", "models")
 STATS = "/home/claude/work/items17"
 
 HELD = "middle of the grip (the grip point, 0,0,0); blade points up (+Y); the flat of the blade faces +Z"

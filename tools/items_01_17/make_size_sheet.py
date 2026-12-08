@@ -7,7 +7,7 @@ from render import render
 from make_sheet import font, BG, INK, SOFT, GOLD, matched, ART
 
 T = "/home/claude/work/items17/sizetest/"
-OUTF = "/home/claude/altars-of-thariea-/assets/3d/items-01-17/sculpt-size-test.jpg"
+OUTF = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "collections", "ritual-items", "models", "sculpt-size-test.jpg")
 ITEMS = [
     ("knife", "Bog Oak Knife", "01-Worn-pieces/01-bog-oak-knife.png", dict(roll=35.62),
      [("moon and cattails cut into the blade", dict(center=[0.012, 0.095, 0.0], half=0.03), "front"),
@@ -24,7 +24,7 @@ for key, title, art, pv, closes in ITEMS:
     info = {lb: json.load(open(f"{T}{key}_{lb}.json")) for lb in LABELS}
     B = Image.new("RGB", (W, 60 + (tile + 40) * 3 + 120), BG); d = ImageDraw.Draw(B)
     d.text((12, 10), title + ": same game model, three sculpt sizes", font=font(26, True), fill=INK)
-    pic = Image.open(os.path.join("/home/claude/altars-of-thariea-/assets/2d/item-art-01-17", art)).convert("RGB")
+    pic = Image.open(os.path.join(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "collections", "ritual-items", "art"), art)).convert("RGB")
     y = 56
     rowsets = [("from his picture's angle, normal light", None, None)] + [(c[0], c[1], c[2]) for c in closes]
     for ri, (cap, zoom, vdir) in enumerate(rowsets):

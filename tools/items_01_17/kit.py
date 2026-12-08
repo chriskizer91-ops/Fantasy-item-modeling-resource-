@@ -11,7 +11,7 @@ from cutout import load, make_mask, bleed, save_cutout
 import lib17 as L
 
 REPO = os.path.dirname(os.path.dirname(HERE))
-OUTROOT = os.path.join(REPO, "assets", "3d", "items-01-17")
+OUTROOT = os.path.join(REPO, "collections", "ritual-items", "models")
 STATS = "/home/claude/work/items17"
 
 

@@ -184,7 +184,7 @@ def build(log=print):
 
 
 def main():
-    out_dir = os.path.join(os.path.dirname(os.path.dirname(HERE)), "assets", "3d", "items-01-17", "01-Worn-pieces")
+    out_dir = os.path.join(os.path.dirname(os.path.dirname(HERE)), "collections", "ritual-items", "models", "01-Worn-pieces")
     t0 = time.time()
     parts, tot, meta = build()
     GV, GF, GL = L.build_game(parts)

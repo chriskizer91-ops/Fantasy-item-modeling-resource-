@@ -9,7 +9,7 @@ import base64, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 LIB = "/home/claude/chriskizer91-ops/the-cast-of-five-on-thariea-/lib/three/"
-ITEMS = os.path.join(REPO, "assets", "3d", "items-01-17")
+ITEMS = os.path.join(REPO, "collections", "ritual-items", "models")
 
 
 def du(s):
@@ -35,10 +35,10 @@ def main():
          '<script type="importmap">' + json.dumps(imap) + '</script>'),
         ("import { GLTFLoader } from './lib/three/jsm/loaders/GLTFLoader.js';", "import { GLTFLoader } from 'gltf';"),
         ("import { OrbitControls } from './lib/three/jsm/controls/OrbitControls.js';", "import { OrbitControls } from 'orbit';"),
-        ("g = (await loader.loadAsync('assets/3d/items-01-17/' + m.file)).scene;",
+        ("g = (await loader.loadAsync('collections/ritual-items/models/' + m.file)).scene;",
          "const b = atob(MODELS[m.file]), u = new Uint8Array(b.length); for (let k = 0; k < b.length; k++) u[k] = b.charCodeAt(k);\n"
          "    g = (await loader.parseAsync(u.buffer, '')).scene;"),
-        ("try { list = await (await fetch('assets/3d/items-01-17/manifest.json')).json(); }", "try { list = MANIFEST; }"),
+        ("try { list = await (await fetch('collections/ritual-items/models/manifest.json')).json(); }", "try { list = MANIFEST; }"),
         ('<script type="module">', '<script>const MANIFEST=' + json.dumps(man) + ';const MODELS=' + json.dumps(models)
          + ';</script>\n<script type="module">'),
     ]

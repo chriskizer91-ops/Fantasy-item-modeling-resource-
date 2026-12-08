@@ -1,7 +1,7 @@
 # The technique: from his painted picture to a game model
 
 This is the method used for items 01 to 17 (Dec 7, 2026). The scripts are in `tools/items_01_17/`, and the full report,
-with the numbers for every item, is `assets/3d/items-01-17/REPORT.md`.
+with the numbers for every item, is `collections/ritual-items/models/REPORT.md`.
 
 ## The five steps
 
@@ -36,10 +36,11 @@ with the numbers for every item, is `assets/3d/items-01-17/REPORT.md`.
 - **Weakest of the first 17:** the Eel-Skin Cord's braid, the Hoarfrost Bell's icicles and the Briar Crowns' weave.
   Fine braids, icicles and woven thorns need more care than blades and turned shapes.
 
-## For the weapons in batch 01
+## For the Fantasy Weapons
 
 - Blades, spears and axes reuse the knife and scythe scripts: a wedge blade plus turned grips and shaped plates.
+- The six Bog Oak Knife variants (B1 to B6) share its exact shape: reuse `item01_bog_oak_knife.py` and repaint from each new picture.
 - Glows (magic edges, lantern flames, the eclipse on Sealed Fate) go in a glow map, like the candle flames.
 - See-through parts (the Hollow Star's window, the Fifth Gate's keyholes, the Amberwake ring) are holes in the blade's
   outline, the way the ring's middle stays open.
-- Long weapons (spears, glaives, the scythe) need their real length set first: Kore and Io are about 1.7 m tall.
+- Long weapons (spears, glaives, the scythe) need their real length set first, against a person about 1.7 m tall.

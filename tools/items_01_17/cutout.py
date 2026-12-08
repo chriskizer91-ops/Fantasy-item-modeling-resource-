@@ -13,8 +13,8 @@ from scipy import ndimage as nd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-ART = os.path.join(REPO, "assets", "2d", "item-art-01-17")
-OUT = os.path.join(REPO, "assets", "3d", "items-01-17", "cutouts")
+ART = os.path.join(REPO, "collections", "ritual-items", "art")
+OUT = os.path.join(REPO, "collections", "ritual-items", "models", "cutouts")
 
 
 def load(rel):

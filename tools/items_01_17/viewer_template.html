@@ -86,7 +86,7 @@ async function show() {
   document.getElementById('count').textContent = `${idx + 1} of ${items.length}`;
   let g = cache.get(m.file);
   if (!g) {
-    g = (await loader.loadAsync('assets/3d/items-01-17/' + m.file)).scene;
+    g = (await loader.loadAsync('collections/ritual-items/models/' + m.file)).scene;
     // every item is shown the same size on screen (a ring is 2 cm, the candles 24 cm); its real size is in the text
     const box = new THREE.Box3().setFromObject(g), c = box.getCenter(new THREE.Vector3());
     const sz = box.getSize(new THREE.Vector3()), k = 1.25 / Math.max(sz.x, sz.y, sz.z);
@@ -105,7 +105,7 @@ document.getElementById('next').onclick = () => { idx++; show(); };
 addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { idx--; show(); } if (e.key === 'ArrowRight') { idx++; show(); } });
 
 (async () => {
-  try { list = await (await fetch('assets/3d/items-01-17/manifest.json')).json(); }
+  try { list = await (await fetch('collections/ritual-items/models/manifest.json')).json(); }
   catch (e) { document.getElementById('msg').textContent = 'Could not load the item list.'; return; }
   GROUPS = ALL_GROUPS.filter(([g]) => list.some(m => m.group === g));
   if (!GROUPS.some(([g2]) => g2 === group)) group = GROUPS[0][0];

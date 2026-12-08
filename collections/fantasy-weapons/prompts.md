@@ -1,17 +1,11 @@
-# Weapons, batch 01: 30 prompts
+# Fantasy Weapons: the 30 picture prompts
 
-Written Dec 7, 2026 for Christopher, from the lore and item art of Altars of Thariea (Io and Kore, the Moon Faire,
-the 11 lands) with a nod to the old JRPGs he loves. Paste a prompt into ChatGPT as it is. Every prompt ends with the
-same style line, so the pictures match the 17 item pictures in `assets/2d/item-art-01-17/`.
+Paste a prompt into ChatGPT (or any image maker) as it is. Every prompt ends with the same style line, so the
+pictures match each other: painted game items in gold and plum on a black background. Sizes are proposals.
 
-Io gets staffs and knives, Kore gets scythes and knives (his rule). Swords, axes and spears are for Pip and the Cast of
-Five, townsfolk, bosses, or the blade stall at the Moon Faire. Sizes are proposals.
-
-**For pictures that model well:** keep the whole weapon in frame; keep it mostly side-on; after a picture he likes, ask
-ChatGPT for *"this same item as a flat side view and an edge-on view, side by side, same style, black background"*;
-one weapon per picture (a pair may share one). Save his pictures in `assets/2d/weapons-batch-01/` named
-`<number>-<name>.png`, for example `01-faire-cutlers-knife.png`. The list with what is done is
-`catalog/weapons-batch-01.csv`.
+**For pictures that model well:** keep the whole weapon in frame; keep it mostly side-on; after a picture you like,
+ask for *"this same item as a flat side view and an edge-on view, side by side, same style, black background"*;
+one weapon per picture (a pair may share one). Save pictures in `art/` with the file name given in `catalog.csv`.
 
 ## Knives and daggers (1-8)
 
@@ -321,4 +315,68 @@ The last bow after Sealed Fate: purple light, mist and tiny motes. The jester bo
 
 ```
 A magical fantasy sabre: a curved blade of dark plum steel that fades near the tip into violet light, breaking into tiny square glowing motes like pixels; a gold cup-hilt guard shaped like swept theatre curtains with velvet-red folds and gold tassels; a grip wrapped in black and purple harlequin leather; a pommel shaped like a small jester mask taking a bow. Theatrical, mischievous, final. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. Magic glow stays close to the item, with no big effects filling the background. No text, no hands, no props, no ground shadow.
+```
+
+## Bog Oak Knife variants (B1-B6)
+
+Six versions of the Bog Oak Knife with exactly the same shape, so one modeling script can make all of them. Best result: attach the Bog Oak Knife picture (`collections/ritual-items/art/01-Worn-pieces/01-bog-oak-knife.png`) to ChatGPT with the prompt, and say *"keep this exact shape, change only the colours and decorations"*.
+
+### B1. Bog Oak Knife: Ember
+
+*Knife · anyone · 31 cm, same shape as the Bog Oak Knife*
+
+The bog oak knife after a hearth fire: the same blade, tempered in coals.
+
+```
+A fantasy knife with exactly this shape: a curved clipped-point blade, a flat-ground wedge with a sharp curved edge and a rounded spine; a short cross-guard with two small curled horns and a round faceted gemstone set in its centre; a straight round grip with crossing cloth wraps and two metal bands; an eight-sided pommel with a small creature in relief. This version: the blade is dark steel with an ember-orange temper glow along the edge and flames and oak leaves engraved on the flat; the guard is blackened bronze with a ruby; the grip is charred black wood with deep red wraps; a salamander on the pommel. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### B2. Bog Oak Knife: Frost
+
+*Knife · anyone · 31 cm, same shape as the Bog Oak Knife*
+
+Carried through the long winter; frost never quite leaves it.
+
+```
+A fantasy knife with exactly this shape: a curved clipped-point blade, a flat-ground wedge with a sharp curved edge and a rounded spine; a short cross-guard with two small curled horns and a round faceted gemstone set in its centre; a straight round grip with crossing cloth wraps and two metal bands; an eight-sided pommel with a small creature in relief. This version: the blade is pale icy blue steel with snowflakes and pine branches engraved; the guard is silver with a sapphire; the grip is white birch bark with pale grey wraps; a snowy owl on the pommel; light frost on the edges. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### B3. Bog Oak Knife: Tide
+
+*Knife · anyone · 31 cm, same shape as the Bog Oak Knife*
+
+Lost overboard and found again a year later, coloured by the sea.
+
+```
+A fantasy knife with exactly this shape: a curved clipped-point blade, a flat-ground wedge with a sharp curved edge and a rounded spine; a short cross-guard with two small curled horns and a round faceted gemstone set in its centre; a straight round grip with crossing cloth wraps and two metal bands; an eight-sided pommel with a small creature in relief. This version: the blade has a teal sea-glass sheen with waves and little fish engraved; the guard is weathered brass with an aquamarine; the grip is pale driftwood with sea-blue cord wraps; a scallop shell on the pommel. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### B4. Bog Oak Knife: Thorn
+
+*Knife · anyone · 31 cm, same shape as the Bog Oak Knife*
+
+A gardener's knife for briar and rose.
+
+```
+A fantasy knife with exactly this shape: a curved clipped-point blade, a flat-ground wedge with a sharp curved edge and a rounded spine; a short cross-guard with two small curled horns and a round faceted gemstone set in its centre; a straight round grip with crossing cloth wraps and two metal bands; an eight-sided pommel with a small creature in relief. This version: the blade is rose-tinted steel with climbing briar roses engraved; the guard is antique gold with a rose quartz; the grip is green-stained wood with moss-green wraps; a small rose in bloom on the pommel. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### B5. Bog Oak Knife: Sun
+
+*Knife · anyone · 31 cm, same shape as the Bog Oak Knife*
+
+Made where the days are long and the clay is red.
+
+```
+A fantasy knife with exactly this shape: a curved clipped-point blade, a flat-ground wedge with a sharp curved edge and a rounded spine; a short cross-guard with two small curled horns and a round faceted gemstone set in its centre; a straight round grip with crossing cloth wraps and two metal bands; an eight-sided pommel with a small creature in relief. This version: the blade is warm sun-bronze with sun rays and wheat ears engraved; the guard is bright gold with an amber stone; the grip is red-clay leather over wood with turquoise wraps; a sun disc on the pommel. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
+```
+
+### B6. Bog Oak Knife: Raven
+
+*Knife · anyone · 31 cm, same shape as the Bog Oak Knife*
+
+The night version: no moon on this one, only stars.
+
+```
+A fantasy knife with exactly this shape: a curved clipped-point blade, a flat-ground wedge with a sharp curved edge and a rounded spine; a short cross-guard with two small curled horns and a round faceted gemstone set in its centre; a straight round grip with crossing cloth wraps and two metal bands; an eight-sided pommel with a small creature in relief. This version: the blade is black steel with a faint violet sheen and small scattered stars engraved; the guard is dark silver with an amethyst; the grip is ebony with plum wraps; a raven with folded wings on the pommel. Style: hand-painted stylized fantasy RPG item art, one object only, whole item in frame, laid diagonally, seen mostly from the side with a slight three-quarter tilt. Pure black background. Warm golden key light from upper left, soft cool blue rim light. Painterly textures, crisp clean silhouette, rich colour: antique gold and brass, plum, lilac, rose-maroon leather. No text, no hands, no props, no ground shadow.
 ```

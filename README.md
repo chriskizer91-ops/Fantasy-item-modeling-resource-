@@ -1,31 +1,45 @@
 # Fantasy Item Modeling Resource
 
-Christopher's workshop for fantasy weapons and items: his pictures, the prompts that make them, the 3D models made from
-them, and the method that turns a painted picture into a game model. Anything here can go into any of his games
-(Altars of Thariea, The Cast of Five on Thareia, Coven of the Moon Faire and the rest).
+Painted fantasy weapons and items, and the 3D game models made from them. Each model is a light game mesh (about 5,000
+triangles) with colour and surface detail baked from a 1 to 4 million triangle sculpt, saved as GLB.
 
-## What's here
+![Fantasy Weapons](collections/fantasy-weapons/contact-sheet.jpg)
 
-| Folder | What it holds |
-| --- | --- |
-| `prompts/` | Picture prompts for ChatGPT. `weapons-batch-01.md`: 20 blades and 10 magic weapons. |
-| `catalog/` | One list per batch: name, who carries it, land, size, and whether the picture and model are done. |
-| `assets/2d/` | His pictures, one folder per batch. `item-art-01-17/` is the first 17 (from Altars of Thariea). |
-| `assets/3d/` | The game models (GLB files), proof sheets and a one-file phone viewer, one folder per batch. |
-| `tools/` | The scripts that make the models. `items_01_17/` is the method used for the first 17. |
-| `docs/technique.md` | The method in plain words, and what was learned. |
+## Collections
 
-## The method in one breath
+| Collection | What's in it | Pictures | 3D models |
+| --- | --- | ---: | ---: |
+| [Fantasy Weapons](collections/fantasy-weapons/) | Knives, daggers, swords, axes, spears and magic weapons; plain realistic extras; Bog Oak Knife variants | 12 of 41 | 0 |
+| [Ritual Items](collections/ritual-items/) | Ritual knives and scythes, bangles, necklaces, a ring, a bell, altar pieces | 17 of 17 | 17 |
 
-His picture is cut out of its black background, built as a very detailed sculpt (1 to 4 million triangles) from its
-real parts, painted from the picture itself, then baked onto a light game model of about 5,000 triangles with a
-1024 px colour picture and a 1024 px surface-detail picture. Each item builds in under 20 seconds once its script is
-written. See `docs/technique.md`.
+Each collection folder has the same layout:
 
-## What's done
+```
+collections/<collection>/
+  README.md          picture gallery with what's done
+  contact-sheet.jpg  every picture on one sheet
+  catalog.csv        one row per item: name, kind, size, picture and model paths, lore
+  art/               the painted pictures (the source for every model)
+  models/            GLB game models, proof sheets, a phone viewer, REPORT.md
+  prompts.md         the picture prompts, where there are any
+```
 
-- **Items 01 to 17** (Dec 7, 2026): six blades, bangles, a bell, necklaces, a ring and five altar pieces. All 17 are
-  modeled. Open `assets/3d/items-01-17/items-viewer.html` on a phone to turn them with a finger.
-- **Weapons batch 01** (Dec 7, 2026): 30 prompts written. No pictures or models yet.
+## Finding things
 
-The first 17 came from `chriskizer91-ops/Altars-of-thariea-` (commit 5266a3e), where they were made.
+- **Every item in one file:** [`index.json`](index.json) lists every item in every collection with its picture and
+  model paths. Agents and scripts should start there.
+- **How the models are made:** [`docs/technique.md`](docs/technique.md), with the scripts in
+  [`tools/items_01_17/`](tools/items_01_17/).
+- **Decisions so far:** [`docs/decisions.md`](docs/decisions.md).
+- **After adding pictures or models:** update the collection's `catalog.csv`, then run
+  `python3 tools/build_index.py` to rebuild `index.json`, the galleries and the contact sheets.
+
+## Using the models
+
+GLB files open in any glTF viewer, Blender, three.js, Godot, Unity (with a glTF importer) and Unreal. Sizes are real
+world metres. Blades have their origin at the middle of the grip with the blade pointing up (+Y). Each collection's
+`models/manifest.json` and `REPORT.md` give the size, origin and triangle counts of every model.
+
+## License
+
+Not chosen yet.

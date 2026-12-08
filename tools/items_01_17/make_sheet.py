@@ -12,8 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from render import render
 
 REPO = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(REPO, "assets", "3d", "items-01-17")
-ART = os.path.join(REPO, "assets", "2d", "item-art-01-17")
+OUT = os.path.join(REPO, "collections", "ritual-items", "models")
+ART = os.path.join(REPO, "collections", "ritual-items", "art")
 TMP = "/home/claude/work/items17/sheet"
 BG = (29, 22, 38); INK = (243, 232, 214); SOFT = (191, 174, 153); GOLD = (231, 185, 106)
 PICVIEW = {"01-bog-oak-knife": dict(roll=35.62), "12-oakleaf-ring": dict(tilt=27.82),

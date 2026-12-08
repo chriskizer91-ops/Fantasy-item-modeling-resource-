@@ -1,0 +1,53 @@
+# Fantasy Weapons
+
+Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), and six colour variants of the Bog Oak Knife (B).
+
+**41 items · 12 pictures · 0 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+
+![All the pictures in this collection](contact-sheet.jpg)
+
+Also here: [the picture prompts](prompts.md).
+
+| Picture | # | Name | Kind | Size (proposal) | 3D model |
+|---|---|---|---|---|---|
+| <img src="art/01-faire-cutlers-knife.png" width="120" alt="Faire Cutler's Knife"> | 01 | Faire Cutler's Knife | Knife | 24 cm | not yet |
+| <img src="art/02-peat-cutters-hook-knife.png" width="120" alt="Peat-Cutter's Hook Knife"> | 02 | Peat-Cutter's Hook Knife | Knife | 26 cm | not yet |
+| not yet | 03 | Gleaner's Sheaf Knife | Knife | 25 cm | not yet |
+| <img src="art/04-owl-hush-knife.png" width="120" alt="Owl-Hush Knife"> | 04 | Owl-Hush Knife | Knife | 27 cm | not yet |
+| not yet | 05 | The Mothfang Twins | Pair of daggers | 30 each cm | not yet |
+| not yet | 06 | Thread-Cutter Stiletto | Dagger | 32 cm | not yet |
+| not yet | 07 | Last Laugh | Rondel dagger | 30 cm | not yet |
+| not yet | 08 | Orrery Dirk | Dirk | 34 cm | not yet |
+| not yet | 09 | Cresset Gladius | Short sword | 55 cm | not yet |
+| not yet | 10 | Ferryman's Hanger | Short curved sword | 62 cm | not yet |
+| not yet | 11 | Bellwright's Short Sword | Short sword | 58 cm | not yet |
+| not yet | 12 | The Cartographer's Longsword | Long sword | 100 cm | not yet |
+| <img src="art/13-oath-of-the-long-quiet.png" width="120" alt="Oath of the Long Quiet"> | 13 | Oath of the Long Quiet | Knight's long sword | 110 cm | not yet |
+| <img src="art/14-glaswen-starsteel.png" width="120" alt="Glaswen Starsteel"> | 14 | Glaswen Starsteel | Long sword | 105 cm | not yet |
+| not yet | 15 | The Fifth Gate | Greatsword | 160 cm | not yet |
+| not yet | 16 | The Bare Crown | Great axe | 150 cm | not yet |
+| not yet | 17 | Breakwater | Great axe | 140 cm | not yet |
+| <img src="art/18-the-heron-queens-spear.png" width="120" alt="The Heron Queen's Spear"> | 18 | The Heron Queen's Spear | Spear | 200 cm | not yet |
+| not yet | 19 | Skylark Wing Spear | Winged spear | 190 cm | not yet |
+| not yet | 20 | Thornroot Partisan | Polearm | 210 cm | not yet |
+| not yet | M1 | Lunara's Answer | Staff | 170 cm | not yet |
+| not yet | M2 | Envoi's Quill | Lance-staff | 180 cm | not yet |
+| not yet | M3 | Sealed Fate | Scythe | 190 cm | not yet |
+| not yet | M4 | The Cresset and the Taper | Pair of swords | 90 each cm | not yet |
+| not yet | M5 | The Hollow Star | Long sword | 105 cm | not yet |
+| not yet | M6 | Gnaw-Bane | Greatsword | 150 cm | not yet |
+| <img src="art/m7-the-witching-hour.png" width="120" alt="The Witching Hour"> | M7 | The Witching Hour | Glaive | 200 cm | not yet |
+| not yet | M8 | The Starbolt Orrery | Staff | 150 cm | not yet |
+| not yet | M9 | The Amberwake | Ring blade (chakram) | 45 across cm | not yet |
+| not yet | M10 | Curtain Call | Sabre | 95 cm | not yet |
+| <img src="art/p1-plain-bearded-axe.png" width="120" alt="Plain Bearded Axe"> | P1 | Plain Bearded Axe | Bearded axe | 80 cm | not yet |
+| <img src="art/p2-plain-feather-spear.png" width="120" alt="Plain Feather Spear"> | P2 | Plain Feather Spear | Spear | 200 cm | not yet |
+| <img src="art/p3-plain-arming-sword.png" width="120" alt="Plain Arming Sword"> | P3 | Plain Arming Sword | Arming sword | 90 cm | not yet |
+| <img src="art/p4-plain-lantern-hanger.png" width="120" alt="Plain Lantern Hanger"> | P4 | Plain Lantern Hanger | Curved knife | 45 cm | not yet |
+| <img src="art/p5-plain-jester-rondel.png" width="120" alt="Plain Jester Rondel"> | P5 | Plain Jester Rondel | Rondel dagger | 32 cm | not yet |
+| not yet | B1 | Bog Oak Knife: Ember | Knife | 31 cm | not yet |
+| not yet | B2 | Bog Oak Knife: Frost | Knife | 31 cm | not yet |
+| not yet | B3 | Bog Oak Knife: Tide | Knife | 31 cm | not yet |
+| not yet | B4 | Bog Oak Knife: Thorn | Knife | 31 cm | not yet |
+| not yet | B5 | Bog Oak Knife: Sun | Knife | 31 cm | not yet |
+| not yet | B6 | Bog Oak Knife: Raven | Knife | 31 cm | not yet |
