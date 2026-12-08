@@ -1,0 +1,249 @@
+[
+ {
+  "id": "02-peat-cutters-hook-knife",
+  "name": "Peat-Cutter's Hook Knife",
+  "group": "blades",
+  "file": "02-peat-cutters-hook-knife.glb",
+  "sculpt_triangles": 2643126,
+  "triangles": 7024,
+  "kb": 758,
+  "size_m": [
+   0.1251,
+   0.2613,
+   0.0409
+  ],
+  "pic_view": {
+   "roll": -113.1,
+   "back": 1
+  },
+  "blade_base": [
+   -0.0017,
+   0.0824,
+   0.0
+  ],
+  "tip": [
+   0.0601,
+   0.1559,
+   0.0
+  ],
+  "blade_length_m": 0.0961,
+  "blade_curve_m": [
+   [
+    -0.0017,
+    0.0824,
+    0.0
+   ],
+   [
+    -0.0038,
+    0.0925,
+    0.0
+   ],
+   [
+    -0.0123,
+    0.1005,
+    0.0
+   ],
+   [
+    -0.0167,
+    0.1109,
+    0.0
+   ],
+   [
+    -0.0195,
+    0.1222,
+    0.0
+   ],
+   [
+    -0.0198,
+    0.1338,
+    0.0
+   ],
+   [
+    -0.0178,
+    0.145,
+    0.0
+   ],
+   [
+    -0.015,
+    0.156,
+    0.0
+   ],
+   [
+    -0.0084,
+    0.1657,
+    0.0
+   ],
+   [
+    0.0001,
+    0.1736,
+    0.0
+   ],
+   [
+    0.0101,
+    0.1786,
+    0.0
+   ],
+   [
+    0.0216,
+    0.1783,
+    0.0
+   ],
+   [
+    0.0329,
+    0.1765,
+    0.0
+   ],
+   [
+    0.0433,
+    0.1717,
+    0.0
+   ],
+   [
+    0.0525,
+    0.1645,
+    0.0
+   ],
+   [
+    0.0601,
+    0.1559,
+    0.0
+   ]
+  ],
+  "blade_curve_length_m": 0.1836,
+  "blade_half_width_base_m": 0.0089,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_length_m": 0.0854,
+  "charm_pivot": [
+   0.0182,
+   -0.0526,
+   0.0
+  ],
+  "charm_rest_direction": [
+   0.842,
+   0.54,
+   0.0
+  ],
+  "blade_top": [
+   0.0099,
+   0.1882,
+   0.0
+  ],
+  "catalog_id": "02",
+  "owner": "Io",
+  "kind": "hook knife",
+  "group_label": "Blades",
+  "origin": "middle of the grip (the grip point, 0,0,0); blade points up (+Y); the flat of the blade faces +Z/-Z; the hook curls over toward +X, so its cutting edge (inside of the curve) faces +X. His painted side faces -Z: seen from behind (looking toward +Z) it is his picture.",
+  "size_note": "26 cm from the top of the blade's curve to the end of the pommel cap, without the charm (proposal). The chain and lantern reach 8 cm from where they hang. The charm node's own origin is the top of the chain (charm_pivot), so it can swing; as painted it hangs out sideways (charm_rest_direction), because the picture shows the knife lying flat.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0382,
+    -0.0731,
+    -0.0205
+   ],
+   [
+    0.0869,
+    0.1881,
+    0.0205
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 2200
+   },
+   "charm": {
+    "triangles": 1656,
+    "origin_m": [
+     0.0182,
+     -0.0526,
+     0.0
+    ]
+   },
+   "hilt": {
+    "triangles": 3168
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": "1024 px JPEG q85 (lantern flame and glass)"
+  }
+ },
+ {
+  "id": "r1-the-highland-claymore",
+  "name": "The Highland Claymore",
+  "group": "blades",
+  "file": "r1-the-highland-claymore.glb",
+  "sculpt_triangles": 2829462,
+  "triangles": 8714,
+  "kb": 683,
+  "size_m": [
+   0.4228,
+   1.4012,
+   0.0531
+  ],
+  "pic_view": {
+   "roll": 123.081
+  },
+  "blade_base": [
+   -0.0001,
+   0.2147,
+   0.0
+  ],
+  "tip": [
+   -0.0001,
+   1.1869,
+   0.0
+  ],
+  "blade_length_m": 0.9722,
+  "blade_half_width_base_m": 0.036,
+  "blade_thickness_base_m": 0.0074,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_length_m": 0.2364,
+  "langet_end_m": [
+   -0.0001,
+   0.2959,
+   0.0
+  ],
+  "catalog_id": "R1",
+  "owner": null,
+  "kind": "two-hand sword (claymore)",
+  "group_label": "Blades",
+  "origin": "middle of the grip, between the hands (the grip point, 0,0,0); blade points up (+Y); the flat of the blade faces +Z (his painted side); the two edges face +X and -X",
+  "size_note": "140 cm from the point to the pommel (proposal): a 97 cm blade, a 24 cm grip, quillons 42 cm across. blade_base is the top of the leather rain guard; the langets run 8 cm further up the blade.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.2014,
+    -0.2152,
+    -0.0265
+   ],
+   [
+    0.2214,
+    1.186,
+    0.0265
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 1800
+   },
+   "hilt": {
+    "triangles": 6914
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": null
+  }
+ }
+]

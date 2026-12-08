@@ -83,12 +83,20 @@ async function show() {
     const k = 1.25 / Math.max(sz.x, sz.y, sz.z);
     const holder = new THREE.Group(); g.position.sub(c); holder.add(g); holder.scale.setScalar(k);
     holder.updateMatrixWorld(true);   // the effects ride inside the weapon, in its own metres
-    const fxo = new WeaponEffects(THREE, g, { base: m.blade_base, tip: m.tip, halfWidth: m.blade_half_width });
-    e = { holder, fx: fxo }; cache.set(m.key, e);
+    let charm = null; g.traverse(o => { if (o.name === 'charm') charm = o; });
+    if (charm && m.charm_rest) {   // painted lying flat: let the chain and lantern hang straight down
+      const pw = new THREE.Quaternion(); charm.parent.getWorldQuaternion(pw);
+      const gw = new THREE.Quaternion(); g.getWorldQuaternion(gw);
+      const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...m.charm_rest).normalize(), new THREE.Vector3(0, -1, 0));
+      const world = gw.clone().multiply(turn).multiply(gw.clone().invert()).multiply(pw.clone().multiply(charm.quaternion));
+      charm.quaternion.copy(pw.clone().invert().multiply(world)); charm.userData.rest = charm.quaternion.clone();
+    }
+    const fxo = new WeaponEffects(THREE, g, { base: m.blade_base, tip: m.tip, halfWidth: m.blade_half_width, length: m.length });
+    e = { holder, fx: fxo, charm }; cache.set(m.key, e);
   }
   if (cur) scene.remove(cur.holder);
   cur = e; scene.add(cur.holder); fx = cur.fx; size(); fx.set(fxName); chips();
-  cur.holder.rotation.set(0, still ? +(q.get('yaw') || 0) : 0, 0);
+  cur.holder.rotation.set(0, (m.yaw || 0) + (still ? +(q.get('yaw') || 0) : 0), 0);   // open on his painted side
   if (still) {   // run the effect for t seconds at 60 frames a second, then draw one frame
     const T = +(q.get('t') || 2); for (let s = 0; s < T * 60; s++) fx.update(1 / 60);
     r.render(scene, cam); document.body.dataset.ready = '1';
@@ -98,7 +106,12 @@ document.getElementById('fx').addEventListener('click', ev => { const b = ev.tar
 document.getElementById('prev').onclick = () => { idx--; show(); };
 document.getElementById('next').onclick = () => { idx++; show(); };
 size(); await show();
-if (!still) { const clock = new THREE.Clock(); r.setAnimationLoop(() => { const dt = clock.getDelta(); ctl.update(); fx.update(dt); r.render(scene, cam); }); }
+if (!still) { const clock = new THREE.Clock(); r.setAnimationLoop(() => { const dt = clock.getDelta(); ctl.update(); fx.update(dt);
+  if (cur.charm && cur.charm.userData.rest) {   // the lantern sways a little
+    const sw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), 0.12 * Math.sin(clock.elapsedTime * 1.8));
+    cur.charm.quaternion.copy(cur.charm.userData.rest).multiply(sw);
+  }
+  r.render(scene, cam); }); }
 </script></body></html>"""
 
 
@@ -120,6 +133,11 @@ def main():
         mdir = os.path.join(REPO, "collections", col, "models")
         m = next(x for x in json.load(open(os.path.join(mdir, "manifest.json"))) if x["id"] == mid)
         b = {**BLADES.get(mid, {}), **{k: m[k] for k in ("blade_base", "tip", "blade_half_width") if k in m}}
+        if "blade_curve_length_m" in m:
+            b["length"] = m["blade_curve_length_m"]
+        if "charm_rest_direction" in m:
+            b["charm_rest"] = m["charm_rest_direction"]
+        b["yaw"] = 3.14159 if (m.get("pic_view") or {}).get("back") else 0
         key = f"{col}/{m['file']}"
         models[key] = base64.b64encode(open(os.path.join(mdir, m["file"]), "rb").read()).decode()
         items.append({"key": key, "name": m["name"], "triangles": m["triangles"],

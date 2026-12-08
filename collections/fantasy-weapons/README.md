@@ -2,7 +2,7 @@
 
 Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), and six colour variants of the Bog Oak Knife (B).
 
-**60 items · 24 pictures · 0 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**60 items · 24 pictures · 2 3D models.** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -11,7 +11,7 @@ Also here: [the picture prompts](prompts.md).
 | Picture | # | Name | Kind | Size (proposal) | 3D model |
 |---|---|---|---|---|---|
 | <img src="art/01-faire-cutlers-knife.png" width="120" alt="Faire Cutler's Knife"> | 01 | Faire Cutler's Knife | Knife | 24 cm | not yet |
-| <img src="art/02-peat-cutters-hook-knife.png" width="120" alt="Peat-Cutter's Hook Knife"> | 02 | Peat-Cutter's Hook Knife | Knife | 26 cm | not yet |
+| <img src="art/02-peat-cutters-hook-knife.png" width="120" alt="Peat-Cutter's Hook Knife"> | 02 | Peat-Cutter's Hook Knife | Knife | 26 cm | [GLB](models/02-peat-cutters-hook-knife.glb) |
 | not yet | 03 | Gleaner's Sheaf Knife | Knife | 25 cm | not yet |
 | <img src="art/04-owl-hush-knife.png" width="120" alt="Owl-Hush Knife"> | 04 | Owl-Hush Knife | Knife | 27 cm | not yet |
 | not yet | 05 | The Mothfang Twins | Pair of daggers | 30 each cm | not yet |
@@ -45,7 +45,7 @@ Also here: [the picture prompts](prompts.md).
 | <img src="art/p3-plain-arming-sword.png" width="120" alt="Plain Arming Sword"> | P3 | Plain Arming Sword | Arming sword | 90 cm | not yet |
 | <img src="art/p4-plain-lantern-hanger.png" width="120" alt="Plain Lantern Hanger"> | P4 | Plain Lantern Hanger | Curved knife | 45 cm | not yet |
 | <img src="art/p5-plain-jester-rondel.png" width="120" alt="Plain Jester Rondel"> | P5 | Plain Jester Rondel | Rondel dagger | 32 cm | not yet |
-| <img src="art/r1-the-highland-claymore.png" width="120" alt="The Highland Claymore"> | R1 | The Highland Claymore | Two-hand sword | 140 cm | not yet |
+| <img src="art/r1-the-highland-claymore.png" width="120" alt="The Highland Claymore"> | R1 | The Highland Claymore | Two-hand sword | 140 cm | [GLB](models/r1-the-highland-claymore.glb) |
 | <img src="art/r2-the-toll-bridge-falchion.png" width="120" alt="The Toll-Bridge Falchion"> | R2 | The Toll-Bridge Falchion | Falchion | 85 cm | not yet |
 | <img src="art/r3-the-bladesmiths-messer.png" width="120" alt="The Bladesmith's Messer"> | R3 | The Bladesmith's Messer | Long knife (messer) | 95 cm | not yet |
 | <img src="art/r4-the-broken-back-seax.jpg" width="120" alt="The Broken-Back Seax"> | R4 | The Broken-Back Seax | Knife (seax) | 45 cm | not yet |

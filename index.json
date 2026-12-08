@@ -27,7 +27,7 @@
      "magic": false,
      "size_cm_proposal": "26",
      "picture": "collections/fantasy-weapons/art/02-peat-cutters-hook-knife.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/02-peat-cutters-hook-knife.glb",
      "lore": "The peat cutters left their lamps lit for whoever came back. This hooked knife hung beside them."
     },
     {
@@ -401,7 +401,7 @@
      "magic": false,
      "size_cm_proposal": "140",
      "picture": "collections/fantasy-weapons/art/r1-the-highland-claymore.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r1-the-highland-claymore.glb",
      "lore": "Too heavy to be pretty and too good to be plain. It ends arguments."
     },
     {

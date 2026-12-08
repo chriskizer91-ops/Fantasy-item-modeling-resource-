@@ -10,7 +10,7 @@
 //   // every frame:  fx.update(secondsSinceLastFrame);
 //
 // `weapon` is the loaded model (for example gltf.scene). base and tip are in the model's own metres, as given in each
-// collection's models/manifest.json (blade_base, tip). The effects cling to the blade's real surface, so curved and
+// collection's models/manifest.json (blade_base, tip); for a curved blade also pass length: blade_curve_length_m. The effects cling to the blade's real surface, so curved and
 // hooked blades work too: if the model has a node named "blade" they use that; otherwise they use the part of the
 // model that lies between base and tip.
 //
@@ -27,6 +27,7 @@ export class WeaponEffects {
     const V = THREE.Vector3;
     this.base = new V(...opt.base); this.tip = new V(...opt.tip);
     this.axis = this.tip.clone().sub(this.base); this.L = this.axis.length(); this.axis.normalize();
+    if (opt.length) this.L = opt.length;            // a curved blade: its length along the curve
     this.wide = new V().crossVectors(this.axis, new V(0, 0, 1));
     if (this.wide.lengthSq() < 1e-6) this.wide.set(1, 0, 0);
     this.wide.normalize();
