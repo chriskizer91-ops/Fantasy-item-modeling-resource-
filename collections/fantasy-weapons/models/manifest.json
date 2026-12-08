@@ -2004,5 +2004,290 @@
    "normal": "1024 px JPEG q80",
    "emissive": null
   }
+ },
+ {
+  "id": "x13-the-crescent-moon-sickle",
+  "name": "The Crescent Moon Sickle",
+  "group": "blades",
+  "file": "x13-the-crescent-moon-sickle.glb",
+  "sculpt_triangles": 628736,
+  "triangles": 5958,
+  "kb": 758,
+  "size_m": [
+   0.3116,
+   0.9009,
+   0.0655
+  ],
+  "pic_view": {
+   "roll": 0.0
+  },
+  "blade_base": [
+   0.0009,
+   0.2578,
+   0.0
+  ],
+  "tip": [
+   0.127,
+   0.51,
+   0.0
+  ],
+  "blade_length_m": 0.282,
+  "blade_curve_m": [
+   [
+    0.0009,
+    0.2578,
+    0.0
+   ],
+   [
+    -0.0237,
+    0.272,
+    0.0
+   ],
+   [
+    -0.056,
+    0.2808,
+    0.0
+   ],
+   [
+    -0.0825,
+    0.3,
+    0.0
+   ],
+   [
+    -0.0991,
+    0.3286,
+    0.0
+   ],
+   [
+    -0.1062,
+    0.3613,
+    0.0
+   ],
+   [
+    -0.1055,
+    0.3945,
+    0.0
+   ],
+   [
+    -0.0977,
+    0.4269,
+    0.0
+   ],
+   [
+    -0.0801,
+    0.4554,
+    0.0
+   ],
+   [
+    -0.0559,
+    0.4782,
+    0.0
+   ],
+   [
+    -0.0299,
+    0.4991,
+    0.0
+   ],
+   [
+    -0.0017,
+    0.5168,
+    0.0
+   ],
+   [
+    0.0297,
+    0.5278,
+    0.0
+   ],
+   [
+    0.0631,
+    0.5275,
+    0.0
+   ],
+   [
+    0.0961,
+    0.5226,
+    0.0
+   ],
+   [
+    0.127,
+    0.51,
+    0.0
+   ]
+  ],
+  "blade_curve_length_m": 0.502,
+  "blade_half_width_base_m": 0.041,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "catalog_id": "X13",
+  "owner": null,
+  "kind": "sickle staff",
+  "group_label": "Polearms",
+  "glow_note": "the tiny white stars inside the crystal crescent glow faintly",
+  "origin": "The grip point: the middle of the cloth wrap, on the haft's centre line (the padded grip). The crescent is up (+Y); its sharp inner curve faces +X; his painted side faces +Z.",
+  "size_note": "90 cm from the top of the crescent to the point of the butt knob (proposal). Crescent 28.9 cm across, up to 2.0 cm thick; hoop bar 1.3 cm; red orb 3.8 cm; faceted haft 4.0 cm wide and as deep.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.1638,
+    -0.3486,
+    -0.0328
+   ],
+   [
+    0.1478,
+    0.5523,
+    0.0328
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 1932
+   },
+   "hilt": {
+    "triangles": 4026
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": "1024 px JPEG q85 (the tiny white stars inside the crystal crescent glow faintly)"
+  }
+ },
+ {
+  "id": "x4-the-starfold-greatsword",
+  "name": "The Starfold Greatsword",
+  "group": "blades",
+  "file": "x4-the-starfold-greatsword.glb",
+  "sculpt_triangles": 2799754,
+  "triangles": 6458,
+  "kb": 1148,
+  "size_m": [
+   0.6995,
+   1.5004,
+   0.0846
+  ],
+  "pic_view": {
+   "roll": -81.077
+  },
+  "blade_base": [
+   0.0,
+   0.3531,
+   0.0
+  ],
+  "tip": [
+   -0.0076,
+   1.2454,
+   0.0
+  ],
+  "blade_length_m": 0.8923,
+  "blade_half_width_base_m": 0.1511,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_length_m": 0.2264,
+  "glow_note": "the galaxy panel and the centre amethyst",
+  "catalog_id": "X4",
+  "owner": null,
+  "kind": "greatsword",
+  "group_label": "Blades",
+  "origin": "The grip point: on the centre line in the middle of the studded grip, where the hands hold it. Point up (+Y); flats face +Z/-Z; his painted side faces +Z (two-edged: not turned).",
+  "size_note": "150 cm from the point to the end of the pommel (proposal). Blade 89.2 cm from the guard, 30.2 cm wide, 2.2 cm thick at its border, 1.6 cm at the panel. Guard 69.4 cm tip to tip. Grip 22.6 cm long, 6.6 to 6.7 cm wide with its studs, 0.75 as deep.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.3363,
+    -0.2551,
+    -0.0423
+   ],
+   [
+    0.3632,
+    1.2454,
+    0.0423
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 2404
+   },
+   "hilt": {
+    "triangles": 4054
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": "1024 px JPEG q85 (the galaxy panel and the centre amethyst)"
+  }
+ },
+ {
+  "id": "x7-the-cosmic-voidhammer",
+  "name": "The Cosmic Voidhammer",
+  "group": "blades",
+  "file": "x7-the-cosmic-voidhammer.glb",
+  "sculpt_triangles": 2334722,
+  "triangles": 9044,
+  "kb": 920,
+  "size_m": [
+   0.4279,
+   1.1,
+   0.2264
+  ],
+  "pic_view": {
+   "roll": 0
+  },
+  "blade_base": [
+   -0.214,
+   0.6823,
+   0.0
+  ],
+  "tip": [
+   0.214,
+   0.6823,
+   0.0
+  ],
+  "blade_length_m": 0.4279,
+  "blade_half_width_base_m": 0.117,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "glow_note": "the purple crystals: both striking crystals, the four spikes, the gems on the head and neck, the pommel crystal",
+  "catalog_id": "X7",
+  "owner": null,
+  "kind": "war hammer",
+  "group_label": "Hammers",
+  "origin": "The middle of the purple wrapped grip, on the haft's centre line, where the middle of the two hands sits. Head up (+Y); the head lies along X, its striking crystals facing +X and -X; the gold star faces +Z (his front view). The effects' line runs across the head from the middle of one striking crystal's table to the other.",
+  "size_note": "110 cm from the tip of the top crystal spike to the tip of the pommel crystal (proposal). Head 43 cm across and 23 cm tall, 22 cm deep at the striking ends; haft 5.8 cm across; grip 18.5 cm long and 5.9 cm across, thick for a hand (a 75 cm hammer would bring it to 4 cm).",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.214,
+    -0.228,
+    -0.1094
+   ],
+   [
+    0.214,
+    0.872,
+    0.117
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 5438
+   },
+   "hilt": {
+    "triangles": 3606
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": "1024 px JPEG q85 (the purple crystals: both striking crystals, the four spikes, the gems on the head and neck, the pommel crystal)"
+  }
  }
 ]
