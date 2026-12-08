@@ -602,8 +602,10 @@ export class Dangle {
     for (let e = C.off[j]; e < C.off[j + 1]; e++) q = Math.min(q, Math.hypot((x - C.cx[e]) / (C.ax[e] + r), (z - C.cz[e]) / (C.az[e] + r)));
     return q;
   }
-  // push a point (weapon space, in out[]) out of the weapon to depth `allow`; returns true when it moved
-  _pushOut(out, r, allow) {
+  // push a point (weapon space, in out[]) out of the weapon to depth `allow`; returns true when it moved. It goes
+  // out the way it came in (`prev`, where it was before this step, when given): sideways if it came from the side,
+  // through the end of the piece if it came from beyond the end; otherwise by the shortest way
+  _pushOut(out, r, allow, prev) {
     const C = this.col;
     let moved = false;
     for (let pass = 0; pass < 2; pass++) {
@@ -619,14 +621,18 @@ export class Dangle {
       if (q < 1e-6) { if (A < B) { nx = C.cx[e] + A * allow; nz = z; dr = A * allow; } else { nx = x; nz = C.cz[e] + B * allow; dr = B * allow; } }
       else { const f = allow / q; nx = C.cx[e] + dx * f; nz = C.cz[e] + dz * f; dr = Math.hypot(dx, dz) * (f - 1); }
       moved = true;
-      if (allow >= 1) {                          // or out through the top or bottom face, when that is nearer
+      const side = prev && pass === 0 && Math.hypot((prev[0] - C.cx[e]) / A, (prev[2] - C.cz[e]) / B) >= 1;
+      if (allow >= 1 && !side) {                 // or out through the top or bottom face, when that is nearer
         const inside = k => k >= 0 && k < C.n && this._depth(x, C.y0 + (k + 0.5) * C.hs, z, r) < 1;
         let k = j + 1; while (inside(k) && C.y0 + k * C.hs - y < dr) k++;
         const up = C.y0 + k * C.hs + r - y;
         k = j - 1; while (inside(k) && y - (C.y0 + (k + 1) * C.hs) < dr) k--;
         const dn = y - (C.y0 + (k + 1) * C.hs) + r;
-        if (up < dr && up <= dn) { out[1] = y + up; continue; }
-        if (dn < dr) { out[1] = y - dn; continue; }
+        const from = prev && pass === 0 ? (prev[1] > y ? 1 : -1) : 0;    // came from beyond an end
+        if (from > 0 && up < dr) { out[1] = y + up; continue; }
+        if (from < 0 && dn < dr) { out[1] = y - dn; continue; }
+        if (!from && up < dr && up <= dn) { out[1] = y + up; continue; }
+        if (!from && dn < dr) { out[1] = y - dn; continue; }
       }
       out[0] = nx; out[2] = nz;
     }
@@ -723,14 +729,19 @@ export class Dangle {
 
   _collideAll(p) {
     const W = this._W, Q = W.q, Tt = W.t, np = this.np, o3 = this._o3 || (this._o3 = new Float64Array(3));
+    const pr = this._pr || (this._pr = new Float64Array(3)), x = this.x;
     const qx = -Q.x, qy = -Q.y, qz = -Q.z, qw = Q.w;   // inverse rotation into the weapon's space
+    const toW = (P, i, res) => {
+      const ax = P[i] - Tt.x, ay = P[i + 1] - Tt.y, az = P[i + 2] - Tt.z;
+      const ix = qw * ax + qy * az - qz * ay, iy = qw * ay + qz * ax - qx * az, iz = qw * az + qx * ay - qy * ax, iw = -qx * ax - qy * ay - qz * az;
+      res[0] = ix * qw + iw * -qx + iy * -qz - iz * -qy; res[1] = iy * qw + iw * -qy + iz * -qx - ix * -qz; res[2] = iz * qw + iw * -qz + ix * -qy - iy * -qx;
+    };
     for (let k = 0; k < np; k++) {
       if (this.pin[k]) continue;
       const i = 3 * k;
-      let ax = p[i] - Tt.x, ay = p[i + 1] - Tt.y, az = p[i + 2] - Tt.z;
-      let ix = qw * ax + qy * az - qz * ay, iy = qw * ay + qz * ax - qx * az, iz = qw * az + qx * ay - qy * ax, iw = -qx * ax - qy * ay - qz * az;
-      o3[0] = ix * qw + iw * -qx + iy * -qz - iz * -qy; o3[1] = iy * qw + iw * -qy + iz * -qx - ix * -qz; o3[2] = iz * qw + iw * -qz + ix * -qy - iy * -qx;
-      if (!this._pushOut(o3, this.rad[k], this.allow[k])) continue;
+      toW(p, i, o3); toW(x, i, pr);
+      let ax, ay, az, ix, iy, iz, iw;
+      if (!this._pushOut(o3, this.rad[k], this.allow[k], pr)) continue;
       this.touch[k] = 1;
       ax = o3[0]; ay = o3[1]; az = o3[2];             // back to the world
       ix = Q.w * ax + Q.y * az - Q.z * ay; iy = Q.w * ay + Q.z * ax - Q.x * az; iz = Q.w * az + Q.x * ay - Q.y * ax; iw = -Q.x * ax - Q.y * ay - Q.z * az;
@@ -756,41 +767,53 @@ export class Dangle {
       cx += R.am * v.x; cy += R.am * v.y; cz += R.am * v.z;
     }
     cx /= R.M; cy /= R.M; cz /= R.M;
-    let S = 0, C = 0, N = 0;
+    let S = 0, C = 0, N = 0, F = 0;
     const add = (mj, rx, ry, rz, px, py, pz) => {
+      F += mj * Math.hypot(rx, ry, rz) * Math.hypot(px, py, pz);
       v.set(rx, ry, rz).applyQuaternion(r); v.addScaledVector(b, -v.dot(b));
       u.set(px, py, pz); u.addScaledVector(b, -u.dot(b));
       C += mj * v.dot(u); N += mj * v.length() * u.length(); v.cross(u); S += mj * v.dot(b);
     };
     for (const j of mem) add(m[j], c0[3 * j] - R.cm[0], c0[3 * j + 1] - R.cm[1], c0[3 * j + 2] - R.cm[2], x[3 * j] - cx, x[3 * j + 1] - cy, x[3 * j + 2] - cz);
     for (let n = 0; n < A.length; n += 3) add(R.am, A[n] - R.cm[0], A[n + 1] - R.cm[1], A[n + 2] - R.cm[2], an[n] - cx, an[n + 1] - cy, an[n + 2] - cz);
-    const L = Math.hypot(S, C); if (L < 1e-15 || N < 1e-15) return 0;
-    const sure = Math.min(1, Math.max(0, (L / N - 0.3) / 0.4)) * Math.min(1, Math.max(0, (C / L + 0.5) / 0.5));
+    const L = Math.hypot(S, C), sp = N / (F + 1e-30);       // sp: how far the neighbours spread across the cord
+    if (sp < 0.15 || L < 1e-9 * N) return 0;
+    const cl = t => Math.min(1, Math.max(0, t));
+    const sure = cl((sp - 0.15) / 0.2) * cl((L / N - 0.3) / 0.4) * cl((C / L + 0.5) / 0.5);
     const ang = Math.atan2(S, C) * sure;
     out.setFromAxisAngle(b, ang);
     return ang;
   }
 
   // ---------- each particle's turn, then the mesh ----------
-  _frames() {        // each particle's turn: carried down the cord from its parent, then fitted to its neighbours
+  _frames() {
+    // each particle's turn. Carried down the cord: the parent's turn, swung so the cord's direction here (from the
+    // parent to the children) points where it now does, then twisted to fit the neighbours (_twist). Where the cord
+    // has folded back on itself that swing is ill-defined (any small move flips it), so there the particle's own turn
+    // from the last frame, swung the little way to now, takes over (fully past 140 degrees)
     const T = this.T, x = this.x, c0 = this.c0, q = this.q, Q = this._curW.q, par = this.par;
-    const a = this._fa || (this._fa = new T.Vector3()), b = this._fb || (this._fb = new T.Vector3());
-    const r = this._fq || (this._fq = new T.Quaternion()), turn = this._ft || (this._ft = new T.Quaternion());
+    const a = this._fa || (this._fa = new T.Vector3()), b = this._fb || (this._fb = new T.Vector3()), a2 = this._fa2 || (this._fa2 = new T.Vector3());
+    const r = this._fq || (this._fq = new T.Quaternion()), own = this._fo || (this._fo = new T.Quaternion());
+    const turn = this._ft || (this._ft = new T.Quaternion());
     for (let k = 0; k < this.np; k++) if (this.pin[k]) { q[4 * k] = Q.x; q[4 * k + 1] = Q.y; q[4 * k + 2] = Q.z; q[4 * k + 3] = Q.w; }
     if (!this._regOf) { this._regOf = new Array(this.np).fill(null); for (const R of this.reg) this._regOf[R.k] = R; }
     for (const k of this.order) {
       const j = par[k], ks = this.kids[k];
-      // the cord's direction here, at rest and now: from the parent to the children (or to this one, at an end)
       let ax = 0, ay = 0, az = 0, bx = 0, by = 0, bz = 0;
       if (ks.length) {
         for (const c of ks) { ax += c0[3 * c]; ay += c0[3 * c + 1]; az += c0[3 * c + 2]; bx += x[3 * c]; by += x[3 * c + 1]; bz += x[3 * c + 2]; }
         ax /= ks.length; ay /= ks.length; az /= ks.length; bx /= ks.length; by /= ks.length; bz /= ks.length;
       } else { ax = c0[3 * k]; ay = c0[3 * k + 1]; az = c0[3 * k + 2]; bx = x[3 * k]; by = x[3 * k + 1]; bz = x[3 * k + 2]; }
       r.set(q[4 * j], q[4 * j + 1], q[4 * j + 2], q[4 * j + 3]);
-      a.set(ax - c0[3 * j], ay - c0[3 * j + 1], az - c0[3 * j + 2]).applyQuaternion(r);
+      own.set(q[4 * k], q[4 * k + 1], q[4 * k + 2], q[4 * k + 3]);
+      a.set(ax - c0[3 * j], ay - c0[3 * j + 1], az - c0[3 * j + 2]);
+      a2.copy(a).applyQuaternion(own); a.applyQuaternion(r);
       b.set(bx - x[3 * j], by - x[3 * j + 1], bz - x[3 * j + 2]);
       if (a.lengthSq() > 1e-18 && b.lengthSq() > 1e-18) {
-        turn.setFromUnitVectors(a.normalize(), b.normalize()); r.premultiply(turn);
+        a.normalize(); b.normalize(); a2.normalize();
+        const back = Math.min(1, Math.max(0, (-0.17 - a.dot(b)) / 0.6));      // 0 below 100 degrees, 1 past 140
+        turn.setFromUnitVectors(a, b); r.premultiply(turn);
+        if (back > 0) { turn.setFromUnitVectors(a2, b); own.premultiply(turn); r.slerp(own, back * back * (3 - 2 * back)); }
         const R = this._regOf[k];
         if (R && R.mem.length + R.anc.length / 3 >= 3 && this._twist(R, r, b, turn)) r.premultiply(turn);
         r.normalize();

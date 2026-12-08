@@ -47,7 +47,7 @@
      "kind": "Knife",
      "group": "blade",
      "magic": false,
-     "size_cm_proposal": "27",
+     "size_cm_proposal": "32",
      "picture": "collections/fantasy-weapons/art/04-owl-hush-knife.png",
      "model": "collections/fantasy-weapons/models/04-owl-hush-knife.glb",
      "lore": "Carried by a First Coven witch who walked the Northwood dark with an owl on her arm. \"To see without light, stop asking for it.\""
@@ -390,7 +390,7 @@
      "magic": false,
      "size_cm_proposal": "32",
      "picture": "collections/fantasy-weapons/art/p5-plain-jester-rondel.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/p5-plain-jester-rondel.glb",
      "lore": "A plain, realistic weapon from his own picture (not from the prompt list)."
     },
     {
@@ -423,7 +423,7 @@
      "magic": false,
      "size_cm_proposal": "95",
      "picture": "collections/fantasy-weapons/art/r3-the-bladesmiths-messer.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r3-the-bladesmiths-messer.glb",
      "lore": "A long knife by law, a sword in every other way."
     },
     {
@@ -432,7 +432,7 @@
      "kind": "Knife (seax)",
      "group": "realistic",
      "magic": false,
-     "size_cm_proposal": "45",
+     "size_cm_proposal": "36",
      "picture": "collections/fantasy-weapons/art/r4-the-broken-back-seax.jpg",
      "model": "collections/fantasy-weapons/models/r4-the-broken-back-seax.glb",
      "lore": "The oldest shape of knife in the north, and still the meanest."
@@ -454,7 +454,7 @@
      "kind": "Knife (kukri)",
      "group": "realistic",
      "magic": false,
-     "size_cm_proposal": "45",
+     "size_cm_proposal": "40",
      "picture": "collections/fantasy-weapons/art/r6-the-mountain-kukri.jpg",
      "model": "collections/fantasy-weapons/models/r6-the-mountain-kukri.glb",
      "lore": "Shaped to fall forward into the cut like a hatchet."
@@ -500,7 +500,7 @@
      "magic": false,
      "size_cm_proposal": "50",
      "picture": "collections/fantasy-weapons/art/r10-the-shell-guard-main-gauche.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r10-the-shell-guard-main-gauche.glb",
      "lore": "Held in the off hand, it catches what the sword misses."
     },
     {

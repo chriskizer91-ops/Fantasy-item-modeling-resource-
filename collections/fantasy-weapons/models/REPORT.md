@@ -639,6 +639,11 @@ first". The coordinator read that as the six knife pictures that had no model ye
 knives.) Six helpers built them at the same time, one knife each. Each wrote its own part of this report; the
 coordinator saved it here, and the coordinator's check is at the end. The scripts are in `tools/fantasy_weapons_04/`.
 
+**Changed since (same day):** after he saw these six, five of them were changed (the Owl-Hush Knife is now 32 cm, the
+seax 36 cm and the kukri 40 cm; round grips became oval; the Lantern Hanger's mark is on both sides) and three more
+knives were built. What follows is the first round as it was handed back; where the two differ, the **second round**
+section after it is the one that matches the files, and the sheet below shows all nine knives as they are now.
+
 ![His pictures beside the game models](models-sheet-4.jpg)
 
 ## What was made
@@ -1072,3 +1077,241 @@ Not fixed in the shared files (except the first); each helper worked round it in
     - The Faire Cutler's blade is 12.1 cm at 24 cm overall; his prompt says 13 cm.
     - The Lantern Hanger's mark is on one side only. Should the back have it too?
 - All sizes, origins and grip points are proposals until he confirms them.
+
+# Fantasy Weapons, batch 4, second round: report (three more knives, five changes)
+
+Made Dec 8, 2026, with Opus 5.5 at high effort, after Christopher saw the six knives and answered the coordinator's
+questions (his words are in `docs/decisions.md`): the two daggers and the messer count as knives; grips and ratios may
+be adjusted "if you think that's appropriate"; for the Owl-Hush Knife, "what do you think? Looks better do that"; "The
+lantern hanger lantern Mark should be on both sides"; and the hanging parts must dangle (that part is in
+`effects/README.md`, and the coordinator's check of it is at the end of this section). Three new helpers built the
+three new knives, and the five helpers who built the earlier knives each changed their own. The scripts are in
+`tools/fantasy_weapons_04/`, and `models-sheet-4.jpg` now shows all nine knives.
+
+## What the coordinator chose for the grips (proposals)
+
+- Nothing Christopher painted is reshaped: every outline stays as in his picture.
+- A grip that was built round becomes oval: as wide as painted, thinner front to back, because his picture cannot show
+  that depth. New knives are built that way from the start (about three quarters as deep as wide).
+- Where the grip was still too big for a hand, the whole knife is smaller, with his proportions kept.
+
+| Knife | Before | Now |
+|---|---|---|
+| Owl-Hush Knife | 27 cm; grip 1.8 to 2.1 cm across; feathers set back behind the knife | 32 cm; grip 2.2 to 2.5 cm; feathers beside the head as painted; back of the head repainted |
+| Plain Lantern Hanger | lantern mark on the front only | lantern mark on both sides; size and grip unchanged (45 cm, grip 3.9 x 3.1 cm) |
+| The Broken-Back Seax | 45 cm; round grip 4.6 to 5.6 cm | 36 cm; oval grip 3.6 to 4.5 cm wide, 2.7 to 3.3 cm deep |
+| The Ironwood Camp Knife | 38 cm; grip 4.4 x 3.6 cm; guard 3.5 cm deep | 38 cm; grip 4.4 x 3.0 cm; guard 3.0 cm deep |
+| The Mountain Kukri | 45 cm; round grip 4.9 to 5.6 cm | 40 cm; oval grip 4.4 to 5.0 cm wide, 3.1 to 3.5 cm deep |
+
+## What was made
+
+The five changed knives (these rows replace the ones in the first-round table above):
+
+| Item | Sculpt | Game model | File | Size (proposal) | Origin |
+|---|---:|---:|---:|---|---|
+| Owl-Hush Knife | 2,792,704 triangles | 7,800 (blade 1,300, hilt 5,116, charm 1,384) | 808 KB | 32 cm from the point to the bottom of the owl's head; the feathers are extra. Blade 17.3 cm long, 2.7 cm wide at the guard, 5.2 mm thick. Wings 8.1 cm across and 8.4 mm thick. Grip 2.2 to 2.5 cm across the bark. Owl head 3.4 cm. Feathers 5.7 cm. | On the grip's centre line halfway between the bronze ferrule and the neck wrap. The point is up (+Y). His painted side faces +Z. The cords, beads and feathers (`charm`) hang from where the cords leave the knot on the neck. |
+| Plain Lantern Hanger | 2,442,924 triangles | 7,898 (blade 2,000, hilt 5,898) | 618 KB | Unchanged: 45 cm from the point to the end of the pommel cap. Grip 3.9 x 3.1 cm (oval). | Unchanged. |
+| The Broken-Back Seax | 2,745,560 triangles | 6,190 (blade 3,198, hilt 2,992) | 607 KB | 36 cm from the point to the end of the iron cap, his proportions kept. Blade 21.8 cm long, 3.8 cm wide, 4.5 mm thick at the back. Oval hilt, 0.73 as deep as wide: antler grip 3.6 to 4.5 cm wide and 2.7 to 3.3 cm deep; collar 3.8 x 2.8 cm; cap 4.8 x 3.5 cm. | On the grip halfway between the collar and the cap, the middle of the hand. The point is up (+Y). The cutting edge faces +X. His painted side faces -Z. |
+| The Ironwood Camp Knife | 2,897,880 triangles | 8,032 (blade 1,998, hilt 4,824, charm 1,210) | 648 KB | 38 cm from the point to the end of the pommel; the lanyard is extra. Blade 22.8 cm long, 3.8 cm wide, 5 mm thick at the spine by the guard. Guard 8.5 cm end to end and 3.0 cm deep. Grip 9.6 cm long, 4.4 x 3.0 cm (a flat oval; width as painted). Cord 6 mm. | Unchanged. |
+| The Mountain Kukri | 2,162,058 triangles | 5,442 (blade 2,326, hilt 3,116) | 494 KB | 40 cm from the point to the end of the brass cap, in a straight line, with his picture's proportions. Blade 24.3 cm from the bolster to the point (24.8 cm along its middle), 4.0 cm wide at the bolster and 6.5 cm across the belly, 7 mm thick at the spine. Oval grip 4.4 to 5.0 cm wide (as painted) and 3.1 to 3.5 cm deep. | On the grip's centre line halfway between the two horn rings. The oval grip's wider way lies in the plane of the blade. The cutting edge faces +X. His painted side faces -Z. |
+
+New blade points (metres): Owl-Hush Knife blade_base -0.0003, 0.0638, 0; tip -0.0003, 0.2364, 0; feathers hang from
+-0.0165, -0.0428, 0. Seax blade_base -0.0021, 0.0767, 0; tip 0.0023, 0.2945, 0. Kukri blade_base 0.0022, 0.0839, 0;
+tip 0.0555, 0.3214, 0 (0.248 m along the middle). The Lantern Hanger's and the camp knife's are unchanged.
+
+The three new knives:
+
+| Item | Sculpt | Game model | File | Size (proposal) | Origin |
+|---|---:|---:|---:|---|---|
+| Plain Jester Rondel | 2,918,208 triangles | 8,416 (blade 664, hilt 7,752) | 573 KB | 32 cm from the point to the far edge of the pommel disc. Blade 16.1 cm long, 1.7 cm wide below the neck and 1.0 cm thick. Guard disc 6.9 cm across and 0.5 cm thick. Grip 8.4 cm long, 2.9 x 2.2 cm (oval), as painted. Pommel disc 4.2 cm across and 0.8 cm thick. | On the grip's centre line halfway between the steel ring and the bottom collar, the middle of the hand. The point is up (+Y). There is no single cutting edge, so the model isn't turned: his painted side (the pommel's masks) faces +Z. |
+| The Bladesmith's Messer | 2,468,688 triangles | 5,868 (blade 3,372, hilt 2,496) | 532 KB | 95 cm from the point to the far end of the hilt cap (straight line). Blade 74 cm from the guard to the point (74.3 cm along its middle), 4.2 cm wide, 5.5 mm thick at the spine. Guard 14.9 cm, a 1.1 cm square bar. Grip 16.1 cm long, 4.3 x 3.0 cm (width as painted, depth three quarters of it). Nail head 2.2 cm. | On the grip's centre line halfway between the guard and the cap, by the middle rivet. The grip is upright (+Y), point at the top. The cutting edge faces +X. His painted side, with the nail, faces -Z. |
+| The Shell-Guard Main-Gauche | 2,921,044 triangles | 9,746 (blade 1,500, hilt 8,246) | 807 KB | 50 cm from the point to the end of the pommel button. 22.7 cm across the quillons. Blade 34.1 cm with its ricasso, 2.5 cm wide there. Shell 9 cm wide. Side ring 3.7 cm. Grip 6.9 cm long, 3.0 x 2.2 cm (oval; width as painted). | The middle of the leather grip, on the blade's line: the middle of the fist inside the shell. The point is up (+Y). The one sharp edge faces +X. |
+
+## What changed on the five knives
+
+- **Owl-Hush Knife.** Bigger by the same amount everywhere (32 cm), thicknesses scaled with it (blade 5.2 mm, wings
+  8.4 mm at the root).
+    - **Feathers:** back where he painted them, in the knife's own middle plane beside the head. Two cords leave the
+      knot, each into a gold bead, its caps and the feather's quill, all one connected piece. They were set back behind
+      the knife in the first round only so that a stiff turn-to-hang would not pass through the head; the new dangling
+      keeps them off the head instead.
+    - **Back of the owl's head:** repainted in rings of barred brown feathers that close at the middle of the back. The
+      old swirl and the plain dark cap are gone.
+    - **Still doesn't match:** the back of the head is a mirrored pattern copied from his painted front, and a faint
+      four-fold symmetry shows looking straight at it. The cords touch the knot within 4 mm of their origin. Beads are
+      faceted. The knot is one lump. The beak's relief is shallow.
+- **Plain Lantern Hanger.** The same stamp is struck again on the back of the bolster, right behind the front one, cut
+  0.7 mm in and dark, and it reads the right way round from the back (not a see-through mirror image). His picture
+  shows only the front mark; the back one is a copy with the same wear round it.
+- **The Broken-Back Seax.** 36 cm, and the collar, antler grip and cap are oval, 0.73 as deep as wide, with the wide
+  sides facing the flats of the blade. Blade 4.5 mm thick at the collar; chevrons raised 0.25 mm. The rims are still
+  painted from his angle. **Still doesn't match:** the oval's depth is a choice, not read from his picture; on the
+  grip's narrow side the join between painted front and copied back shows as a faint mirror pattern.
+- **The Ironwood Camp Knife.** The grip, collar, spacers and pommel are a flat oval 4.4 x 3.0 cm, and the guard is
+  3.0 cm deep, flush with the grip (it no longer stands out past it edge-on). The guard's blocky front edge is fixed.
+  The lanyard hole still goes straight through, open and dark. **New:** the flatter pommel's dome reads slightly
+  rounder straight-on than in his picture.
+- **The Mountain Kukri.** 40 cm, and the grip, rings, bolster, lip and cap are oval, 0.7 as deep as wide. They are
+  painted while round, exactly as before, then flattened; the cap's two pins are moved, not squashed. The seam where
+  the lip met the collar is smoothed (a very faint colour line remains from the back three-quarter view), and the
+  streaky band at the foot of the blade is repainted from the steel just above. **Still doesn't match:** the oval's
+  depth is a choice; a small pale patch at the bottom rim of the bolster is his highlight copied round.
+
+## Each new knife
+
+### P5 Plain Jester Rondel
+
+Blade points: blade_base 0, 0.066, 0 (top of the steel collar); tip 0, 0.2274, 0. The blade is 0.161 m long and straight. Half-width at the base 0.0104.
+
+**How the picture was read.** The picture was turned 120.7 degrees so the grip stands upright, with the point at the top. Its background is solid black, not see-through. Then each part was built:
+- **Viewpoint:** a close three-quarter view from the point's end and a little above.
+    - The guard disc shows its blade-side face as a wide ellipse, about 18° off edge-on.
+    - The rings on the grip sag about 10°.
+    - The pommel's face is squashed to 0.9, about 25°.
+    - The camera is close, so the angle grows along the dagger. The dagger is built straight and true, and each part is painted from where that view shows it.
+- **Cut-out:** along the blade's shadowed side the usual cut took a stepped dark fringe. There the edge is taken where the steel is brighter, and smoothed.
+- **Blade:** a stiff spike with no cutting edge, built as an eight-sided bar: a flattened diamond with narrow bevels on its two side corners.
+    - A ridge runs down the middle, with a dark facet on one side and a light one on the other, and a thin bright strip along each side corner, as painted.
+    - Its depth can't be seen, so it is 0.62 as deep as it is wide.
+    - It tapers evenly to a needle point and flares into a short thicker neck at its base.
+    - The game blade has eight flat faces with crisp edges.
+    - The painted blade leans 1.5° off the grip's line (the close camera); it is built straight.
+- **Collar:** a short steel collar where the neck meets the guard. In his picture it seems to float above the disc; it is built sitting on the disc, with the blade as long as painted.
+- **Guard:** a round copper disc 6.9 cm across, square to the blade, with flat faces and a fully rounded rim.
+    - It is 5 mm thick: the painted ends of the disc are that tall, thinner than the brief's guess of 1 cm.
+    - The fine, even hammering is raised from the picture.
+    - The hidden grip-side face copies the blade-side face.
+- **Ring:** a plain steel ring between the disc and the grip. Its top is hidden behind the disc, as painted.
+- **Grip:** a dark-brown leather strap wound in a real spiral, with its scaly surface raised from the picture.
+    - Each turn's upper edge is a raised lip, 0.7 mm proud.
+    - The edges are where he painted them on the front: seven of them, unevenly spaced, then a last flat band above the collar. The strap carries on round the back.
+    - It swells from 2.3 cm by the ring to 2.9 cm in the middle and narrows to 2.0 cm by the collar, as painted.
+    - It is oval, 0.75 as deep as it is wide (2.2 cm).
+- **Bottom collar and neck:** a plain steel collar, then a short flat neck into the pommel disc.
+- **Pommel:** a wheel pommel. It faces sideways (+Z), not along the blade: his picture shows its face nearly round while the guard, square to the blade, is a thin ellipse.
+    - It is a thick steel disc, 4.2 cm across and 0.8 cm thick, with a raised rim and a stippled ground.
+    - The laughing and weeping masks are traced from his picture and raised 0.3 mm, with their outlines and features sunk from his light and dark.
+    - They get the most texture of any part.
+- **Grip point (proposal):** halfway along the leather.
+- Nothing hangs and nothing glows.
+
+**What still doesn't match.**
+- **Viewpoint:** the same-angle view uses one tilt, but his camera's angle grows along the dagger. So from his angle the guard ellipse is a little fatter and the pommel face a little flatter than his. His collar floats above the disc; the model's sits on it.
+- **Wrap edges:** his painted strap edges are too steep for one continuous strap. The model's spiral slopes less, with the paint following it. Seen from the side, the grip's paint is smeared.
+- **Steel colour:** under the viewer's warm light the steel reads tan beside his cool grey, and the copper a little redder.
+- **Guesses (not seen):**
+    - the blade's depth (0.62 of its width);
+    - the pommel's thickness;
+    - the grip-side face of the guard (it copies the blade side);
+    - the masks on the pommel's back, copied and mirrored so they read the right way round from behind.
+- **Pommel rim:** its lower half is hidden in his picture and copies the upper half, so it is slightly streaky. A small ragged pale line shows on the bottom collar's top edge (his highlight).
+- **Blade line:** the painted blade leans 1.5° off the grip's line; the model's is straight.
+- **Grip size:** at 32 cm the grip is 2.9 cm wide and the blade only 16 cm. At about 35.4 cm overall the grip would be 3.2 cm wide. His call.
+
+**Weakest three:** the single-tilt match to his close camera, the warm-tinted steel, and the flatter wrap edges.
+
+**In the three looks.** No page errors. The whole dagger is in frame, opening on his painted side with the masks showing. Shadow's smoke and Fate's veins, arcs and ring sit on the steel spike only and are sized to it. Nothing hangs.
+
+**Time.** About 40 minutes reading the picture (the viewpoint, the wrap's edges, the masks); about 45 minutes building and checking. The model builds in about 21 seconds.
+
+### R3 The Bladesmith's Messer
+
+Blade points: blade_base −0.0005, 0.0922, 0 (the middle of the blade at the guard); tip −0.0578, 0.830, 0. 0.740 m straight, 0.743 m along the middle of the blade (16 points). Half-width at the base 0.0211.
+
+**How the picture was read.** His picture was turned 121.8 degrees so the grip stands exactly upright. Laid out like that, the knife is 1,665 px from the point to the far end of the cap, so 1 px is 0.57 mm at 95 cm. The background is solid black (not see-through) and the edges are clean.
+- **Blade:** one long piece of worn grey steel, its outline read straight off the picture (smoothed a little, with the point kept as cut).
+    - **Shape:** 4.2 cm wide at the guard and 74 cm long. It curves gently back toward the spine, so the point sits 5.8 cm to the spine side of the grip's line.
+    - **Cutting edge:** the long outward-curving edge (the lower edge in his picture).
+    - **Clip:** 13 cm from the point the spine stops at a small corner, and a short, slightly hollow clip runs to the point. The clip is a thin false edge with a narrow bevel, not sharpened.
+    - **Fuller:** a round-bottomed groove 9 mm wide and 1 mm deep on each side, 5 to 6 mm from the spine. It runs from 1.4 cm above the guard to 50 cm above it, and ends in a rounded end well short of the clip, as painted.
+    - **Thickness:** 5.5 mm at the spine by the guard, 5 mm at the middle, 3 mm at the clip's corner, under 1 mm at the point. The flats taper to a crisp line 2 mm from the edge (his bright bevel line). Below that line a steeper bevel runs to a sharp edge. The spine's corners are rounded, where his picture shows a bright band.
+    - **Finish:** the scratches and pitting are his paint, with a little relief raised from the picture's own light and dark.
+- **Guard:** a straight bar of dark iron, 1.1 cm square, 14.9 cm end to end. It reaches 5.5 cm past the blade on the edge side and 5 cm on the spine side, a little longer toward the edge as painted. His picture looks at it slightly from the point's side and the edge side: its front shows under a strip of its top face, leaning 1.9 degrees, with its edge-side end as a narrow strip. The bar is built square and level, and each face is painted from where that view shows it.
+- **Nail:** the picture differs from the brief here.
+    - **What his picture shows:** the peg lies along the guard, just below it, coming out of the grip's edge side. Its round head is seen almost edge-on. A peg pointing at the viewer would show its head nearly as a circle.
+    - **How it was built:** as painted. It is set into the tang's edge just under the guard and sticks out 4.9 cm toward the cutting-edge side. It is tipped 12 degrees toward his painted side, because that is how much of the head's face shows.
+    - **Size:** the shaft is 9 mm thick at the root and 6.5 mm by the head, then flares like a trumpet into a head 2.2 cm across.
+- **Grip:** two slabs of dark walnut either side of a flat iron tang 5 mm thick. The tang shows as a grey strip along both long edges, as on the edge side of his picture.
+    - **Size:** 16.1 cm long and 4.0 cm across the wood (4.3 cm with the tang), as painted. Its depth can't be seen, so it is 3.0 cm deep, three quarters of its width.
+    - **Shape:** one block with well-rounded corners, not a turned round.
+    - **Top end:** the wood is deeper than the 1.1 cm guard, so its top end rounds over in a short shoulder where it meets the bar.
+    - **Grain:** his paint, with a little relief.
+- **Rivets:** three domed bright iron rivets, 1.2 cm across. They go through, so the back has three too.
+    - **Where they sit:** in his picture they sit 5 mm toward the spine of the grip's middle. That comes from the viewpoint (the camera looks a little from the edge side). They are built on the middle line, and the grip's front is painted from where his picture shows it.
+- **Cap:** iron, 3.7 cm long, curving over into a beak that bends toward the edge side and back up toward the blade. Its outline is read straight off the picture.
+    - **Depth:** full depth over the grip, with a 1 mm rim standing proud of the wood. It thins to 6 mm at the beak's tip, with rounded edges.
+- **Turned to face +X:** as painted the edge faces -X. The model is turned half round, so his painted side and the nail face -Z.
+- **Texture:**
+    - **Blade:** gets about half of the 1024 px picture: each face laid out by hand as two long strips, at 1.35 texture dots per picture pixel. The scratches and fuller stay crisp along all 74 cm, and no seam shows where the strips meet.
+    - **Hilt:** shares the rest.
+- Nothing hangs and nothing glows.
+
+**What still doesn't match.**
+- **Nail:** the brief read it as standing square to the flat of the blade. His picture shows it along the guard, and it is built as painted. A historical nagel stands square to the flat; that is his call.
+- **Guard from his angle:** his camera looks down on the bar, so his guard reads as a chunky band (front plus top). The model's bar is a true 1.1 cm square and looks thinner from straight on.
+- **Viewpoint:** the model is built straight-on. The guard's top face and its edge-side end, which his picture shows, are painted but can't be seen from his angle.
+- **Grip thickness:** at 95 cm the painted grip is 4.3 cm across, thick for a hand. At about 70 cm overall it would be 3.2 cm. Its 3.0 cm depth follows his three-quarter rule, so it is not read from the picture.
+- **Grip shoulder:** the rounded top end of the wood under the guard is not in his picture. It is added because the wood is deeper than the bar.
+- **Rivets:** they sit on the middle of the grip, where his are painted 5 mm toward the spine. The three on the back are not in his picture; they are added because rivets go through.
+- **Cap:** its spine side and underside are hidden in his picture. The side is painted from the light band along its edge, which reads bluish and a little streaky up close. The beak's depth is a guess. The viewer has no light from below, so the cap's end looks dark.
+- **Colour:** the viewer's warm light tints his grey steel tan. The guard's rusty top face reads orange from above.
+- **Close-up:** right at the cutting edge, the outline wobbles by about half a millimetre.
+
+**Weakest three:** the guard looks thinner than his from his angle; the nail's reading differs from the brief; the cap's guessed spine side and beak depth.
+
+**In the three looks.** No page errors. The whole messer is in frame on a phone screen, opening on his painted side (edge and nail on the left, as in his picture). Shadow's haze and motes, and Fate's veins, arcs and release ring, stay on the steel and follow the curved blade from the guard to the point.
+
+**Time.** About 60 minutes reading and building. The guard was re-read once (its first reading was 1.55 cm and level; the picture shows 1.1 cm and leaning). The nail, the grip's shoulder and the thin-edge bake were each fixed after the first renders. The effects check took about 3 minutes, and the model builds in about 26 seconds.
+
+### R10 The Shell-Guard Main-Gauche
+
+Blade points: blade_base -0.0007, 0.0891, 0; tip -0.0001, 0.4304, 0. Half-width at the base 0.0125. The blade is 34.1 cm long with its ricasso and 2.5 cm wide there.
+
+**How the picture was read**
+- **Whole dagger:** turned 111.2° so the blade points up. At 50 cm, one pixel of his picture is 0.28 mm. In his picture the grip is not quite in line with the blade: it sits 4 mm to one side and leans 4.6°, so the pommel is 1.4 cm off the blade's line. A real dagger is straight, so the grip, shell and pommel were built on the blade's line and painted from where he painted them.
+- **Blade:** stiff and straight, tapering to a needle point. It has ONE sharp edge (the lower edge in his picture). The other edge is a square, blunt spine. A real ridge runs a quarter of the way in from the spine, so the blade is 6.5 mm thick at the ridge, 4.6 mm at the spine and sharp at the edge.
+- **Notches:** NINE round-bottomed notches along the spine near the ricasso, one every 1.1 cm. The brief said about eight.
+- **Ricasso:** a thick plain block, 2.5 cm wide and 8.4 mm thick, with narrow chamfers along both long edges and a sloping step where the ground blade starts.
+- **Collar and block:** a steel collar, a brass band, then the quillon block, each a block with rounded corners.
+- **Quillons:** one eight-sided iron bar, 22.7 cm tip to tip, with a turned knob at each end (brass collar, steel bulb, brass button). In the picture it leans 7°; it is built square to the blade.
+- **Shell:** a curved steel plate 2 mm thick with a rolled rim along all its edges.
+  - Its base runs under the quillons, 9 cm wide and gently bowed.
+  - One edge runs diagonally across the front of the grip. The rest rolls round the cutting-edge (knuckle) side like a sail whose edge curls over, and narrows to a curled strip that ends on the pommel.
+  - This is why his picture shows the hammered outer face near the quillons and the inner face near the pommel.
+  - The space between grip and plate is real and open: about 0.5 cm at the top of the grip and 1 to 1.5 cm along the rest of it.
+  - The shape is read row by row from three painted lines: the near rim, the outline and the far rim.
+- **Side ring:** a flat steel ring on the spine side, 3.7 cm across. The brief guessed 5 cm; the picture shows 3.7. Its middle is open, and its face is turned about 24° toward the pommel and the spine. A short flat strap and a domed brass stud join it to the block.
+- **Grip:** brown leather, 6.9 cm long, 3.0 cm wide as painted, made oval and three quarters as deep (2.2 cm). A spiral groove runs round it almost seven times, with a fine twisted iron wire lying in it. The wire is painted from the bright strand he painted. There is a brass ferrule at each end.
+- **Pommel:** a slightly flattened steel ball 2.7 cm across, with a raised band round its middle, a steel neck with a brass ring above it, and a small brass button at the end.
+- **Nothing hangs and nothing glows.**
+
+**What still doesn't match**
+- The far half of the shell (under the quillons and round the back) is hidden in his picture, so its curl is my reading. Its back is painted by copying the faces he did paint, and it is smoother and streakier than his hammered front.
+- The ring's strap is a short flat bar. In his picture it is a Y-shaped lug with the stud in its fork.
+- The steel neck under the quillon block is hidden in his picture and is plain steel copied from the neck by the pommel.
+- The grip is straight on the blade's line, while his picture shows it leaning 4.6° (this was done on purpose).
+- In the viewer's warm light, the steel looks tan. Without the light the paint is grey, as he painted it.
+- The wire is a fine cord (1.5 mm across). Close up it reads as a twisted strand, but at a distance it reads as a dark line more than in his picture.
+
+**Weakest three:** the hidden far half of the shell; the strap/lug at the ring; the plain hidden neck under the block.
+
+**In the three looks:** the whole dagger is in frame with his painted side showing. Shadow and Fate stay on the blade and match its length. No page errors.
+
+**Time:** full build 34 s; a draft build takes about 22 s.
+
+## What the helpers found in the shared tools (second round)
+
+Not fixed in the shared files; each helper worked round it in its own script.
+- **A thin blade's edge bakes as a bright fuzz** (`lib17.bake`): each texture dot takes its surface direction from the
+  nearest sculpt points of either face, and at the edge the two faces are a fraction of a pixel apart. The messer
+  bakes the front faces from the sculpt's front half only, and the back from the back half.
+- **A very long blade cannot keep long strips of texture** (`lib17.uv_layout`): one 74 cm piece forces everything
+  else small. The messer lays the blade's texture out by hand as long strips and packs only the hilt automatically.
+- **A thin block built from a top-down outline** (`lib17.slab`, `kit.plate`) gets side walls of one or two rows of
+  stretched triangles, and its normal map shows black stripes. The main-gauche builds its collar, band and quillon
+  block from rings of points.
+- **`lib17.tube` thins its path in drafts,** so code that counts a tube's points ring by ring picks the wrong ones.
+- **The same-angle render uses one tilt** (`render.py`, and none at all when the knife is seen from behind), but his
+  close camera's angle grows along the weapon. So guards and pommels look a little different from his on the sheet.
+- **The cutout took a stepped dark fringe** along the rondel's shadowed side; the rondel takes the edge where the
+  steel is brighter and smooths it.

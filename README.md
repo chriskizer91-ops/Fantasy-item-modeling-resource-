@@ -9,7 +9,7 @@ triangles) with colour and surface detail baked from a 1 to 4 million triangle s
 
 | Collection | What's in it | Pictures | 3D models |
 | --- | --- | ---: | ---: |
-| [Fantasy Weapons](collections/fantasy-weapons/) | Knives, daggers, swords, axes, spears and magic weapons; realistic swords, knives, spears, pikes and staffs; Bog Oak Knife variants; two weapons designed in words, with no picture | 24 of 62 | 14 |
+| [Fantasy Weapons](collections/fantasy-weapons/) | Knives, daggers, swords, axes, spears and magic weapons; realistic swords, knives, spears, pikes and staffs; Bog Oak Knife variants; two weapons designed in words, with no picture | 24 of 62 | 17 |
 | [Ritual Items](collections/ritual-items/) | Ritual knives and scythes, bangles, necklaces, a ring, a bell, altar pieces | 17 of 17 | 17 |
 
 Each collection folder has the same layout:
@@ -33,7 +33,7 @@ collections/<collection>/
   [`tools/items_01_17/`](tools/items_01_17/) (ritual items), [`tools/fantasy_weapons_01/`](tools/fantasy_weapons_01/)
   (the first weapons), [`tools/fantasy_weapons_02/`](tools/fantasy_weapons_02/) (spear, glaive, axe, staff),
   [`tools/fantasy_weapons_03/`](tools/fantasy_weapons_03/) (two weapons built from words, with no picture) and
-  [`tools/fantasy_weapons_04/`](tools/fantasy_weapons_04/) (six knives).
+  [`tools/fantasy_weapons_04/`](tools/fantasy_weapons_04/) (nine knives).
 - **Decisions so far:** [`docs/decisions.md`](docs/decisions.md). **Where the work stands:** [`docs/HANDOFF.md`](docs/HANDOFF.md).
 - **After adding pictures or models:** update the collection's `catalog.csv`, then run
   `python3 tools/build_index.py` to rebuild `index.json`, the galleries and the contact sheets.

@@ -104,8 +104,12 @@ picture. Two were made (`collections/fantasy-weapons/descriptions.md`, scripts i
 - **Many pictures are not straight-on.** The realistic ones look along the knife a little, from close by, so rings
   and rims are painted as curves. Build the knife straight, but paint each round part from where the tilted view
   really shows it. Say in the report that the rims then run straight where his curve.
-- **A grip is as thick as he painted it.** At the proposed lengths several grips came out 4 to 5.6 cm thick, and one
-  under 2 cm. Keep what is painted, give the length at which the grip would fit a hand, and ask him.
+- **A grip is as wide as he painted it, but its depth is not in the picture.** At the proposed lengths several grips
+  came out 4 to 5.6 cm across when built round, and one under 2 cm. He let the coordinator adjust them (second
+  round): build every grip oval, as wide as painted and about three quarters as deep, with the wide sides facing the
+  flats of the blade; if it is still too big for a hand, make the whole knife smaller with his proportions kept. Never
+  reshape an outline he painted. A grip can be painted while round and flattened afterwards, so the paint doesn't
+  smear; pins and studs are moved, not squashed. Say in the report that the depth is a choice.
 - **A thin blade's game mesh can be built straight from its outline:** points round the outline, along the bevel line
   (so the bright bevel meets the flat at a real fold) and either side of a notch, joined into triangles. Thinning the
   million-triangle blade gave long slivers from the edge.
@@ -113,10 +117,31 @@ picture. Two were made (`collections/fantasy-weapons/descriptions.md`, scripts i
   in streaks. Choose by outline; use a colour test only at a joint.
 - **A turned part's flat end closes as a fan of long triangles and bakes as streaks.** Give the end its own ring of
   points.
-- **What hangs must be able to hang.** Put the charm's origin where it can swing clear: the ribbon's knot, not the
-  hole it is threaded through; cords run back from a knot that sits closer to the middle than the pommel is wide.
+- **What hangs has its origin where it is tied:** the ribbon's knot, not the hole it is threaded through. Build it
+  where he painted it, as one connected piece from the tie to its ends. (In the first round the owl's feathers were
+  set back behind the knife so a stiff turn would clear the head. The viewer now lets hanging parts dangle and keeps
+  them off the weapon, so they went back beside the head as painted. See `effects/README.md`.)
 - **Six helpers on one machine** works with a build lock (one sculpt in memory at a time). Six knives took about 35 to
   75 minutes each, side by side.
 - **A live page while the work goes on:** `tools/effects/build_live_page.py` writes the effects viewer as a small
   folder (page, three.js, one file per model) that can be published as a private page and updated as each model
   passes its check.
+
+## What the knives' second round taught (three more knives, five changes)
+
+- **His picture wins over the brief.** The coordinator's description of a picture is a reading, and three helpers
+  found it wrong in places: the messer's nail lies along the guard (not square to the flat), the rondel's guard is
+  5 mm thick (not 1 cm), the main-gauche has nine notches, a 3.7 cm ring and one sharp edge. Build what is painted,
+  and say in the hand-back where it differs from the brief, so he can be asked.
+- **A thin blade's edge bakes as bright fuzz** when each texture dot may take its direction from either face
+  (`lib17.bake`). Bake the front faces from the sculpt's front half only, and the back from the back half.
+- **A very long blade needs its texture laid out by hand** as long strips (the messer: two strips per face, about half
+  the picture). The automatic layout shrinks everything else to fit one 74 cm piece.
+- **A thin block cut from a top-down outline** (`lib17.slab`, `kit.plate`) gets side walls of stretched triangles and
+  black stripes in the normal map. Build collars, bands and small blocks from rings of points instead.
+- **A plate that curls** (the main-gauche's shell) is read row by row from the lines he painted: the near rim, the
+  outline and the far rim. Keep the open space between it and the grip real.
+- **A mark that goes on both sides** is struck again on the back so it reads the right way round from behind, not as a
+  see-through mirror image.
+- **A helper can change its own model** if it is resumed with its notes still in mind: all five changes were accepted
+  at the first hand-back.
