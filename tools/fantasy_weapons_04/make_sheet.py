@@ -133,7 +133,10 @@ def main():
         blocks.append(B)
     head = Image.new("RGB", (W, 110), BG); d = ImageDraw.Draw(head)
     d.text((12, 14), "Fantasy Weapons  -  3D models", font=font(34, True), fill=INK)
-    d.text((12, 64), "Built from written descriptions, with no picture. See descriptions.md.", font=font(18), fill=SOFT)
+    words = [i for i in ids if art_path(i) is None]
+    sub = ("Built from written descriptions, with no picture. See descriptions.md." if len(words) == len(ids) else
+           "His picture beside the game model from the same angle, then five more views.")
+    d.text((12, 64), sub, font=font(18), fill=SOFT)
     H = head.height + sum(b.height + 16 for b in blocks)
     S = Image.new("RGB", (W, H), BG); S.paste(head, (0, 0)); y = head.height
     for b in blocks:
