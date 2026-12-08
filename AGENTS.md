@@ -10,6 +10,8 @@ To find items, start with `index.json`: every item in the repo, with its collect
 - To find a weapon by look rather than name, open the collection's `contact-sheet.jpg`.
 - To add a picture or a model: put the file where the catalog row's `art_file` or `model_file` says, set `picture` or
   `model` to `yes`, then run `python3 tools/build_index.py`.
+- A few weapons have no picture: they were designed in words (`collections/fantasy-weapons/descriptions.md`) and
+  built from the description. Their catalog rows have `picture` set to `described` and an empty `art_file`.
 - How the models are made: `docs/technique.md`. The rules for making new ones (owner's standing rules, where scratch
   files go, what is read-only) are in `CLAUDE.md`; follow them whatever agent you are.
 - Live effects (shadow, fate) that layer on any weapon model: `effects/weapon-effects.js` and its README.

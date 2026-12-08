@@ -772,7 +772,7 @@
   "file": "d1-the-comet-tail-falchion.glb",
   "sculpt_triangles": 2853874,
   "triangles": 6604,
-  "kb": 523,
+  "kb": 524,
   "size_m": [
    0.1201,
    0.78,
@@ -1008,8 +1008,8 @@
   "kind": "war hammer",
   "group_label": "Hammers",
   "described": true,
-  "origin": "The middle of the leather grip, on the haft's centre line. The head is up (+Y); the bell's striking face points +X and the beak -X; the langets face +Z and -Z. The charm (thong and small bell) has its own origin on the pommel ring's lower bar, where the thong passes through.",
-  "size_note": "68 cm from the top spike's point to the bottom of the pommel ring (proposal), as described; the small bell hangs 9.1 cm below the ring (thong 7 cm + bell 2 cm; the description's '12 cm' does not add up). Head 19.7 cm from the beak's point to the bell's face; bell 7.5 cm long, 5.6 cm across the lip; haft 2.9 x 2.5 cm. On a hammer the effect's line runs through the head: blade_base is the beak's point, tip the middle of the striking face, and blade_half_width_base_m is the bell's waist radius.",
+  "origin": "The middle of the leather grip, on the haft's centre line. The head is up (+Y); the bell's striking face points +X and the beak -X; the langets face +Z and -Z. The charm (thong and small bell) has its own origin on the pommel ring's lower bar, where the thong passes through. On a hammer the effect's line runs through the head: blade_base is the beak's point, tip the middle of the striking face, and blade_half_width_base_m is the bell's waist radius.",
+  "size_note": "68 cm from the top spike's point to the bottom of the pommel ring (proposal), as described; the small bell hangs 9.1 cm below the ring (thong 7 cm + bell 2 cm). Head 19.7 cm from the beak's point to the bell's face; bell 7.5 cm long, 5.6 cm across the lip; haft 2.9 x 2.5 cm.",
   "proposal": true,
   "bounds_m": [
    [

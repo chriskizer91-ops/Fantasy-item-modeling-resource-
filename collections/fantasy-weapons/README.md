@@ -1,12 +1,12 @@
 # Fantasy Weapons
 
-Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), and six colour variants of the Bog Oak Knife (B).
+Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), six colour variants of the Bog Oak Knife (B), and two weapons designed in words with no picture (D).
 
-**60 items · 24 pictures · 6 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**62 items · 24 pictures · 8 3D models (2 of them built from words, with no picture).** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
-Also here: [the picture prompts](prompts.md).
+Also here: [the picture prompts](prompts.md) and [the weapons designed in words](descriptions.md).
 
 | Picture | # | Name | Kind | Size (proposal) | 3D model |
 |---|---|---|---|---|---|
@@ -70,3 +70,5 @@ Also here: [the picture prompts](prompts.md).
 | not yet | B4 | Bog Oak Knife: Thorn | Knife | 31 cm | not yet |
 | not yet | B5 | Bog Oak Knife: Sun | Knife | 31 cm | not yet |
 | not yet | B6 | Bog Oak Knife: Raven | Knife | 31 cm | not yet |
+| none: [built from words](descriptions.md) | D1 | The Comet-Tail Falchion | Falchion | 78 cm | [GLB](models/d1-the-comet-tail-falchion.glb) |
+| none: [built from words](descriptions.md) | D2 | The Bell-Ringer's War Hammer | War hammer | 68 cm | [GLB](models/d2-the-bell-ringers-war-hammer.glb) |

@@ -1,6 +1,8 @@
 """D2 The Bell-Ringer's War Hammer: built from a written description only (no picture).
 
-The source is the section "D2. The Bell-Ringer's War Hammer" of collections/fantasy-weapons/descriptions.md.
+The source is the section "D2. The Bell-Ringer's War Hammer" of collections/fantasy-weapons/descriptions.md
+(the first wording; the notes in brackets below say where it could not be built as written, and version 2 of the
+description was then corrected to match this model).
 Every shape below comes from its numbers; every colour from its colour codes. Nothing is painted from a picture.
 
 How the words were turned into shapes (all sizes in millimetres; the model is built in mm and saved in metres;
@@ -1408,13 +1410,13 @@ def main():
                  catalog_id="D2", owner=None, kind="war hammer", group_label="Hammers", described=True,
                  origin=("The middle of the leather grip, on the haft's centre line. The head is up (+Y); the bell's "
                          "striking face points +X and the beak -X; the langets face +Z and -Z. The charm (thong and "
-                         "small bell) has its own origin on the pommel ring's lower bar, where the thong passes through."),
+                         "small bell) has its own origin on the pommel ring's lower bar, where the thong passes through. "
+                         "On a hammer the effect's line runs through the head: blade_base is the beak's point, tip the "
+                         "middle of the striking face, and blade_half_width_base_m is the bell's waist radius."),
                  size_note=("68 cm from the top spike's point to the bottom of the pommel ring (proposal), as described; "
-                            "the small bell hangs 9.1 cm below the ring (thong 7 cm + bell 2 cm; the description's '12 cm' "
-                            "does not add up). Head 19.7 cm from the beak's point to the bell's face; bell 7.5 cm long, "
-                            "5.6 cm across the lip; haft 2.9 x 2.5 cm. On a hammer the effect's line runs through the head: "
-                            "blade_base is the beak's point, tip the middle of the striking face, and "
-                            "blade_half_width_base_m is the bell's waist radius."))
+                            "the small bell hangs 9.1 cm below the ring (thong 7 cm + bell 2 cm). "
+                            "Head 19.7 cm from the beak's point to the bell's face; bell 7.5 cm long, "
+                            "5.6 cm across the lip; haft 2.9 x 2.5 cm."))
     groups = {"blade": head, "charm": charm, "hilt": None}
     return finish(parts, groups, {"charm": PIVOT}, extra, t0)
 

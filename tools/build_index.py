@@ -9,7 +9,7 @@ It reads each collection's catalog.csv and writes:
 
 The ritual-items catalog is made from its models/manifest.json the first time.
 """
-import csv, json, os
+import csv, glob, json, os
 from PIL import Image, ImageDraw, ImageFont
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,8 +18,8 @@ COLS = os.path.join(REPO, "collections")
 COLLECTIONS = {
     "fantasy-weapons": ("Fantasy Weapons",
                         "Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, "
-                        "plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), and six colour variants of the "
-                        "Bog Oak Knife (B)."),
+                        "plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), six colour variants of the "
+                        "Bog Oak Knife (B), and two weapons designed in words with no picture (D)."),
     "ritual-items": ("Ritual Items",
                      "Ritual knives and scythes, bangles, necklaces, a ring, a bell and altar pieces. All 17 are modeled."),
 }
@@ -69,21 +69,26 @@ def contact_sheet(folder, rows, out):
 def gallery(key, title, desc, rows, folder):
     done_p = sum(r["picture"] == "yes" for r in rows)
     done_m = sum(r["model"] == "yes" for r in rows)
+    done_d = sum(r["picture"] == "described" and r["model"] == "yes" for r in rows)
     lines = [f"# {title}", "", desc, "",
-             f"**{len(rows)} items · {done_p} pictures · {done_m} 3D models.** "
+             f"**{len(rows)} items · {done_p} pictures · {done_m} 3D models"
+             + (f" ({done_d} of them built from words, with no picture)" if done_d else "") + ".** "
              "Every item, with its paths, is also in the repo's `index.json`.", ""]
     if os.path.exists(os.path.join(folder, "contact-sheet.jpg")):
         lines += ["![All the pictures in this collection](contact-sheet.jpg)", ""]
     extras = []
     if os.path.exists(os.path.join(folder, "prompts.md")):
         extras.append("[the picture prompts](prompts.md)")
+    if os.path.exists(os.path.join(folder, "descriptions.md")):
+        extras.append("[the weapons designed in words](descriptions.md)")
     if os.path.exists(os.path.join(folder, "models", "items-viewer.html")):
         extras.append("[a phone viewer of the models](models/items-viewer.html) (download it, then open it)")
     if extras:
         lines += ["Also here: " + " and ".join(extras) + ".", ""]
     lines += ["| Picture | # | Name | Kind | Size (proposal) | 3D model |", "|---|---|---|---|---|---|"]
     for r in rows:
-        pic = f'<img src="{r["art_file"]}" width="120" alt="{r["name"]}">' if r["picture"] == "yes" else "not yet"
+        pic = (f'<img src="{r["art_file"]}" width="120" alt="{r["name"]}">' if r["picture"] == "yes" else
+               "none: [built from words](descriptions.md)" if r["picture"] == "described" else "not yet")
         mod = f'[GLB]({r["model_file"]})' if r["model"] == "yes" else "not yet"
         size = f'{r["size_cm_proposal"]} cm' if r["size_cm_proposal"] else ""
         lines.append(f'| {pic} | {r["id"]} | {r["name"]} | {r["kind"]} | {size} | {mod} |')
@@ -103,7 +108,11 @@ def main():
         for r in rows:
             r.setdefault("model_file", "")
             if r["model"] == "yes" and not r.get("model_file"):
-                r["model_file"] = "models/" + os.path.basename(r["art_file"]).replace(".png", ".glb")
+                if r["art_file"]:
+                    r["model_file"] = "models/" + os.path.basename(r["art_file"]).replace(".png", ".glb")
+                else:       # built from a written description: no picture, so find the model by its id
+                    found = glob.glob(os.path.join(folder, "models", r["id"].lower() + "-*.glb"))
+                    r["model_file"] = "models/" + os.path.basename(found[0])
         contact_sheet(folder, rows, os.path.join(folder, "contact-sheet.jpg"))
         gallery(key, title, desc, rows, folder)
         base = f"collections/{key}/"

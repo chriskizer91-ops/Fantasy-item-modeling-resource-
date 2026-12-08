@@ -22,6 +22,9 @@ update it before you finish.
   for effects; several helpers can build at once); `tools/fantasy_weapons_01/` is the first weapons batch and
   `tools/items_01_17/` the ritual items. Reuse `kit.py` and `lib17.py`; write one script per item that says in plain
   words how its picture was read.
+- A weapon can also be built from words with no picture (an experiment he asked for): the description goes in the
+  collection's `descriptions.md`, the scripts are in `tools/fantasy_weapons_03/`, and the catalog row has `picture` set
+  to `described` with an empty `art_file`. Check a description like a drawing before sending it (`docs/technique.md`).
 - Send the modeling to a helper with the brief in `docs/modeling-brief.md`. Helpers can't write `REPORT.md`: they put its
   text in their hand-back; check their sheet yourself, save the report with your own check at the end.
 

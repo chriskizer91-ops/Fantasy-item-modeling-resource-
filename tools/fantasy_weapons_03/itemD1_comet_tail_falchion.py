@@ -1,6 +1,7 @@
 """D1 The Comet-Tail Falchion: built from a written description only (no picture).
 
-The whole source is the section "D1. The Comet-Tail Falchion" of collections/fantasy-weapons/descriptions.md. Every
+The whole source is the section "D1. The Comet-Tail Falchion" of collections/fantasy-weapons/descriptions.md
+(version 2 of the description, corrected after the first build). Every
 shape below is drawn from its numbers; every colour is made by rules from its materials and colour codes, on all
 sides (nothing is copied or mirrored from one side to the other). Units while building: centimetres, already in the
 model's own frame: the middle of the grip is 0,0,0, the blade points up (+Y), the cutting edge faces +X, the front
@@ -11,10 +12,9 @@ grip's middle):
   blade     a flat wedge drawn from formulas. The spine is the line 1.9 cm left of the centre line, straight for
             44 cm; the edge starts 3.8 cm out and swells (a smooth quadratic) to 5.6 cm at 44 cm. From there the edge is
             one circular arc that keeps the same direction at 44 cm and ends at the point (60 cm up, 1.3 cm in from the
-            spine line). With these numbers that circle is 31.9 cm in radius and the arc turns through 30 degrees, not a
-            quarter circle (a true quarter circle cannot reach that point; see the report). The clip is a parabola
+            spine line). With these numbers that circle is 31.9 cm in radius and the arc turns through 30 degrees. The clip is a parabola
             from the spine at 44 cm to the point, 4 mm inside the straight line at its middle, and is sharpened.
-            Thickness: 6 mm at the spine at the guard, 4 mm at 44 cm, 2 mm at 58 cm; the faces fall evenly from the
+            Thickness: 6 mm at the spine at the guard, 4 mm at 44 cm, about 1.7 mm just before the point; the faces fall evenly from the
             spine to a 9 mm ground band, which falls more steeply to a 0.25 mm edge (the clip has the same band). The
             spine's corners are rounded by 0.4 mm. Groove: 7 mm wide, 1.2 mm deep (a shallow round-bottomed channel),
             its near side 8 mm from the spine, from 3 to 34 cm with round ends. Five round holes right through, on the
@@ -25,35 +25,46 @@ grip's middle):
             bevel) and meet at 30 cm. A 9 mm eight-pointed star (outline and eight rays) is engraved at 1.5 cm on each
             face. The blade goes 4.5 mm down into the guard's slot.
   guard     one brass piece made from a distance field (so the arms grow out of the block with soft fillets): the
-            block 2.6 x 2.2 x 1.6 cm with 1.5 mm rounded corners; two arms of a rounded-rectangle section that taper
+            block 4.4 x 2.2 x 2.7 cm (wider than the 3.8 cm blade, thicker than the ring under it) with 1.8 mm
+            rounded corners and a slot 4.5 mm deep that the blade sits in; two arms of a rounded-rectangle section
+            that leave the block's sides, centred front to back, with their tops level with the block's top, and taper
             from 1.4 x 1.0 cm to 0.9 x 0.7 cm, the right one curving 1.6 cm down, the left one 1.6 cm up (S-shape),
-            each ending in a 1.2 cm ball, 12 cm end to end. The arms' tops are level with the block's top where they
-            leave it, so the 3.8 cm blade (wider than the 2.6 cm block) sits on block and arms alike. An 8 mm star is
-            engraved in the middle of each face of the block.
+            each ending in a 1.2 cm ball, 12 cm end to end. An 8 mm star is engraved in the middle of each face of
+            the block.
   grip      an oval barrel 10.4 cm long, 3.0 x 2.3 cm at the middle and 2.7 x 2.1 cm at the ends, covered in pebbled
             leather. The silver wire is real relief: a 1.2 mm two-strand twisted wire, 11 even turns rising to the
             right on the front, lying in a pressed groove and standing 0.5 mm proud.
   rings     two oval brass rings, 6 mm tall, 2 mm wider all round than the grip's ends, with a bead line round the
             middle and rounded edges.
-  pommel    a round brass cup 1.2 cm tall, 2.6 cm across at the top flaring to 3.2 cm at the lip (it has to be wider
-            than the 3.0 cm crystal it holds; see the report), with four claws (front, back, edge side, back side)
+  pommel    a round brass cup 1.2 cm tall, 2.6 cm across at the top flaring to 3.3 cm at the lip (wider than the
+            3.0 cm crystal it holds), with four claws (front, back, edge side, back side)
             reaching 8 mm down the crystal's corners. The crystal is an eight-sided point: 3.0 cm across its corners
             at the lip, eight flat faces to a point 3.0 cm below, and a hidden 1.2 cm point upward inside the cup.
             Its faces are flat and its edges sharp, in the sculpt and in the game model.
 
 How the colours were made (per sculpt point, by rules; each face gets its own noise, so front and back differ):
-  steel     #9aa3ad with a very fine straight grain along the blade and a soft mottle; the ground band and the clip
-            #c9d0d6 with fine grinding streaks across it, meeting the flat at a crisp line, the very edge brighter;
-            the groove, the engraved lines, the star and the bevels round the holes #5f6872; a few hair-thin scratches
-            at a slight slant; a faint darker oily bloom for the first 4 cm, and a soft contact shadow at the guard.
-  brass     #b8903c with a gentle mottle and fine polishing lines; #6e5222 in the engraving and in the fillets and
-            creases (found from the distance field); #e0c070 on the corners, the bead lines and the balls.
+  steel     #9aa3ad with satin brush lines along the blade (in colour and as very shallow relief), darker patina
+            patches and lighter rubbed areas; the ground band and the clip #c9d0d6, brighter and smoother, meeting the
+            flat at a crisp line, the very edge brighter; the groove, the engraved lines (with a darker halo), the star
+            and the bevels round the holes #5f6872; a forge-grey strip along the spine's corners; seven small nicks
+            along the edge; 40 hair-thin slanted scratches on each face; a darker oily bloom for the first 4 cm, and a
+            contact shadow at the guard.
+  brass     #b8903c with a faint cast surface (small sparse pits), mottling and duller patches; #6e5222 in the
+            engraving, the fillets and inside corners (found from the distance field), under the balls and on the
+            block's underside; #e0c070 on the outer corners, the bead lines and the fronts of the balls; a few small
+            dings on the guard, the rings and the cup.
   leather   #1f2a44 pebbled (the pebbles are relief; their crevices darker, their tops a touch lighter); paler and
             smoother #2c3a5c where the palm sits (the back of the grip, the spine side); darker against the rings and
-            in the wire's groove.
+            beside each turn of the wire.
   wire      #c8ccd2, darker in the twist and where it sinks into the leather.
-  crystal   each face #d6f1ff along its middle line fading to #5aa0d8 at the edges between faces, with a faint
-            cloudiness. The glow map: full at the core of each face, about half at the faces' edges, none on brass.
+  crystal   each of the eight faces one flat even tone, alternating #d6f1ff and #8cc4ea going round, with thin
+            near-white #f2fbff lines on the corners between faces and a tint toward #5aa0d8 over the top 1.1 cm, with
+            a faint cloudiness. The glow map: the same across each face, two thirds at the cup fading to one third at
+            the point, none on brass.
+  joins     a soft built-in shadow where blade meets guard, guard meets ring, ring meets grip, cup meets ring and
+            cup meets crystal.
+Texture share: the stretch near the guard (the star) and the comet stretch (27 to 53 cm) get about twice the texture
+per centimetre of the plain middle of the blade, so the fine engraving stays crisp.
 The sculpt keeps its painted colours on the smooth ("base") surface and its fine relief separately; the bake looks
 colours up on the smooth surface and only accepts sculpt points facing the same way, so raised and engraved detail
 keep their colour, and the two faces of the thin blade never borrow from each other.
@@ -609,9 +620,9 @@ def brass_finish(P, N, convex, cav, seed, dings=0):
     Returns colours and the fine relief (cm, pushed into the surface)."""
     n = len(P)
     mott = fbm(P * 3.0, 4, seed); fine = fbm(P * 22.0, 2, seed + 1)
-    C = BRASS * (1 + 0.13 * mott + 0.06 * fine)[:, None]
-    pat = np.clip(-fbm(P * 1.4 + 3.0, 3, seed + 2) * 2.4, 0, 1)
-    C = mix(C, BRASS_LO * 1.2, 0.38 * pat)
+    C = BRASS * (1 + 0.18 * mott + 0.07 * fine)[:, None]
+    pat = np.clip(-fbm(P * 1.2 + 3.0, 3, seed + 2) * 2.6, 0, 1)
+    C = mix(C, BRASS_LO * 1.2, 0.5 * pat)
     cast = fbm(P * 9.0, 3, seed + 3)
     pits = smoothstep(0.86, 0.95, vnoise(P * 17.0, seed + 4)) * smoothstep(0.35, 0.7, vnoise(P * 3.0, seed + 5))
     relief = 0.0012 * (cast + 0.5) + 0.004 * np.clip(pits, 0, 1)
@@ -638,6 +649,7 @@ def guard_colour(V, N, Vbase):
     for dl, kc, kv in ((0.08, 1.6, 1.9), (0.22, 1.5, 2.2)):         # corners and hollows at two sizes
         convex = np.maximum(convex, np.clip((sdf_guard(Vbase - N * dl) + dl) / dl * kc, 0, 1))
         cav = np.maximum(cav, np.clip((dl - sdf_guard(Vbase + N * dl)) / dl * kv, 0, 1))
+    convex = smoothstep(0.1, 0.42, convex); cav = smoothstep(0.1, 0.45, cav)
     for sd in (1, -1):
         db = np.linalg.norm(Vbase - ball_c(sd), axis=1)
         inb = db < 0.62

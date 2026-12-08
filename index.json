@@ -5,7 +5,7 @@
   {
    "id": "fantasy-weapons",
    "title": "Fantasy Weapons",
-   "description": "Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), and six colour variants of the Bog Oak Knife (B).",
+   "description": "Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), six colour variants of the Bog Oak Knife (B), and two weapons designed in words with no picture (D).",
    "folder": "collections/fantasy-weapons/",
    "items": [
     {
@@ -667,6 +667,28 @@
      "picture": null,
      "model": null,
      "lore": "The night version: no moon on this one, only stars."
+    },
+    {
+     "id": "D1",
+     "name": "The Comet-Tail Falchion",
+     "kind": "Falchion",
+     "group": "described",
+     "magic": true,
+     "size_cm_proposal": "78",
+     "picture": null,
+     "model": "collections/fantasy-weapons/models/d1-the-comet-tail-falchion.glb",
+     "lore": "Designed in words only, with no picture (an experiment). Five holes shrink down the blade like a comet's tail, and the crystal in the pommel glows."
+    },
+    {
+     "id": "D2",
+     "name": "The Bell-Ringer's War Hammer",
+     "kind": "War hammer",
+     "group": "described",
+     "magic": false,
+     "size_cm_proposal": "68",
+     "picture": null,
+     "model": "collections/fantasy-weapons/models/d2-the-bell-ringers-war-hammer.glb",
+     "lore": "Designed in words only, with no picture (an experiment). Its striking head is a bronze bell, and a smaller bell hangs from the pommel."
     }
    ]
   },
