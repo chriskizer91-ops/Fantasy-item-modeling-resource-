@@ -2,7 +2,7 @@ id,name,kind,group,carried_by,land_or_tie,size_cm_proposal,magic,art_file,pictur
 01,Faire Cutler's Knife,Knife,blade,anyone (sold at the Moon Faire),Home Isle,24,no,art/01-faire-cutlers-knife.png,yes,yes,prompts.md,Made by the blade-maiden who keeps the knife stall at the Moon Faire. Every knife she sells carries her little crescent mark.
 02,Peat-Cutter's Hook Knife,Knife,blade,Io,Bogmire Fen,26,no,art/02-peat-cutters-hook-knife.png,yes,yes,prompts.md,The peat cutters left their lamps lit for whoever came back. This hooked knife hung beside them.
 03,Gleaner's Sheaf Knife,Knife,blade,Io,Harvest Downs,25,no,art/03-gleaners-sheaf-knife.png,not yet,not yet,prompts.md,"""The last sheaf goes on the altar."" The gleaners cut it with this knife."
-04,Owl-Hush Knife,Knife,blade,Io,Northwood,27,no,art/04-owl-hush-knife.png,yes,yes,prompts.md,"Carried by a First Coven witch who walked the Northwood dark with an owl on her arm. ""To see without light, stop asking for it."""
+04,Owl-Hush Knife,Knife,blade,Io,Northwood,32,no,art/04-owl-hush-knife.png,yes,yes,prompts.md,"Carried by a First Coven witch who walked the Northwood dark with an owl on her arm. ""To see without light, stop asking for it."""
 05,The Mothfang Twins,Pair of daggers,blade,Io or Pip,Home Isle,30 each,no,art/05-the-mothfang-twins.png,not yet,not yet,prompts.md,"Twin daggers sworn to Lunara, the moth goddess. A nod to the thief's paired daggers of the old JRPGs: thrown apart, they flutter back to the hand."
 06,Thread-Cutter Stiletto,Dagger,blade,Kore,the Heartisle,32,no,art/06-thread-cutter-stiletto.png,not yet,not yet,prompts.md,A needle that cuts what no one else can see: the threads of fate.
 07,Last Laugh,Rondel dagger,blade,Kore,Home Isle,30,no,art/07-last-laugh.png,not yet,not yet,prompts.md,"The jester's dagger. Like her Last Laugh skill, it strikes hardest when she is closest to falling."
@@ -37,9 +37,9 @@ P5,Plain Jester Rondel,Rondel dagger,plain,anyone,,32,no,art/p5-plain-jester-ron
 R1,The Highland Claymore,Two-hand sword,realistic,anyone,,140,no,art/r1-the-highland-claymore.png,yes,yes,prompts.md,Too heavy to be pretty and too good to be plain. It ends arguments.
 R2,The Toll-Bridge Falchion,Falchion,realistic,anyone,,85,no,art/r2-the-toll-bridge-falchion.png,yes,not yet,prompts.md,Built to cut through a gate's worth of trouble on a narrow bridge.
 R3,The Bladesmith's Messer,Long knife (messer),realistic,anyone,,95,no,art/r3-the-bladesmiths-messer.png,yes,not yet,prompts.md,"A long knife by law, a sword in every other way."
-R4,The Broken-Back Seax,Knife (seax),realistic,anyone,,45,no,art/r4-the-broken-back-seax.jpg,yes,yes,prompts.md,"The oldest shape of knife in the north, and still the meanest."
+R4,The Broken-Back Seax,Knife (seax),realistic,anyone,,36,no,art/r4-the-broken-back-seax.jpg,yes,yes,prompts.md,"The oldest shape of knife in the north, and still the meanest."
 R5,The Ironwood Camp Knife,Knife (camp knife),realistic,anyone,,38,no,art/r5-the-ironwood-camp-knife.jpg,yes,yes,prompts.md,Clears brush by day and keeps the fire company by night.
-R6,The Mountain Kukri,Knife (kukri),realistic,anyone,,45,no,art/r6-the-mountain-kukri.jpg,yes,yes,prompts.md,Shaped to fall forward into the cut like a hatchet.
+R6,The Mountain Kukri,Knife (kukri),realistic,anyone,,40,no,art/r6-the-mountain-kukri.jpg,yes,yes,prompts.md,Shaped to fall forward into the cut like a hatchet.
 R7,The Mail-Breaker Estoc,Estoc,realistic,anyone,,125,no,art/r7-the-mail-breaker-estoc.png,yes,not yet,prompts.md,No edge to speak of. It was never meant to cut; it was meant to get through.
 R8,The Basket-Hilt Broadsword,Broadsword,realistic,anyone,,95,no,art/r8-the-basket-hilt-broadsword.jpg,yes,not yet,prompts.md,The cage around the hand is the reason its owner still has one.
 R9,The Flamberge Greatsword,Greatsword (flamberge),realistic,anyone,,170,no,art/r9-the-flamberge-greatsword.png,yes,not yet,prompts.md,The wavy edge rings like a bell when it parries. Few stay to hear it twice.
