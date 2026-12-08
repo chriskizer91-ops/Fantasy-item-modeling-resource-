@@ -333,12 +333,13 @@ def main():
     def handle_prof(sd, x, y, e):
         return L.bilinear(Hh, x, -y) * np.clip(sd / 1.2, 0, 1) ** 0.5
 
-    def inset(sdf_g, hfun, k=7.0):
-        """Paint round edges from a few pixels inside the outline (his rim light stays on the rim)."""
+    def inset(sdf_g, tfun, k=7.0):
+        """Paint round edges from a few pixels inside the outline (his rim light stays on the rim): a point low on the
+        part's rounded side (its height well under the part's full thickness tfun) copies the picture further in."""
         gy_, gx_ = sdf_g
         def sq(Qv):
             x, row, z = Qv[:, 0], -Qv[:, 1], Qv[:, 2]
-            hh = np.maximum(hfun(x, row), 1.0)
+            hh = np.maximum(tfun(x, row), 1.0)
             zf = np.clip(np.abs(z) / hh, 0, 1)
             gx, gy = L.bilinear(gx_, x, row), L.bilinear(gy_, x, row); gl = np.maximum(np.hypot(gx, gy), 1e-6)
             sh = k * (1 - zf) ** 1.5
@@ -372,7 +373,8 @@ def main():
         return T * (1 - (1 - np.minimum(sd, R) / R) ** 2.2) ** (1 / 2.2)
     bolp = plate_z("bolster", bol, lambda sd, x, y, e: bol_h(x, -y) * (sd > 0), 0.7, bol, 800, [(P.det, 0.9)],
                    game_step=3.0)
-    bolp.squeeze = inset(np.gradient(nd.gaussian_filter(sdf_bo, 2.0)), bol_h, 6.0)
+    bolp.squeeze = inset(np.gradient(nd.gaussian_filter(sdf_bo, 2.0)),
+                         lambda x, row: 15.0 + (T_BOLSTER - 15.0) * smoothstep(L.bilinear(d_front, x, row) / 34.0), 10.0)
     parts.append(bolp)
 
     # handle: cut at the eyelet (the ring covers the cut) and reaching a little way into the bolster
@@ -385,7 +387,7 @@ def main():
     handle_reg = handle & ~strands & ~(np.hypot(xx - EYE[0], yy - EYE[1]) < R_OUT + 3) & ~pin_any & (sdf_h > 3)
     handle_reg &= ~((sdf_h < 16) & (xx > 1590) & (yy > 140))     # the wood hidden under the strands: not the rim light
     hp = plate_z("handle", handle_geo, handle_prof, 1.1, handle_reg, 2200, [(P.det, 0.6)], game_step=6.0)
-    hp.squeeze = inset((gy_h, gx_h), lambda x, row: L.bilinear(Hh, x, row), 18.0)
+    hp.squeeze = inset((gy_h, gx_h), lambda x, row: np.full_like(x, T_HANDLE), 18.0)
     parts.append(hp)
 
     for k, (pc, pr, prr) in enumerate(PINS):
@@ -467,7 +469,8 @@ def main():
     origin = np.array([GP[0], -GP[1], 0.0])
     w = lambda p: [round(float(x), 4) for x in kit.to_world(p, origin, scale, ROT)]
     pivot = np.array([KNOT[0], -KNOT[1], 0.0])
-    rest = ROT @ np.array([0.0, -1.0, 0.0])                # his picture's "down", in the model as built
+    tc = np.array([xx[tail_l | tail_r].mean(), yy[tail_l | tail_r].mean()])   # where the tails' weight is
+    rest = ROT @ L.normalize(np.array([tc[0] - KNOT[0], -(tc[1] - KNOT[1]), 0.0]))   # knot -> that, as built
     base_b = np.array([BASE[0], -BASE[1], 0.0]); tip_b = np.array([TIP[0], -TIP[1], 0.0])
     edge_dir = ROT @ np.array([PERP[0], -PERP[1], 0.0])
     print(f"  turned {np.degrees(th):.2f} deg; the cutting edge now faces {np.round(edge_dir, 3)}")

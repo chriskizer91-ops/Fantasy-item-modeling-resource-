@@ -272,7 +272,7 @@ def main():
     fade = np.clip(sdf_b / 10.0, 0, 1)
     fea_relief = nd.gaussian_filter(feather_b.astype(np.float32), 1.0) * fade
     det_b = P.det * fade
-    blade = kit.plate("blade", blade_geo, blade_prof, 0.62, blade_vis, 1300, [(det_b, 0.35), (fea_relief, 1.1)])
+    blade = kit.plate("blade", blade_geo, blade_prof, 0.8, blade_vis, 1300, [(det_b, 0.35), (fea_relief, 1.1)])
     blade.game = walled_game(blade_geo, 5.0, lambda sd, x, y, e: blade_wedge(x, -y), 1300)
     parts.append(blade)
     print(f"  blade: sharp edge {sharp.sum()} px of {outl.sum()} px of outline; widest {2 * D.max() * 0.1443:.1f} mm")
@@ -292,7 +292,7 @@ def main():
     def guard_prof(sd, x, y, e):
         T = guard_T(x, -y)
         return T * np.sqrt(np.clip(1 - (1 - np.minimum(sd, T) / T) ** 2, 0, 1))
-    g_part = kit.plate("guard", guard, guard_prof, 0.6, guard, 2300, [(P.det, 1.1), (det2, 2.6)])
+    g_part = kit.plate("guard", guard, guard_prof, 0.68, guard, 2300, [(P.det, 1.1), (det2, 2.6)])
     parts.append(edge_paint(g_part, guard, guard_T, 7.0))
 
     # ---------------- ferrule, grip, ring (turned round the grip line)
@@ -313,7 +313,7 @@ def main():
     grip_reg = M & (rows >= 1240) & (rows <= 1752) & (np.abs(cols - HC) <= grad(rows) + 6) & ~((cols < 1440) & (rows > 1692))
     strap = nd.gaussian_filter((plum & grip_reg).astype(np.float32), 1.3)
     parts.append(inset_paint(kit.turned("grip", 1236, 1752, hc, grad, grip_reg, 900, [(P.det, 1.3), (strap, 6.5)],
-                                        ends=(0.0, 0.0), step=0.6, n_theta=320, game_theta=18), hc, grad, 9.0))
+                                        ends=(0.0, 0.0), step=0.7, n_theta=320, game_theta=18), hc, grad, 9.0))
     print(f"  grip: {2 * grad(1300) * 0.1443:.1f} to {2 * base.max() * 0.1443:.1f} mm across the bark, straps 0.9 mm proud")
     rg_c, rg_r = kit.row_table(P, 1746, 1796, colmask=(cols > 1392) & (cols < 1600), smooth_c=1, smooth_r=5)
     ring_r = lambda r: np.clip(rg_r(r), 76.0, 90.0)
@@ -363,7 +363,7 @@ def main():
         q = (a - np.pi / 2) / 0.4
         pp = np.abs((q % 2) - 1)                       # ping-pong 0..1
         row2 = np.clip(row + 6.0 * np.sin(3 * phi), 1798, 1924)
-        band = np.interp(row2, [1798, 1830, 1860, 1900, 1924], [24.0, 21.0, 14.0, 13.0, 13.0])   # width of the barred rim
+        band = np.interp(row2, [1798, 1830, 1860, 1900, 1924], [18.0, 17.0, 14.0, 13.0, 13.0])   # width of the barred rim
         inset = 5.0 + (band - 5.0) * (1 - pp)
         inset = np.where(row > 1930, 9.0, inset)       # round the bottom: one ring, no star
         col = HC + np.maximum(hrad(row2) - inset, 4.0)
@@ -440,7 +440,7 @@ def main():
         quill = np.exp(-(seg_dist(cols, rows, bc, TIPS[k]) / 2.2) ** 2).astype(np.float32) * m
         tip_fade = np.clip(np.hypot(cols - TIPS[k][0], rows - TIPS[k][1]) / 40.0, 0, 1)
         prof = lambda sd, x, y, e: 3.4 * np.sqrt(np.clip(1 - (1 - np.minimum(sd, 2.5) / 2.5) ** 2, 0, 1))
-        pf = kit.plate(f"feather_{k}", m, prof, 0.55, m, 380, [(P.det * m, 0.8), (quill * tip_fade, 2.4)], z0=bz)
+        pf = kit.plate(f"feather_{k}", m, prof, 0.7, m, 380, [(P.det * m, 0.8), (quill * tip_fade, 2.4)], z0=bz)
         pf.game = walled_game(m, 4.0, lambda sd, x, y, e: np.full_like(sd, 3.0), 380, zoff=bz)
         parts.append(pf); charm.append(pf.name)
         print(f"  feather {k}: {m.sum()} px, lies {-bz / 6.93:.1f} mm behind the middle plane")

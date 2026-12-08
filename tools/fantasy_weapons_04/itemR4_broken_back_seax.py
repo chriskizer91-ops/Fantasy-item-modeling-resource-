@@ -21,6 +21,9 @@ the iron cap at the bottom; all numbers below are pixels of that turned picture,
              lines that meet in a point near the tip. The chevrons are raised 0.3 mm (light) and sunk (dark)
              from the picture's own light and dark; the brass lines stay flush. The pitting and fine
              scratches of the plain steel are raised from the picture too, fading out at the very edge.
+             The cutout's edge wobbled by up to 3 px (JPEG noise where his thin dark edge bevel meets the black);
+             his edge is straight, so the edge and the back are smoothed (the point, the corner of the broken back
+             and the notch are kept) and built as a smooth line between pixels.
              Only one flat is painted; the other flat is its mirror image (the same panel and brass
              lines), since such a blade is patterned right through.
   collar     a plain brass ring, 4.8 cm across and 2.7 cm long, a little wider than the grip; small dents
@@ -238,8 +241,8 @@ def main():
         return p
 
     det_brass = L.detail_map(P.R, collar_reg, 0.8, 4.0)
-    collar = kit.turned("collar", COLLAR[0], COLLAR[1], axc, const(87.0), collar_reg, 520, [(det_brass, 0.45)],
-                        ends=(2.5, 2.5), n_theta=448, step=0.45, game_theta=26)
+    collar = ring_part("collar", COLLAR[0], COLLAR[1], const(87.0), 2.5, 2.5, collar_reg, 560, [(det_brass, 0.45)],
+                       n_theta=384, game_theta=26)
     parts.append(picture_view(collar, const(87.0), 3.0))
 
     det_g1 = L.detail_map(P.R, grip_reg, 0.8, 3.5)
@@ -250,8 +253,8 @@ def main():
 
     caprad = lambda row: np.interp(row, [CAP[0], CAP[1]], [105.0, 111.0])
     det_cap = L.detail_map(P.R, cap_reg, 0.8, 4.0)
-    cap = kit.turned("cap", CAP[0], CAP[1], axc, caprad, cap_reg, 460, [(det_cap, 0.5)],
-                     ends=(2.0, 6.0), n_theta=512, step=0.35, game_theta=28, game_rows=9)
+    cap = ring_part("cap", CAP[0], CAP[1], caprad, 2.0, 6.0, cap_reg, 520, [(det_cap, 0.5)],
+                    n_theta=384, game_theta=28, side_step=0.4)
     parts.append(picture_view(cap, caprad, 3.0))
 
     def cap_end(parts):
@@ -295,6 +298,40 @@ def main():
                     groups={"blade": ["blade"], "hilt": None},
                     weights={"blade": 2.3, "collar": 1.6, "grip": 1.0, "cap": 1.3}, rot=ROT, t0=t0, extra=extra,
                     pre_relief=cap_end)
+
+
+def ring_profile(r0, r1, rad, ct, cb, side_step, face_step):
+    """Profile of a short turned ring with flat ends (radius, row): the top face from the axis out, a rounded
+    corner, the side, a rounded corner, the bottom face back to the axis. The flat faces are built of many
+    rings, so they can be painted and baked (a single fan of long triangles bakes as streaks)."""
+    pts = [(0.0, r0)]
+    Rt, Rb = float(rad(r0)), float(rad(r1))
+    pts += [(q, r0) for q in np.arange(face_step, Rt - ct, face_step)]
+    for a in np.linspace(0, np.pi / 2, max(2, int(np.pi / 2 * ct / side_step))):
+        pts.append((Rt - ct + ct * np.sin(a), r0 + ct - ct * np.cos(a)))
+    pts += [(float(rad(row)), row) for row in np.arange(r0 + ct + side_step, r1 - cb - 1e-6, side_step)]
+    for a in np.linspace(0, np.pi / 2, max(2, int(np.pi / 2 * cb / side_step))):
+        pts.append((Rb - cb + cb * np.cos(a), r1 - cb + cb * np.sin(a)))
+    pts += [(q, r1) for q in np.arange(Rb - cb - face_step, face_step * 0.5, -face_step)]
+    pts.append((0.0, r1))
+    P = np.array(pts, float)
+    return P[:, 0], P[:, 1]
+
+
+def ring_part(name, r0, r1, rad, ct, cb, region, budget, relief, n_theta=384, game_theta=24, side_step=0.45,
+              face_step=1.2):
+    """A short turned ring round the hilt's axis (the collar, the cap), with flat ends built of many rings."""
+    def make(ss, fs, nt):
+        rt, yt = ring_profile(r0, r1, rad, ct, cb, ss, fs)
+        V, F = L.lathe(rt, -yt, None, np.zeros(3), axis=(0, 1, 0), ref=(0, 0, 1), n_theta=nt)
+        V[:, 0] += axc(-V[:, 1])
+        return V, F
+    V, F = make(side_step / L._lin(), face_step / L._lin(), n_theta)
+    nprof = max(6, budget // (2 * game_theta))
+    gs = (r1 - r0) / max(3, nprof // 2)
+    gf = float(rad(r0)) / max(2, nprof // 4)
+    return L.Part(name, V, F, fill="rot", axis=(np.array([float(axc(0.5 * (r0 + r1))), 0, 0]), np.array([0, 1.0, 0])),
+                  region=region, budget=budget, relief=relief, game=lambda: make(gs, gf, game_theta))
 
 
 def slab_sdf(sdf, origin_rc, step, profile):

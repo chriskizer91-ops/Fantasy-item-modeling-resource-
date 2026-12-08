@@ -1050,9 +1050,9 @@
   "name": "Faire Cutler's Knife",
   "group": "blades",
   "file": "01-faire-cutlers-knife.glb",
-  "sculpt_triangles": 3877854,
-  "triangles": 8039,
-  "kb": 722,
+  "sculpt_triangles": 2637924,
+  "triangles": 8551,
+  "kb": 702,
   "size_m": [
    0.0909,
    0.24,
@@ -1085,8 +1085,8 @@
    0.0
   ],
   "charm_rest_direction": [
-   0.922,
-   0.387,
+   0.581,
+   0.814,
    0.0
   ],
   "catalog_id": "01",
@@ -1121,7 +1121,7 @@
     ]
    },
    "hilt": {
-    "triangles": 4325
+    "triangles": 4837
    }
   },
   "textures": {
@@ -1135,9 +1135,9 @@
   "name": "Owl-Hush Knife",
   "group": "blades",
   "file": "04-owl-hush-knife.glb",
-  "sculpt_triangles": 606158,
-  "triangles": 7744,
-  "kb": 759,
+  "sculpt_triangles": 2789958,
+  "triangles": 7742,
+  "kb": 809,
   "size_m": [
    0.0925,
    0.2701,
@@ -1164,13 +1164,13 @@
    0.0
   ],
   "charm_pivot": [
-   -0.0105,
-   -0.0364,
+   -0.0136,
+   -0.0368,
    0.0
   ],
   "charm_rest_direction": [
-   -0.849,
-   0.528,
+   -0.814,
+   0.581,
    0.0
   ],
   "glow_note": "the owl's two amber eyes",
@@ -1200,13 +1200,13 @@
    "charm": {
     "triangles": 1326,
     "origin_m": [
-     -0.0105,
-     -0.0364,
+     -0.0136,
+     -0.0368,
      0.0
     ]
    },
    "hilt": {
-    "triangles": 5118
+    "triangles": 5116
    }
   },
   "textures": {
@@ -1408,13 +1408,13 @@
   "name": "The Broken-Back Seax",
   "group": "blades",
   "file": "r4-the-broken-back-seax.glb",
-  "sculpt_triangles": 2576646,
+  "sculpt_triangles": 2745560,
   "triangles": 6190,
-  "kb": 615,
+  "kb": 595,
   "size_m": [
-   0.0615,
+   0.0617,
    0.4504,
-   0.0602
+   0.0606
   ],
   "pic_view": {
    "roll": -108.445,
@@ -1449,12 +1449,12 @@
    [
     -0.0286,
     -0.0823,
-    -0.0301
+    -0.0303
    ],
    [
-    0.0329,
+    0.0332,
     0.3681,
-    0.0301
+    0.0303
    ]
   ],
   "nodes": {
@@ -1472,13 +1472,100 @@
   }
  },
  {
+  "id": "r5-the-ironwood-camp-knife",
+  "name": "The Ironwood Camp Knife",
+  "group": "blades",
+  "file": "r5-the-ironwood-camp-knife.glb",
+  "sculpt_triangles": 672262,
+  "triangles": 8010,
+  "kb": 632,
+  "size_m": [
+   0.119,
+   0.3801,
+   0.0386
+  ],
+  "pic_view": {
+   "roll": -112.683,
+   "back": 1
+  },
+  "blade_base": [
+   0.0009,
+   0.0687,
+   0.0
+  ],
+  "tip": [
+   -0.002,
+   0.2967,
+   0.0
+  ],
+  "blade_length_m": 0.2281,
+  "blade_half_width_base_m": 0.0191,
+  "blade_thickness_base_m": 0.005,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_length_m": 0.0961,
+  "charm_pivot": [
+   0.0101,
+   -0.0698,
+   0.0
+  ],
+  "charm_rest_direction": [
+   0.98,
+   0.199,
+   0.0
+  ],
+  "catalog_id": "R5",
+  "owner": null,
+  "kind": "camp knife",
+  "group_label": "Knives",
+  "origin": "The grip point: on the grip's centre line halfway along the leather (the middle of the third of five ribs), where the middle of the hand sits. The point is up (+Y); the cutting edge faces +X; the flat faces +Z and -Z, his painted side -Z. The lanyard (charm) has its own origin at the pommel's lanyard hole.",
+  "size_note": "38 cm from the point to the end of the pommel (proposal); the lanyard is extra. Blade 22.8 cm long, 3.8 cm wide, 5 mm thick at the spine; guard 8.5 cm end to end; grip 9.6 cm long, 4.4 x 3.6 cm (oval), as painted; cord 0.6 cm thick.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0419,
+    -0.0832,
+    -0.0189
+   ],
+   [
+    0.0771,
+    0.2969,
+    0.0197
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 2000
+   },
+   "charm": {
+    "triangles": 1212,
+    "origin_m": [
+     0.0101,
+     -0.0698,
+     0.0
+    ]
+   },
+   "hilt": {
+    "triangles": 4798
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": null
+  }
+ },
+ {
   "id": "r6-the-mountain-kukri",
   "name": "The Mountain Kukri",
   "group": "blades",
   "file": "r6-the-mountain-kukri.glb",
-  "sculpt_triangles": 234734,
-  "triangles": 5452,
-  "kb": 464,
+  "sculpt_triangles": 2162058,
+  "triangles": 5716,
+  "kb": 498,
   "size_m": [
    0.1042,
    0.4462,
@@ -1506,68 +1593,68 @@
     0.0
    ],
    [
-    0.0058,
-    0.1121,
+    0.0053,
+    0.1127,
     0.0
    ],
    [
     0.0014,
-    0.1292,
+    0.1305,
     0.0
    ],
    [
     0.0014,
-    0.1479,
+    0.1492,
     0.0
    ],
    [
-    0.0017,
-    0.1667,
+    0.0018,
+    0.1678,
     0.0
    ],
    [
-    0.0027,
-    0.1854,
+    0.003,
+    0.1864,
     0.0
    ],
    [
-    0.0078,
-    0.2035,
+    0.0081,
+    0.2043,
     0.0
    ],
    [
-    0.0154,
-    0.2206,
+    0.0157,
+    0.2213,
     0.0
    ],
    [
-    0.0237,
-    0.2375,
+    0.024,
+    0.2381,
     0.0
    ],
    [
-    0.032,
-    0.2543,
+    0.0322,
+    0.2548,
     0.0
    ],
    [
-    0.0398,
-    0.2713,
+    0.04,
+    0.2717,
     0.0
    ],
    [
-    0.0467,
-    0.2888,
+    0.0468,
+    0.2891,
     0.0
    ],
    [
     0.052,
-    0.3068,
+    0.307,
     0.0
    ],
    [
     0.0554,
-    0.3252,
+    0.3253,
     0.0
    ],
    [
@@ -1581,7 +1668,7 @@
     0.0
    ]
   ],
-  "blade_curve_length_m": 0.2817,
+  "blade_curve_length_m": 0.2797,
   "blade_half_width_base_m": 0.0228,
   "blade_thickness_base_m": 0.0075,
   "grip_point": [
@@ -1614,7 +1701,7 @@
     "triangles": 2600
    },
    "hilt": {
-    "triangles": 2852
+    "triangles": 3116
    }
   },
   "textures": {

@@ -287,7 +287,7 @@ def main():
 
     flats_soft = nd.gaussian_filter((zone == 0).astype(np.float32), 2.0)
     bdet = P.det * (0.3 + 0.7 * flats_soft) * np.clip(H / 4.0, 0, 1)
-    blade_paint = blade_geo & M & ~brass & (rows < 1130)
+    blade_paint = blade_geo & M & ~brass & (rows < 1112) & (v < 0.42)
     step_b = 0.8
     parts = []
     blade = kit.plate("blade", blade_geo, blade_prof, step_b, blade_paint, 2600, [(bdet, 0.55)])
@@ -311,8 +311,8 @@ def main():
     # with the bolster's top face, its underside sweeping back down into the collar. Outline traced by hand from the
     # picture (the colour alone loses its shaded underside); 1 cm deep at the tip, as deep as the collar at its root,
     # with rounded edges.
-    LIP = [(1405, BOL_TOP), (1352, BOL_TOP), (1345, 1126), (1342, 1133), (1343, 1141), (1347, 1147), (1356, 1152),
-           (1366, 1158), (1373, 1166), (1377, 1178), (1379, 1196), (1405, 1196)]
+    LIP = [(1415, BOL_TOP), (1352, BOL_TOP), (1345, 1126), (1342, 1133), (1343, 1141), (1347, 1147), (1356, 1152),
+           (1366, 1158), (1373, 1166), (1377, 1178), (1379, 1196), (1415, 1196)]
     lip = kit.poly(M.shape, LIP)
     LIP_TIP = 1342.0
     # seen from above, the bolster with its tongue is a teardrop: the collar's circle and a small round tip (1 cm
@@ -325,6 +325,7 @@ def main():
     def lip_prof(sd, x, y, e):
         hh = np.interp(x, hv[:, 0], hv[:, 1], left=0.0)
         coll = np.sqrt(np.clip(LRr ** 2 - (x - LC) ** 2, 0, None))        # the collar's own depth there
+        hh = np.where((x > LC - LRr) & (hh - coll < 1.0), coll - 5.0, hh)   # past the tongue: just inside the collar
         f = np.clip((-y - 1148.0) / 42.0, 0, 1)                            # lower down, the tongue sinks into the collar
         hh = hh * (1 - f) + np.minimum(hh, coll) * f
         R = 7.0; p = 2.5
@@ -333,7 +334,7 @@ def main():
                          300, [(P.det, 0.6)])
     lr_, lc_ = np.nonzero(lip)
     lip_part.game = lambda: L.simplify(*L.slab(lip[lr_.min() - 4:lr_.max() + 5, lc_.min() - 4:lc_.max() + 5],
-                                               (lr_.min() - 4, lc_.min() - 4), 2.0, lip_prof), 320)
+                                               (lr_.min() - 4, lc_.min() - 4), 1.5, lip_prof), 420)
     # painted from where the tilted view shows it: the front of the tongue lower down the picture
     lip_part.squeeze = lambda V: np.c_[V[:, 0], V[:, 1] - tilt(-V[:, 1]) * V[:, 2], V[:, 2]]
     parts.append(lip_part)
@@ -393,8 +394,8 @@ def main():
         ax = L.normalize(np.cross([0, 1.0, 0], nrm)); ay = np.cross(nrm, ax)
         axes = np.array([ax, ay, nrm])
         Vp, Fp = L.ellipsoid(c, [PIN_R, PIN_R, PIN_H], n=128, axes=axes)
-        pp = L.Part(f"pin_{side}", Vp, Fp, fill="map", region=pin_reg, budget=48, relief=[],
-                    game=lambda c=c, axes=axes: L.ellipsoid(c, [PIN_R, PIN_R, PIN_H], n=8, axes=axes))
+        pp = L.Part(f"pin_{side}", Vp, Fp, fill="map", region=pin_reg, budget=100, relief=[],
+                    game=lambda c=c, axes=axes: L.ellipsoid(c, [PIN_R, PIN_R, PIN_H], n=12, axes=axes))
         cf = np.array([cen(prow) + Rr * np.sin(phi), -prow, Rr * np.cos(phi)])
         def pmap(Q, c=c, cf=cf, back=(side == "back")):
             if back:          # turn the back pin onto the front one (half turn round the grip's line)
@@ -438,7 +439,13 @@ def main():
     while chain[-1] != i0 and pred[chain[-1]] >= 0:
         chain.append(pred[chain[-1]])
     curve = np.c_[sc[chain[::-1]], sr[chain[::-1]]].astype(float)
-    curve = nd.uniform_filter1d(curve, 15, axis=0, mode="nearest")
+    # on the straight lower part the middle is simply halfway across each row (the skeleton is pulled by the notch)
+    lo = curve[:, 1] > 760
+    rw_ = curve[lo, 1].astype(int)
+    midx = (left[rw_] + right[rw_]) / 2
+    wgt = np.clip((curve[lo, 1] - 760) / 80.0, 0, 1)
+    curve[lo, 0] = curve[lo, 0] * (1 - wgt) + midx * wgt
+    curve = nd.uniform_filter1d(curve, 61, axis=0, mode="nearest")   # smooth past the notch's kink
     curve = np.r_[[BASE], curve, [TIP]]
     seg = np.r_[0, np.cumsum(np.hypot(*np.diff(curve, axis=0).T))]
     pick = np.interp(np.linspace(0, seg[-1], 16), seg, np.arange(len(curve)))
