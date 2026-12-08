@@ -483,7 +483,19 @@ def main(mode="build"):
                            "about 30 cm across and 8 cm deep, its opening about 10 cm across; the shaft is 6 to 8 cm "
                            "thick, as painted. On a staff the \"blade\" (where the live effects play) is the crown: "
                            "everything above the metal binding.")
-    kit.finish_nodes(NAME, TITLE, "blades", parts, L.Camera(), M.shape, P.pic, scale, origin, rot=ROT,
+    # ---- the paint for the crown: the picture's black shadow cracks between the strands would paint
+    # parts of the round strands near-black (they read as holes from other angles), so in the crown
+    # those very dark pixels take the colour of the wood around them, kept a little darker
+    pic = P.pic.astype(np.float32)
+    lum = pic @ np.array([0.3, 0.55, 0.15], np.float32)
+    good = (M & (lum > 55)).astype(np.float32)
+    wsum = nd.gaussian_filter(good, 7) + 1e-4
+    wood = np.stack([nd.gaussian_filter(pic[..., c] * good, 7) / wsum for c in range(3)], -1)
+    dark = np.clip((60 - lum) / 40, 0, 1) * (rows < BIND0 + 10)
+    pic = pic * (1 - dark[..., None]) + wood * 0.72 * dark[..., None]
+    pic = np.clip(pic, 0, 255).astype(np.uint8)
+    print(f"  crown shadow cracks repainted from the wood round them: {(dark[M] > 0.5).mean() * 100:.0f}% of the crown's px")
+    kit.finish_nodes(NAME, TITLE, "blades", parts, L.Camera(), M.shape, pic, scale, origin, rot=ROT,
                      groups={"blade": crown_names, "hilt": None}, t0=t0, extra=extra, post=post)
 
 
