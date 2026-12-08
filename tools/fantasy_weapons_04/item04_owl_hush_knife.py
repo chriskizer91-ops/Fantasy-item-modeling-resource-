@@ -2,49 +2,54 @@
 
 How his picture was read (the picture turned 116 degrees clockwise so the point is straight up and the owl's
 head at the bottom; all numbers below are pixels of that upright picture, where the knife is 1,871 px from
-the point to the bottom of the owl's head):
-  blade      a slender dagger blade, 14.6 cm of bare steel, 2.2 cm at its widest. DOUBLE-EDGED: the point sits
+the point to the bottom of the owl's head; at 32 cm one pixel is 0.171 mm):
+  blade      a slender dagger blade, 17.3 cm of bare steel, 2.6 cm at its widest. DOUBLE-EDGED: the point sits
              on the blade's middle line, both long edges taper in nearly straight lines to it, and both carry a
              thin bright ground bevel (gold light along one, a fainter cool line along the other). The one on the
              right of the upright picture (the edge lit gold along its whole length) is the "edge" for the
-             effects, toward +X. On the other edge, 2 cm above the guard, a small rounded notch where the
+             effects, toward +X. On the other edge, 2.6 cm above the guard, a small rounded notch where the
              sharpening stops; below it a short unsharpened flat (rounded, as thick as the blade). Section: a
-             flattened diamond, 4.4 mm thick at the guard thinning to under 1 mm near the point, sharp at both
+             flattened diamond, 5.2 mm thick at the guard thinning to about 1 mm near the point, sharp at both
              edges. The pale lilac-silver feather down the middle (quill and soft barbs, from near the guard
-             almost to the point) is inlaid in a shallow relief (about 0.15 mm), its quill on the middle ridge.
+             almost to the point) is inlaid in a shallow relief (about 0.2 mm), its quill on the middle ridge.
   guard      two owl wings in warm bronze-gold with lilac feathers, one each side, curving toward the point
              and ending in hooked tips (the right one reaches higher, as painted), cut from the picture's own
-             outline as one rounded piece with the collar between them. The wings are 7 mm thick at the root,
-             thinning to under 4 mm at the hooked tips, with fully rounded edges; the layered feathers (small
+             outline as one rounded piece with the collar between them. The wings are 8.4 mm thick at the root,
+             thinning to 4.3 mm at the hooked tips, with fully rounded edges; the layered feathers (small
              rows near the root, longer ones toward the tips) are raised from the picture's light and dark.
              The collar where the blade enters, with its engraved leaves and the pointed top that runs up onto
-             the blade, is 4.8 mm thick at its top and swells to 1.8 cm at the bottom where it meets the grip.
-  painting   the painted blade and guard sit 19 px (2.7 mm) right of the grip's middle line (a quirk of the
+             the blade, is 5.8 mm thick at its top and swells to 2.1 cm at the bottom where it meets the grip.
+  painting   the painted blade and guard sit 20 px (3.5 mm) right of the grip's middle line (a quirk of the
              painting, like the spear's head): they are built and painted as drawn, then moved onto the grip's
              line so the knife is straight.
   ferrule    the thin bronze ring between the guard and the grip, turned.
-  grip       pale birch bark (cream, short dark dashes), round, 1.9 cm under the straps, swelling a little in
+  grip       pale birch bark (cream, short dark dashes), round, 2.2 to 2.5 cm under the straps, swelling a little in
              the middle as painted; the plum leather straps crossing in X's over it (and the band of strap at
-             the top and the wrap round the neck) stand 1 mm proud, raised from the picture's plum colour.
-  knot       the plum cord knot on the neck, cut from the picture's outline as one rounded lump (6 mm deep).
+             the top and the wrap round the neck) stand 1.1 mm proud, raised from the picture's plum colour.
+  knot       the plum cord knot on the neck, cut from the picture's outline as one rounded lump (7 mm deep).
   ring       the bronze ring with the braided band above the owl's head, turned.
-  owl head   an egg-shaped carved head, 2.9 cm across (wider than the grip), turned round the grip's line,
+  owl head   an egg-shaped carved head, 3.4 cm across (wider than the grip), turned round the grip's line,
              nine tenths as deep as wide, with the face flattened toward his painted side as an owl's facial
              disc is. The two facial discs are shallow dishes, the eyes stand out as domes, the small beak
-             stands 1.7 mm proud; the feathering is raised from the picture. The face looks out of his painted
+             stands 2.6 mm proud; the feathering is raised from the picture. The face looks out of his painted
              side (+Z), turned as painted (the owl's crown is toward the bottom right of the upright picture).
-             The back of the head is NOT a copy of the face: it copies the brown and cream barred feathers of
-             the head's right-hand rim, ring by ring, so it reads as the back of a feathered head.
+             The back of the head is NOT a copy of the face: it is painted in rings of the brown and cream barred
+             feathers of the head's right-hand rim, rings that close at the middle of the back, so it reads as
+             the back of a feathered head. Seen points near the outline are painted from 7 px inside it (his
+             blue rim light is in the outermost pixels).
   glow       the two amber eyes glow softly (his prompt: "two glowing amber eyes"): a glow map on the eyes only,
              as strong as the picture's amber is bright.
   charm      the cords tied in the knot, two short plum cords, each with a gold bead (with gold end caps) and a
              barred owl feather (bands of brown and cream, a pale quill raised along it). The two feathers are
-             separate pieces with the gap between them open; each is 1 mm thick. As built the charm lies as
-             painted (picture gravity: down in his picture). The cords run back from the knot so the feathers
-             lie 1.4 to 1.6 cm behind the knife's middle plane: from his angle that looks exactly as painted, and when
-             the knife stands upright and the charm swings down it hangs behind the owl's head instead of
-             through it. It is the "charm" node, with its origin at the knot.
-Size (proposal): 27 cm from the point to the bottom of the owl's head; the hanging feathers are extra.
+             separate pieces with the gap between them open; each is 1.2 mm thick. The charm lies where he painted
+             it, in the knife's middle plane beside the grip and the owl's head (the two feathers 0.7 mm either
+             side of the plane so they never touch). Its material is connected from the knot outward: each cord
+             starts at the knot and runs on into its bead, the bead's caps sit in it, and the feather's quill
+             runs into the bead. Nothing starts inside the knife: away from the knot the charm is at least
+             1.8 mm from it (live physics, written separately, makes it dangle). It is the "charm" node, with its
+             origin where the cords leave the knot.
+Size (proposal): 32 cm from the point to the bottom of the owl's head, every proportion of his picture kept (his
+"looks better do that": a longer knife rather than a thicker grip); the hanging feathers are extra.
 Grip point (proposal): on the grip's middle line halfway between the bronze ferrule and the neck wrap, the
 middle of the strapped grip where the hand closes.
 Origin: the grip point is 0,0,0; the point is up (+Y); the flat of the blade faces +Z, his painted side;

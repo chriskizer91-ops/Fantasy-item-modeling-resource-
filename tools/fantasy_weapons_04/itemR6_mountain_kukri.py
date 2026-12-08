@@ -2,45 +2,52 @@
 
 How his picture was read (the picture is turned 106.8 degrees clockwise so the grip stands exactly upright, blade at
 the top; every number below is a pixel of that upright picture. Laid out like that the knife is 1,612 px from the point
-to the end of the brass cap, so 1 px is 0.28 mm):
-  blade      one piece of forged steel, read straight off the picture's outline. It leaves the bolster 4.6 cm wide,
-             runs straight up for about 11 cm, then bends forward (toward the cutting edge) and widens into a belly
-             7.5 cm across, and ends in a point. The cutting edge is the inner edge of the bend: almost straight and a
+to the end of the brass cap; at 40 cm, 1 px is 0.25 mm):
+  blade      one piece of forged steel, read straight off the picture's outline. It leaves the bolster 4.0 cm wide,
+             runs straight up for about 10 cm, then bends forward (toward the cutting edge) and widens into a belly
+             6.5 cm across, and ends in a point. The cutting edge is the inner edge of the bend: almost straight and a
              little hollow near the handle, then bulging round the belly to the point. The spine is the outer edge:
-             straight up from the bolster to a corner 11 cm up, then a long slanting curve down to the point.
-             The bright polished bevel along the whole cutting edge is traced by hand from the picture (5 to 7 px wide
-             in places on the picture's light, about 1.4 to 1.8 cm in the real knife) and meets the dark forged flats
-             at a crisp line, as painted: the bevel is ground steeper than the flats, so the line is a real corner.
-             Thickness: 7.5 mm at the spine by the bolster, 5.8 mm at the bend, 3.8 mm in the belly, under 1 mm at
+             straight up from the bolster to a corner 10 cm up, then a long slanting curve down to the point.
+             The bright polished bevel along the whole cutting edge is traced by hand from the picture (about 1.2 to
+             1.6 cm wide) and meets the dark forged flats at a crisp line, as painted: the bevel is ground steeper
+             than the flats, so the line is a real corner.
+             Thickness: 7 mm at the spine by the bolster, 5.4 mm at the bend, 3.5 mm in the belly, under 1 mm at
              the point; the flats taper from the spine to half that at the bevel line, and the bevel runs down to a
              0.3 mm edge. Along the slanting spine the painting has a narrow pale band: built as a worn chamfer on the
              spine's corner (the spine is a little thinner there), painted from that band. The rough, pitted forge
              finish is raised from the picture's own light and dark (strongly on the flats, faintly on the polished
              bevel).
-  notch      at the base of the cutting edge, 2.6 cm above the bolster, the bevel stops at a squared shoulder; below
+  notch      at the base of the cutting edge, 2.3 cm above the bolster, the bevel stops at a squared shoulder; below
              it the blade is unsharpened (a short ricasso) and stays thick, so the edge starts with a small step, as
              painted.
-  bolster    the brass collar, turned round the grip's centre line, 2.3 cm long and as wide as the grip. The picture
-             sees its top face; that is where the blade goes in. On the cutting-edge side a thick rounded brass lip
-             juts out and curls down, read off the picture's outline.
-  grip       dark water-buffalo horn, turned, as wide as the picture shows it on each row: it swells from 4.9 cm by
-             the bolster to 5.6 cm in the middle and narrows to 5.2 cm by the cap. Two raised rings round it, each a
+  bolster    the brass collar round the grip's centre line, 2.1 cm long and as wide as the grip. The picture sees its
+             top face; that is where the blade goes in, with at least 6 mm of brass all round it. On the cutting-edge
+             side its top runs out as a thick rounded tongue (the lip) that curls down into the collar, its outline
+             traced by hand from the picture; seen from above, bolster and lip make a teardrop.
+  grip       dark water-buffalo horn, as wide as the picture shows it on each row: it swells from 4.4 cm by the
+             bolster to 5.0 cm in the middle and narrows to 4.6 cm by the cap. Two raised rings round it, each a
              pair of round beads with a groove between, as painted. The faint grey streaks are paint from the
              picture, with a little relief.
-  cap        the brass end cap: turned, flaring from 5.4 cm where it covers the horn to 6.2 cm at its rounded lip,
-             2 cm long, closed at the end. One small domed pin on its side (as painted, a little right of the
-             front); the pin goes through, so the back has one too (that one is not in his picture).
+  cap        the brass end cap, flaring from 4.8 cm where it covers the horn to 5.5 cm at its rounded lip, 1.8 cm
+             long, closed at the end. One small domed pin on its side (as painted, a little right of the front); the
+             pin goes through, so the back has one too (that one is not in his picture).
+  oval       grip, rings, bolster, lip and cap are oval, not round (chosen by the coordinator, Dec 8): as wide as
+             painted, 0.7 times as deep front to back, so the grip is 3.1 to 3.5 cm deep. They are painted while
+             round, exactly as his picture shows them, then flattened; the pins are moved (not squashed) onto the
+             flatter cap.
 The viewpoint: the picture looks down the knife a little from the blade end (the bolster's top face shows, and the
 rings and the cap's edges curve: about 12 degrees at the bolster, 17 at the second ring, 21 at the cap, because the
 camera is close). The knife is built straight-on, as usual, but the turned parts are painted from where the tilted
 view shows each point (the front of a ring is painted from its curved line, not from straight across), and from a
-few pixels inside the outline so his blue rim light is not smeared round the back.
+few pixels inside the outline so his blue rim light is not smeared round the back. The foot of the blade, where his
+picture shows the bolster's bright rim behind it, is painted from the steel just above.
 Nothing glows and nothing hangs.
-Size (proposal): 45 cm from the point to the end of the brass cap, measured in a straight line.
+Size: 40 cm from the point to the end of the brass cap, measured in a straight line (chosen by the coordinator; a
+proposal until Christopher confirms). Every proportion is his picture's.
 Origin: the grip point is 0,0,0: on the grip's centre line halfway between the two rings, the middle of the hand.
-The grip is upright (+Y up, blade at the top). As painted the cutting edge faces -X, so, like the hook knife and the
-axe, the finished model is turned half round: the cutting edge faces +X and his painted side faces -Z (the proof sheet
-looks at it from behind to match his picture).
+The grip is upright (+Y up, blade at the top); the oval grip's wider way lies in the plane of the blade. As painted
+the cutting edge faces -X, so, like the hook knife and the axe, the finished model is turned half round: the cutting
+edge faces +X and his painted side faces -Z (the proof sheet looks at it from behind to match his picture).
 Nodes: "blade" (the steel), "hilt" (bolster, lip, grip, cap, pins).
 """
 import os, time, json
