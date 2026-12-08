@@ -21,7 +21,11 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   of them (X7 Cosmic Voidhammer, X8 Jester's Eclipse Scythe, X9 Eldritch Witch Staff, X10 Voidreaver Greatsword) are
   turnaround sheets with front, side, back and three-quarter views, the best kind of picture for modeling; X11 to X13
   show two views on a grey background (the cutout step expects black, so check it).
-  After merging batch 2, run `python3 tools/build_index.py` and set the root README to 47 pictures of 74 designs.
+- **Merging the batch-2 branch (`claude/dreamy-meitner-0cq7pr`) into `main`:** `catalog.csv` will stop with one
+  conflict, at the very end of the file. Both sides only added rows there (the branch: D1 and D2; `main`: 18b and X1
+  to X13). Keep both sets of rows, branch rows first. Nothing else conflicts (checked Dec 8, 10:50).
+  After merging, run `python3 tools/build_index.py` and update the root README counts (47 pictures of 74 designs on
+  `main`, plus the branch's D1 and D2).
 - The B1, B4, B5 and B6 pictures share one shape with each other (a curled guard and an eight-sided pommel), but not the
   Bog Oak Knife's shape. One modeling script could make all four.
 
