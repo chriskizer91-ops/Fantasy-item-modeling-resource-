@@ -9,6 +9,11 @@ What Christopher has decided, newest first, in his words. Anything he hasn't con
   knife are done, so one spear, one glaive, one axe and one staff (18 The Heron Queen's Spear, M7 The Witching Hour,
   P1 Plain Bearded Axe, R19 The Gnarled Oak Staff). The choice of which spear and which staff was the coordinator's,
   not his. The rest wait for his "continue".
+- **The new ones go on the same page, with the effects.** "Can you add them to to the HTML page that already has the
+  3D modeled weapons as well as tell the sub agents that are working on those to add the three different levels of
+  power for each item, the Shadow and fate code and particle effects". Read as: the four new weapons join
+  `models/effects-viewer.html` beside the Claymore and the Hook Knife, and each must work in all three looks (Plain,
+  Shadow, Fate). "Three levels of power" read as those three looks; not yet confirmed.
 - **Who builds.** "Using Opus 5.5 effort high subagents": one helper per weapon, working at the same time.
 
 ## December 8, 2026
