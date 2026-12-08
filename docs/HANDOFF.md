@@ -12,6 +12,15 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
     - `models/effects-viewer.html`: both, with Plain, Shadow and Fate effects.
 - **Effects** (`effects/weapon-effects.js`): Shadow and Fate (purple-black energy charging up), live on any model.
 
+### Note for whoever merges weapons batch 2 (Dec 8 morning)
+- 13 more pictures were added on `main` while batch 2 (spear 18, glaive M7, axe P1, staff R19) was being built on its
+  own branch: 19, 20, M1, M2, M3, B1, B4, B5, B6, a second picture of 18 (row `18b`), and three of his own designs
+  (X1 The Wren's Nest Sword, X2 The Lantern Crook, X3 The Falcon Scimitar). Only `art/` and `catalog.csv` were
+  changed, so the gallery, contact sheet, `index.json` and the root README counts were NOT rebuilt (to avoid clashing).
+  After merging batch 2, run `python3 tools/build_index.py` and set the root README to 37 pictures of 64 designs.
+- The B1, B4, B5 and B6 pictures share one shape with each other (a curled guard and an eight-sided pommel), but not the
+  Bog Oak Knife's shape. One modeling script could make all four.
+
 ### Waiting on Christopher
 - **Which pictures to model next.** He names them; don't start one he hasn't named. Pictures without models so far:
   01, 04, 13, 14, 18, M7, P1 to P5, R2 to R10, R17, R19 (see the `picture` and `model` columns of `catalog.csv`).
