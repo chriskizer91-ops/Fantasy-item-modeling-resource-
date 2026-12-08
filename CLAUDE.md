@@ -18,9 +18,10 @@ update it before you finish.
 - Every model starts as a highly detailed sculpt, a million triangles or more (he said "1 to 3 million ish"), baked onto a
   much lighter game model.
 - The model is painted from his picture, not from invented colours.
-- Follow `docs/technique.md`. For weapons, start from `tools/fantasy_weapons_02/` (named `blade`/`hilt`/`charm` parts
-  for effects; several helpers can build at once); `tools/fantasy_weapons_01/` is the first weapons batch and
-  `tools/items_01_17/` the ritual items. Reuse `kit.py` and `lib17.py`; write one script per item that says in plain
+- Follow `docs/technique.md`. For weapons, start from `tools/fantasy_weapons_04/` (the knives: named
+  `blade`/`hilt`/`charm` parts for effects; finds `.png` or `.jpg` pictures; several helpers can build at once, through
+  a build lock); `tools/fantasy_weapons_02/` is the spear, glaive, axe and staff, `tools/fantasy_weapons_01/` the first
+  weapons batch and `tools/items_01_17/` the ritual items. Reuse `kit.py` and `lib17.py`; write one script per item that says in plain
   words how its picture was read.
 - A weapon can also be built from words with no picture (an experiment he asked for): the description goes in the
   collection's `descriptions.md`, the scripts are in `tools/fantasy_weapons_03/`, and the catalog row has `picture` set
@@ -51,6 +52,9 @@ branded with one of his games. See `README.md` and `AGENTS.md`.
 - Effects: `effects/weapon-effects.js` (see its README). After a new weapon model, rebuild the collection's
   `models/effects-viewer.html` with `tools/effects/build_effects_viewer.py` (every weapon, all three looks), then
   make and look at the preview strips with `tools/effects/preview_strip.py` (one shot: `tools/effects/shoot.py`).
+- He likes a live page he can open without downloading: `tools/effects/build_live_page.py` writes the effects viewer as
+  a folder to publish privately on claude.ai and update as each model passes its check (`docs/HANDOFF.md` says how).
+  Still send him the HTML file at the end of a round.
 
 ## Things it needs
 

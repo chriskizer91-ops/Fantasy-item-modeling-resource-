@@ -34,6 +34,11 @@ offline. Tap Plain, Shadow or Fate; the arrows change weapon. Each collection's 
 The page fits each weapon to the screen, so a knife and a 2 m spear both fill it. `tools/effects/preview_strip.py`
 shoots each weapon in four looks (Plain, Shadow, Fate charging, Fate releasing) into one strip and reports page errors.
 
+`tools/effects/build_live_page.py` makes the same viewer as a small folder instead of one file (the page, three.js,
+and one small file per model), with a list of the models still being built. It is for a page that is published
+privately and updated while a batch is being made:
+`python3 -I tools/effects/build_live_page.py out_folder status.json fantasy-weapons:<id> ...`
+
 ## Adding an effect
 
 Add a method like `_shadow(dt)` that emits particles (`this.smoke`, `this.glow`, `this.spark`) from blade points

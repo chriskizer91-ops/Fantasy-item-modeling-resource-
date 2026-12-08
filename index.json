@@ -16,7 +16,7 @@
      "magic": false,
      "size_cm_proposal": "24",
      "picture": "collections/fantasy-weapons/art/01-faire-cutlers-knife.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/01-faire-cutlers-knife.glb",
      "lore": "Made by the blade-maiden who keeps the knife stall at the Moon Faire. Every knife she sells carries her little crescent mark."
     },
     {
@@ -49,7 +49,7 @@
      "magic": false,
      "size_cm_proposal": "27",
      "picture": "collections/fantasy-weapons/art/04-owl-hush-knife.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/04-owl-hush-knife.glb",
      "lore": "Carried by a First Coven witch who walked the Northwood dark with an owl on her arm. \"To see without light, stop asking for it.\""
     },
     {
@@ -379,7 +379,7 @@
      "magic": false,
      "size_cm_proposal": "45",
      "picture": "collections/fantasy-weapons/art/p4-plain-lantern-hanger.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/p4-plain-lantern-hanger.glb",
      "lore": "A plain, realistic weapon from his own picture (not from the prompt list)."
     },
     {
@@ -434,7 +434,7 @@
      "magic": false,
      "size_cm_proposal": "45",
      "picture": "collections/fantasy-weapons/art/r4-the-broken-back-seax.jpg",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r4-the-broken-back-seax.glb",
      "lore": "The oldest shape of knife in the north, and still the meanest."
     },
     {
@@ -445,7 +445,7 @@
      "magic": false,
      "size_cm_proposal": "38",
      "picture": "collections/fantasy-weapons/art/r5-the-ironwood-camp-knife.jpg",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r5-the-ironwood-camp-knife.glb",
      "lore": "Clears brush by day and keeps the fire company by night."
     },
     {
@@ -456,7 +456,7 @@
      "magic": false,
      "size_cm_proposal": "45",
      "picture": "collections/fantasy-weapons/art/r6-the-mountain-kukri.jpg",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r6-the-mountain-kukri.glb",
      "lore": "Shaped to fall forward into the cut like a hatchet."
     },
     {

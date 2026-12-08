@@ -31,7 +31,7 @@ a staff's crown), everything else "hilt", a hanging charm "charm" with its origi
 toward +X. In the manifest record blade_base, tip, blade_length_m, blade_half_width_base_m and grip_point, and for a
 curved blade blade_curve_m and blade_curve_length_m.
 
-WHERE THINGS GO: scripts in tools/<batch>/ (copy tools/fantasy_weapons_02 and change the paths at the top of kit.py,
+WHERE THINGS GO: scripts in tools/<batch>/ (copy tools/fantasy_weapons_04 and change the paths at the top of kit.py,
 cutout.py, make_manifest.py, make_sheet.py, phone_picture.py and check.py), one script per item saying in plain words
 how its picture was read. Output to collections/<collection>/models/: the GLBs, manifest.json (every size marked
 proposal), cutouts/, a proof sheet (his picture beside the model from the same angle, then front, side, back, end-on,
@@ -57,7 +57,7 @@ anything you couldn't do; then the REPORT.md text.
 
 ## Extra rules when several helpers work at once (one weapon each)
 
-The coordinator sets up the batch folder first (a copy of `tools/fantasy_weapons_02/`, whose manifest step adds to the
+The coordinator sets up the batch folder first (a copy of `tools/fantasy_weapons_04/`, whose manifest step adds to the
 manifest under a lock) and gives each helper these rules:
 
 - Write exactly one new file in the batch folder: your item script. Don't edit the shared files (`kit.py`, `lib17.py`,
@@ -66,7 +66,15 @@ manifest under a lock) and gives each helper these rules:
 - Your scratch folder is `/home/claude/work/<batch>/<your id>/`; your proof sheet and effects strip go there.
 - Into `collections/<collection>/models/` write only `<id>.glb` and `cutouts/<id>.png`; you may run
   `make_manifest.py`. The coordinator writes the shared sheet, `REPORT.md`, the effects viewer, the catalog and the docs.
-- Four cores and 15 GB are shared: one build at a time, nothing left running in the background.
+- Four cores and 15 GB are shared: one build at a time, nothing left running in the background. With more than four
+  helpers, every run of an item script goes through a lock, so only one sculpt is in memory at a time:
+  `flock /home/claude/work/<batch>/build.lock python3 item<...>.py` (six helpers built the knives this way).
+
+For the knives (`tools/fantasy_weapons_04/`) the known traps were written
+into the brief (colours before relief, check a thinned blade, paint round parts from inside the outline, thick shapes
+cut from the outline, the `.jpg` cutout traps). The list is in `docs/technique.md`; give it to every helper. In the
+brief, describe each part as you read it, but say that the picture wins where your reading is wrong: in the knives
+round the helpers corrected the coordinator's reading on four of six knives.
 
 ## For the coordinator: describing a picture
 

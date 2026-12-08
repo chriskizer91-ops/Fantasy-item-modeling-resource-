@@ -91,3 +91,32 @@ picture. Two were made (`collections/fantasy-weapons/descriptions.md`, scripts i
   (version 2), with the helper's own choices written in, so words and model agree.
 - **Limits that words do not lift:** the game model's one material cannot make metal shine or a crystal look deep, and
   the viewer's warm light still turns cool steel and bronze tan and orange.
+
+## What the knives batch taught (six knives, three of them realistic `.jpg` pictures)
+
+- **A `.jpg` picture's cutout needs checking by eye.** The background is nearly black, not black, and very dark parts
+  of the knife (an iron cap in shadow) fall below the cut and vanish. Add such a part back from its own rounded
+  outline. Small dark marks inside a part (the lantern struck into the brass) can be cut out as holes: raise
+  `hole_max` in `cutout.make_mask` (5000 worked).
+- **Smooth the outline of a thin edge.** The cutout works in whole pixels and a JPEG wobbles by a few, so a thin dark
+  edge against black comes out lumpy. Smooth the outline, keeping the real corners (the point, a notch, the break in a
+  seax's back).
+- **Many pictures are not straight-on.** The realistic ones look along the knife a little, from close by, so rings
+  and rims are painted as curves. Build the knife straight, but paint each round part from where the tilted view
+  really shows it. Say in the report that the rims then run straight where his curve.
+- **A grip is as thick as he painted it.** At the proposed lengths several grips came out 4 to 5.6 cm thick, and one
+  under 2 cm. Keep what is painted, give the length at which the grip would fit a hand, and ask him.
+- **A thin blade's game mesh can be built straight from its outline:** points round the outline, along the bevel line
+  (so the bright bevel meets the flat at a real fold) and either side of a notch, joined into triangles. Thinning the
+  million-triangle blade gave long slivers from the edge.
+- **Don't choose a part's paint area by colour** ("everything not bright"): the paint then copies its nearest pixels
+  in streaks. Choose by outline; use a colour test only at a joint.
+- **A turned part's flat end closes as a fan of long triangles and bakes as streaks.** Give the end its own ring of
+  points.
+- **What hangs must be able to hang.** Put the charm's origin where it can swing clear: the ribbon's knot, not the
+  hole it is threaded through; cords run back from a knot that sits closer to the middle than the pommel is wide.
+- **Six helpers on one machine** works with a build lock (one sculpt in memory at a time). Six knives took about 35 to
+  75 minutes each, side by side.
+- **A live page while the work goes on:** `tools/effects/build_live_page.py` writes the effects viewer as a small
+  folder (page, three.js, one file per model) that can be published as a private page and updated as each model
+  passes its check.
