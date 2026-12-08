@@ -2,6 +2,17 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 8, 2026 (late night, after more pictures were added)
+
+He said (typed by voice): "Okay so there are a lot more weapons now added to this repo. Will you go see how many you
+have left to do? I want to do some of the faceted ones. I want to see what those look like"
+
+- **Some of the faceted ones are next.** The faceted pictures are his own designs X4 to X13. He said "some" and named
+  none, so the coordinator picked four of different kinds, as a proposal he can add to or swap: X4 The Starfold
+  Greatsword (one view), X7 The Cosmic Voidhammer (a turnaround sheet), X11 The Crimson Cleaver and X13 The Crescent
+  Moon Sickle (two views each on grey).
+- The count he was given: 76 designs, 17 modeled, 31 with a picture and no model, 27 with no picture yet.
+
 ## December 8, 2026 (late night, while the hanging parts were being made to move)
 
 The coordinator kept writing "the dangling" as if it were one thing. He corrected that (his words, typed by voice):
