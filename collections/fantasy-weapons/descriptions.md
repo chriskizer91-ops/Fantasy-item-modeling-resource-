@@ -5,6 +5,11 @@ painted picture is the source for the others. This is an experiment Christopher 
 helper build a model from a description alone? The designs are the coordinator's (he gave full creative licence), so
 every shape, size and colour here is a proposal.
 
+**Version 2 of D1.** The first build showed five places where the first wording could not be built as written (a
+"quarter circle" that could not reach the stated point, a guard block narrower than the blade it holds and thinner
+than the ring under it, a cup smaller than its crystal, a thickness the bevels made impossible). They are corrected
+below; the full list is in `models/REPORT.md`.
+
 How to read them: all sizes are real-world. The weapon stands upright with the striking end up. "Front" is the side
 facing you; "edge side" is to your right; "back side" is to your left. Colours are given as a name and a web colour
 code. The catalog rows are `D1` and `D2`.
@@ -26,12 +31,14 @@ pommel 4.2 cm.
   straight for the first 44 cm.
     - At the guard the blade is 3.8 cm wide.
     - The cutting edge swells outward smoothly, so the blade is at its widest, 5.6 cm, 44 cm up from the guard.
-    - From there the cutting edge sweeps round in one smooth curve, like a quarter of a circle, to the point.
+    - From there the cutting edge sweeps round to the point in one smooth arc of a circle about 32 cm in radius,
+      leaving the widest place without a corner. The point comes out sharp, about 30 degrees.
     - The point sits 60 cm up, and 1.3 cm in from the line of the spine (toward the edge side).
     - The last 16 cm of the back are "clipped": from the spine at 44 cm, a shallow inward curve runs to the point,
       dipping about 4 mm inside a straight line between those two places. This clip is sharpened too.
 - **Thickness.** A flat wedge: thick at the spine, thinning evenly to a sharp cutting edge.
-    - Spine: 6 mm thick at the guard, 4 mm at the widest place, 2 mm just before the point.
+    - Spine: 6 mm thick at the guard, 4 mm at the widest place, thinning to about 1.7 mm just before the point,
+      where the two ground bands meet.
     - Along the cutting edge, a ground band 9 mm wide where the wedge steepens to the edge. It is brighter than the
       rest of the blade and meets the flat at a crisp line.
 - **Groove (fuller).** One narrow groove on each face, 7 mm wide and 1.2 mm deep, with rounded ends. It runs parallel
@@ -56,10 +63,10 @@ pommel 4.2 cm.
 ### Guard (brass)
 
 - A flat brass bar set across the blade, S-shaped when seen from the front. 12 cm from end to end.
-- **Middle block:** 2.6 cm wide, 2.2 cm tall, 1.6 cm thick front to back, with softened corners. The blade enters its
-  top through a neat slot. On each face, the same eight-pointed star as on the blade, 8 mm across, engraved.
-- **Arms:** each arm leaves the block 1.4 cm tall and 1.0 cm thick, and thins to 0.9 cm tall and 0.7 cm thick at its
-  end.
+- **Middle block:** 4.4 cm wide (wider than the blade), 2.2 cm tall, 2.7 cm thick front to back (a little thicker
+  than the brass ring under it), with softened corners. The blade enters its top through a neat slot, 4.5 mm deep. On each face, the same eight-pointed star as on the blade, 8 mm across, engraved.
+- **Arms:** each arm leaves the side of the block with its top level with the block's top, 1.4 cm tall and 1.0 cm
+  thick, and thins to 0.9 cm tall and 0.7 cm thick at its end.
     - The edge-side arm (right) curves **down** toward the pommel, so its end is 1.6 cm lower than where it started.
     - The back-side arm (left) curves **up** toward the point by the same amount.
     - Each arm ends in a round ball 1.2 cm across.
@@ -80,15 +87,20 @@ pommel 4.2 cm.
 
 ### Pommel (glows)
 
-- **Cup:** a round brass cup under the lower ring, 2.6 cm across and 1.2 cm tall, flaring slightly downward. Four
-  small brass claws, evenly spaced (front, back, edge side, back side), reach 8 mm down over the crystal.
+- **Cup:** a round brass cup under the lower ring, 1.2 cm tall: 2.6 cm across at its top, flaring to 3.3 cm across
+  at its lip so that it holds the crystal. Four small brass claws, evenly spaced (front, back, edge side, back side),
+  reach 8 mm down over the crystal's corners.
 - **Crystal:** a cut crystal held in the cup, point downward. It has eight flat sides all the way round.
     - Widest place: 3.0 cm across, right at the lip of the cup.
     - Below the lip it tapers in eight long flat faces to a point 3.0 cm down.
     - Above the lip, hidden in the cup, it tapers the other way for 1.2 cm.
-- **Crystal colour and glow.** Pale ice blue. It glows from inside: brightest along its middle line, `#d6f1ff`, fading
-  to a deeper blue at the edges between the faces, `#5aa0d8`. The glow goes in the glow map: full at the core, about
-  half at the faces' edges, none on the brass.
+- **Crystal colour and glow.** Pale ice blue, like a cut stone, not like polished metal.
+    - Each of the eight faces is one flat, even tone. Going round, the faces alternate a lighter and a deeper blue
+      (`#d6f1ff` and `#8cc4ea`), so the cut reads from any side. The corners between faces are thin crisp lines of
+      near-white, `#f2fbff`.
+    - Deep inside, toward the top, the blue is a little deeper (`#5aa0d8`), as if you could see into it.
+    - It glows evenly and gently from inside, strongest near the cup and fading a little toward the point. In the glow
+      map: about two thirds at the cup end, one third at the point, the same across each face, none on the brass.
 
 ### For the 3D model
 
