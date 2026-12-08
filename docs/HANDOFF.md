@@ -25,6 +25,23 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   can see it. The 3D view could not be checked from here (the checker has no 3D drawing), so ask him if it shows.
 - **Effects** (`effects/weapon-effects.js`): Shadow and Fate (purple-black energy charging up), live on any model.
 
+### Note for whoever merges weapons batch 2 (Dec 8 morning)
+- 13 more pictures were added on `main` while batch 2 (spear 18, glaive M7, axe P1, staff R19) was being built on its
+  own branch: 19, 20, M1, M2, M3, B1, B4, B5, B6, a second picture of 18 (row `18b`), and three of his own designs
+  (X1 The Wren's Nest Sword, X2 The Lantern Crook, X3 The Falcon Scimitar). Only `art/` and `catalog.csv` were
+  changed, so the gallery, contact sheet, `index.json` and the root README counts were NOT rebuilt (to avoid clashing).
+- Later the same morning, 10 more of his own designs, made with several different image generators: X4 to X13. Four
+  of them (X7 Cosmic Voidhammer, X8 Jester's Eclipse Scythe, X9 Eldritch Witch Staff, X10 Voidreaver Greatsword) are
+  turnaround sheets with front, side, back and three-quarter views, the best kind of picture for modeling; X11 to X13
+  show two views on a grey background (the cutout step expects black, so check it).
+- **Merging the batch-2 branch (`claude/dreamy-meitner-0cq7pr`) into `main`:** `catalog.csv` will stop with a clash
+  (neighbouring rows were edited on both sides). Don't settle it by hand: run `python3 -I tools/merge_catalog.py
+  fantasy-weapons`, which merges row by row and cell by cell. Tested Dec 8, 10:55: 76 rows, the branch's 4 new models
+  and D1/D2 kept, all of main's pictures kept, nothing doubled. Then `git add` it, finish the merge, run
+  `python3 tools/build_index.py` and update the root README counts (47 pictures and 8 models of 76 designs).
+- The B1, B4, B5 and B6 pictures share one shape with each other (a curled guard and an eight-sided pommel), but not the
+  Bog Oak Knife's shape. One modeling script could make all four.
+
 ### Waiting on Christopher
 - **His word on the experiment.** Both described weapons have been shown to him. He hasn't said what he thinks, whether
   to keep them, or whether he wants more made this way. They are the coordinator's designs, all proposals.

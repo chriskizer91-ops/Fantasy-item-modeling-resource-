@@ -47,6 +47,8 @@ branded with one of his games. See `README.md` and `AGENTS.md`.
 - After any new picture or model: update `catalog.csv`, then run `python3 tools/build_index.py` (rebuilds `index.json`,
   each gallery `README.md` and each `contact-sheet.jpg`). Update the counts in the root `README.md` table.
 - He picks which pictures get modeled. Don't model one he hasn't named.
+- Several sessions often work at once on their own branches. If a merge stops on `catalog.csv`, run
+  `python3 -I tools/merge_catalog.py <collection>` (row-by-row merge) instead of settling it by hand.
 - `catalog.csv` and `prompts.md` are edited by hand (the script that first wrote them was scratch work and is not
   kept). Copy the painted or realistic style line from an existing prompt.
 - Effects: `effects/weapon-effects.js` (see its README). After a new weapon model, rebuild the collection's
