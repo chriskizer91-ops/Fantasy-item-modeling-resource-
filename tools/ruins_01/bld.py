@@ -61,6 +61,32 @@ class Picture:
         return out
 
 
+class OnlyFrom(Picture):
+    """A copy of a picture (never his file) in which every pixel outside `mask` is replaced by a pixel of
+    the mask: the one mirrored across the nearest mask edge, or, where that mirror falls outside the mask
+    too, one mirrored at half, a quarter, a tenth of that distance, or else the nearest mask pixel. A part
+    painted from it can only pick up the one material the mask holds (straw, roses, stone), wherever it
+    lands, and the copied stretch keeps its texture instead of a smear. Its relief is made from the copy."""
+    def __init__(self, pic, mask):
+        H, W = mask.shape
+        ir, ic = nd.distance_transform_edt(~mask, return_distances=False, return_indices=True)
+        rr, cc = np.indices(mask.shape)
+        sr, sc = ir.copy(), ic.copy()
+        todo = ~mask
+        for f in (1.0, 0.5, 0.25, 0.1):
+            mr = np.clip(np.round(ir + f * (ir - rr)).astype(int), 0, H - 1)
+            mc = np.clip(np.round(ic + f * (ic - cc)).astype(int), 0, W - 1)
+            ok = todo & mask[mr, mc]
+            sr[ok], sc[ok] = mr[ok], mc[ok]
+            todo &= ~ok
+        self.rel, self.img = pic.rel, pic.img
+        self.pic = pic.pic[sr, sc]
+        self.mask = self.fg = mask.copy()              # relief is normalised over the mask
+        self.H, self.W = H, W
+        self.lum = (self.pic @ np.array([0.3, 0.55, 0.15], np.float32)) / 255
+        self._rel = {}
+
+
 def pwl(xs, ys):
     """Straight pieces between matching marks: x (metres) -> y (pixels). Carries on straight past the ends."""
     xs = np.asarray(xs, float); ys = np.asarray(ys, float)
@@ -263,14 +289,21 @@ def swatch_paint(pic, p0, p1, half_w, along, around, length, perim_m, ppm, offse
 
 # ---------------------------------------------------------------- sheets (thatch, roses)
 
-def sheet(mask, g, thick, edge, step=1.0, rough=None):
+def sheet(mask, g, thick, edge, step=1.0, rough=None, taper=None):
     """A thick piece cut to `mask` (a raster on a grid of g metres per cell): thick in the middle,
     thinning over `edge` metres to the outline. Returns V (u, v, z in metres; u right, v up the
-    raster rows reversed), F. Built with the item kit's slab()."""
-    T = thick / g; E = max(edge / g, 1.0)
+    raster rows reversed), F. Built with the item kit's slab().
+    taper(x, y) -> (edge in metres, 0..1): where given, the edge there is that long and, by the
+    0..1 amount, thins in a straight wedge to a feather instead of a rounded bead (a hanging fringe)."""
+    T = thick / g; E0 = max(edge / g, 1.0)
     def prof(sd, x, y, e):
+        if taper is None:
+            E, w = E0, 0.0
+        else:
+            Em, w = taper(x, y)
+            E = np.maximum(Em / g, 1.0)
         k = np.clip(sd / E, 0, 1)
-        h = T * np.sqrt(k * (2 - k))
+        h = T * (np.sqrt(k * (2 - k)) * (1 - w) + k ** 1.3 * w)
         if rough is not None:
             h = h * (1 + rough(x, y))
         return h

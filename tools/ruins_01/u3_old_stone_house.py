@@ -494,17 +494,18 @@ rs_in = lambda P: (INS.colour(rs_in_col(P[:, 0]), rs_in_row(P[:, 1])), INS.bump(
 panel("rear_shutter", RWIN["x0"], RWIN["x1"], RWIN["y0"], RWIN["y1"], Z0 + 0.06, 0.05, rs_out, rs_in, "house", 0)
 
 
-def board(name, mask_full, pic, cols, rows, ppm, thick, place, node, mat, relief=[(0.004, 0.03, 0.006)], g=0.008):
+def board(name, mask_full, pic, cols, rows, ppm, thick, place, node, mat, relief=[(0.004, 0.03, 0.006)], g=0.008, edge=0.006):
     """A board cut to a mask in a picture (cols, rows: the mask's box). place(u, v, z) -> world, where
     (u, v) are metres across the picture's box from its bottom-left. Both faces painted from the
-    picture (the back of a board copies its front)."""
+    picture (the back of a board copies its front). edge: how far in from its outline it reaches
+    full thickness (a few mm for a plank; much more for a cushion that feathers out)."""
     c0, c1 = cols; r0, r1 = rows
     sub = mask_full[r0:r1, c0:c1]
     k = ppm * g                                   # picture pixels per sheet cell
     hh = int((r1 - r0) / k); ww = int((c1 - c0) / k)
     rr = np.clip((np.arange(hh) + 0.5) * k, 0, r1 - r0 - 1).astype(int); cc = np.clip((np.arange(ww) + 0.5) * k, 0, c1 - c0 - 1).astype(int)
     m = sub[rr][:, cc]
-    V, F = B.sheet(m, g, thick / 2, 0.006, step=SK)
+    V, F = B.sheet(m, g, thick / 2, edge, step=SK)
     u, v, z = V[:, 0], V[:, 1] + hh * g, V[:, 2]
     col = c0 + u / g * k; row = r0 + (hh * g - v) / g * k
     C = pic.colour(col, row); disp = pic.bump(col, row, ppm, relief)
@@ -518,6 +519,8 @@ def board(name, mask_full, pic, cols, rows, ppm, thick, place, node, mat, relief
 
 hsvF = np.asarray(Image.fromarray(FOUR.img).convert("HSV")).astype(float)
 hF, sF, vF = hsvF[..., 0] * 360 / 255, hsvF[..., 1] / 255, hsvF[..., 2] / 255
+hsvS = np.asarray(Image.fromarray(SIDE.img).convert("HSV")).astype(float)
+hS, sS, vS = hsvS[..., 0] * 360 / 255, hsvS[..., 1] / 255, hsvS[..., 2] / 255
 # the broken shutter: magenta-red boards and their iron straps, inside its box (cols 150-252, rows 407-572)
 sh = np.zeros_like(FOUR.fg)
 box = (slice(405, 574), slice(148, 256))
@@ -804,32 +807,99 @@ for sgn in (1, -1):
 print(f"roof timbers {time.time() - t0:.0f} s")
 
 # ------------------------------------------------------------------ thatch
-# Straw: warm tan, clearly redder than blue (the sunlit timbers are greyer pink, so they are left out).
-# At the two gable ends the thatch turns away from the light and goes lavender: there, lavender counts too.
+# Where there is thatch: straw of the front and rear views (warm tan, clearly redder than blue; the sunlit
+# timbers are greyer pink, so they are left out). At the two gable ends the thatch turns away from the
+# light and goes lavender: there, for the shape only, lavender counts too.
 _rb = FOUR.img[..., 0].astype(int) - FOUR.img[..., 2].astype(int)
 straw = FOUR.fg & (hF > 4) & (hF < 42) & (sF > 0.42) & (vF > 0.36) & (_rb > 50)
 _ends = np.zeros_like(straw); _ends[:, :165] = True; _ends[:, 1630:] = True
 straw |= FOUR.fg & _ends & (hF > 270) & (sF < 0.4) & (vF > 0.28)
+# What the thatch is painted with: only clearly straw-coloured pixels of the roof (no pale tips, no
+# lavender rim, no lichen on the chimney, no copper pipe, no stones), one pixel in from their edge. Every
+# thatch point is painted from copies of his views in which every other pixel is replaced by straw
+# (B.OnlyFrom): whatever spot a point lands on, it can only pick up straw.
+def straw_paint_mask(pic, h, s, v, rows, cuts):
+    rb = pic.img[..., 0].astype(int) - pic.img[..., 2].astype(int)
+    m = pic.fg & (h > 4) & (h < 42) & (s > 0.42) & (v > 0.36) & (rb > 50)
+    keep = np.zeros_like(m); keep[rows[0]:rows[1]] = True
+    for r0, r1, c0, c1 in cuts:
+        keep[r0:r1, c0:c1] = False
+    m &= keep
+    lab, n = nd.label(nd.binary_closing(m, iterations=2))
+    big = nd.sum(m, lab, range(1, n + 1))
+    m &= np.isin(lab, 1 + np.nonzero(big > 1500)[0])            # the thatch itself, not lichen spots
+    return nd.binary_erosion(m, iterations=1)
+# front/rear views: not the two chimney stacks and their flared feet, not the downpipe
+STRAW4 = B.OnlyFrom(FOUR, straw_paint_mask(FOUR, hF, sF, vF, (60, 440), [(60, 250, 668, 798), (250, 335, 745, 835),
+                                                                        (60, 262, 988, 1122), (370, 445, 788, 832)]))
+# side views: not the right view's chimney stack, not its downpipe
+STRAWS = B.OnlyFrom(SIDE, straw_paint_mask(SIDE, hS, sS, vS, (50, 520), [(50, 345, 1303, 1457), (415, 565, 1055, 1180)]))
+# The rakes in his side views: for each picture column, the row where the straw starts and how far down
+# it runs (its band, as the thatch is seen end-on).
+def rake_band(mask, c0, c1):
+    top = np.full(mask.shape[1], np.nan); deep = np.full(mask.shape[1], np.nan)
+    for c in range(c0, c1):
+        r = np.nonzero(mask[:, c])[0]
+        if len(r) > 4:
+            top[c] = r[0]; deep[c] = (r < r[0] + 90).sum()
+    ok = ~np.isnan(top); cc = np.arange(mask.shape[1])
+    top = np.interp(cc, cc[ok], nd.median_filter(top[ok], 9)); deep = np.interp(cc, cc[ok], nd.median_filter(deep[ok], 9))
+    return top, np.clip(deep, 18, 80), (cc[ok].min(), cc[ok].max())
+BAND_L = rake_band(STRAWS.mask, 40, 780)              # left view: rear rake on the left, front rake on the right
+BAND_R = rake_band(STRAWS.mask, 1000, 1745)           # right view: front rake on the left, rear rake on the right
 THATCH_T = 0.26
+LIFT = RAF_H / 2 + 0.045 + THATCH_T * 0.5             # mid-thatch above the rafter centre line
+S_EAVE, KB = 0.62, 1.0                                # how far the fringe reaches past the wall plate; how fast it bends down
+
+
+def thatch_mid(X, s, side):
+    """The middle of the thatch layer at X, s metres down the slope from the ridge: on the rafters down to
+    the wall plate; past it the fringe bends down, a radian per metre (its tips hang at about 80 degrees);
+    past the gable walls the straw sags over the gable ends, up to 18 cm at the very end."""
+    X = np.asarray(X, float); s = np.asarray(s, float)
+    beta = np.arctan(slope(X)); cosb, sinb = np.cos(beta), np.sin(beta)
+    sw = WP_Z / cosb
+    o = np.clip(s - sw, 0, None)
+    zc = np.minimum(s, sw) * cosb
+    Y = rafter_y(X, zc) + LIFT * cosb - (cosb - np.cos(beta + KB * o)) / KB - 0.6 * np.clip(np.abs(X) - 2.80, 0, None) ** 1.5
+    Z = zc + LIFT * sinb + (np.sin(beta + KB * o) - sinb) / KB
+    return np.stack([X, Y, side * Z], -1)
+
+
+def thatch_frame(X, s, side):
+    """Middle point and outward normal of the thatch layer."""
+    P = thatch_mid(X, s, side); e = 1e-3
+    dX = thatch_mid(X + e, s, side) - thatch_mid(X - e, s, side)
+    ds = thatch_mid(X, s + e, side) - thatch_mid(X, s - e, side)
+    n = L.normalize(np.cross(ds, dX).reshape(-1, 3)).reshape(P.shape)
+    beta = np.arctan(slope(np.asarray(X, float)))
+    up = np.stack([np.zeros_like(beta), np.cos(beta), side * np.sin(beta)], -1)
+    n = n * np.sign((n * up).sum(-1, keepdims=True) + 1e-9)
+    return P, n
+
+
+def tufts(t, seed, period=0.065, depth=0.12):
+    """Irregular tufts along an edge: how much to cut back at each point (0 .. depth metres)."""
+    r = np.random.default_rng(seed).random(3) * 6
+    a = 0.5 + 0.5 * np.sin(2 * np.pi * t / period + 2.5 * np.sin(2 * np.pi * t / 0.37 + r[0]) + r[1])
+    return depth * a ** 1.5 * (0.65 + 0.35 * np.sin(2 * np.pi * t / 0.23 + r[2]))
+
+
 def thatch_slope(side, view_col, view_row, row_max, name, box):
     """One roof slope's thatch: every point of the slope whose spot in the straight-on view is straw
     becomes thatch. The outline is read on a 1.2 cm grid over (X, distance down the slope)."""
     g = 0.012 * SK
     xs = np.arange(-3.3, 3.25, g); ss = np.arange(-0.05, 2.75, g)      # s: along the slope from the ridge
     Xg, Sg = np.meshgrid(xs, ss)
-    sl = slope(Xg); cosb = 1 / np.sqrt(1 + sl ** 2); sinb = sl * cosb
-    zc = side * Sg * cosb
-    lift = RAF_H / 2 + 0.045 + THATCH_T * 0.5                          # mid-thatch above the rafter centre line
-    Yc = rafter_y(Xg, zc) + lift * cosb
-    # the eave fringe droops: past the wall plate the thatch bends down
-    over = np.clip(Sg - WP_Z / cosb, 0, None)
-    Yc = Yc - 0.35 * over ** 2
-    Ztop = zc + side * lift * sinb; Ytop = Yc + THATCH_T * 0.5 * cosb
-    c, r = view_col(Xg), view_row(Ytop)
+    Pm, nm_ = thatch_frame(Xg, Sg, side)
+    Ptop = Pm + nm_ * THATCH_T / 2
+    c, r = view_col(Xg), view_row(Ptop[..., 1])
     ci = np.clip(np.round(c).astype(int), 0, FOUR.W - 1); ri = np.clip(np.round(r).astype(int), 0, FOUR.H - 1)
     inbox = (ci >= box[0]) & (ci < box[1]) & (ri >= box[2]) & (ri < row_max)
     m = straw[ri, ci] & inbox
-    m &= ~((np.abs(Ztop) < sz + 0.08) & (Xg > sx0 - 0.08) & (Xg < sx1 + 0.08))     # not inside the chimney
+    m &= ~((np.abs(Ptop[..., 2]) < sz + 0.08) & (Xg > sx0 - 0.08) & (Xg < sx1 + 0.08))     # not inside the chimney
+    sw = WP_Z * np.sqrt(1 + slope(Xg) ** 2)
+    m &= Sg < sw + S_EAVE + 0.10
     m = nd.binary_closing(m, iterations=2)
     m = nd.binary_opening(m, iterations=1)
     lab, n = nd.label(m); sizes = nd.sum(m, lab, range(1, n + 1))
@@ -837,82 +907,117 @@ def thatch_slope(side, view_col, view_row, row_max, name, box):
     holes = nd.binary_fill_holes(m) & ~m; hl, hn = nd.label(holes)
     if hn:
         hs = nd.sum(holes, hl, range(1, hn + 1)); m |= np.isin(hl, 1 + np.nonzero(hs < 2500 / SK ** 2)[0])
-    # build the slab on the grid: raster column -> X, raster row -> distance down the slope
+    # ragged fringes: the last straw along the eaves and at each gable end is cut back into tufts, so
+    # the edge thins to wisps (as his side views draw it) instead of ending in a clean roll
+    seed = 20 if side > 0 else 30
+    for j in range(m.shape[1]):                                        # eaves: the bottom of each column
+        k = np.nonzero(m[:, j])[0]
+        if len(k) and ss[k[-1]] > sw[0, j] + 0.15:
+            m[:, j] &= ~(ss > ss[k[-1]] - tufts(xs[j], seed))
+    for i in range(m.shape[0]):                                        # gable ends: each row's two ends
+        k = np.nonzero(m[i])[0]
+        if len(k) and xs[k[0]] < -2.75:
+            m[i] &= ~(xs < xs[k[0]] + tufts(ss[i], seed + 1, depth=0.10))
+        if len(k) and xs[k[-1]] > 2.75:
+            m[i] &= ~(xs > xs[k[-1]] - tufts(ss[i], seed + 2, depth=0.10))
+    # the slab: full thickness in the body; at the eaves and gable ends it thins in a long wedge to a
+    # feather (30-35 cm), so the straw tapers and hangs instead of ending in a thick rolled edge
+    def taper(x, y):
+        X_ = xs[0] + x * g; s_ = ss[0] - y * g
+        sw_ = WP_Z * np.sqrt(1 + slope(X_) ** 2)
+        fr = np.maximum(B.smoothstep(2.65, 2.95, np.abs(X_)), B.smoothstep(sw_ - 0.05, sw_ + 0.25, s_))
+        return 0.10 + 0.25 * fr, fr
     rng = np.random.default_rng(3 if side > 0 else 4)
     ph = rng.random(4) * 6
     rough = lambda x, y: 0.25 * np.sin(x * 0.21 + ph[0]) * np.sin(y * 0.17 + ph[1]) + 0.15 * np.sin(x * 0.53 + y * 0.31 + ph[2])
-    V, F = B.sheet(m, g, THATCH_T / 2, 0.10, step=1.0, rough=rough)
+    V, F = B.sheet(m, g, THATCH_T / 2, 0.10, step=1.0, rough=rough, taper=taper)
     u = V[:, 0] + xs[0]; sv = ss[0] - V[:, 1]
     z = V[:, 2]
-    sl = slope(u); cosb = 1 / np.sqrt(1 + sl ** 2); sinb = sl * cosb
-    zc = side * sv * cosb
-    Yc = rafter_y(u, zc) + lift * cosb - 0.35 * np.clip(sv - WP_Z / cosb, 0, None) ** 2
-    Zc = zc + side * lift * sinb
-    # the slope normal (outward): (0, cos, side*sin); the droop tilts it a little
-    dro = 0.7 * np.clip(sv - WP_Z / cosb, 0, None)
-    nY, nZ = cosb - dro * sinb * 0, side * sinb + side * dro * cosb
-    nn = L.normalize(np.c_[np.zeros_like(u), nY, nZ])
-    Ytp = Yc + 0.5 * THATCH_T * cosb
-    col, row = view_col(u), view_row(Ytp)
-    C = FOUR.colour(col, row)
-    disp = FOUR.bump(col, row, F_PPM_Y, [(0.006, 0.05, 0.05), (0.003, 0.012, 0.012)])
+    Pm, nn = thatch_frame(u, sv, side)
+    Ptp = Pm + nn * THATCH_T / 2
+    col, row = view_col(u), view_row(Ptp[:, 1])
+    disp = STRAW4.bump(col, row, F_PPM_Y, [(0.006, 0.05, 0.05), (0.003, 0.012, 0.012)])
     # straw: fine ridges running down the slope (each a few cm apart, wandering a little)
     wander = u + 0.03 * np.sin(sv * 7 + ph[3]) + 0.015 * np.sin(sv * 19)
     disp = disp + 0.012 * (np.sin(wander * 2 * np.pi / 0.035) + 0.6 * np.sin(wander * 2 * np.pi / 0.021 + 1.3)) * (z > 0)
-    Vw = np.c_[u, Yc, Zc] + nn * (z + np.sign(z) * np.maximum(disp, -0.3 * np.abs(z)))[:, None]
+    Vw = Pm + nn * (z + np.sign(z) * np.maximum(disp, -0.3 * np.abs(z)))[:, None]
     F = B.orient(Vw, F, (nn * np.sign(z)[:, None])[F].mean(1))
+    tree = cKDTree(Vw)
+    zo = z.copy()
+
+    def paint3d(P, N, U=None, Zo=None):
+        """The long view projected straight on, 4 cm inside the thatch (so a cut edge copies the straw
+        beside it, never the hole it faces). Where the thatch turns to face a gable end: that end's view,
+        read along its rake: the top of the thatch takes the top of his straw band there, and each point
+        further down through the thatch the straw that far below it, never past the band's foot."""
+        if U is None:
+            k = tree.query(P)[1]; U, Zo = u[k], zo[k]
+        Pi = P - N * 0.04
+        C_ = STRAW4.colour(view_col(Pi[:, 0]), view_row(Pi[:, 1]))
+        depth_m = np.clip(THATCH_T / 2 - Zo, 0, None) * np.sqrt(1 + slope(U) ** 2)
+        for sgn, colf, ppm, (top, deep, (ca, cb)) in ((-1, l_col, 410 / H, BAND_L), (1, s_col, 415 / H, BAND_R)):
+            w = B.smoothstep(2.68, 2.98, sgn * U) * B.smoothstep(0.0, 0.45, sgn * N[:, 0])
+            if not w.any():
+                continue
+            cc = np.clip(colf(P[:, 2]), ca + 3, cb - 3)
+            t_, d_ = np.interp(cc, np.arange(len(top)), top), np.interp(cc, np.arange(len(deep)), deep)
+            rr = t_ + np.clip(depth_m * ppm, 2, d_ - 3)
+            C_ = C_ * (1 - w)[:, None] + STRAWS.colour(cc, rr) * w[:, None]
+        return C_
+    C = paint3d(Vw, L.vertex_normals(Vw, F), u, zo)
     budget = int(np.clip(len(F) / 120, 1500, 5000))
     p = add(name, Vw, F, C, "roof", 1, 0.8, budget=budget)
-    def paint3d(P, N):
-        """The long view projected straight on; where the thatch turns to face a gable end, that
-        end's view instead (the left view at the open gable, the right view at the chimney)."""
-        C_ = FOUR.colour(view_col(P[:, 0]), view_row(P[:, 1]))
-        wl = B.smoothstep(0.35, 0.75, -N[:, 0]) * B.smoothstep(-2.6, -2.9, P[:, 0])
-        wr = B.smoothstep(0.35, 0.75, N[:, 0]) * B.smoothstep(2.6, 2.9, P[:, 0])
-        Cl = SIDE.colour(l_col(P[:, 2]), l_row(P[:, 1])); Cr = SIDE.colour(s_col(P[:, 2]), s_row(P[:, 1]))
-        return C_ * (1 - wl - wr)[:, None] + Cl * wl[:, None] + Cr * wr[:, None]
-    p.paint3d = paint3d
-    return m
+    p.paint3d = lambda P, N: paint3d(P, N)
+    return m, xs, ss
 
 
 _mf = thatch_slope(1, f_col, f_row, 418, "thatch_front", (20, 880, 120))
 _mr = thatch_slope(-1, r_col, r_row, 425, "thatch_rear", (915, 1760, 120))
-if QUICK:     # a check picture: which pixels of the front and rear views became thatch
+if QUICK:     # check pictures: which pixels of the front and rear views became thatch; what it is painted with
     _o = FOUR.img[100:450, :].copy()
-    for _m, _vc, _vr, _sd in ((_mf, f_col, f_row, 1), (_mr, r_col, r_row, -1)):
-        _g = 0.012 * SK; _xs = np.arange(-3.3, 3.25, _g); _ss = np.arange(-0.05, 2.75, _g)
-        _X, _S = np.meshgrid(_xs, _ss); _cb = 1 / np.sqrt(1 + slope(_X) ** 2)
-        _Y = rafter_y(_X, _sd * _S * _cb) + (RAF_H / 2 + 0.045 + THATCH_T) * _cb - 0.35 * np.clip(_S - WP_Z / _cb, 0, None) ** 2
-        _c = np.round(_vc(_X[_m])).astype(int); _r = np.round(_vr(_Y[_m])).astype(int) - 100
+    for (_m, _xs, _ss), _vc, _vr, _sd in ((_mf, f_col, f_row, 1), (_mr, r_col, r_row, -1)):
+        _X, _S = np.meshgrid(_xs, _ss)
+        _P, _n = thatch_frame(_X[_m], _S[_m], _sd)
+        _c = np.round(_vc(_X[_m])).astype(int); _r = np.round(_vr(_P[:, 1] + _n[:, 1] * THATCH_T / 2)).astype(int) - 100
         _k = (_c >= 0) & (_c < _o.shape[1]) & (_r >= 0) & (_r < _o.shape[0])
         _o[_r[_k], _c[_k]] = (_o[_r[_k], _c[_k]] * 0.4 + np.array([0, 255, 0]) * 0.6).astype(np.uint8)
     Image.fromarray(_o).save(os.path.join(WORK, "check_thatch.jpg"), quality=85)
+    _s4 = np.clip(STRAW4.pic[60:450], 0, 255).astype(np.uint8); _ss_ = np.clip(STRAWS.pic[40:540], 0, 255).astype(np.uint8)
+    for _top, _dp, (_a, _b) in (BAND_L, BAND_R):
+        for _c in range(_a, _b, 3):
+            for _rw, _col in ((_top[_c], (0, 255, 0)), (_top[_c] + _dp[_c], (255, 255, 0))):
+                if 40 <= _rw < 540:
+                    _ss_[int(_rw) - 40, _c] = _col
+    Image.fromarray(_s4).save(os.path.join(WORK, "check_straw4.jpg"), quality=85)
+    Image.fromarray(_ss_).save(os.path.join(WORK, "check_straws.jpg"), quality=85)
 print(f"thatch {time.time() - t0:.0f} s, sculpt so far {sum(p.ntri for p in PARTS):,} triangles")
 
 # ------------------------------------------------------------------ the rose mass round the door
 # Rose pixels of the front view (red-pink blooms, green leaves) between the window and the barrel,
 # not the door, its posts, the barrel or the downpipe; gaps between blooms closed up.
-rose = FOUR.fg & ((((hF > 300) | (hF < 6)) & (sF > 0.40) & (vF > 0.22)) | ((hF > 55) & (hF < 170) & (sF > 0.25) & (vF > 0.15)))
-keep = np.zeros_like(rose); keep[240:700, 335:792] = True
-keep[396:664, 486:652] = False                      # the door and its posts
+rose_px = FOUR.fg & ((((hF > 300) | (hF < 6)) & (sF > 0.40) & (vF > 0.22)) | ((hF > 55) & (hF < 170) & (sF > 0.25) & (vF > 0.15)))
+keep = np.zeros_like(rose_px); keep[240:700, 335:792] = True
+keep[396:664, 486:652] = False                      # the door and its posts: nothing grows in the doorway
 keep[380:700, 772:880] = False                      # the barrel and downpipe
-rose &= keep
-rose = nd.binary_closing(rose, iterations=4) & keep
+rose_px &= keep
+rose = nd.binary_closing(rose_px, iterations=4) & keep
 lab, n = nd.label(rose); sz_ = nd.sum(rose, lab, range(1, n + 1))
 rose = np.isin(lab, 1 + np.nonzero(sz_ > 250)[0])
 holes = nd.binary_fill_holes(rose) & ~rose; hl, hn = nd.label(holes)
 if hn:
     hs = nd.sum(holes, hl, range(1, hn + 1)); rose |= np.isin(hl, 1 + np.nonzero(hs < 400)[0])
-# where the mass lies: on the wall up to the eaves, then on the thatch and rafters of the front slope
-_s = np.linspace(0, 2.8, 400)
-_cb = 1 / np.sqrt(1 + slope(0.8) ** 2)
-_ytop = rafter_y(0.8, _s * _cb) + (RAF_H / 2 + 0.045 + THATCH_T) * _cb - 0.35 * np.clip(_s - WP_Z / _cb, 0, None) ** 2
-_ztop = _s * _cb + (RAF_H / 2 + 0.045 + THATCH_T) * slope(0.8) * _cb
+# painted from a copy of the front view that holds only blooms and leaves (the stone showing between
+# them is replaced by the blooms and leaves next to it), so its sides and gaps are rose and leaf too
+ROSES = B.OnlyFrom(FOUR, rose_px & nd.binary_erosion(rose, iterations=1))
+# where the mass lies: on the wall up to the eaves, then over the thatch fringe and the front slope
+_s = np.linspace(0, WP_Z * np.sqrt(1 + slope(0.8) ** 2) + S_EAVE, 400)
+_P, _n = thatch_frame(np.full_like(_s, 0.8), _s, 1)
+_ytop, _ztop = _P[:, 1] + _n[:, 1] * THATCH_T / 2, _P[:, 2] + _n[:, 2] * THATCH_T / 2
 _o = np.argsort(_ytop)
 def rose_mid(Y):
     z_roof = np.interp(Y, _ytop[_o], _ztop[_o])
     y_tip = _ytop.min(); z_tip = float(_ztop[np.argmin(_ytop)]) + 0.03
-    hang = Z1 + 0.05 + (z_tip - Z1 - 0.05) * B.smoothstep(y_tip - 0.3, y_tip, Y)    # bulging out under the fringe
+    hang = Z1 + 0.04 + (z_tip - Z1 - 0.04) * B.smoothstep(y_tip - 0.35, y_tip, Y)    # bulging out under the fringe
     return np.where(Y < y_tip, hang, z_roof + 0.03)
 def place_rose(u, v, z):
     X = X0 + (335 + u * F_PPM_Y - 85) / F_PPM_X
@@ -920,17 +1025,16 @@ def place_rose(u, v, z):
     zm = rose_mid(Y)
     dz = (rose_mid(Y + 0.01) - rose_mid(Y - 0.01)) / 0.02
     nrm = L.normalize(np.c_[np.zeros_like(Y), -dz, np.ones_like(Y)])
-    zz = np.where(z > 0, z, 0.3 * z)
+    zz = np.where(z > 0, z, 0.15 * z)                # a cushion: flat against the wall, rounded in front
     return np.c_[X, Y, zm] + nrm * zz[:, None]
-board_rose = board("roses", rose, FOUR, (335, 792), (240, 700), F_PPM_Y, 0.22, place_rose, "house", 0,
-                   relief=[(0.008, 0.06, 0.035), (0.003, 0.015, 0.008)], g=0.008)
+# a cushion hugging the wall: up to 28 cm thick in the middle, feathering to nothing over its outer 16 cm
+board_rose = board("roses", rose, ROSES, (335, 792), (240, 700), F_PPM_Y, 0.28, place_rose, "house", 0,
+                   relief=[(0.008, 0.06, 0.035), (0.003, 0.015, 0.008)], g=0.008, edge=0.16)
 board_rose.game = (lambda V=board_rose.V, F=board_rose.F: L.simplify(V, F, 2600))
-board_rose.paint3d = lambda P, N: FOUR.colour(f_col(P[:, 0]), f_row(P[:, 1]))
+board_rose.paint3d = lambda P, N: ROSES.colour(f_col(P[:, 0]), f_row(P[:, 1]))
 print(f"roses {time.time() - t0:.0f} s")
 
 # ------------------------------------------------------------------ props: barrel, tap, blocks, downpipe
-hsvS = np.asarray(Image.fromarray(SIDE.img).convert("HSV")).astype(float)
-hS, sS, vS = hsvS[..., 0] * 360 / 255, hsvS[..., 1] / 255, hsvS[..., 2] / 255
 bx, bz, by0, bh = BARREL["x"], BARREL["z"], BARREL["y0"], BARREL["h"]
 b_row = lambda y: 715 - (np.asarray(y) - by0) * (160 / bh)
 brass_rows = ((hS[550:720, 1125:1195] > 18) & (hS[550:720, 1125:1195] < 52) & (sS[550:720, 1125:1195] > 0.42)
