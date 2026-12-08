@@ -2,6 +2,14 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 8, 2026
+
+- **First weapons to model.** "R1 Highland Claymore" and "02 Peat-Cutter's Hook Knife" (picked from choices offered).
+- **One model, many looks.** "I want to use multiple effects on top of them to make one 3d model multiple." He chose
+  live effects: one GLB each, with the effects as code on top that switch in the viewer and can be reused in games.
+- **The effects.** "Shadow" and "Purple black sparking energy like fate charging up".
+- **More prompts.** "Can you make some spear and pike and staff" (R11 to R19 in the weapons catalog).
+
 ## December 7, 2026 (late night)
 
 - **License.** Not chosen yet: "I don't know you are part artist we will come back to that".

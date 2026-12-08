@@ -10,4 +10,5 @@ Start with `index.json`: every item in the repo, with its collection, kind, size
   `model` to `yes`, then run `python3 tools/build_index.py`.
 - How the models are made: `docs/technique.md`. The rules for making new ones (owner's standing rules, where scratch
   files go, what is read-only) are in `CLAUDE.md`; follow them whatever agent you are.
+- Live effects (shadow, fate) that layer on any weapon model: `effects/weapon-effects.js` and its README.
 - Never edit or overwrite a picture in `art/`. Work on copies.

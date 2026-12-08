@@ -34,6 +34,11 @@ collections/<collection>/
 - **After adding pictures or models:** update the collection's `catalog.csv`, then run
   `python3 tools/build_index.py` to rebuild `index.json`, the galleries and the contact sheets.
 
+## Effects: one model, many looks
+
+[`effects/weapon-effects.js`](effects/) draws live effects on top of any weapon model in three.js (Shadow, and Fate:
+purple-black energy charging up). The models stay plain; the looks are code, so one GLB has many looks.
+
 ## Using the models
 
 GLB files open in any glTF viewer, Blender, three.js, Godot, Unity (with a glTF importer) and Unreal. Sizes are real

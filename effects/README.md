@@ -1,0 +1,39 @@
+# Weapon effects
+
+One 3D model, many looks. The models in this repo are plain; the effects here are drawn on top of them by code, live,
+so the same GLB can be a plain sword, a shadow sword or a sword charging with fate, and any game can switch between
+them.
+
+| Effect | What you see |
+| --- | --- |
+| `shadow` | Dark violet smoke curling off the blade, a faint violet haze, drifting motes, a cold violet rim on the steel. |
+| `fate` | Purple-black energy charging up over about 3 seconds: motes pulled in from the air, black mist, arcs crackling over the blade, sparks coming faster and faster, glowing veins in the steel; then a release flash with a ring of light and a burst, and it charges again. |
+
+## Use it in a three.js game
+
+```js
+import * as THREE from 'three';
+import { WeaponEffects } from './weapon-effects.js';
+
+const weapon = (await new GLTFLoader().loadAsync('r1-the-highland-claymore.glb')).scene;
+const fx = new WeaponEffects(THREE, weapon, { base: m.blade_base, tip: m.tip });  // m = the model's manifest entry
+fx.setViewport(renderer.domElement.height, camera.fov);
+fx.set('fate');                       // 'none' | 'shadow' | 'fate'
+// in the game loop:
+fx.update(dt);
+```
+
+The effects follow the blade's real surface (the GLB node named `blade` when there is one), so straight swords,
+curved knives and hooked blades all work. Sizes scale with the blade's length, so a 26 cm knife and a 140 cm sword
+look alike.
+
+## See it on a phone
+
+`tools/effects/build_effects_viewer.py` packs models, three.js and these effects into one HTML file that works
+offline. Tap Plain, Shadow or Fate; the arrows change weapon. Each collection's `models/` folder has its built viewer.
+
+## Adding an effect
+
+Add a method like `_shadow(dt)` that emits particles (`this.smoke`, `this.glow`, `this.spark`) from blade points
+(`this._pick(edgeOnly)`) and sets the steel's glow (`this._auraSet(intensity, colour, charge)`), then call it from
+`update()`.
