@@ -21,6 +21,10 @@ update it before you finish.
 - Follow `docs/technique.md`. For weapons, start from `tools/fantasy_weapons_01/` (named `blade`/`hilt`/`charm` parts
   for effects); `tools/items_01_17/` is the older batch. Reuse `kit.py` and `lib17.py`; write one script per item that
   says in plain words how its picture was read.
+- Buildings start from `tools/ruins_01/` (see "For buildings" in `docs/technique.md`). Every building can be walked
+  through: its viewer has an outside view (turn the building) and a walk view (a camera at eye height that goes in
+  through the door and looks round). That is built into the scripts (`walk.py`, `viewer_template.html`), and
+  `shoot_viewer.py` must end with WALK CHECK PASSED before a building is shown to him.
 - Send the modeling to a helper with the brief in `docs/modeling-brief.md`. Helpers can't write `REPORT.md`: they put its
   text in their hand-back; check their sheet yourself, save the report with your own check at the end.
 

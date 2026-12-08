@@ -44,3 +44,28 @@ with the numbers for every item, is `collections/ritual-items/models/REPORT.md`.
 - See-through parts (the Hollow Star's window, the Fifth Gate's keyholes, the Amberwake ring) are holes in the blade's
   outline, the way the ring's middle stays open.
 - Long weapons (spears, glaives, the scythe) need their real length set first, against a person about 1.7 m tall.
+
+## For buildings
+
+The first building is the Old Stone House (Dec 8, 2026). The scripts are in `tools/ruins_01/`; its report is
+`collections/altar-pieces-and-places/models/REPORT.md`.
+
+- **Which pictures.** A building needs its reference pack: the four straight-on outside views, the four inside walls
+  and the empty room. Each flat wall is painted from its own straight-on view, so a plain box of a building is the
+  easiest kind. The views are not drawn to one scale; each gets its own ruler, set by the wall ends, the ground and the
+  eaves.
+- **Size.** Set from the door (about 1.9 m of planks), then everything else is measured against it.
+- **Parts.** The GLB keeps five named parts: `house` (walls, chimney, fireplace, floor), `roof`, `door` (its own part,
+  with its origin on the hinge), `props` and `ground`. The origin is the middle of the floor plan at ground level, up is
+  +Y and the door wall faces +Z.
+- **Budget (a proposal).** A sculpt of a million triangles or more, a game model of about 15,000 to 40,000 triangles,
+  and 2048 px pictures for colour and surface detail, one set for the outside and one for the inside.
+- **Where the outside and inside pictures disagree** (they are made separately), the outside decides the shape and the
+  inside wall is painted to fit, and the report says so.
+- **Walking is built in.** Every building can be turned from outside and walked through from a camera's point of
+  view. The walker bumps into the model's own triangles, so nothing is set up by hand for each building, but the model
+  must be made for it: the doorway a real opening, the door its own part, and the floor, the step and the ground real
+  surfaces. `walk.py` works out the eye height, the walker's width and a starting spot outside and inside from the
+  door and the floor, and saves them in the manifest's `walk` entry for the viewer and for games.
+  `shoot_viewer.py` then walks the route at phone size (up the path, through the door, round the room) and must end
+  with WALK CHECK PASSED.

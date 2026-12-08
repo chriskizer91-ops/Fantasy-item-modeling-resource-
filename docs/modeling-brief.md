@@ -43,3 +43,20 @@ triangles.
 
 FINAL MESSAGE: the paths made; per item sculpt and game triangles, KB, size, blade points; the three weakest points;
 anything you couldn't do; then the REPORT.md text.
+
+---
+
+## When the item is a building
+
+Start from `tools/ruins_01/` instead of the weapons folder, and read "For buildings" in `docs/technique.md`. Add to the
+brief:
+
+- The pictures: the main outside painting, the reference pack in `art/refs/<building>/` (four outside views, four
+  inside walls, the empty room), and that the background is dark purple, not black.
+- The parts: named nodes `house`, `roof`, `door` (origin on the hinge, the doorway a real opening), `props`, `ground`;
+  origin at the middle of the floor plan at ground level, the door wall facing +Z.
+- It must be walkable: floor, step and ground as real surfaces, nothing standing in the door opening, and
+  `shoot_viewer.py` ending with WALK CHECK PASSED.
+- The check: the helper renders the model from the four corners and both ends as well as straight-on, and looks for
+  smeared or wrong-coloured paint on the surfaces no picture sees (thatch ends, wall tops, the sides of thin sheets).
+  The first building needed a second pass for exactly that.
