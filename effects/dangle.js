@@ -35,7 +35,7 @@
 const DEFAULTS = {
   charm: null, charmName: 'charm', colliders: null, pivot: null, restDirection: [0, -1, 0],
   gravity: [0, -9.81, 0], damping: 2.5, stiffness: 1, segments: 10, lumpRatio: 2, rigid: false,
-  step: 1 / 120, iterations: 8, settle: 1.5, maxSpeed: 15, collide: true, slices: 240, flat: null, clamp: 0,
+  step: 1 / 120, iterations: 8, settle: 1.5, maxSpeed: 15, collide: true, slices: 240, flat: null, clamp: 0, friction: 0.5, still: 0.01,
 };
 
 export class Dangle {
@@ -96,7 +96,6 @@ export class Dangle {
       this.v.fill(0);
       const r = this.pin[i] ? Q.clone() : Q.clone().multiply(turn);
       this.q[4 * i] = r.x; this.q[4 * i + 1] = r.y; this.q[4 * i + 2] = r.z; this.q[4 * i + 3] = r.w;
-      this.qs[4 * i] = r.x; this.qs[4 * i + 1] = r.y; this.qs[4 * i + 2] = r.z; this.qs[4 * i + 3] = r.w;
     }
     const n = Math.round(o.settle / o.step);
     for (let s = 0; s < n; s++) this._step(o.step, Math.max(o.damping, 10));
@@ -147,8 +146,6 @@ export class Dangle {
       this.v[3 * i] = v.x; this.v[3 * i + 1] = v.y; this.v[3 * i + 2] = v.z;
       const r = dq.clone().multiply(new T.Quaternion(this.q[4 * i], this.q[4 * i + 1], this.q[4 * i + 2], this.q[4 * i + 3]));
       this.q[4 * i] = r.x; this.q[4 * i + 1] = r.y; this.q[4 * i + 2] = r.z; this.q[4 * i + 3] = r.w;
-      const rs = dq.clone().multiply(new T.Quaternion(this.qs[4 * i], this.qs[4 * i + 1], this.qs[4 * i + 2], this.qs[4 * i + 3]));
-      this.qs[4 * i] = rs.x; this.qs[4 * i + 1] = rs.y; this.qs[4 * i + 2] = rs.z; this.qs[4 * i + 3] = rs.w;
     }
     W0.t.copy(W1.t); W0.q.copy(W1.q);
   }
@@ -300,7 +297,6 @@ export class Dangle {
       const c = clusters[i];
       c.lump = !o.rigid && c.band > 0 && c.cross[1] > 0.4 * c.cross[0] && c.cross[1] > o.lumpRatio * thin[i] && c.cross[1] > 0.25 * h;
     }
-    this._dbg = clusters.map((c, i) => [c.band, c.mem.length, +(c.cross[0] * 1000).toFixed(1), +(c.cross[1] * 1000).toFixed(1), +(thin[i] * 1000).toFixed(1), c.lump ? 1 : 0]);
     // join touching lumps into one; a lump touching the root near the start joins the root
     const cuf = clusters.map((_, i) => i), cfind = a => { while (cuf[a] !== a) a = cuf[a] = cuf[cuf[a]]; return a; };
     for (const t of touching) {
@@ -341,7 +337,7 @@ export class Dangle {
     parts.forEach((p, k) => { for (const i of p.mem) pid[i] = k; });
     this.pid = pid;
     this.c0 = new Float64Array(np * 3); this.x = new Float64Array(np * 3); this.v = new Float64Array(np * 3);
-    this.p = new Float64Array(np * 3); this.q = new Float64Array(np * 4); this.qs = new Float64Array(np * 4);
+    this.p = new Float64Array(np * 3); this.q = new Float64Array(np * 4);
     this.pin = new Uint8Array(np); this.w = new Float64Array(np); this.rad = new Float64Array(np);
     this.stiff = new Float64Array(np); this.Dc = new Float64Array(np); this.Dlo = new Float64Array(np); this.Dhi = new Float64Array(np);
     this.lump = new Uint8Array(np);
@@ -387,17 +383,12 @@ export class Dangle {
     this.kids = kids;
     this.parRest = new Float64Array(np);
     for (let k = 0; k < np; k++) if (par[k] >= 0) { const a = par[k]; this.parRest[k] = Math.hypot(this.c0[3 * a] - this.c0[3 * k], this.c0[3 * a + 1] - this.c0[3 * k + 1], this.c0[3 * a + 2] - this.c0[3 * k + 2]); }
-    // bending: each free particle and its neighbours keep their shape, as stiff as the softest of them
-    this.reg = []; this.regA = new Float64Array(np);
+    // each free particle and its neighbours: how they lie shows how the cord is twisted there (see _frames); with
+    // clamp, three points fixed to the weapon around a root particle join in, so the parts at the root keep their angle
+    this.reg = [];
     for (let k = 0; k < np; k++) {
       if (this.pin[k]) continue;
-      const mem = [k, ...nbr[k]];
-      let s = 1; for (const j of mem) if (!this.pin[j]) s = Math.min(s, this.stiff[j]);
-      if (this.lump[k]) s = Math.min(1, ...nbr[k].filter(j => !this.pin[j]).map(j => this.stiff[j]));
-      const a = 1 - Math.pow(1 - s, 1 / o.iterations);
-      // clamp: next to the root, the charm also keeps its angle to the weapon (feathers bound round a shaft), by
-      // three points fixed to the weapon around each root particle joining in the shape
-      const anc = [];
+      const mem = [k, ...nbr[k]], anc = [];
       if (o.clamp) for (const j of mem) if (this.pin[j]) {
         const L = Math.hypot(this.c0[3 * k] - this.c0[3 * j], this.c0[3 * k + 1] - this.c0[3 * j + 1], this.c0[3 * k + 2] - this.c0[3 * j + 2]);
         for (let t = 0; t < 3; t++) anc.push(this.c0[3 * j] + (t === 0 ? L : 0), this.c0[3 * j + 1] + (t === 1 ? L : 0), this.c0[3 * j + 2] + (t === 2 ? L : 0));
@@ -407,7 +398,7 @@ export class Dangle {
       for (const j of mem) { M += this.mass[j]; for (let t = 0; t < 3; t++) cm[t] += this.mass[j] * this.c0[3 * j + t]; }
       for (let n = 0; n < anc.length; n += 3) { M += am; for (let t = 0; t < 3; t++) cm[t] += am * anc[n + t]; }
       for (let t = 0; t < 3; t++) cm[t] /= M;
-      this.reg.push({ k, mem: Int32Array.from(mem), cm, M, a, anc: Float64Array.from(anc), am, ancNow: new Float64Array(anc.length) });
+      this.reg.push({ k, mem: Int32Array.from(mem), cm, M, anc: Float64Array.from(anc), am });
     }
     // skinning: each point follows its own particle, blended with the neighbouring ones by how near it is to them
     // (along the cord and across a wide piece alike); a lump's points follow only the lump, and the points of a cord
@@ -433,6 +424,36 @@ export class Dangle {
     }
     this.sI = sI; this.sW = sW; this.K = K;
     this.out = new Float64Array(nv * 3); this.outN = null;
+    // bending: ties between second neighbours (two steps along the cord), as stiff as the softest part between them
+    const bp = new Map(), d0 = (a, b) => Math.hypot(this.c0[3 * a] - this.c0[3 * b], this.c0[3 * a + 1] - this.c0[3 * b + 1], this.c0[3 * a + 2] - this.c0[3 * b + 2]);
+    const tied = new Set(); for (let c = 0; c < cons.length; c += 2) tied.add(cons[c] * 1e6 + cons[c + 1]).add(cons[c + 1] * 1e6 + cons[c]);
+    for (let m = 0; m < np; m++) {
+      const N = nbr[m];
+      for (let x1 = 0; x1 < N.length; x1++) for (let x2 = x1 + 1; x2 < N.length; x2++) {
+        const a = Math.min(N[x1], N[x2]), b = Math.max(N[x1], N[x2]);
+        if ((this.pin[a] && this.pin[b]) || tied.has(a * 1e6 + b)) continue;
+        let st = 1; for (const j of [a, m, b]) if (!this.pin[j]) st = Math.min(st, this.stiff[j]);
+        if (this.lump[m]) st = Math.min(...[a, b].filter(j => !this.pin[j]).map(j => this.stiff[j]), 1);
+        const kk = a * 1e6 + b; if (!bp.has(kk) || bp.get(kk) < st) bp.set(kk, st);
+      }
+    }
+    // clamp: the parts next to the root are also tied to three points fixed on the weapon, so they keep their angle
+    const anc = [], ancP = [], ancS = [];
+    if (o.clamp) for (let k = 0; k < np; k++) {
+      if (this.pin[k]) continue;
+      const js = nbr[k].filter(j => this.pin[j]); if (!js.length) continue;
+      const j = js[0], L = Math.max(d0(k, j), 1e-4);
+      for (const c of [k, ...kids[k]]) for (let t = 0; t < 3; t++) {
+        const A = [this.c0[3 * j] + (t === 0 ? L : 0), this.c0[3 * j + 1] + (t === 1 ? L : 0), this.c0[3 * j + 2] + (t === 2 ? L : 0)];
+        anc.push(...A); ancP.push(c); ancS.push(Math.min(1, +o.clamp));
+      }
+    }
+    const it = s => 1 - Math.pow(1 - Math.min(0.999, s), 1 / o.iterations);
+    this.bend = new Int32Array(2 * bp.size); this.bendRest = new Float64Array(bp.size); this.bendA = new Float64Array(bp.size);
+    let n = 0; for (const [kk, st] of bp) { const a = Math.floor(kk / 1e6), b = kk % 1e6; this.bend[2 * n] = a; this.bend[2 * n + 1] = b; this.bendRest[n] = d0(a, b); this.bendA[n] = it(st); n++; }
+    this.anc = Float64Array.from(anc); this.ancP = Int32Array.from(ancP); this.ancA = Float64Array.from(ancS.map(it));
+    this.ancRest = Float64Array.from(ancP.map((c, q) => Math.hypot(this.c0[3 * c] - anc[3 * q], this.c0[3 * c + 1] - anc[3 * q + 1], this.c0[3 * c + 2] - anc[3 * q + 2])));
+    this.ancNow = new Float64Array(anc.length);
   }
 
   _shape(mem) {                       // centre and extents along the piece's own three axes (longest first)
@@ -517,13 +538,17 @@ export class Dangle {
       tri.push({ pts, idx: m.geometry.index, n: P.count });
     }
     const n = o.slices, hs = Math.max((y1 - y0) / n, 1e-5);
-    const mnx = new Float64Array(n).fill(1e9), mxx = new Float64Array(n).fill(-1e9), mnz = new Float64Array(n).fill(1e9), mxz = new Float64Array(n).fill(-1e9);
-    const samples = [];
-    const addPt = (x, y, z) => {
-      const j = Math.min(n - 1, Math.max(0, Math.floor((y - y0) / hs)));
-      if (x < mnx[j]) mnx[j] = x; if (x > mxx[j]) mxx[j] = x; if (z < mnz[j]) mnz[j] = z; if (z > mxz[j]) mxz[j] = z;
-      samples.push(x, y, z);
-    };
+    const el = [];
+    for (const t of tri) {
+      const nt = t.idx ? t.idx.count / 3 : t.n / 3, P = t.pts;
+      for (let f = 0; f < Math.min(nt, 4000); f++) {
+        const a = t.idx ? t.idx.getX(3 * f) : 3 * f, b = t.idx ? t.idx.getX(3 * f + 1) : 3 * f + 1;
+        el.push(Math.hypot(P[3 * b] - P[3 * a], P[3 * b + 1] - P[3 * a + 1], P[3 * b + 2] - P[3 * a + 2]));
+      }
+    }
+    el.sort((a, b) => a - b);
+    const tau = 1.5 * (el[el.length >> 1] || hs);   // points closer than this across a slice belong to one piece
+    const sl = Array.from({ length: n }, () => []);
     for (const t of tri) {        // every triangle edge sampled finely, so long thin triangles fill their slices
       const nt = t.idx ? t.idx.count / 3 : t.n / 3, P = t.pts;
       for (let f = 0; f < nt; f++) for (let e = 0; e < 3; e++) {
@@ -531,57 +556,89 @@ export class Dangle {
         if (a > b) continue;
         const L = Math.hypot(P[3 * b] - P[3 * a], P[3 * b + 1] - P[3 * a + 1], P[3 * b + 2] - P[3 * a + 2]);
         const k = Math.max(1, Math.ceil(L / (0.5 * hs)));
-        for (let s = 0; s <= k; s++) { const u = s / k; addPt(P[3 * a] + (P[3 * b] - P[3 * a]) * u, P[3 * a + 1] + (P[3 * b + 1] - P[3 * a + 1]) * u, P[3 * a + 2] + (P[3 * b + 2] - P[3 * a + 2]) * u); }
+        for (let s = 0; s <= k; s++) {
+          const u = s / k, y = P[3 * a + 1] + (P[3 * b + 1] - P[3 * a + 1]) * u;
+          sl[Math.min(n - 1, Math.max(0, Math.floor((y - y0) / hs)))].push(P[3 * a] + (P[3 * b] - P[3 * a]) * u, P[3 * a + 2] + (P[3 * b + 2] - P[3 * a + 2]) * u);
+        }
       }
     }
-    const cx = new Float64Array(n), cz = new Float64Array(n), ax = new Float64Array(n), az = new Float64Array(n), has = new Uint8Array(n);
+    // each slice: its separate pieces (a crescent's two horns, a ring's two sides), each covered by an ellipse
+    const off = new Int32Array(n + 1), ecx = [], ecz = [], eax = [], eaz = [];
     for (let j = 0; j < n; j++) {
-      if (mnx[j] > mxx[j]) continue;
-      has[j] = 1; cx[j] = (mnx[j] + mxx[j]) / 2; cz[j] = (mnz[j] + mxz[j]) / 2;
-      ax[j] = Math.max(1e-5, (mxx[j] - mnx[j]) / 2); az[j] = Math.max(1e-5, (mxz[j] - mnz[j]) / 2);
+      off[j] = ecx.length;
+      const S = sl[j]; if (!S.length) continue;
+      const cell = new Map(), key = (i, k) => i + ',' + k;
+      for (let s = 0; s < S.length; s += 2) {
+        const i = Math.floor(S[s] / tau), k = Math.floor(S[s + 1] / tau), kk = key(i, k);
+        (cell.get(kk) || cell.set(kk, { i, k, pts: [] }).get(kk)).pts.push(s);
+      }
+      const seen = new Set();
+      for (const [k0, c0] of cell) {
+        if (seen.has(k0)) continue;
+        const stack = [c0], pts = []; seen.add(k0);
+        while (stack.length) {
+          const c = stack.pop(); for (const s of c.pts) pts.push(s);
+          for (let di = -1; di <= 1; di++) for (let dk = -1; dk <= 1; dk++) {
+            const nk = key(c.i + di, c.k + dk), nc = cell.get(nk); if (nc && !seen.has(nk)) { seen.add(nk); stack.push(nc); }
+          }
+        }
+        let mnx = 1e9, mxx = -1e9, mnz = 1e9, mxz = -1e9;
+        for (const s of pts) { mnx = Math.min(mnx, S[s]); mxx = Math.max(mxx, S[s]); mnz = Math.min(mnz, S[s + 1]); mxz = Math.max(mxz, S[s + 1]); }
+        const cx = (mnx + mxx) / 2, cz = (mnz + mxz) / 2, ax = Math.max(1e-5, (mxx - mnx) / 2), az = Math.max(1e-5, (mxz - mnz) / 2);
+        let qm = 0; for (const s of pts) qm = Math.max(qm, Math.hypot((S[s] - cx) / ax, (S[s + 1] - cz) / az));
+        const f = Math.min(1.2, Math.max(1, qm));    // grown a little so the piece's corners are inside it
+        ecx.push(cx); ecz.push(cz); eax.push(ax * f); eaz.push(az * f);
+      }
     }
-    const qm = new Float64Array(n);           // grow each ellipse a little so the slice's corners are inside it
-    for (let s = 0; s < samples.length; s += 3) {
-      const j = Math.min(n - 1, Math.max(0, Math.floor((samples[s + 1] - y0) / hs)));
-      qm[j] = Math.max(qm[j], Math.hypot((samples[s] - cx[j]) / ax[j], (samples[s + 2] - cz[j]) / az[j]));
-    }
-    for (let j = 0; j < n; j++) { const f = Math.min(1.2, Math.max(1, qm[j])); ax[j] *= f; az[j] *= f; }
-    this.col = { y0, hs, n, cx, cz, ax, az, has };
+    off[n] = ecx.length;
+    this.col = { y0, hs, n, off, cx: Float64Array.from(ecx), cz: Float64Array.from(ecz), ax: Float64Array.from(eax), az: Float64Array.from(eaz) };
   }
 
-  // how deep a point (weapon space) is inside the weapon: q < 1 inside (0 at the slice's centre line), 9 when clear
+  // how deep a point (weapon space) is inside the weapon: q < 1 inside (0 at a piece's centre line), 9 when clear
   _depth(x, y, z, r) {
     const C = this.col, j = Math.floor((y - C.y0) / C.hs);
-    if (j < 0 || j >= C.n || !C.has[j]) return 9;
-    return Math.hypot((x - C.cx[j]) / (C.ax[j] + r), (z - C.cz[j]) / (C.az[j] + r));
+    if (j < 0 || j >= C.n) return 9;
+    let q = 9;
+    for (let e = C.off[j]; e < C.off[j + 1]; e++) q = Math.min(q, Math.hypot((x - C.cx[e]) / (C.ax[e] + r), (z - C.cz[e]) / (C.az[e] + r)));
+    return q;
   }
   // push a point (weapon space, in out[]) out of the weapon to depth `allow`; returns true when it moved
   _pushOut(out, r, allow) {
-    const C = this.col, x = out[0], y = out[1], z = out[2];
-    const j = Math.floor((y - C.y0) / C.hs);
-    if (j < 0 || j >= C.n || !C.has[j]) return false;
-    const A = C.ax[j] + r, B = C.az[j] + r, dx = x - C.cx[j], dz = z - C.cz[j];
-    const q = Math.hypot(dx / A, dz / B);
-    if (q >= allow) return false;
-    let nx, nz, dr;
-    if (q < 1e-6) { if (A < B) { nx = C.cx[j] + A * allow; nz = z; dr = A * allow; } else { nx = x; nz = C.cz[j] + B * allow; dr = B * allow; } }
-    else { const f = allow / q; nx = C.cx[j] + dx * f; nz = C.cz[j] + dz * f; dr = Math.hypot(dx, dz) * (f - 1); }
-    if (allow >= 1) {                          // or out through the top or bottom face, when that is nearer
-      const inside = k => k >= 0 && k < C.n && C.has[k] && Math.hypot((x - C.cx[k]) / (C.ax[k] + r), (z - C.cz[k]) / (C.az[k] + r)) < 1;
-      let k = j + 1; while (inside(k) && C.y0 + k * C.hs - y < dr) k++;
-      const up = C.y0 + k * C.hs + r - y;
-      k = j - 1; while (inside(k) && y - (C.y0 + (k + 1) * C.hs) < dr) k--;
-      const dn = y - (C.y0 + (k + 1) * C.hs) + r;
-      if (up < dr && up <= dn) { out[1] = y + up; return true; }
-      if (dn < dr) { out[1] = y - dn; return true; }
+    const C = this.col;
+    let moved = false;
+    for (let pass = 0; pass < 2; pass++) {
+      const x = out[0], y = out[1], z = out[2], j = Math.floor((y - C.y0) / C.hs);
+      if (j < 0 || j >= C.n) return moved;
+      let e = -1, q = 9;
+      for (let k = C.off[j]; k < C.off[j + 1]; k++) {
+        const qk = Math.hypot((x - C.cx[k]) / (C.ax[k] + r), (z - C.cz[k]) / (C.az[k] + r)); if (qk < q) { q = qk; e = k; }
+      }
+      if (e < 0 || q >= allow) return moved;
+      const A = C.ax[e] + r, B = C.az[e] + r, dx = x - C.cx[e], dz = z - C.cz[e];
+      let nx, nz, dr;
+      if (q < 1e-6) { if (A < B) { nx = C.cx[e] + A * allow; nz = z; dr = A * allow; } else { nx = x; nz = C.cz[e] + B * allow; dr = B * allow; } }
+      else { const f = allow / q; nx = C.cx[e] + dx * f; nz = C.cz[e] + dz * f; dr = Math.hypot(dx, dz) * (f - 1); }
+      moved = true;
+      if (allow >= 1) {                          // or out through the top or bottom face, when that is nearer
+        const inside = k => k >= 0 && k < C.n && this._depth(x, C.y0 + (k + 0.5) * C.hs, z, r) < 1;
+        let k = j + 1; while (inside(k) && C.y0 + k * C.hs - y < dr) k++;
+        const up = C.y0 + k * C.hs + r - y;
+        k = j - 1; while (inside(k) && y - (C.y0 + (k + 1) * C.hs) < dr) k--;
+        const dn = y - (C.y0 + (k + 1) * C.hs) + r;
+        if (up < dr && up <= dn) { out[1] = y + up; continue; }
+        if (dn < dr) { out[1] = y - dn; continue; }
+      }
+      out[0] = nx; out[2] = nz;
     }
-    out[0] = nx; out[2] = nz; return true;
+    return moved;
   }
 
-  _restDepths() {                              // parts that start inside the weapon (a knot, a loop through a hole) may stay as deep
+  // parts that start inside the weapon's shape are where the charm is tied on (a knot round a neck, a cord through a
+  // hole, a chain hanging from inside a curled pommel the slices cannot follow): they are not pushed at all
+  _restDepths() {
     const np = this.np, nv = this.nv;
     this.allow = new Float64Array(np); this.vallow = new Float64Array(nv);
-    for (let k = 0; k < np; k++) this.allow[k] = Math.min(1, this._depth(this.c0[3 * k], this.c0[3 * k + 1], this.c0[3 * k + 2], this.rad[k]));
+    for (let k = 0; k < np; k++) this.allow[k] = this._depth(this.c0[3 * k], this.c0[3 * k + 1], this.c0[3 * k + 2], this.rad[k]) < 1 ? 0 : 1;
     for (let i = 0; i < nv; i++) this.vallow[i] = Math.min(1, this._depth(this.X[3 * i], this.X[3 * i + 1], this.X[3 * i + 2], 0));
     this.vmargin = 0.002 * this.len;
   }
@@ -590,7 +647,9 @@ export class Dangle {
   _step(h, damping) {
     const o = this.opt, np = this.np, x = this.x, v = this.v, p = this.p, w = this.w;
     const W = this._W, Q = W.q, Tt = W.t;
-    const gx = o.gravity[0], gy = o.gravity[1], gz = o.gravity[2], drag = Math.exp(-damping * h);
+    // air drag, and once nothing has moved faster than `still` for half a second, a firm brake so it stays at rest
+    const calm = (this.peak || 0) < o.still;
+    const gx = o.gravity[0], gy = o.gravity[1], gz = o.gravity[2], drag = Math.exp(-(damping + (calm ? 40 : 0)) * h);
     // the root rides on the weapon
     const qx = Q.x, qy = Q.y, qz = Q.z, qw = Q.w;
     const rot = (ax, ay, az, out, k) => {   // out[k..] = Q * (ax, ay, az) + T
@@ -607,7 +666,10 @@ export class Dangle {
       if (sp > o.maxSpeed) { const f = o.maxSpeed / sp; v[i] *= f; v[i + 1] *= f; v[i + 2] *= f; }
       p[i] = x[i] + v[i] * h; p[i + 1] = x[i + 1] + v[i + 1] * h; p[i + 2] = x[i + 2] + v[i + 2] * h;
     }
-    const cons = this.cons, rest = this.rest;
+    for (let q = 0; q < this.ancP.length; q++) rot(this.anc[3 * q], this.anc[3 * q + 1], this.anc[3 * q + 2], this.ancNow, 3 * q);
+    const cons = this.cons, rest = this.rest, touch = this.touch || (this.touch = new Uint8Array(np));
+    const push = this.push || (this.push = new Float64Array(3 * np));
+    touch.fill(0); push.fill(0);
     for (let it = 0; it < o.iterations; it++) {
       for (let c = 0; c < cons.length; c += 2) {
         const a = 3 * cons[c], b = 3 * cons[c + 1], wa = w[cons[c]], wb = w[cons[c + 1]];
@@ -617,7 +679,22 @@ export class Dangle {
         p[a] += wa * s * dx; p[a + 1] += wa * s * dy; p[a + 2] += wa * s * dz;
         p[b] -= wb * s * dx; p[b + 1] -= wb * s * dy; p[b + 2] -= wb * s * dz;
       }
-      for (const R of this.reg) if (R.mem.length + R.anc.length >= 3) this._match(R, true);
+      const B = this.bend, BR = this.bendRest, BA = this.bendA;
+      for (let c = 0; c < B.length; c += 2) {
+        const a = 3 * B[c], b = 3 * B[c + 1], wa = w[B[c]], wb = w[B[c + 1]];
+        const dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2], d = Math.hypot(dx, dy, dz);
+        if (d < 1e-12 || wa + wb === 0) continue;
+        const s = BA[c >> 1] * (d - BR[c >> 1]) / (d * (wa + wb));
+        p[a] += wa * s * dx; p[a + 1] += wa * s * dy; p[a + 2] += wa * s * dz;
+        p[b] -= wb * s * dx; p[b + 1] -= wb * s * dy; p[b + 2] -= wb * s * dz;
+      }
+      const AN = this.ancNow, AP = this.ancP;
+      for (let q = 0; q < AP.length; q++) {
+        const a = 3 * AP[q], dx = AN[3 * q] - p[a], dy = AN[3 * q + 1] - p[a + 1], dz = AN[3 * q + 2] - p[a + 2], d = Math.hypot(dx, dy, dz);
+        if (d < 1e-12) continue;
+        const s = this.ancA[q] * (d - this.ancRest[q]) / d;
+        p[a] += s * dx; p[a + 1] += s * dy; p[a + 2] += s * dz;
+      }
       if (o.collide) this._collideAll(p);
     }
     // nothing ends up further from the root than it is along the cord
@@ -630,7 +707,18 @@ export class Dangle {
     if (o.collide) this._collideAll(p);
     const ih = 1 / h;
     for (let k = 0; k < 3 * np; k++) { v[k] = (p[k] - x[k]) * ih; x[k] = p[k]; }
-    for (let k = 0; k < np; k++) if (this.pin[k]) { v[3 * k] = v[3 * k + 1] = v[3 * k + 2] = 0; }
+    let vm = 0; for (let k = 0; k < np; k++) if (!this.pin[k]) vm = Math.max(vm, Math.hypot(v[3 * k], v[3 * k + 1], v[3 * k + 2]));
+    this.peak = Math.max(vm, (this.peak || 0) * Math.exp(-h / 0.5));
+    const fr = 1 - o.friction;                      // touching the weapon slows a part down (friction)
+    for (let k = 0; k < np; k++) {
+      if (this.pin[k]) { v[3 * k] = v[3 * k + 1] = v[3 * k + 2] = 0; continue; }
+      if (!touch[k]) continue;
+      // against the weapon: no speed along the push (no bounce, no sinking in), and friction slows the rest
+      const i = 3 * k, L = Math.hypot(push[i], push[i + 1], push[i + 2]);
+      if (L > 1e-12) { const nx = push[i] / L, ny = push[i + 1] / L, nz = push[i + 2] / L, vn = v[i] * nx + v[i + 1] * ny + v[i + 2] * nz;
+                       v[i] -= vn * nx; v[i + 1] -= vn * ny; v[i + 2] -= vn * nz; }
+      v[i] *= fr; v[i + 1] *= fr; v[i + 2] *= fr;
+    }
   }
 
   _collideAll(p) {
@@ -643,71 +731,44 @@ export class Dangle {
       let ix = qw * ax + qy * az - qz * ay, iy = qw * ay + qz * ax - qx * az, iz = qw * az + qx * ay - qy * ax, iw = -qx * ax - qy * ay - qz * az;
       o3[0] = ix * qw + iw * -qx + iy * -qz - iz * -qy; o3[1] = iy * qw + iw * -qy + iz * -qx - ix * -qz; o3[2] = iz * qw + iw * -qz + ix * -qy - iy * -qx;
       if (!this._pushOut(o3, this.rad[k], this.allow[k])) continue;
+      this.touch[k] = 1;
       ax = o3[0]; ay = o3[1]; az = o3[2];             // back to the world
       ix = Q.w * ax + Q.y * az - Q.z * ay; iy = Q.w * ay + Q.z * ax - Q.x * az; iz = Q.w * az + Q.x * ay - Q.y * ax; iw = -Q.x * ax - Q.y * ay - Q.z * az;
-      p[i] = ix * Q.w + iw * -Q.x + iy * -Q.z - iz * -Q.y + Tt.x;
-      p[i + 1] = iy * Q.w + iw * -Q.y + iz * -Q.x - ix * -Q.z + Tt.y;
-      p[i + 2] = iz * Q.w + iw * -Q.z + ix * -Q.y - iy * -Q.x + Tt.z;
+      const nx = ix * Q.w + iw * -Q.x + iy * -Q.z - iz * -Q.y + Tt.x, ny = iy * Q.w + iw * -Q.y + iz * -Q.x - ix * -Q.z + Tt.y,
+            nz = iz * Q.w + iw * -Q.z + ix * -Q.y - iy * -Q.x + Tt.z;
+      if (this.push) { this.push[i] += nx - p[i]; this.push[i + 1] += ny - p[i + 1]; this.push[i + 2] += nz - p[i + 2]; }
+      p[i] = nx; p[i + 1] = ny; p[i + 2] = nz;
     }
   }
 
-  // shape matching of one particle and its neighbours: the best turn from rest to now, and (if move) pull toward it
-  _match(R, move, iters = 4) {
-    const p = move ? this.p : this.x, c0 = this.c0, m = this.mass, mem = R.mem, q = move ? this.qs : this.q, k4 = 4 * R.k;
+  // the twist about the cord at one particle: the turn about the cord's direction `b` (unit, world) that best lines up
+  // its neighbours as they lay at rest (turned by r, the frame carried down from the parent) with where they are now.
+  // One angle, worked out directly, so it cannot jump about; trusted less when the neighbours lie nearly along the
+  // cord (nothing shows a twist) and not at all past 120 degrees (a piece folded over on itself)
+  _twist(R, r, b, out) {
+    const x = this.x, c0 = this.c0, m = this.mass, mem = R.mem, A = R.anc, W = this._curW, Q = W.q;
+    const v = this._tv || (this._tv = new this.T.Vector3()), u = this._tu || (this._tu = new this.T.Vector3());
+    const an = this._tan || (this._tan = []);
     let cx = 0, cy = 0, cz = 0;
-    for (const j of mem) { cx += m[j] * p[3 * j]; cy += m[j] * p[3 * j + 1]; cz += m[j] * p[3 * j + 2]; }
-    const A = R.anc, An = R.ancNow;
-    if (A.length) {                                   // the clamp's points, where the weapon carries them now
-      const W = move ? this._W : this._curW, Q = W.q, v = this._av || (this._av = new this.T.Vector3());
-      for (let n = 0; n < A.length; n += 3) {
-        v.set(A[n], A[n + 1], A[n + 2]).applyQuaternion(Q).add(W.t); An[n] = v.x; An[n + 1] = v.y; An[n + 2] = v.z;
-        cx += R.am * v.x; cy += R.am * v.y; cz += R.am * v.z;
-      }
+    for (const j of mem) { cx += m[j] * x[3 * j]; cy += m[j] * x[3 * j + 1]; cz += m[j] * x[3 * j + 2]; }
+    for (let n = 0; n < A.length; n += 3) {
+      v.set(A[n], A[n + 1], A[n + 2]).applyQuaternion(Q).add(W.t); an[n] = v.x; an[n + 1] = v.y; an[n + 2] = v.z;
+      cx += R.am * v.x; cy += R.am * v.y; cz += R.am * v.z;
     }
     cx /= R.M; cy /= R.M; cz /= R.M;
-    let a00 = 0, a01 = 0, a02 = 0, a10 = 0, a11 = 0, a12 = 0, a20 = 0, a21 = 0, a22 = 0;
-    for (const j of mem) {
-      const px = p[3 * j] - cx, py = p[3 * j + 1] - cy, pz = p[3 * j + 2] - cz;
-      const rx = c0[3 * j] - R.cm[0], ry = c0[3 * j + 1] - R.cm[1], rz = c0[3 * j + 2] - R.cm[2], mj = m[j];
-      a00 += mj * px * rx; a01 += mj * px * ry; a02 += mj * px * rz;
-      a10 += mj * py * rx; a11 += mj * py * ry; a12 += mj * py * rz;
-      a20 += mj * pz * rx; a21 += mj * pz * ry; a22 += mj * pz * rz;
-    }
-    for (let n = 0; n < A.length; n += 3) {
-      const px = An[n] - cx, py = An[n + 1] - cy, pz = An[n + 2] - cz, mj = R.am;
-      const rx = A[n] - R.cm[0], ry = A[n + 1] - R.cm[1], rz = A[n + 2] - R.cm[2];
-      a00 += mj * px * rx; a01 += mj * px * ry; a02 += mj * px * rz;
-      a10 += mj * py * rx; a11 += mj * py * ry; a12 += mj * py * rz;
-      a20 += mj * pz * rx; a21 += mj * pz * ry; a22 += mj * pz * rz;
-    }
-    // rotation part of A, warm-started from last time (Mueller et al. 2016)
-    let x = q[k4], y = q[k4 + 1], z = q[k4 + 2], w = q[k4 + 3];
-    for (let it = 0; it < iters; it++) {
-      const r00 = 1 - 2 * (y * y + z * z), r01 = 2 * (x * y - z * w), r02 = 2 * (x * z + y * w);
-      const r10 = 2 * (x * y + z * w), r11 = 1 - 2 * (x * x + z * z), r12 = 2 * (y * z - x * w);
-      const r20 = 2 * (x * z - y * w), r21 = 2 * (y * z + x * w), r22 = 1 - 2 * (x * x + y * y);
-      // omega = sum over columns of (R col) x (A col) / |sum of dots|
-      let ox = r10 * a20 - r20 * a10 + r11 * a21 - r21 * a11 + r12 * a22 - r22 * a12;
-      let oy = r20 * a00 - r00 * a20 + r21 * a01 - r01 * a21 + r22 * a02 - r02 * a22;
-      let oz = r00 * a10 - r10 * a00 + r01 * a11 - r11 * a01 + r02 * a12 - r12 * a02;
-      const dt = Math.abs(r00 * a00 + r10 * a10 + r20 * a20 + r01 * a01 + r11 * a11 + r21 * a21 + r02 * a02 + r12 * a12 + r22 * a22) + 1e-12;
-      ox /= dt; oy /= dt; oz /= dt;
-      const ang = Math.hypot(ox, oy, oz); if (ang < 1e-9) break;
-      const s = Math.sin(ang / 2) / ang, bx = ox * s, by = oy * s, bz = oz * s, bw = Math.cos(ang / 2);
-      const nx = bw * x + bx * w + by * z - bz * y, ny = bw * y - bx * z + by * w + bz * x, nz = bw * z + bx * y - by * x + bz * w, nw = bw * w - bx * x - by * y - bz * z;
-      const L = Math.hypot(nx, ny, nz, nw); x = nx / L; y = ny / L; z = nz / L; w = nw / L;
-    }
-    q[k4] = x; q[k4 + 1] = y; q[k4 + 2] = z; q[k4 + 3] = w;
-    if (!move || R.a <= 0) return;
-    const r00 = 1 - 2 * (y * y + z * z), r01 = 2 * (x * y - z * w), r02 = 2 * (x * z + y * w);
-    const r10 = 2 * (x * y + z * w), r11 = 1 - 2 * (x * x + z * z), r12 = 2 * (y * z - x * w);
-    const r20 = 2 * (x * z - y * w), r21 = 2 * (y * z + x * w), r22 = 1 - 2 * (x * x + y * y);
-    for (const j of mem) {
-      if (this.pin[j]) continue;
-      const rx = c0[3 * j] - R.cm[0], ry = c0[3 * j + 1] - R.cm[1], rz = c0[3 * j + 2] - R.cm[2];
-      const gx = cx + r00 * rx + r01 * ry + r02 * rz, gy = cy + r10 * rx + r11 * ry + r12 * rz, gz = cz + r20 * rx + r21 * ry + r22 * rz;
-      p[3 * j] += R.a * (gx - p[3 * j]); p[3 * j + 1] += R.a * (gy - p[3 * j + 1]); p[3 * j + 2] += R.a * (gz - p[3 * j + 2]);
-    }
+    let S = 0, C = 0, N = 0;
+    const add = (mj, rx, ry, rz, px, py, pz) => {
+      v.set(rx, ry, rz).applyQuaternion(r); v.addScaledVector(b, -v.dot(b));
+      u.set(px, py, pz); u.addScaledVector(b, -u.dot(b));
+      C += mj * v.dot(u); N += mj * v.length() * u.length(); v.cross(u); S += mj * v.dot(b);
+    };
+    for (const j of mem) add(m[j], c0[3 * j] - R.cm[0], c0[3 * j + 1] - R.cm[1], c0[3 * j + 2] - R.cm[2], x[3 * j] - cx, x[3 * j + 1] - cy, x[3 * j + 2] - cz);
+    for (let n = 0; n < A.length; n += 3) add(R.am, A[n] - R.cm[0], A[n + 1] - R.cm[1], A[n + 2] - R.cm[2], an[n] - cx, an[n + 1] - cy, an[n + 2] - cz);
+    const L = Math.hypot(S, C); if (L < 1e-15 || N < 1e-15) return 0;
+    const sure = Math.min(1, Math.max(0, (L / N - 0.3) / 0.4)) * Math.min(1, Math.max(0, (C / L + 0.5) / 0.5));
+    const ang = Math.atan2(S, C) * sure;
+    out.setFromAxisAngle(b, ang);
+    return ang;
   }
 
   // ---------- each particle's turn, then the mesh ----------
@@ -728,10 +789,13 @@ export class Dangle {
       r.set(q[4 * j], q[4 * j + 1], q[4 * j + 2], q[4 * j + 3]);
       a.set(ax - c0[3 * j], ay - c0[3 * j + 1], az - c0[3 * j + 2]).applyQuaternion(r);
       b.set(bx - x[3 * j], by - x[3 * j + 1], bz - x[3 * j + 2]);
-      if (a.lengthSq() > 1e-18 && b.lengthSq() > 1e-18) { turn.setFromUnitVectors(a.normalize(), b.normalize()); r.premultiply(turn).normalize(); }
+      if (a.lengthSq() > 1e-18 && b.lengthSq() > 1e-18) {
+        turn.setFromUnitVectors(a.normalize(), b.normalize()); r.premultiply(turn);
+        const R = this._regOf[k];
+        if (R && R.mem.length + R.anc.length / 3 >= 3 && this._twist(R, r, b, turn)) r.premultiply(turn);
+        r.normalize();
+      }
       q[4 * k] = r.x; q[4 * k + 1] = r.y; q[4 * k + 2] = r.z; q[4 * k + 3] = r.w;
-      const R = this._regOf[k];
-      if (R && R.mem.length + R.anc.length >= 3) this._match(R, false, 6);   // a twist only where the neighbours show one
     }
   }
 
