@@ -109,7 +109,7 @@ def main():
             r.setdefault("model_file", "")
             if r["model"] == "yes" and not r.get("model_file"):
                 if r["art_file"]:
-                    r["model_file"] = "models/" + os.path.basename(r["art_file"]).replace(".png", ".glb")
+                    r["model_file"] = "models/" + os.path.splitext(os.path.basename(r["art_file"]))[0] + ".glb"
                 else:       # built from a written description: no picture, so find the model by its id
                     found = glob.glob(os.path.join(folder, "models", r["id"].lower() + "-*.glb"))
                     r["model_file"] = "models/" + os.path.basename(found[0])

@@ -2,6 +2,17 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 8, 2026 (night)
+
+- **Continue, knives first.** After seeing the two weapons built from words: "Let's continue starting with The rest of
+  the knives first". Read as: the six knife pictures that have no model (01 Faire Cutler's Knife, 04 Owl-Hush Knife,
+  P4 Plain Lantern Hanger, R4 The Broken-Back Seax, R5 The Ironwood Camp Knife, R6 The Mountain Kukri). The two
+  daggers (P5, R10) and the messer (R3) were left for the next round; that split is the coordinator's reading, not his.
+- **A live page to watch.** "if you can make a live artifact that gets updated and pushed into this conversation so I
+  can look at it without downloading anything. But also send me an HTML file at increments or when you finish this
+  round". So: the effects page is also published as a private page on claude.ai, republished as each model is
+  finished, and the HTML file is still sent to him.
+
 ## December 8, 2026 (evening)
 
 - **An experiment: models from words, no picture.** "I want to do an experiment before you do any more of the images I
