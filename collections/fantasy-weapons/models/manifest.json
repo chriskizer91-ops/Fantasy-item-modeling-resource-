@@ -764,5 +764,285 @@
    "normal": "1024 px JPEG q80",
    "emissive": null
   }
+ },
+ {
+  "id": "d1-the-comet-tail-falchion",
+  "name": "The Comet-Tail Falchion",
+  "group": "blades",
+  "file": "d1-the-comet-tail-falchion.glb",
+  "sculpt_triangles": 2747270,
+  "triangles": 6604,
+  "kb": 530,
+  "size_m": [
+   0.12,
+   0.78,
+   0.0322
+  ],
+  "catalog_id": "D1",
+  "owner": null,
+  "kind": "falchion",
+  "group_label": "Blades",
+  "described": true,
+  "origin": "The middle of the grip (between the two brass rings), where the hand holds it. The blade points up (+Y), the cutting edge faces +X, the front face +Z. Built from the written description in descriptions.md; there is no picture.",
+  "size_note": "78 cm from the point to the crystal's point: blade 60 cm (3.8 cm wide at the guard, 5.6 cm at its widest), guard 12 cm across, grip 10.4 cm between two 6 mm rings, pommel 4.2 cm, as the description gives them (proposal).",
+  "pic_view": {
+   "roll": -45
+  },
+  "blade_base": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "tip": [
+   -0.006,
+   0.68,
+   0.0
+  ],
+  "blade_length_m": 0.6,
+  "blade_half_width_base_m": 0.019,
+  "blade_thickness_base_m": 0.006,
+  "blade_curve_m": [
+   [
+    0.0,
+    0.08,
+    0.0
+   ],
+   [
+    0.0016,
+    0.1201,
+    0.0
+   ],
+   [
+    0.003,
+    0.1602,
+    0.0
+   ],
+   [
+    0.0042,
+    0.2003,
+    0.0
+   ],
+   [
+    0.0054,
+    0.2404,
+    0.0
+   ],
+   [
+    0.0063,
+    0.2805,
+    0.0
+   ],
+   [
+    0.0072,
+    0.3206,
+    0.0
+   ],
+   [
+    0.0078,
+    0.3607,
+    0.0
+   ],
+   [
+    0.0083,
+    0.4008,
+    0.0
+   ],
+   [
+    0.0087,
+    0.441,
+    0.0
+   ],
+   [
+    0.0089,
+    0.4811,
+    0.0
+   ],
+   [
+    0.0091,
+    0.5212,
+    0.0
+   ],
+   [
+    0.0109,
+    0.5613,
+    0.0
+   ],
+   [
+    0.009,
+    0.6013,
+    0.0
+   ],
+   [
+    0.0035,
+    0.641,
+    0.0
+   ],
+   [
+    -0.006,
+    0.68,
+    0.0
+   ]
+  ],
+  "blade_curve_length_m": 0.6018,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_length_m": 0.104,
+  "holes_m": [
+   {
+    "centre": [
+     0.0105,
+     0.58,
+     0.0
+    ],
+    "diameter": 0.014
+   },
+   {
+    "centre": [
+     0.0101,
+     0.535,
+     0.0
+    ],
+    "diameter": 0.011
+   },
+   {
+    "centre": [
+     0.009,
+     0.5,
+     0.0
+    ],
+    "diameter": 0.0085
+   },
+   {
+    "centre": [
+     0.0089,
+     0.472,
+     0.0
+    ],
+    "diameter": 0.006
+   },
+   {
+    "centre": [
+     0.0088,
+     0.45,
+     0.0
+    ],
+    "diameter": 0.004
+   }
+  ],
+  "glow_note": "the crystal pommel",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.06,
+    -0.1,
+    -0.0161
+   ],
+   [
+    0.06,
+    0.68,
+    0.0161
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 2456
+   },
+   "hilt": {
+    "triangles": 4148
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": "1024 px JPEG q85 (the crystal pommel)"
+  }
+ },
+ {
+  "id": "d2-the-bell-ringers-war-hammer",
+  "name": "The Bell-Ringer's War Hammer",
+  "group": "blades",
+  "file": "d2-the-bell-ringers-war-hammer.glb",
+  "sculpt_triangles": 2989756,
+  "triangles": 7600,
+  "kb": 610,
+  "size_m": [
+   0.1972,
+   0.7708,
+   0.056
+  ],
+  "pic_view": {
+   "roll": -45
+  },
+  "blade_base": [
+   -0.1042,
+   0.452,
+   0.0
+  ],
+  "tip": [
+   0.093,
+   0.474,
+   0.0
+  ],
+  "blade_length_m": 0.1984,
+  "blade_half_width_base_m": 0.021,
+  "grip_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "charm_pivot": [
+   0.0,
+   -0.132,
+   0.0
+  ],
+  "charm_rest_direction": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "catalog_id": "D2",
+  "owner": null,
+  "kind": "war hammer",
+  "group_label": "Hammers",
+  "described": true,
+  "origin": "The middle of the leather grip, on the haft's centre line. The head is up (+Y); the bell's striking face points +X and the beak -X; the langets face +Z and -Z. The charm (thong and small bell) has its own origin on the pommel ring's lower bar, where the thong passes through.",
+  "size_note": "68 cm from the top spike's point to the bottom of the pommel ring (proposal), as described; the small bell hangs 9.1 cm below the ring (thong 7 cm + bell 2 cm; the description's '12 cm' does not add up). Head 19.7 cm from the beak's point to the bell's face; bell 7.5 cm long, 5.6 cm across the lip; haft 2.9 x 2.5 cm. On a hammer the effect's line runs through the head: blade_base is the beak's point, tip the middle of the striking face, and blade_half_width_base_m is the bell's waist radius.",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.1042,
+    -0.2248,
+    -0.028
+   ],
+   [
+    0.093,
+    0.546,
+    0.028
+   ]
+  ],
+  "nodes": {
+   "blade": {
+    "triangles": 2388
+   },
+   "charm": {
+    "triangles": 1648,
+    "origin_m": [
+     0.0,
+     -0.132,
+     0.0
+    ]
+   },
+   "hilt": {
+    "triangles": 3564
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": null
+  }
  }
 ]
