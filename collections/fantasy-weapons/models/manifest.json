@@ -770,13 +770,13 @@
   "name": "The Comet-Tail Falchion",
   "group": "blades",
   "file": "d1-the-comet-tail-falchion.glb",
-  "sculpt_triangles": 2747270,
+  "sculpt_triangles": 2853874,
   "triangles": 6604,
-  "kb": 530,
+  "kb": 525,
   "size_m": [
-   0.12,
+   0.1201,
    0.78,
-   0.0322
+   0.033
   ],
   "catalog_id": "D1",
   "owner": null,
@@ -938,12 +938,12 @@
    [
     -0.06,
     -0.1,
-    -0.0161
+    -0.0165
    ],
    [
     0.06,
     0.68,
-    0.0161
+    0.0165
    ]
   ],
   "nodes": {

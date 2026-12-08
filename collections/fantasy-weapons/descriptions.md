@@ -10,6 +10,11 @@ every shape, size and colour here is a proposal.
 than the ring under it, a cup smaller than its crystal, a thickness the bevels made impossible). They are corrected
 below; the full list is in `models/REPORT.md`.
 
+**Version 2 of D2.** The hammer's first wording had five such places too (a round collar too small to go round a
+square spike, a leather strap too narrow to overlap at the stated number of turns, a hanging length that did not add
+up, a bell root as wide as the block's bevelled face, a "tiny" loop that had to pass a 4 mm thong). They are corrected
+below to what was built, and the parts the helper had to decide for itself are now written in.
+
 How to read them: all sizes are real-world. The weapon stands upright with the striking end up. "Front" is the side
 facing you; "edge side" is to your right; "back side" is to your left. Colours are given as a name and a web colour
 code. The catalog rows are `D1` and `D2`.
@@ -118,8 +123,8 @@ iron raven's-beak spike behind and a short spike on top. A smaller bronze bell h
 thong. Realistic style, lightly stylised: bright worn bronze with green in its hollows, dark iron, pale ash wood,
 oxblood leather.
 
-**Whole weapon, top spike to pommel ring: 68 cm** (without the hanging bell, which reaches 12 cm further when it
-hangs).
+**Whole weapon, top spike to pommel ring: 68 cm** (without the hanging bell, which reaches about 9 cm further when it
+hangs: 7 cm of thong and the 2 cm bell).
 
 ### Head
 
@@ -131,35 +136,41 @@ iron spike on top.
   (the faces you see from the front and from behind) a domed rivet head 9 mm across, in the middle.
 - **Bronze bell (the striking end, pointing to the right).** A bell lying on its side, round in section, 7.5 cm long
   from the iron block to its mouth.
-    - Where it leaves the block: 3.4 cm across.
+    - Where it leaves the block: 3.4 cm across, the full width of the block, so its root covers the block's bevels
+      on that face.
     - It swells in a round shoulder to 4.4 cm across, 1.5 cm out from the block.
     - It narrows gently to a waist of 4.2 cm across, 4.5 cm out from the block.
     - Then it flares in a smooth curve to its mouth: 5.6 cm across at the lip, 7.5 cm out.
     - The lip is a rounded rim 6 mm thick.
     - **The mouth is not hollow.** It is closed by a striking face set 4 mm inside the lip, so the lip stands round it
       like a low wall. The face is gently domed (it rises 2 mm in the middle) and carries a raised four-pointed star:
-      four ridges, each 2 mm tall and 5 mm wide at the rim, running from the rim to the centre and meeting there.
+      four ridges, each 2 mm tall and 5 mm wide at the rim, running from the rim to the centre and widening as they
+      go, so that where they meet they read as a star and not as a plain cross.
     - **Decoration:** two raised bead lines, each 1.5 mm tall and 2 mm wide, round the bell, one at 2.2 cm and one at
       3.8 cm out from the block. Between them, a band of engraved running waves: one row of curling wave crests going
-      all the way round, about 12 crests, cut 0.6 mm deep.
-- **Iron beak (pointing to the left).** A curved spike like a raven's beak, 9 cm long. Four-sided, set like a diamond
+      all the way round, 12 crests, cut 0.6 mm deep. Each crest is a low hump whose tip curls over into a small
+      spiral, all curling the same way.
+- **Iron beak (pointing to the left).** A curved spike like a raven's beak, 9 cm long measured along its curve.
+  Four-sided, set like a diamond
   (one corner up, one down), 2.0 cm corner to corner where it leaves the block, tapering evenly to a sharp point. It
   curves downward as it goes, so its point is 2.2 cm lower than its base's middle.
-- **Top spike.** A straight four-sided iron spike standing on the block, 5 cm tall, 1.6 cm across at its base,
-  tapering to a point. Its flat sides face front, back, left and right. A thin iron collar, 3 mm tall and 2.0 cm
-  across, sits where it meets the block.
+- **Top spike.** A straight four-sided iron spike standing on the block, 5 cm tall above the block's top, 1.6 cm
+  across its flats at the base, tapering to a point. Its flat sides face front, back, left and right. A thin
+  **square** iron collar, 3 mm tall and 2.0 cm across its flats, sits where it meets the block.
 
 ### Haft
 
 - **Wood:** pale ash, 54 cm showing below the iron block. Oval: 2.9 cm along the hammer's line, 2.5 cm across. Straight.
-  It swells very slightly (2 mm more all round) just above the grip.
+  It swells very slightly (2 mm more all round) just above the grip, fading back to its plain size 7 cm above the
+  upper iron ring. Its top is hidden inside the iron block.
 - **Langets:** two iron straps running down the haft from the block, one on the front face and one on the back face.
-  Each is 14 cm long, 1.4 cm wide and 2.5 mm thick, with its lower end cut to a point. Each has three domed rivet
-  heads, 7 mm across, evenly spaced down its middle.
+  Each is 14 cm long, 1.4 cm wide and 2.5 mm thick, with its lowest 2 cm cut to a point. Each has three domed rivet
+  heads, 7 mm across, down its middle, 3, 6 and 9 cm below the block.
 - **Grip:** the lowest 17.6 cm of the wood, from the top down: an iron ring, 16 cm of leather, another iron ring at
   the very end of the wood.
-    - **Leather:** an oxblood strap, 1.4 cm wide, wound in a tight spiral of 11 turns, each turn overlapping the one
-      below so the wrap shows a small step at every turn. The strap's edges are slightly darker.
+    - **Leather:** an oxblood strap, about 1.8 cm wide, wound in a tight spiral of 11 turns. Each turn covers the top
+      of the one below, so 1.45 cm of every turn shows and the wrap has a small step, about 1 mm, at every turn. The
+      strap's edges are slightly darker.
     - **Iron rings:** each 8 mm tall and 3 mm proud of the wood.
 
 ### Pommel
@@ -167,15 +178,17 @@ iron spike on top.
 - **Cap:** an iron cap on the end of the haft below the lower ring, 2.2 cm tall, flaring a little toward its end
   (3.3 cm across there), with a flat end and softened edges.
 - **Ring:** an iron ring standing on the middle of the cap's end, 2.4 cm across on the outside, made of round bar 4 mm
-  thick. Its opening faces front and back, so from the front you see through it.
+  thick. Its opening faces front and back, so from the front you see through it. A short forged foot joins the ring
+  to the cap.
 
 ### The hanging bell (the charm)
 
 - **Thong:** a round three-strand braid of oxblood leather, 4 mm thick, looped through the pommel ring and hanging
-  7 cm below it. A small knot where the loop closes, just under the ring.
+  7 cm below it. A small knot where the loop closes, just under the ring. At the bottom its end passes through the
+  small bell's loop and is bound back on itself with a few turns of thin dark cord.
 - **Small bell:** hangs on the end of the thong. Bronze, round, 2.0 cm tall and 1.8 cm across at its mouth, the same
-  bell shape as the head but plain, with one bead line round its waist and a tiny loop on top for the thong. Its mouth
-  is open and dark inside.
+  bell shape as the head but plain, with one bead line round its waist and a small loop on top (its opening 4.4 mm,
+  so the thong passes). Its mouth is open and dark inside, with a small clapper.
 - With the hammer upright the thong and bell hang straight down under the pommel.
 
 ### Colours

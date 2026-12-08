@@ -394,11 +394,13 @@ def triangulate(P):
     return T[np.abs(cr) > 1e-12]
 
 
-def blade_mesh(P, T, loops, h_base, h_det, rows=(6, 3, 4)):
-    """Front (z = +h), back (z = -h) and walls round each loop (outline: rows[0] at the spine, holes rows[2])."""
+def blade_mesh(P, T, loops, h_base, h_det, rows=(6, 3, 4), h_det_back=None):
+    """Front (z = +h), back (z = -h) and walls round each loop (outline: rows[0] at the spine, holes rows[2]).
+    h_det_back: the back face's own fine relief (defaults to the front's)."""
     n = len(P)
+    hdb = h_det if h_det_back is None else h_det_back
     Vb = np.r_[np.c_[P, h_base], np.c_[P, -h_base]]
-    Vd = np.r_[np.c_[P, h_det], np.c_[P, -h_det]]
+    Vd = np.r_[np.c_[P, h_det], np.c_[P, -hdb]]
     face = np.r_[np.ones(n), -np.ones(n)]
     F = [T, T[:, [0, 2, 1]] + n]
     wallV, wallF = [], []
@@ -425,26 +427,47 @@ def blade_mesh(P, T, loops, h_base, h_det, rows=(6, 3, 4)):
     return Vb, Vd, F, face
 
 
+FORGE = HEX("#6f767f")                   # darker forge-grey along the spine's corners (a choice)
+NICKS = [(7.5, 0.07), (13.2, 0.05), (21.8, 0.09), (26.4, 0.06), (33.1, 0.08), (40.6, 0.05), (47.3, 0.07)]
+
+
 def blade_colour(X, u, face, f, seed):
+    """Colour and this face's fine relief (cm, pushed into the surface) for points of the blade."""
     n = len(X)
-    P3 = np.c_[X, u, np.full(n, seed * 7.0)]
+    on = (face != 0)
     C = np.tile(STEEL, (n, 1))
-    # straight grain along the blade and a soft mottle
-    grain = fbm(np.c_[X * 90, u * 0.6, np.full(n, seed * 3.1)], 3, 11 + seed)
+    # satin brush lines along the blade (colour and relief), a soft mottle
+    brush = fbm(np.c_[X * 22, u * 0.35, np.full(n, seed * 3.1)], 3, 11 + seed)
+    hair = fbm(np.c_[X * 70, u * 0.9, np.full(n, seed * 2.9)], 2, 13 + seed)
     mott = fbm(np.c_[X * 1.6, u * 0.35, np.full(n, seed * 1.7)], 4, 31 + seed)
-    cloud = fbm(np.c_[X * 0.5, u * 0.12, np.full(n, seed * 0.9)], 3, 41 + seed)
-    C = C * (1 + 0.10 * grain + 0.09 * mott + 0.10 * cloud)[:, None]
-    # ground band and clip: brighter, with grinding streaks across it, crisp line where it meets the flat
+    C = C * (1 + 0.11 * brush + 0.05 * hair + 0.05 * mott)[:, None]
+    # irregular darker patina patches and lighter rubbed areas (about +-12 %)
+    pn = fbm(np.c_[X * 0.9, u * 0.22, np.full(n, seed * 0.7 + 4)], 4, 41 + seed)
+    rb = fbm(np.c_[X * 0.7, u * 0.17, np.full(n, seed * 1.3 + 9)], 4, 47 + seed)
+    patch = smoothstep(0.02, 0.2, pn) * (0.6 + 0.4 * vnoise(np.c_[X * 6, u * 2, np.full(n, seed * 1.0)], 43 + seed))
+    rub = smoothstep(0.05, 0.22, rb)
+    C = C * (1 - 0.13 * patch + 0.11 * rub)[:, None]
+    C = mix(C, C * np.array([0.97, 0.98, 1.03]), 0.6 * patch)
+    relief = 0.0011 * brush + 0.0004 * hair
+    # ground band and clip: clearly brighter and smoother, crisp line
     bandt = np.maximum(np.clip((BAND - f["de"]) / 0.012 + 0.5, 0, 1),
                        np.clip((BAND - f["dc"]) / 0.012 + 0.5, 0, 1) * smoothstep(0.3, 0.7, f["cs"]))
-    streak = fbm(np.c_[u * 55 + f["de"] * 4, X * 2, np.full(n, seed * 2.3)], 3, 51 + seed)
-    hi = STEEL_HI * (1 + 0.08 * streak + 0.05 * mott + 0.05 * cloud)[:, None]
+    streak = fbm(np.c_[u * 40 + f["de"] * 3, X * 2, np.full(n, seed * 2.3)], 3, 51 + seed)
+    hi = STEEL_HI * (1 + 0.05 * streak + 0.03 * mott + 0.04 * rub - 0.04 * patch)[:, None]
     C = mix(C, hi, bandt)
+    relief = relief * (1 - 0.75 * bandt) + 0.0003 * streak * bandt
     edge_glint = np.clip(1 - np.minimum(f["de"], np.where(f["cs"] > 0.5, f["dc"], 9)) / 0.05, 0, 1)
-    C = C * (1 + 0.1 * edge_glint)[:, None]
+    C = C * (1 + 0.08 * edge_glint)[:, None]
+    # a few fine nicks along the edge (the same nicks seen from both faces)
+    for un, rn in NICKS:
+        d = np.hypot(X - float(edge_x(un)), u - un)
+        k = np.clip(1 - d / rn, 0, 1)
+        rim = np.clip(1 - np.abs(d - rn) / 0.02, 0, 1) * (d > rn * 0.7)
+        C = C * (1 - 0.35 * k ** 0.7 + 0.12 * rim)[:, None]
+        relief = relief + 0.006 * k ** 1.5
     # hair-thin scratches at a slight slant
     rs = np.random.default_rng(100 + seed)
-    for _ in range(36):
+    for _ in range(40):
         u0_ = rs.uniform(1, 56); x0_ = rs.uniform(0.3, float(edge_x(u0_)) - 0.3)
         ln = rs.uniform(1.0, 7.0); ang = np.radians(rs.choice([-1, 1]) * rs.uniform(4, 14))
         a = np.array([x0_, u0_]); b = a + ln * np.array([np.sin(ang), np.cos(ang)])
@@ -452,42 +475,49 @@ def blade_colour(X, u, face, f, seed):
         if not sel.any():
             continue
         d = seg_dist(X[sel], u[sel], [(a, b)])
-        k = np.clip(1 - d / 0.018, 0, 1) * rs.uniform(0.25, 0.55)
-        C[sel] = C[sel] * (1 + 0.22 * k)[:, None]
-    # faint oily bloom over the first 4 cm, and the contact shadow at the guard
-    bl = (1 - smoothstep(1.0, 4.0 + 0.8 * fbm(np.c_[X * 1.5, u, np.full(n, seed)], 3, 71), u)) * (0.6 + 0.8 * (vnoise(np.c_[X * 3, u * 2, np.full(n, seed * 5.0)], 81 + seed)))
-    C = C * (1 - 0.16 * np.clip(bl, 0, 1))[:, None]
-    C = mix(C, C * np.array([0.92, 0.95, 1.05]), 0.5 * np.clip(bl, 0, 1))
-    C = C * (1 - 0.35 * (1 - smoothstep(0.0, 0.35, u)))[:, None]
-    # groove, engraving and the bevels round the holes: darker
-    groove_t = np.clip(f["fd"] / FUL_D * 1.6, 0, 1) * (face != 0)
-    C = mix(C, STEEL_LO * (1 + 0.06 * grain + 0.05 * mott)[:, None], 0.85 * groove_t)
-    rim_hi = np.clip(1 - np.abs(f["fq"] - FUL_R) / 0.012, 0, 1) * (u > FUL_U0) * (u < FUL_U1) * (face != 0)
+        k = np.clip(1 - d / 0.02, 0, 1) * rs.uniform(0.3, 0.6)
+        C[sel] = C[sel] * (1 + 0.25 * k)[:, None]
+        relief[sel] += 0.0006 * k
+    # forge-grey strip along the spine's corners (straight part of the back)
+    fg = (1 - smoothstep(0.06, 0.16, f["ds"])) * (1 - f["cs"])
+    fgc = FORGE * (1 + 0.1 * brush + 0.08 * mott)[:, None]
+    C = mix(C, fgc, 0.75 * fg)
+    # the oily bloom over the first 4 cm (stronger), and the soft shadow where the blade enters the guard
+    bl = (1 - smoothstep(1.0, 4.2 + 0.9 * fbm(np.c_[X * 1.5, u, np.full(n, seed)], 3, 71), u)) * (0.55 + 0.9 * vnoise(np.c_[X * 3, u * 2, np.full(n, seed * 5.0)], 81 + seed))
+    bl = np.clip(bl, 0, 1)
+    C = C * (1 - 0.26 * bl)[:, None]
+    C = mix(C, C * np.array([0.9, 0.93, 1.02]), 0.6 * bl)
+    C = C * (1 - 0.5 * (1 - smoothstep(0.0, 0.5, u)) ** 1.5)[:, None]
+    # groove, engraving and the surrounds of the holes: clearly darker
+    groove_t = np.clip(f["fd"] / FUL_D * 2.0, 0, 1) * on
+    C = mix(C, STEEL_LO * (1 + 0.08 * brush + 0.06 * mott)[:, None], 0.92 * groove_t)
+    rim_hi = np.clip(1 - np.abs(f["fq"] - FUL_R) / 0.012, 0, 1) * (u > FUL_U0) * (u < FUL_U1) * on
     C = C * (1 + 0.12 * rim_hi)[:, None]
-    eng_t = np.clip(f["eng"] / 0.012, 0, 1) * (face != 0)
-    C = mix(C, STEEL_LO * 0.85, eng_t)
-    holet = np.clip(1 - (f["dr"] - BEVEL_W) / 0.1, 0, 1) * (face != 0)
-    C = mix(C, STEEL_LO, 0.9 * np.clip(holet, 0, 1))
-    C = mix(C, STEEL_LO * 0.8, (face == 0) * (f["dr"] < 0.002))       # inside the holes' walls
-    # the brass ring
-    ringc = BRASS * (1 + 0.08 * mott + 0.05 * grain)[:, None]
-    ringc = mix(ringc, BRASS_HI, np.clip(0.35 + 0.9 * fbm(np.c_[X * 14, u * 14, np.full(n, seed * 1.0)], 3, 91), 0, 0.8))
-    C = np.where((f["ring"] & (face != 0))[:, None], ringc, C)
-    C = mix(C, BRASS_LO * 0.7, f["seam"] * (face != 0))
-    # the spine's flat: a little brighter on its rounded corners
-    sp_c = np.clip(1 - np.abs(f["ds"] - 0.03) / 0.02, 0, 1) * (1 - f["cs"])
-    C = C * (1 + 0.1 * sp_c)[:, None]
-    return np.clip(C, 0, 255)
+    eng_t = np.clip(f["eng"] / 0.01, 0, 1) * on
+    halo = np.clip(1 - np.minimum(f["lq"], f["sq"]) / 0.06, 0, 1) * on
+    C = C * (1 - 0.12 * halo)[:, None]
+    C = mix(C, STEEL_LO * 0.7, eng_t)
+    holet = np.clip(1 - (f["dr"] - BEVEL_W) / 0.12, 0, 1) * on
+    C = mix(C, STEEL_LO * 0.92, 0.95 * np.clip(holet, 0, 1))
+    C = mix(C, STEEL_LO * 0.75, (face == 0) * (f["dr"] < 0.002))       # inside the holes' walls
+    # the brass ring (pitted, worn)
+    pits = smoothstep(0.78, 0.9, vnoise(np.c_[X * 18, u * 18, np.full(n, seed * 3.0)], 93 + seed))
+    ringc = BRASS * (1 + 0.1 * mott + 0.06 * brush)[:, None]
+    ringc = mix(ringc, BRASS_HI, np.clip(0.3 + 0.9 * fbm(np.c_[X * 14, u * 14, np.full(n, seed * 1.0)], 3, 91), 0, 0.75))
+    ringc = mix(ringc, BRASS_LO, 0.6 * pits)
+    C = np.where((f["ring"] & on)[:, None], ringc, C)
+    C = mix(C, BRASS_LO * 0.6, f["seam"] * on)
+    return np.clip(C, 0, 255), relief * on
 
 
 # ------------------------------------------------------------------ guard (distance field + marching cubes)
-GB_C, GB_H, GB_R = np.array([0.0, (GUARD_TOP + 5.8) / 2, 0.0]), np.array([1.3, 1.1, 0.8]), 0.15
-ARM_X0, ARM_X1, ARM_DROP = 1.3, 5.4, 1.6
+GB_C, GB_H, GB_R = np.array([0.0, (GUARD_TOP + 5.8) / 2, 0.0]), np.array([2.2, 1.1, 1.35]), 0.18   # 4.4 x 2.2 x 2.7 cm
+ARM_X0, ARM_X1, ARM_DROP = 2.2, 5.4, 1.6          # arms leave the block's sides; ball centres 5.4 cm out (12 cm overall)
 ARM_Y0 = GUARD_TOP - 0.7              # arm's centre line where it leaves the block (its top level with the block's)
 
 
 def arm_path(side):
-    xs = np.linspace(0.85, ARM_X1, 4000)
+    xs = np.linspace(ARM_X0 - 0.45, ARM_X1, 4000)
     s = np.clip((xs - ARM_X0) / (ARM_X1 - ARM_X0), 0, 1)
     ys = ARM_Y0 - side * ARM_DROP * s ** 2
     P = np.c_[side * xs, ys]
@@ -544,7 +574,7 @@ def sdf_guard(P):
 def guard_mesh(step):
     from skimage.measure import marching_cubes
     o = 0.3137 * step          # grid shifted off the block's faces (faces lying exactly on grid planes break apart)
-    x = np.arange(-6.15 + o, 6.15 + step, step); y = np.arange(4.9 + o, 9.7 + step, step); z = np.arange(-0.85 - o, 0.85 + step, step)
+    x = np.arange(-6.15 + o, 6.15 + step, step); y = np.arange(4.9 + o, 9.7 + step, step); z = np.arange(-1.45 - o, 1.45 + step, step)
     XX, YY = np.meshgrid(x, y, indexing="ij"); Q = np.c_[XX.ravel(), YY.ravel()]
     vol = np.empty((len(x), len(y), len(z)), np.float32)
     arms2 = {sd: arm_2d(Q, sd) for sd in (1, -1)}
@@ -570,33 +600,67 @@ GSTAR_C = (0.0, GB_C[1])
 GSTAR = star_segments(GSTAR_C[0], GSTAR_C[1], 0.4, 0.4 * 0.45)
 
 
+FACE_Z = GB_H[2] - 0.08                  # points with |z| above this are on the block's front or back face
+
+
+def brass_finish(P, N, convex, cav, seed, dings=0):
+    """Brass from rules: #b8903c with a gentle mottle and duller patches, a faint cast surface with small pits,
+    #6e5222 in hollows (cav 0..1), #e0c070 worn on corners (convex 0..1), and a few small dings.
+    Returns colours and the fine relief (cm, pushed into the surface)."""
+    n = len(P)
+    mott = fbm(P * 3.0, 4, seed); fine = fbm(P * 22.0, 2, seed + 1)
+    C = BRASS * (1 + 0.13 * mott + 0.06 * fine)[:, None]
+    pat = np.clip(-fbm(P * 1.4 + 3.0, 3, seed + 2) * 2.4, 0, 1)
+    C = mix(C, BRASS_LO * 1.2, 0.38 * pat)
+    cast = fbm(P * 9.0, 3, seed + 3)
+    pits = smoothstep(0.86, 0.95, vnoise(P * 17.0, seed + 4)) * smoothstep(0.35, 0.7, vnoise(P * 3.0, seed + 5))
+    relief = 0.0012 * (cast + 0.5) + 0.004 * np.clip(pits, 0, 1)
+    C = C * (1 + 0.05 * cast)[:, None]
+    C = mix(C, BRASS_LO * 0.85, 0.4 * np.clip(pits, 0, 1))
+    C = mix(C, BRASS_HI * (1 + 0.05 * fine)[:, None], np.clip(convex, 0, 0.88))
+    C = mix(C, BRASS_LO * 0.9, np.clip(cav, 0, 0.92))
+    if dings:
+        rs = np.random.default_rng(seed + 7)
+        cand = np.nonzero(convex < 0.5)[0]
+        for i in rs.choice(cand, size=min(dings, len(cand)), replace=False):
+            r = rs.uniform(0.04, 0.09)
+            d = np.linalg.norm(P - P[i], axis=1)
+            k = np.clip(1 - d / r, 0, 1)
+            rim = np.clip(1 - np.abs(d - r) / 0.015, 0, 1)
+            relief = relief + 0.007 * k ** 1.5
+            C = C * (1 - 0.18 * k + 0.12 * rim)[:, None]
+    return np.clip(C, 0, 255), relief
+
+
 def guard_colour(V, N, Vbase):
     n = len(V)
-    mott = fbm(V * 3.0, 4, 201); fine = fbm(np.c_[V[:, 0] * 2, V[:, 1] * 60, V[:, 2] * 60], 3, 211)
-    C = BRASS * (1 + 0.14 * mott + 0.07 * fine)[:, None]
-    pat = np.clip(-fbm(V * 1.4 + 3.0, 3, 221) * 2.2, 0, 1)                    # darker, duller patches
-    C = mix(C, BRASS_LO * 1.15, 0.35 * pat)
-    dl = 0.09
-    convex = np.clip((sdf_guard(Vbase - N * dl) + dl) / dl, 0, 1)
-    cav = np.clip((dl - sdf_guard(Vbase + N * dl)) / dl, 0, 1)
-    C = mix(C, BRASS_HI * (1 + 0.05 * fine)[:, None], np.clip(convex * 1.6, 0, 0.85))
-    C = mix(C, BRASS_LO, np.clip(cav * 1.8, 0, 0.9))
+    convex = np.zeros(n); cav = np.zeros(n)
+    for dl, kc, kv in ((0.08, 1.6, 1.9), (0.22, 1.5, 2.2)):         # corners and hollows at two sizes
+        convex = np.maximum(convex, np.clip((sdf_guard(Vbase - N * dl) + dl) / dl * kc, 0, 1))
+        cav = np.maximum(cav, np.clip((dl - sdf_guard(Vbase + N * dl)) / dl * kv, 0, 1))
     for sd in (1, -1):
-        db = np.linalg.norm(V - ball_c(sd), axis=1)
-        top = np.clip(N[:, 1] * 0.5 + 0.5, 0, 1)
-        C = mix(C, BRASS_HI, (db < 0.62) * (0.35 + 0.3 * top) * (0.8 + 0.4 * (mott + 0.5)))
-    # engraved stars
-    on_face = np.abs(V[:, 2]) > 0.7
+        db = np.linalg.norm(Vbase - ball_c(sd), axis=1)
+        inb = db < 0.62
+        convex = np.maximum(convex, inb * (0.35 + 0.5 * np.abs(N[:, 2]) ** 1.5))       # fronts of the balls worn bright
+        under = inb * np.clip(-N[:, 1] - 0.2, 0, 1)                                    # under the balls darker
+        near = (db < 0.95) & (Vbase[:, 1] < ball_c(sd)[1] - 0.35) & ~inb
+        cav = np.maximum(cav, 0.8 * under + 0.35 * near)
+    # round the star engraving
+    on_face = np.abs(Vbase[:, 2]) > FACE_Z
     sq = np.full(n, 9.0)
     sel = on_face & (np.hypot(V[:, 0] - GSTAR_C[0], V[:, 1] - GSTAR_C[1]) < 0.6)
     sq[sel] = seg_dist(V[sel, 0], V[sel, 1], GSTAR)
-    C = mix(C, BRASS_LO * 0.85, np.clip(1 - (sq / 0.02) ** 2, 0, 1))
-    # the slot round the blade and the shadow where block meets ring
-    slot = (V[:, 1] > GUARD_TOP - 0.02) & (np.abs(V[:, 2]) < 0.33) & (V[:, 0] > XOFF - 0.03) & (V[:, 0] < XOFF + W0 + 0.03)
-    C = mix(C, BRASS_LO * 0.7, slot * 0.6)
-    under = np.clip(1 - (V[:, 1] - 5.8) / 0.12, 0, 1) * (np.abs(V[:, 0]) < 1.6)
-    C = mix(C, BRASS_LO * 0.7, under * 0.7)
-    return np.clip(C, 0, 255)
+    cav = np.maximum(cav, 0.35 * np.clip(1 - sq / 0.08, 0, 1))
+    C, relief = brass_finish(Vbase, N, convex, cav, 201, dings=9)
+    C = mix(C, BRASS_LO * 0.7, np.clip(1 - (sq / 0.02) ** 2, 0, 1))
+    # the slot round the blade, and the soft shadows where block meets blade and ring
+    slot = (V[:, 1] > GUARD_TOP - 0.02) & (np.abs(V[:, 2]) < 0.34) & (V[:, 0] > XOFF - 0.04) & (V[:, 0] < XOFF + W0 + 0.04)
+    C = mix(C, BRASS_LO * 0.55, slot * 0.75)
+    top_sh = (V[:, 1] > GUARD_TOP - 0.03) * np.clip(1 - (np.abs(V[:, 2]) - 0.3) / 0.25, 0, 1) * (V[:, 0] > XOFF - 0.3) * (V[:, 0] < XOFF + W0 + 0.3)
+    C = C * (1 - 0.3 * top_sh)[:, None]
+    under = np.clip(1 - (V[:, 1] - 5.8) / 0.25, 0, 1) * (np.abs(V[:, 0]) < 2.3)
+    C = mix(C, BRASS_LO * 0.6, under * 0.6)
+    return np.clip(C, 0, 255), relief
 
 
 # ------------------------------------------------------------------ grip: oval barrel with pebbled leather and a twisted wire
@@ -632,7 +696,7 @@ def grip_fields(phi, y):
     f1, f2 = worley(Q, 301)
     peb = np.clip((f2 - f1) / 0.45, 0, 1)
     peb = 1 - (1 - peb) ** 2
-    amp = 0.007 * (1 - 0.65 * palm)
+    amp = 0.007 * (1 - 0.8 * palm)
     hl = amp * (peb - 0.6)
     groove = 0.022 * np.cos(np.clip(np.abs(q) / 0.1, 0, 1) * np.pi / 2) ** 2
     hl = hl - groove
@@ -675,8 +739,11 @@ def grip_colour(f, V):
     mott = fbm(seedp, 4, 401)
     base = mix(np.tile(LEATHER, (n, 1)), np.tile(LEATHER_PALM, (n, 1)), f["palm"])
     C = base * (1 + 0.12 * mott)[:, None]
-    C = C * (0.62 + 0.6 * f["peb"] * (1 - 0.5 * f["palm"]))[:, None]
+    C = C * (0.62 + 0.6 * f["peb"] * (1 - 0.7 * f["palm"]) + 0.3 * f["palm"])[:, None]
+    sheen = f["palm"] * (0.5 + 0.5 * vnoise(seedp * 0.8, 405))                # the palm patch: smoother, a soft sheen
+    C = mix(C, LEATHER_PALM * 1.35, 0.25 * sheen)
     C = C * (1 - 0.45 * np.clip(f["groove"] / 0.022, 0, 1))[:, None]
+    C = C * (1 - 0.28 * np.clip(1 - (np.abs(f["q"]) - 0.06) / 0.14, 0, 1))[:, None]   # darkening beside each turn
     C = C * (1 - 0.45 * (1 - smoothstep(0.0, 0.35, GRIP_Y - np.abs(f["y"]))))[:, None]
     env = 0.05
     dep = np.clip((env - f["hw"]) / 0.03, 0, 1)
@@ -723,16 +790,16 @@ def ring_profile_game(y0, sgn):
     return pts[:, 0], y0 + sgn * pts[:, 1]
 
 
-def brass_lathe_colour(V, kind, seed, extra_dark=None):
-    n = len(V)
-    mott = fbm(V * 3.5, 4, seed); fine = fbm(np.c_[np.arctan2(V[:, 2], V[:, 0]) * 40, V[:, 1] * 2, np.zeros(n)], 3, seed + 5)
-    C = BRASS * (1 + 0.14 * mott + 0.06 * fine)[:, None]
-    C = mix(C, BRASS_LO * 1.15, 0.35 * np.clip(-fbm(V * 1.4 + 7.0, 3, seed + 9) * 2.2, 0, 1))
-    C = mix(C, BRASS_HI, np.select([kind == 2, kind == 4, kind == 1], [0.8, 0.55, 0.15], 0.0) * (0.8 + 0.4 * (mott + 0.5)))
-    C = mix(C, BRASS_LO, np.where(kind == 3, 0.35, 0.0) + np.where(kind == 0, 0.6, 0.0))
+def brass_lathe_colour(V, F, kind, seed, extra_dark=None, dings=3):
+    """Brass for rings, cup and claws: kind (from the profile) says which bands are worn corners and which are hidden
+    hollows. Returns colours, normals and the detailed surface."""
+    N = L.vertex_normals(V, F)
+    convex = np.select([kind == 2, kind == 4, kind == 1], [0.8, 0.6, 0.12], 0.0)
+    cav = np.select([kind == 0, kind == 3], [0.7, 0.3], 0.0)
     if extra_dark is not None:
-        C = mix(C, BRASS_LO, extra_dark)
-    return np.clip(C, 0, 255)
+        cav = np.maximum(cav, extra_dark)
+    C, relief = brass_finish(V, N, convex, cav, seed, dings=dings)
+    return C, V - N * relief[:, None]
 
 
 # ------------------------------------------------------------------ pommel: cup, claws, crystal
@@ -744,18 +811,18 @@ def cup_profile(nseg):
         pts.append((1.3 - rc + rc * np.cos(a), CUP_TOP - rc + rc * np.sin(a), 1))
     yl = CUP_LIP + 0.03
     for t in np.linspace(0, 1, nseg * 8)[1:-1]:
-        pts.append((1.3 + 0.27 * t ** 2.2, CUP_TOP - rc - t * (CUP_TOP - rc - yl), 2))
+        pts.append((1.3 + 0.32 * t ** 2.2, CUP_TOP - rc - t * (CUP_TOP - rc - yl), 2))
     for a in np.linspace(np.pi / 2, -np.pi / 2, nseg * 2):
-        pts.append((1.57 + 0.03 * np.cos(a), yl + 0.03 * np.sin(a), 3))
+        pts.append((1.62 + 0.03 * np.cos(a), yl + 0.03 * np.sin(a), 3))      # 3.3 cm across at the lip
     for t in np.linspace(0, 1, 8)[1:]:
-        pts.append((1.57 - 0.37 * t, CUP_LIP + 0.002, 4))     # underside: the crystal comes through it
+        pts.append((1.62 - 0.42 * t, CUP_LIP + 0.002, 4))     # underside: the crystal comes through it
     pts = np.array(pts)
     return pts[:, 0], pts[:, 1], pts[:, 2]
 
 
 def cup_profile_game():
-    pts = [(0.6, 0), (1.25, 0), (1.3, -0.05), (1.32, -0.4), (1.37, -0.7), (1.45, -0.95), (1.55, -1.14), (1.6, -1.17),
-           (1.57, -1.2), (1.2, -1.198)]
+    pts = [(0.6, 0), (1.25, 0), (1.3, -0.05), (1.32, -0.4), (1.38, -0.7), (1.47, -0.95), (1.6, -1.14), (1.65, -1.17),
+           (1.62, -1.2), (1.2, -1.198)]
     pts = np.array(pts)
     return pts[:, 0], CUP_TOP + pts[:, 1]
 
@@ -789,26 +856,28 @@ def crystal_faces(nsub, lower=True):
     return np.concatenate(Vs), np.concatenate(Fs), np.concatenate(info)
 
 
+CRY_LIGHT, CRY_DEEP, CRY_LINE, CRY_IN = HEX("#d6f1ff"), HEX("#8cc4ea"), HEX("#f2fbff"), HEX("#5aa0d8")
+
+
 def crystal_colour(V, face_k):
-    """Each face: #d6f1ff along its middle line, deepening to #5aa0d8 toward the edges between faces. Each face is lit
-    a little differently (as cut facets are) and its sharp edges carry a thin pale catch-light, so the faces read flat
-    and crisp rather than as one rounded cone. Glow: full at the core, about half at the edges."""
+    """Version 2 of the description: each face one flat even tone, alternating #d6f1ff and #8cc4ea going round;
+    the corners thin crisp near-white lines #f2fbff; a little deeper #5aa0d8 inside toward the top (the cup end);
+    a faint shadow right under the cup's lip. Glow: even across each face, two thirds at the cup end fading to one
+    third at the point."""
+    n = len(V)
     phi = np.arctan2(V[:, 2], V[:, 0])
     pc = np.radians(45 * face_k + 22.5)
     off = np.abs(np.angle(np.exp(1j * (phi - pc)))) / np.radians(22.5)
-    t = np.clip(off, 0, 1) ** 3.0
-    C = mix(np.tile(CRY_MID, (len(V), 1)), np.tile(CRY_EDGE, (len(V), 1)), t)
-    facet = np.array([1.0, 0.84, 0.95, 0.8, 1.03, 0.88, 0.97, 0.83])[face_k]
-    C = C * facet[:, None]
-    cloud = fbm(V * 2.2, 4, 501)
-    C = C * (1 + 0.10 * cloud)[:, None]
-    down = np.clip((CUP_LIP - V[:, 1]) / 3.0, 0, 1)
-    C = C * (1 - 0.06 * down)[:, None]
+    C = np.where((face_k % 2 == 0)[:, None], CRY_LIGHT, CRY_DEEP).astype(float)
+    C = C * (1 + 0.03 * fbm(V * 3.0, 3, 501))[:, None]                     # barely there, so it stays even
+    top = smoothstep(CUP_LIP - 1.1, CUP_LIP, V[:, 1])
+    C = mix(C, CRY_IN, 0.3 * top)
     r = np.hypot(V[:, 0], V[:, 2])
-    edge_px = (1 - off) * r * np.sin(np.radians(22.5))            # distance (cm) to the face's edge, roughly
-    catch = np.clip(1 - edge_px / 0.045, 0, 1) ** 1.5
-    C = mix(C, np.tile(CRY_MID * 1.04, (len(V), 1)), 0.75 * catch)
-    glow = 1 - 0.5 * np.clip(off, 0, 1) ** 1.5
+    edge_d = (1 - off) * r * np.sin(np.radians(22.5))                       # cm to the nearest corner line
+    line = 1 - smoothstep(0.018, 0.032, edge_d)
+    C = mix(C, CRY_LINE, line)
+    C = C * (1 - 0.3 * (1 - smoothstep(0.0, 0.15, CUP_LIP - V[:, 1])))[:, None]     # soft shadow under the lip
+    glow = 1 / 3 + (1 / 3) * np.clip((V[:, 1] - CRY_TIP) / (CUP_LIP - CRY_TIP), 0, 1)
     return np.clip(C, 0, 255), glow
 
 
@@ -948,15 +1017,15 @@ def main():
     T = triangulate(P)
     f = blade_fields(P[:, 0], P[:, 1])
     hb = f["h"]; hd = hb - f["detail"]
-    Vb, Vd, F, face = blade_mesh(P, T, loops, hb, hd)
-    # colours: each face (and the walls) its own noise
+    # colours and fine relief: each face (and the walls) its own
     n = len(P)
-    C = np.zeros((len(Vb), 3))
-    C[:n] = blade_colour(P[:, 0], P[:, 1], np.ones(n), f, 1)
-    C[n:2 * n] = blade_colour(P[:, 0], P[:, 1], -np.ones(n), f, 2)
+    Cf, rf_ = blade_colour(P[:, 0], P[:, 1], np.ones(n), f, 1)
+    Cb, rb_ = blade_colour(P[:, 0], P[:, 1], -np.ones(n), f, 2)
+    Vb, Vd, F, face = blade_mesh(P, T, loops, hb, np.maximum(hd - rf_, EDGE_T / 4), h_det_back=np.maximum(hd - rb_, EDGE_T / 4))
+    C = np.zeros((len(Vb), 3)); C[:n] = Cf; C[n:2 * n] = Cb
     Wp = Vb[2 * n:, :2]
     fw = blade_fields(Wp[:, 0], Wp[:, 1])
-    C[2 * n:] = blade_colour(Wp[:, 0], Wp[:, 1], np.zeros(len(Wp)), fw, 3)
+    C[2 * n:] = blade_colour(Wp[:, 0], Wp[:, 1], np.zeros(len(Wp)), fw, 3)[0]
     toW = lambda V: np.c_[V[:, 0] + XOFF, V[:, 1] + GUARD_TOP, V[:, 2]]
     sparts.append(SPart("blade", toW(Vb), toW(Vd), F, C))
     print(f"  blade sculpt: {len(F):,} triangles, {len(P):,} points per face ({time.time() - t0:.0f} s)")
@@ -972,7 +1041,8 @@ def main():
     Vg, _, Fg, _ = blade_mesh(Pg, Tg, loops_g, fg["h"], fg["h"], rows=(3, 2, 2))
     Vg = toW(Vg)
     cu = Vg[Fg].mean(1)[:, 1] - GUARD_TOP
-    for gname, lo, hi, w in (("blade_base", -9, 6, 1.45), ("blade_mid", 6, 27, 0.8), ("blade_comet", 27, 99, 1.3)):
+    for gname, lo, hi, w in (("blade_base", -9, 6, 1.8), ("blade_mid", 6, 27, 0.75), ("blade_comet", 27, 53, 1.8),
+                             ("blade_tip", 53, 99, 1.1)):
         sel = (cu >= lo) & (cu < hi)
         fs = Fg[sel]; used = np.unique(fs); rm = -np.ones(len(Vg), np.int64); rm[used] = np.arange(len(used))
         games.append((gname, Vg[used], rm[fs], "blade", w))
@@ -986,17 +1056,17 @@ def main():
     ggv, ggf = thin(*guard_mesh(0.04), 2100)      # the game guard: a coarse copy of the same shape, thinned
     for it in range(2):
         cen = GVb[GFb].mean(1)
-        sel = np.nonzero((np.abs(cen[:, 2]) > 0.72) & (np.hypot(cen[:, 0] - GSTAR_C[0], cen[:, 1] - GSTAR_C[1]) < 0.5))[0]
+        sel = np.nonzero((np.abs(cen[:, 2]) > FACE_Z) & (np.hypot(cen[:, 0] - GSTAR_C[0], cen[:, 1] - GSTAR_C[1]) < 0.5))[0]
         GVb, GFb = trimesh.remesh.subdivide(GVb, GFb, face_index=sel)
     GN = L.vertex_normals(GVb, GFb)
     sq = np.full(len(GVb), 9.0)
-    sel = (np.abs(GVb[:, 2]) > 0.72) & (np.hypot(GVb[:, 0] - GSTAR_C[0], GVb[:, 1] - GSTAR_C[1]) < 0.6)
+    sel = (np.abs(GVb[:, 2]) > FACE_Z) & (np.hypot(GVb[:, 0] - GSTAR_C[0], GVb[:, 1] - GSTAR_C[1]) < 0.6)
     sq[sel] = seg_dist(GVb[sel, 0], GVb[sel, 1], GSTAR)
     eng = 0.015 * np.clip(1 - (sq / 0.02) ** 2, 0, 1)
-    GVd = GVb - GN * eng[:, None]
-    GC = guard_colour(GVd, GN, GVb)
+    GC, grel = guard_colour(GVb, GN, GVb)
+    GVd = GVb - GN * (eng + grel)[:, None]
     sparts.append(SPart("guard", GVb, GVd, GFb, GC))
-    games.append(("guard", ggv, ggf, "guard", 1.55))
+    games.append(("guard", ggv, ggf, "guard", 1.4))
     print(f"  guard sculpt: {len(GFb):,} triangles, game {len(ggf)} ({time.time() - tg:.0f} s)")
 
     # ---------------- grip
@@ -1004,7 +1074,7 @@ def main():
     gF = fix_out(gb, gF)
     sparts.append(SPart("grip", gb, gV, gF, grip_colour(gf, gV)))
     gbg, gFg, _ = grip_mesh(24, 12, detail=False)
-    games.append(("grip", gbg, fix_out(gbg, gFg), "grip", 1.5))
+    games.append(("grip", gbg, fix_out(gbg, gFg), "grip", 1.3))
     print(f"  grip sculpt: {len(gF):,} triangles; wire covers {gf['wire'].mean() * 100:.1f}% of the leather")
 
     # ---------------- rings
@@ -1015,33 +1085,36 @@ def main():
         V, Fr = oval_lathe(dr, yp, ae + 0.2, be + 0.2, NPH)
         kind = np.repeat(kd, NPH)
         dark = np.clip(1 - np.abs(V[:, 1] - y0) / 0.04, 0, 1) * 0.5
-        sparts.append(SPart(nm, V, V, Fr, brass_lathe_colour(V, kind, 600 + sg, dark)))
+        Cr, Vrd = brass_lathe_colour(V, Fr, kind, 600 + sg, dark)
+        sparts.append(SPart(nm, V, Vrd, Fr, Cr))
         drg, ypg = ring_profile_game(y0, sg)
         Vg_, Fg_ = oval_lathe(drg, ypg, ae + 0.2, be + 0.2, 24)
-        games.append((nm, Vg_, Fg_, nm, 1.3))
+        games.append((nm, Vg_, Fg_, nm, 1.15))
 
     # ---------------- cup
     cr, cy, ck = cup_profile(8)
     V, Fc = oval_lathe(cr, cy, 0.0, 0.0, NPH)
     kind = np.repeat(ck, NPH)
     kind_c = np.select([np.isin(kind, [1, 3]), kind == 4, kind == 0], [4, 3, 0], 5)
-    dark = np.clip(1 - (CUP_TOP - V[:, 1]) / 0.1, 0, 1) * 0.5 + 0.25 * (kind == 2) * np.clip((V[:, 1] - CUP_LIP) / 1.2, 0, 1)
-    sparts.append(SPart("cup", V, V, Fc, brass_lathe_colour(V, kind_c, 700, dark)))
+    dark = (np.clip(1 - (CUP_TOP - V[:, 1]) / 0.15, 0, 1) * 0.6 + 0.25 * (kind == 2) * np.clip((V[:, 1] - CUP_LIP) / 1.2, 0, 1)
+            + 0.45 * (kind == 4))
+    Ccup, Vcd = brass_lathe_colour(V, Fc, kind_c, 700, dark, dings=4)
+    sparts.append(SPart("cup", V, Vcd, Fc, Ccup))
     crg, cyg = cup_profile_game()
     Vcg, Fcg = oval_lathe(crg, cyg, 0.0, 0.0, 24)
-    games.append(("cup", Vcg, Fcg, "cup", 1.4))
+    games.append(("cup", Vcg, Fcg, "cup", 1.25))
 
     # ---------------- claws
     for k, ph in enumerate(np.radians([0, 90, 180, 270])):
         V, Fk = claw_mesh(ph, 120, 48)
         t_along = np.repeat(np.linspace(0, 1, 120), 48)
         t_along = np.r_[t_along, 0, 1]
-        Cc = brass_lathe_colour(V, np.full(len(V), 1), 800 + k)
+        Cc, Vkd = brass_lathe_colour(V, Fk, np.full(len(V), 1), 800 + k, dings=0)
         Cc = mix(Cc, BRASS_HI, np.clip((t_along - 0.55) / 0.45, 0, 1) * 0.6)
         Cc = mix(Cc, BRASS_LO, np.clip(1 - t_along / 0.12, 0, 1) * 0.5)
-        sparts.append(SPart(f"claw{k}", V, V, Fk, Cc))
+        sparts.append(SPart(f"claw{k}", V, Vkd, Fk, Cc))
         Vg_, Fg_ = claw_mesh(ph, 6, 6)
-        games.append((f"claw{k}", Vg_, Fg_, f"claw{k}", 1.4))
+        games.append((f"claw{k}", Vg_, Fg_, f"claw{k}", 1.2))
 
     # ---------------- crystal
     V, Fy, fk = crystal_faces(110)
@@ -1050,7 +1123,7 @@ def main():
     Vh, Fh, fh = crystal_faces(10, lower=False)          # the hidden point inside the cup (sculpt only)
     sparts.append(SPart("crystal_hidden", Vh, Vh, Fh, crystal_colour(Vh, fh)[0]))
     Vyg, Fyg, _ = crystal_faces(2)
-    games.append(("crystal", Vyg, Fyg, "crystal", 1.35))
+    games.append(("crystal", Vyg, Fyg, "crystal", 1.8))
     for s_ in sparts:
         if s_.E is None and s_.name != "crystal":
             s_.E = np.zeros(len(s_.B))
