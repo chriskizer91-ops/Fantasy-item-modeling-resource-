@@ -44,3 +44,24 @@ with the numbers for every item, is `collections/ritual-items/models/REPORT.md`.
 - See-through parts (the Hollow Star's window, the Fifth Gate's keyholes, the Amberwake ring) are holes in the blade's
   outline, the way the ring's middle stays open.
 - Long weapons (spears, glaives, the scythe) need their real length set first, against a person about 1.7 m tall.
+
+## What weapons batch 2 taught (spear, glaive, axe, staff)
+
+- **A thick woven shape is cut from the picture's outline, not traced as tubes.** The staff's crown was first built as
+  round tubes along hand-traced paths: it came out thin, with the wrong opening and blotchy paint. Rebuilt as one
+  rounded piece cut straight from his outline (as thick at each point as a round strand of that width), painted by his
+  picture projected straight on, with thinner twigs as a second layer set behind, it reads as his picture. Tubes suit
+  single cords and wires only.
+- **Take the colours before raising the relief.** Raised cords and grooves otherwise lose their colour in the bake and
+  come out dark.
+- **Check a thinned blade is still there.** Thinning a million-triangle head to a few thousand can swallow a thin blade;
+  build the game mesh for a thin wide part from a coarse copy of the same outline.
+- **Paint round parts from a few pixels inside the outline,** so his rim light is not smeared round the hidden side.
+- **Share the texture by interest:** on a 2 m polearm the head, clock, collar and feathers get more texture per
+  centimetre and the long plain shaft less.
+- **What hangs is its own part** (`charm`) with its origin where it hangs: feathers, ribbon, key, lantern. Check that it
+  clears the shaft when it swings to hang.
+- **For effects, the "blade" is the striking part:** a spear's head, an axe's head (its points follow the cutting
+  edge), a staff's crown.
+- **One helper per weapon, at the same time,** works if each writes only its own item script and the manifest step adds
+  rather than rewrites. Four weapons took about 25 to 60 minutes each, side by side.

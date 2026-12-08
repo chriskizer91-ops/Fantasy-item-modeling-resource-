@@ -31,6 +31,8 @@ look alike.
 
 `tools/effects/build_effects_viewer.py` packs models, three.js and these effects into one HTML file that works
 offline. Tap Plain, Shadow or Fate; the arrows change weapon. Each collection's `models/` folder has its built viewer.
+The page fits each weapon to the screen, so a knife and a 2 m spear both fill it. `tools/effects/preview_strip.py`
+shoots each weapon in four looks (Plain, Shadow, Fate charging, Fate releasing) into one strip and reports page errors.
 
 ## Adding an effect
 

@@ -2,7 +2,7 @@
 
 Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), and six colour variants of the Bog Oak Knife (B).
 
-**60 items · 24 pictures · 2 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**60 items · 24 pictures · 6 3D models.** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -27,7 +27,7 @@ Also here: [the picture prompts](prompts.md).
 | not yet | 15 | The Fifth Gate | Greatsword | 160 cm | not yet |
 | not yet | 16 | The Bare Crown | Great axe | 150 cm | not yet |
 | not yet | 17 | Breakwater | Great axe | 140 cm | not yet |
-| <img src="art/18-the-heron-queens-spear.png" width="120" alt="The Heron Queen's Spear"> | 18 | The Heron Queen's Spear | Spear | 200 cm | not yet |
+| <img src="art/18-the-heron-queens-spear.png" width="120" alt="The Heron Queen's Spear"> | 18 | The Heron Queen's Spear | Spear | 200 cm | [GLB](models/18-the-heron-queens-spear.glb) |
 | not yet | 19 | Skylark Wing Spear | Winged spear | 190 cm | not yet |
 | not yet | 20 | Thornroot Partisan | Polearm | 210 cm | not yet |
 | not yet | M1 | Lunara's Answer | Staff | 170 cm | not yet |
@@ -36,11 +36,11 @@ Also here: [the picture prompts](prompts.md).
 | not yet | M4 | The Cresset and the Taper | Pair of swords | 90 each cm | not yet |
 | not yet | M5 | The Hollow Star | Long sword | 105 cm | not yet |
 | not yet | M6 | Gnaw-Bane | Greatsword | 150 cm | not yet |
-| <img src="art/m7-the-witching-hour.png" width="120" alt="The Witching Hour"> | M7 | The Witching Hour | Glaive | 200 cm | not yet |
+| <img src="art/m7-the-witching-hour.png" width="120" alt="The Witching Hour"> | M7 | The Witching Hour | Glaive | 200 cm | [GLB](models/m7-the-witching-hour.glb) |
 | not yet | M8 | The Starbolt Orrery | Staff | 150 cm | not yet |
 | not yet | M9 | The Amberwake | Ring blade (chakram) | 45 across cm | not yet |
 | not yet | M10 | Curtain Call | Sabre | 95 cm | not yet |
-| <img src="art/p1-plain-bearded-axe.png" width="120" alt="Plain Bearded Axe"> | P1 | Plain Bearded Axe | Bearded axe | 80 cm | not yet |
+| <img src="art/p1-plain-bearded-axe.png" width="120" alt="Plain Bearded Axe"> | P1 | Plain Bearded Axe | Bearded axe | 80 cm | [GLB](models/p1-plain-bearded-axe.glb) |
 | <img src="art/p2-plain-feather-spear.png" width="120" alt="Plain Feather Spear"> | P2 | Plain Feather Spear | Spear | 200 cm | not yet |
 | <img src="art/p3-plain-arming-sword.png" width="120" alt="Plain Arming Sword"> | P3 | Plain Arming Sword | Arming sword | 90 cm | not yet |
 | <img src="art/p4-plain-lantern-hanger.png" width="120" alt="Plain Lantern Hanger"> | P4 | Plain Lantern Hanger | Curved knife | 45 cm | not yet |
@@ -63,7 +63,7 @@ Also here: [the picture prompts](prompts.md).
 | not yet | R16 | The Raven's Beak | War hammer polearm (bec de corbin) | 190 cm | not yet |
 | <img src="art/r17-the-iron-shod-quarterstaff.png" width="120" alt="The Iron-Shod Quarterstaff"> | R17 | The Iron-Shod Quarterstaff | Quarterstaff | 200 cm | not yet |
 | not yet | R18 | The Pilgrim's Staff | Walking staff | 180 cm | not yet |
-| <img src="art/r19-the-gnarled-oak-staff.png" width="120" alt="The Gnarled Oak Staff"> | R19 | The Gnarled Oak Staff | Staff | 175 cm | not yet |
+| <img src="art/r19-the-gnarled-oak-staff.png" width="120" alt="The Gnarled Oak Staff"> | R19 | The Gnarled Oak Staff | Staff | 175 cm | [GLB](models/r19-the-gnarled-oak-staff.glb) |
 | not yet | B1 | Bog Oak Knife: Ember | Knife | 31 cm | not yet |
 | not yet | B2 | Bog Oak Knife: Frost | Knife | 31 cm | not yet |
 | not yet | B3 | Bog Oak Knife: Tide | Knife | 31 cm | not yet |

@@ -698,65 +698,65 @@
   "name": "The Gnarled Oak Staff",
   "group": "blades",
   "file": "r19-the-gnarled-oak-staff.glb",
-  "sculpt_triangles": 2571948,
-  "triangles": 7516,
-  "kb": 707,
+  "sculpt_triangles": 2446252,
+  "triangles": 8394,
+  "kb": 752,
   "size_m": [
-   0.2852,
-   1.7489,
-   0.0988
+   0.2901,
+   1.7508,
+   0.1013
   ],
   "pic_view": {
    "roll": -30.188
   },
   "blade_base": [
-   0.0172,
-   0.2573,
+   0.0173,
+   0.2548,
    0.0
   ],
   "tip": [
-   0.0172,
+   0.0173,
    0.5697,
    0.0
   ],
-  "blade_length_m": 0.3124,
-  "blade_half_width_base_m": 0.0434,
+  "blade_length_m": 0.3149,
+  "blade_half_width_base_m": 0.0453,
   "grip_point": [
    0.0,
    0.0,
    0.0
   ],
   "crown_opening_centre_m": [
-   0.0539,
-   0.406,
-   0.0121
+   0.0472,
+   0.3939,
+   0.0071
   ],
-  "crown_opening_diameter_m": 0.1106,
+  "crown_opening_diameter_m": 0.1014,
   "catalog_id": "R19",
   "owner": null,
   "kind": "staff",
   "group_label": "Staffs",
   "origin": "The grip point: the middle of the shaft 118 cm above the foot, about chest height, where the main hand holds a walking staff (a slightly narrower stretch just above the shaft's first swelling). The staff stands up +Y, crown at the top; the crown's ring opening faces +Z (his painted side).",
-  "size_note": "175 cm from the top of the crown to the bottom of the iron cap (proposal). The crown is about 28 cm across and 9 cm deep, its opening about 11 cm across; the shaft is 6 to 8 cm thick, as painted. On a staff the \"blade\" (where the live effects play) is the crown: everything above the metal binding.",
+  "size_note": "175 cm from the top of the crown to the bottom of the iron cap (proposal). The crown is about 28 cm across and 9 cm deep; its ring of wood is up to 6.4 cm thick round an opening about 10 cm across; the shaft is 6 to 8 cm thick, as painted. On a staff the \"blade\" (where the live effects play) is the crown: everything above the metal binding.",
   "proposal": true,
   "bounds_m": [
    [
-    -0.1043,
+    -0.1055,
     -1.1803,
-    -0.0461
+    -0.0487
    ],
    [
-    0.1809,
-    0.5686,
-    0.0526
+    0.1846,
+    0.5705,
+    0.0525
    ]
   ],
   "nodes": {
    "blade": {
-    "triangles": 3876
+    "triangles": 4682
    },
    "hilt": {
-    "triangles": 3640
+    "triangles": 3712
    }
   },
   "textures": {

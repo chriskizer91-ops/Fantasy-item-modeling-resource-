@@ -18,9 +18,10 @@ update it before you finish.
 - Every model starts as a highly detailed sculpt, a million triangles or more (he said "1 to 3 million ish"), baked onto a
   much lighter game model.
 - The model is painted from his picture, not from invented colours.
-- Follow `docs/technique.md`. For weapons, start from `tools/fantasy_weapons_01/` (named `blade`/`hilt`/`charm` parts
-  for effects); `tools/items_01_17/` is the older batch. Reuse `kit.py` and `lib17.py`; write one script per item that
-  says in plain words how its picture was read.
+- Follow `docs/technique.md`. For weapons, start from `tools/fantasy_weapons_02/` (named `blade`/`hilt`/`charm` parts
+  for effects; several helpers can build at once); `tools/fantasy_weapons_01/` is the first weapons batch and
+  `tools/items_01_17/` the ritual items. Reuse `kit.py` and `lib17.py`; write one script per item that says in plain
+  words how its picture was read.
 - Send the modeling to a helper with the brief in `docs/modeling-brief.md`. Helpers can't write `REPORT.md`: they put its
   text in their hand-back; check their sheet yourself, save the report with your own check at the end.
 
@@ -45,11 +46,12 @@ branded with one of his games. See `README.md` and `AGENTS.md`.
 - `catalog.csv` and `prompts.md` are edited by hand (the script that first wrote them was scratch work and is not
   kept). Copy the painted or realistic style line from an existing prompt.
 - Effects: `effects/weapon-effects.js` (see its README). After a new weapon model, rebuild the collection's
-  `models/effects-viewer.html` with `tools/effects/build_effects_viewer.py` and check it with `tools/effects/shoot.py`.
+  `models/effects-viewer.html` with `tools/effects/build_effects_viewer.py` (every weapon, all three looks), then
+  make and look at the preview strips with `tools/effects/preview_strip.py` (one shot: `tools/effects/shoot.py`).
 
 ## Things it needs
 
-- `pip install --break-system-packages trimesh fast-simplification xatlas pygltflib manifold3d`
+- `pip install --break-system-packages numpy scipy scikit-image pillow trimesh fast-simplification xatlas pygltflib manifold3d playwright`
 - three.js for the renders and the viewers: read from `chriskizer91-ops/The-cast-of-five-on-thariea-` (`lib/three`),
   cloned to `/home/claude/chriskizer91-ops/the-cast-of-five-on-thariea-/` (the clone command is in `docs/HANDOFF.md`).
   His other repos are read only.

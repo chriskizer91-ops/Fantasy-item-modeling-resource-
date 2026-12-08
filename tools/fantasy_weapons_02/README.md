@@ -2,13 +2,14 @@
 
 One of each weapon type that had no model yet: a spear, a glaive, an axe and a staff. These scripts turn four of
 Christopher's pictures in `collections/fantasy-weapons/art/` into 3D game models in `collections/fantasy-weapons/models/`.
-The folder is a copy of `tools/fantasy_weapons_01/` (same five steps, same named parts for live effects), with three
+The folder is a copy of `tools/fantasy_weapons_01/` (same five steps, same named parts for live effects), with four
 changes so that several helpers can build at the same time:
 
 - **The manifest is added to, not rewritten.** `make_manifest.py` keeps the entries of earlier batches and adds this
   batch's. Each item script passes its own notes (catalog id, kind, origin, size note) with its numbers.
 - **Glow is noted per item.** An item that glows saves `glow_note` (what glows).
 - **Checks don't collide.** `check.py` names its scratch pictures after the item.
+- **His picture keeps its shape on the sheet.** `make_sheet.py` pads it to a square with black instead of squashing it.
 
 ## Files
 

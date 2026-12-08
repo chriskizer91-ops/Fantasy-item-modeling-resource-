@@ -203,7 +203,7 @@
      "magic": false,
      "size_cm_proposal": "200",
      "picture": "collections/fantasy-weapons/art/18-the-heron-queens-spear.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/18-the-heron-queens-spear.glb",
      "lore": "Taken from the Heron Queen's nest. A nod to the dragon knights of the old JRPGs: long, slender and made for leaping strikes."
     },
     {
@@ -302,7 +302,7 @@
      "magic": true,
      "size_cm_proposal": "200",
      "picture": "collections/fantasy-weapons/art/m7-the-witching-hour.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/m7-the-witching-hour.glb",
      "lore": "\"Ten watches and a heart. Keep them.\" A clock that counts toward the Witching Hour. When both hands reach the top, the coven's full power wakes."
     },
     {
@@ -346,7 +346,7 @@
      "magic": false,
      "size_cm_proposal": "80",
      "picture": "collections/fantasy-weapons/art/p1-plain-bearded-axe.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/p1-plain-bearded-axe.glb",
      "lore": "A plain, realistic weapon from his own picture (not from the prompt list)."
     },
     {
@@ -599,7 +599,7 @@
      "magic": false,
      "size_cm_proposal": "175",
      "picture": "collections/fantasy-weapons/art/r19-the-gnarled-oak-staff.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r19-the-gnarled-oak-staff.glb",
      "lore": "Cut from a lightning-struck oak. It looks like it is waiting for something."
     },
     {
