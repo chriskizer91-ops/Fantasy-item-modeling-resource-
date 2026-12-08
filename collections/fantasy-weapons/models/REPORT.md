@@ -438,3 +438,194 @@ Not fixed in the shared files yet; each helper worked round it in its own script
   the haft just painted chunky?); the spear's shaft is 4.2 cm and the staff's 6 to 8 cm, both as painted; whether the
   spear and staff picked were the ones he wanted.
 - All sizes, origins and grip points are proposals until he confirms them.
+
+# Fantasy Weapons, batch 3: report (two weapons built from words, with no picture)
+
+Made Dec 8, 2026, with Opus 5.5 at high effort. Christopher asked for an experiment: "verbally describe a weapon in
+enough detail that an Opus 5.5 sub agent can 3D model something without a reference photo. Your decision on how it
+looks you have full creative license for this I'm going to say two different items". The coordinator designed two
+weapons in words (`../descriptions.md`): **D1 The Comet-Tail Falchion** and **D2 The Bell-Ringer's War Hammer**. Two
+helpers built them at the same time, one each, from the description alone. Each wrote its own part of this report;
+the coordinator saved it here, and the coordinator's check is at the end. The scripts are in
+`tools/fantasy_weapons_03/`.
+
+![The two models, each from both sides](models-sheet-3.jpg)
+
+## What the experiment showed
+
+- **It works.** A helper can build a weapon from words alone. Every size and count in both descriptions came back
+  exact when the model was measured.
+- **All sides are real.** A picture shows one side, and the rest is worked out. Here front, back, sides and end were
+  each built and painted.
+- **Words can be wrong in ways a picture cannot.** Each first description had five places that could not be built as
+  written (listed under each weapon). The helpers built the nearest sensible thing and said so. Both descriptions
+  are now corrected to what was built (version 2).
+- **The surface is the hard part.** The falchion's first build was exact and plain, like a technical drawing, and its
+  crystal looked like fluted metal. It went back once for a richer finish. A picture carries wear, shine and grain
+  for free; words have to ask for each.
+- **Still short of his painted pictures:** metal is matte (the game model has one material, so nothing can shine more
+  than anything else), and the viewer's warm light turns the steel tan and the bronze orange. The baked colours
+  themselves match the description's colour codes.
+- **Time:** the falchion about 80 minutes plus 45 for its second round; the hammer about 75 minutes. A picture-based
+  weapon in batch 2 took 25 to 60 minutes.
+
+## What was made
+
+| Item | Sculpt | Game model | File | Size (proposal) | Origin |
+|---|---:|---:|---:|---|---|
+| The Comet-Tail Falchion | 2,853,874 triangles | 6,604 (blade 2,456, hilt 4,148) | 524 KB | 78 cm from the point to the crystal's point: blade 60 cm (3.8 cm wide at the guard, 5.6 cm at its widest), guard 12 cm across, grip 10.4 cm, pommel 4.2 cm. 12.0 x 78.0 x 3.3 cm. | The middle of the grip. The blade points up (+Y), the cutting edge faces +X, the front face +Z. |
+| The Bell-Ringer's War Hammer | 2,989,756 triangles | 7,600 (blade 2,388, hilt 3,564, charm 1,648) | 610 KB | 68 cm from the top spike's point to the bottom of the pommel ring; the small bell hangs 9.1 cm below. Head 19.7 cm from the beak's point to the bell's face; bell 7.5 cm long and 5.6 cm across the lip. 19.7 x 77.1 x 5.6 cm. | The middle of the leather grip. The head is up (+Y), the bell's face points +X, the beak -X, the langets face +Z and -Z. The thong and small bell (`charm`) hang from the pommel ring. |
+
+In `collections/fantasy-weapons/models/`:
+- **Game models:** `d1-the-comet-tail-falchion.glb` and `d2-the-bell-ringers-war-hammer.glb`, each with a 1024 px
+  colour picture and a 1024 px normal map. The falchion also has a glow map (the crystal pommel).
+- **Named parts:** `blade` is the falchion's steel and the hammer's whole head; `hilt` is the rest; the hammer's
+  `charm` is the thong and small bell.
+- **`manifest.json`:** now eight weapons. The two new entries are marked `"described": true`.
+- **`models-sheet-3.jpg`:** each model from one side and the other, then five more views and the numbers.
+- **`effects-viewer.html`:** all eight weapons (8.9 MB), each in Plain, Shadow and Fate; previews in
+  `effects-preview-<id>.jpg`.
+
+## Each weapon
+
+### D1 The Comet-Tail Falchion
+
+Blade points (metres; the grip point is 0,0,0): blade_base 0, 0.08, 0 (top of the guard, middle of the blade); tip
+-0.006, 0.68, 0; 0.600 straight, 0.602 along the middle of the blade; half-width at the base 0.019. Glow: the crystal
+pommel.
+
+**How the description was read** (version 2).
+- **Blade:** drawn from formulas. The spine is straight for 44 cm. The edge swells from 3.8 to 5.6 cm wide at 44 cm,
+  then follows one arc of about 32 cm radius to a sharp point (about 30 degrees), 60 cm up and 1.3 cm in from the
+  spine line. The clip dips 4 mm and is sharpened. The faces fall evenly from the spine (6 mm, 4 mm at 44 cm, 1.7 mm
+  near the point) to a brighter 9 mm ground band. The groove, tail lines, star and hole bevels are cut into both
+  faces. Five open holes (14 to 4 mm), with a flush brass ring round the biggest. The blade sits 4.5 mm deep in the
+  guard's slot.
+- **Guard:** one brass piece: a 4.4 x 2.2 x 2.7 cm block with softened corners and an 8 mm star on each face. Two arms
+  leave its sides, tops level with its top, and taper in an S (right end 1.6 cm down, left end 1.6 cm up) to 1.2 cm
+  balls, 12 cm across.
+- **Grip:** a pebbled midnight-blue leather barrel with a raised twisted silver wire: 11 turns, 0.5 mm proud. Two
+  beaded brass rings.
+- **Pommel:** a brass cup flaring to 3.3 cm, four claws on the corners of an eight-sided crystal point. Its faces
+  alternate light and deeper ice blue with near-white corner lines. It glows evenly, strongest at the cup.
+- **Colour:** made by rules from the codes, on every side, each face of the blade its own: brush lines, patina and
+  rubbed patches, a forge-grey spine, nicks and an oily bloom on the steel; cast pits, dark inside corners, bright
+  worn corners and dings on the brass; a smoother palm patch on the leather; soft shadows in the joins.
+
+**Measured against the description:** 78.00 cm overall; blade 60.00 cm; 3.82 cm wide at the guard and 5.60 at 44 cm;
+point 60.00 up and 1.30 in; clip dip 4.00 mm; spine 5.93, 3.97 and 1.73 mm; groove 7.0 mm wide, 1.20 deep, from 3.01
+to 33.99 cm; five holes at their heights and sizes, all open; tail lines 3.00 mm clear, meeting at 30.0 cm; stars
+9.0 and 8.0 mm; guard block 4.40 x 2.2 x 2.70 cm, 12.00 cm across the arms; grip 10.4 cm; 11 wire turns; cup lip
+3.30 cm; crystal 3.0 cm with eight flat faces. Unlit, the steel's baked colour is 154, 162, 173 against the code's
+154, 163, 173.
+
+**Where the first description could not be built** (the coordinator's errors, corrected in version 2):
+1. The edge "like a quarter of a circle" cannot reach the stated point. Now: one arc of about 32 cm radius.
+2. The guard block was narrower (2.6 cm) than the blade it holds (3.8 cm). Now 4.4 cm.
+3. The block was thinner (1.6 cm) than the ring under it (2.5 cm). Now 2.7 cm.
+4. The cup (2.6 cm) was smaller than its crystal (3.0 cm). Now it flares to 3.3 cm.
+5. "2 mm thick just before the point" is impossible where the two ground bands meet. Now about 1.7 mm.
+
+**What the helper had to decide** (the description was silent): how the edge swells (a smooth curve); the clip's
+curve; the tail lines' curve (straight lines would touch the smallest hole); the brass ring just outside the big
+hole's bevel; the stars as an outline with eight rays; the wire as two twisted strands; pebble size; the palm patch
+on the spine side; the crystal's corners facing front, back and sides; the claws' size; the arms centred front to back
+on the block; the width of the crystal's corner lines.
+
+**What doesn't match.**
+- The leather palm can't be truly shinier, nor the crystal look deep: the model has one roughness everywhere.
+- The crystal's corner lines merge into a small pale tip at the point.
+- Fine engraving is crisp but only about two texture dots wide; the plain middle of the blade has the least texture,
+  so its brush lines are faint.
+- Steel looks tan and brass very yellow in the viewer's warm light.
+- The brass is still fairly even at sheet size; its pits and dings only show in close-ups.
+
+### D2 The Bell-Ringer's War Hammer
+
+Blade points (metres): blade_base -0.1042, 0.452, 0 (the beak's point); tip 0.093, 0.474, 0 (the middle of the
+striking face); length 0.198; half-width 0.021 (the bell's waist). The charm hangs from 0, -0.132, 0, straight down.
+On a hammer the effect's line runs through the head.
+
+**How the description was read.**
+- **Iron block:** 3.6 x 4.4 x 3.4 cm with 3 mm bevels, covered in shallow hammer dimples, a domed rivet on each side.
+- **Bronze bell:** a turned shape lying on its side, 7.5 cm long: 3.4 cm across at the block, a 4.4 cm shoulder, a
+  4.2 cm waist, flaring to a rounded lip 5.6 cm across. The mouth is closed by a striking face set 4 mm inside the
+  lip, domed, with a raised four-pointed star. Two bead lines, and between them twelve curling wave crests cut in.
+- **Beak and spike:** a four-sided iron beak 9 cm long along its curve, its point 2.2 cm lower than its base; a
+  straight 5 cm top spike with a square collar.
+- **Haft:** pale ash, oval 2.9 x 2.5 cm, 54 cm showing; two iron langets 14 cm long, three rivets each.
+- **Grip and pommel:** an iron ring, 16 cm of oxblood leather in 11 stepped turns, an iron ring; a flaring iron cap; an
+  open iron ring 2.4 cm across on a short forged foot.
+- **Charm:** a 4 mm oxblood thong looped through the ring with a knot, 7 cm long, bound at the bottom to a small
+  bronze bell 2.0 cm tall, open and dark inside, with a clapper.
+- **Colour:** by rules from the codes: mottled bronze, bright on the lip, beads, star and shoulder, thin green in the
+  wave grooves; dimpled iron, worn lighter on bevels, corners and rivets; ash with straight grain, darker near the
+  grip; leather darker in the steps.
+
+**Measured against the description:** block 3.6 x 4.4 x 3.4 cm; bell 34, 44, 42 and 56 mm across at 0, 15, 45 and
+75 mm; lip 6 mm; face inset 3.99 mm, domed 1.99 mm; star ridges 2.0 mm tall and 5.06 mm wide; beads 1.51 x 1.92 mm at
+22 and 38 mm; 12 crests 0.60 mm deep; beak 90 mm with a 22 mm drop; spike 5.0 cm; langets 14 cm x 14 mm x 2.5 mm with
+rivets at 30, 60 and 90 mm; 11 turns; cap 22 mm tall flaring to 33 mm; ring 24 mm of 4 mm bar; thong 7.0 cm; small
+bell 20 x 18 mm. Unlit, the bronze's baked colour is 161, 114, 57 against the code's 169, 119, 58.
+
+**Where the first description could not be built** (the coordinator's errors, corrected in version 2):
+1. A round collar 2.0 cm across cannot go round a 1.6 cm square spike (its corners are 2.26 cm apart). Built square.
+2. Eleven turns of a 1.4 cm strap in 16 cm is 1.45 cm a turn: the turns cannot overlap. Built as a wider strap.
+3. The bell hanging "12 cm further" did not add up: 7 cm of thong and a 2 cm bell is about 9 cm.
+4. The bell's root (3.4 cm) is as wide as the whole block, so it covers the block's bevels on that face.
+5. A "tiny" loop on the small bell has to pass a 4 mm thong. Built with a 4.4 mm opening.
+
+**What the helper had to decide:** the star's ridges widen toward the middle (so they read as a star, not a cross);
+the design of the wave crests; the beak's square section, its length measured along the curve; the haft's swell
+fading out 7 cm above the grip; the langets' 2 cm points; a short forged foot joining the ring to the cap; a binding
+on the thong and a clapper in the small bell.
+
+**What doesn't match.**
+- The bronze is matte and orange in the viewer, not "bright worn bronze": one material for the whole model, and the
+  warm light.
+- The thong reads as a twisted cord, not a three-strand braid.
+- The hammer dimples and the wood grain are faint at sheet size; two hairline marks show on the bell in close-up.
+- Shadow's smoke drifts along the head toward the bell, because the effect follows the line from beak to face. An
+  option in the shared effects code to drift upward instead would fix it; not made.
+
+## What the helpers found in the shared tools
+
+Not fixed in the shared files; each worked round it in its own script.
+- **One material for the whole model** (`lib17.write_glb_nodes`): no part can be shinier or more metallic than
+  another, and there is no roughness map. This is the main reason metal and crystal look flat.
+- **Flat faces on exact grid planes break apart** when a shape is turned into a mesh; shifting the grid a little
+  avoids it.
+- **Thinning stops after four rounds** (`lib17.simplify`), and **the bake looks colours up on the raised surface**
+  (`lib17.bake`): both as in batch 2.
+
+## What was used
+
+- python3 with numpy, scipy, scikit-image and Pillow; trimesh, fast-simplification, xatlas, pygltflib and manifold3d.
+- Headless Chrome with three.js, read from his Cast of Five repo, which was not changed. No Blender.
+- No picture of any kind. The sculpts stayed in memory and in `/home/claude/work/fw03/`.
+
+## The coordinator's check (Dec 8, 2026)
+
+- **Looked at each helper's sheet and close-ups at full size, then at `models-sheet-3.jpg`.** Both read as their
+  descriptions from every side. Falchion: the five holes are open and shrink toward the grip, the brass ring is round
+  the biggest, the tail lines meet below the last hole, the guard is an S with the block wider than the blade, the
+  wire winds round the blue grip, and the crystal reads as a cut stone with light and deeper faces. Hammer: the bell
+  with its wave band, bead lines and raised star, the curved beak, the spike on its square collar, the riveted
+  langets, the stepped red grip, the open ring, and the thong with its knot and small open bell.
+- **Sent the falchion back once.** Its first build was exact and plain: flat steel, flat brass, a crystal like fluted
+  metal. The coordinator corrected the description (version 2) and asked for the finish. The second build has
+  patina, brush lines, a bright ground band, worn brass corners and a faceted crystal.
+- **Accepted the hammer as first handed back,** with the weak spots listed above.
+- **Measured both files independently:** falchion 12.0 x 78.0 x 3.3 cm, blade 3.82 cm wide at the guard and 5.60 cm at
+  44 cm; hammer 19.7 x 77.1 x 5.6 cm, bell lip 5.6 cm across, small bell's bottom 9.1 cm below the ring. They match
+  the helpers' numbers. Not re-measured: the sculpt triangle counts and the fine sizes (engraving depths, bead sizes),
+  which are the helpers' own measurements.
+- **Rebuilt both from their scripts** with `run_all.sh` (1 minute 18 seconds). Both files came out byte for byte the
+  same as the helpers'.
+- **Shot the effects page** for all eight weapons in the four looks: no page errors, every weapon in frame on a phone
+  screen, effects on the `blade` part only, the hammer's bell hanging straight down, the falchion's crystal glowing in
+  Plain.
+- **Changed after the helpers finished:** the falchion script's opening notes (they still described version 1), the
+  hammer's size note, and the description of the hammer (version 2).
+- **Not Christopher's pictures.** These two are the coordinator's designs under his "full creative license". Every
+  shape, size, colour and origin is a proposal; he has not seen or approved them yet.

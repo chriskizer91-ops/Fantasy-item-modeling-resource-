@@ -2,19 +2,27 @@
 
 Read this first, then `CLAUDE.md`. Update this page at the end of every session (keep it one page).
 
-## Last updated: December 8, 2026 (after weapons batch 2)
+## Last updated: December 8, 2026 (after the words-only experiment, batch 3)
 
 ### Done
 - **Ritual Items** (`collections/ritual-items/`): 17 pictures, 17 models, phone viewer. Finished.
-- **Fantasy Weapons** (`collections/fantasy-weapons/`): 60 designs in `catalog.csv` and `prompts.md`, 24 of them with
-  his pictures, 6 modeled (see `models/REPORT.md`, batch 1 then batch 2):
+- **Fantasy Weapons** (`collections/fantasy-weapons/`): 62 rows in `catalog.csv`, 24 of them with his pictures, 8
+  modeled (see `models/REPORT.md`, batches 1, 2 and 3):
     - Batch 1: R1 The Highland Claymore, 02 Peat-Cutter's Hook Knife (`tools/fantasy_weapons_01/`).
     - Batch 2, one of each type that had no model: 18 The Heron Queen's Spear, M7 The Witching Hour (glaive),
       P1 Plain Bearded Axe, R19 The Gnarled Oak Staff (`tools/fantasy_weapons_02/`, `models/models-sheet-2.jpg`).
-    - `models/effects-viewer.html`: all six, each in Plain, Shadow and Fate, fitted to a phone screen.
+    - Batch 3, the experiment he asked for, two weapons built from words with no picture: D1 The Comet-Tail Falchion,
+      D2 The Bell-Ringer's War Hammer. The designs are the coordinator's (`descriptions.md`, version 2 of each); scripts
+      in `tools/fantasy_weapons_03/`, `models/models-sheet-3.jpg`. What it showed is at the top of the batch 3 report
+      and in `docs/technique.md`.
+    - `models/effects-viewer.html`: all eight, each in Plain, Shadow and Fate, fitted to a phone screen.
 - **Effects** (`effects/weapon-effects.js`): Shadow and Fate (purple-black energy charging up), live on any model.
 
 ### Waiting on Christopher
+- **His word on the experiment.** Both described weapons have been shown to him. He hasn't said what he thinks, whether
+  to keep them, or whether he wants more made this way. They are the coordinator's designs, all proposals.
+- **His hand-drawn blades.** He said he is "hand drawing a few blades to have those 3D modeled". Not sent yet. They
+  are pictures like any other: add catalog rows, then model the ones he names.
 - **His "continue".** He asked for one of each new type, "Show them to me and then I'll say continue". The four have
   been shown. Don't start more until he says so. Pictures without models: 01, 04, 13, 14, P2 to P5, R2 to R10, R17.
 - **"Three different levels of power".** Read as the three looks (Plain, Shadow, Fate). If he meant three strengths of
@@ -28,7 +36,12 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   variants; he hasn't confirmed that reading.
 
 ### Known weak spots to fix if he asks
-- **Every weapon:** the viewer's warm light makes steel, iron, pearl and pale wood look tan beside his pictures.
+- **Every weapon:** the viewer's warm light makes steel, iron, bronze, pearl and pale wood look tan or orange.
+- **Every weapon:** metal is matte. The models are saved with one material, so nothing shines more than anything else.
+  A real fix is a roughness and metal map in `lib17.write_glb_nodes` plus a sky reflection in the viewers. Offered to
+  him, not done.
+- Falchion (D1): brass fairly even; fine engraving about two texture dots wide. Hammer (D2): thong reads as twisted
+  cord; Shadow's smoke drifts along the head, not up.
 - Hook knife: braided cords are flat relief, darker than his picture (likely the bake problem below).
 - Claymore: the wheel pommel faces straight out where his is turned.
 - Spear: feathers are one thin skirt, cage-like from the side. Glaive: the ribbon's curl twists rather than folds; the
@@ -60,6 +73,10 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
    (ids from `models/manifest.json`, all of them, in the order to show). Then the preview strips, which also check for
    page errors: `python3 -I tools/effects/preview_strip.py <viewer.html> collections/fantasy-weapons/models <id> ...`
    (same ids, same order). One shot: `python3 -I tools/effects/shoot.py <viewer.html> <out_prefix> <index> <none|shadow|fate> <seconds>`.
-5. **New prompts:** edit `prompts.md` and `catalog.csv` by hand. Painted items end with the painted style line, realistic
+5. **A weapon from words (no picture):** write it in `collections/fantasy-weapons/descriptions.md` (next ids `D3`,
+   `D4`), check it like a drawing (`docs/technique.md`, last section), send a helper with the usual brief changed as
+   `docs/modeling-brief.md` says at its end, add the script to `tools/fantasy_weapons_03/` and its `run_all.sh`, and add
+   a catalog row with `picture` set to `described` and an empty `art_file`. Only when he asks for one.
+6. **New prompts:** edit `prompts.md` and `catalog.csv` by hand. Painted items end with the painted style line, realistic
    ones with the realistic style line; copy them from an existing prompt. Also add them to his prompts doc if he uses it
    (a claude.ai doc titled "Fantasy Weapons — Picture Prompts"; the repo is the source).
