@@ -1476,11 +1476,11 @@
   "name": "The Ironwood Camp Knife",
   "group": "blades",
   "file": "r5-the-ironwood-camp-knife.glb",
-  "sculpt_triangles": 838238,
-  "triangles": 8034,
-  "kb": 620,
+  "sculpt_triangles": 2929972,
+  "triangles": 8032,
+  "kb": 648,
   "size_m": [
-   0.1189,
+   0.1187,
    0.3801,
    0.0404
   ],
@@ -1531,7 +1531,7 @@
     -0.0199
    ],
    [
-    0.0771,
+    0.0769,
     0.2969,
     0.0205
    ]
@@ -1541,7 +1541,7 @@
     "triangles": 1998
    },
    "charm": {
-    "triangles": 1212,
+    "triangles": 1210,
     "origin_m": [
      0.0085,
      -0.0705,
@@ -1564,11 +1564,11 @@
   "group": "blades",
   "file": "r6-the-mountain-kukri.glb",
   "sculpt_triangles": 2162058,
-  "triangles": 5716,
-  "kb": 498,
+  "triangles": 5442,
+  "kb": 486,
   "size_m": [
-   0.1042,
-   0.4462,
+   0.1041,
+   0.446,
    0.0621
   ],
   "pic_view": {
@@ -1691,14 +1691,14 @@
     -0.0311
    ],
    [
-    0.0732,
-    0.362,
+    0.0731,
+    0.3619,
     0.0311
    ]
   ],
   "nodes": {
    "blade": {
-    "triangles": 2600
+    "triangles": 2326
    },
    "hilt": {
     "triangles": 3116

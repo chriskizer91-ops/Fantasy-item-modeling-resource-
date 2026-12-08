@@ -92,8 +92,8 @@ HOLE = np.array([1279.0, 1681.0])   # lanyard hole centre (its painted ellipse i
 HOLE_R = 17.0
 CORD_R = 13.0
 # sag of painted rings and grooves in the middle of the front (px), by row
-SAG_R = [1090, 1170, 1236, 1490, 1560, 1590, 1615, 1630, 1640, 1700, 1740]
-SAG_D = [8.0, 12.0, 34.0, 40.0, 28.0, 20.0, 15.0, 12.0, 6.0, 4.0, 4.0]
+SAG_R = [1090, 1165, 1185, 1236, 1490, 1560, 1590, 1615, 1630, 1640, 1700, 1740]
+SAG_D = [7.0, 9.0, 16.0, 34.0, 40.0, 24.0, 14.0, 14.0, 12.0, 6.0, 4.0, 4.0]
 
 
 def sag(row):
@@ -233,6 +233,13 @@ def slab_walled(mask, origin_rc, step, profile):
     return V, np.r_[Ff, Fb, Fw]
 
 
+def dense_walls(V, F, max_edge):
+    """Split the long triangles (a flat piece's edge walls) so the walls get points of their own to paint."""
+    import trimesh
+    V2, F2 = trimesh.remesh.subdivide_to_size(V, F, max_edge=max_edge, max_iter=6)
+    return np.asarray(V2, float), np.asarray(F2, np.int64)
+
+
 def to_manifold(V, F):
     import manifold3d as m3
     return m3.Manifold(m3.Mesh(vert_properties=np.ascontiguousarray(V, np.float32),
@@ -359,7 +366,11 @@ def main():
 
     def blade_prof(sd, x, y, e):
         return blade_h(x, -y, sd) * (sd > 0)
-    bpart = kit.plate("blade", blade_geo, blade_prof, 0.72 / lin, blade_reg, 2000, [(P.det, 0.3)])
+    bpart = kit.plate("blade", blade_geo, blade_prof, 0.76 / lin, blade_reg, 2000, [(P.det, 0.3)])
+    bpart.V, bpart.F = dense_walls(bpart.V, bpart.F, 2.0)
+    # the last few px above the guard are the guard's top face and its shadow in the picture: the ricasso
+    # there copies the steel just above
+    bpart.squeeze = lambda Q: np.c_[Q[:, 0], np.maximum(Q[:, 1], -1066.0), Q[:, 2]]
     r_, c_ = np.nonzero(blade_geo); br0, bc0 = r_.min() - 4, c_.min() - 4
     def blade_game():
         Vg, Fg = slab_walled(blade_geo[br0:r_.max() + 5, bc0:c_.max() + 5], (br0, bc0), 4.0,
@@ -386,7 +397,7 @@ def main():
         V, F = L.slab(gmask, (0, 0), step, gprof)
         X = V[:, 0] + gxx[0]; Z = (-V[:, 1]) + gz[0]
         return np.c_[X, GYC + V[:, 2], Z], F
-    Vgd, Fgd = guard_mesh(0.8 / lin)
+    Vgd, Fgd = dense_walls(*guard_mesh(1.1 / lin), 2.0)
     guard_reg = brass & (rows >= 1045) & (rows <= 1112) & ~((cols > RIC_L - 3) & (cols < RIC_R + 3) & (rows < 1080))
     gpart = L.Part("guard", Vgd, Fgd, fill="nearest", region=guard_reg, budget=500, relief=[(P.det, 0.5)],
                    game=lambda: plate_game(xg0, xg1, GUARD_HZ, 52.0, 24.0, -GUARD_TOP, -GUARD_BOT, 3.0, 18))
@@ -433,7 +444,7 @@ def main():
     lv = nd.gaussian_filter(v, 0.8) - nd.gaussian_filter(v, 3.0)
     washer = nd.gaussian_filter((grip_reg & (lv < -0.035)).astype(np.float32), 0.8)
     gpt = turned_e("grip", GRIP[0], GRIP[1], cen, grip_a, grip_reg, 1500, [(P.det, 0.8), (washer, -0.8)],
-                   step=0.5, n_theta=400, game_theta=20, game_rows=60, inset=2.5)
+                   step=0.6, n_theta=400, game_theta=20, game_rows=60, inset=2.5)
     parts.append(gpt)
     print(f"  grip: {2 * grip_a(np.array([1280.0]))[0]:.0f} px wide on a rib, grooves {9.0:.0f} px deep")
     for nm, r0, r1, kind in RINGS_P:
@@ -458,7 +469,10 @@ def main():
     pom_reg = brass & (rows >= POMMEL[0] - 4) & (cols > 1236) & ~(np.hypot(cols - HOLE[0], rows - HOLE[1] - 4) < HOLE_R + 4)
     ppart = L.Part("pommel", Vp, Fp, fill="rot", axis=(np.array([float(cen(1680.0)), 0, 0]), np.array([0, 1.0, 0])),
                    region=pom_reg, budget=800, relief=[(P.det, 0.6)], game=lambda: pommel_mesh(9.0, 24))
-    ppart.squeeze = sag_squeeze(cen, p_a, lambda row: QZ * p_a(row), 2.5)
+    psq = sag_squeeze(cen, p_a, lambda row: QZ * p_a(row), 2.5)
+    def pom_sq(Q):          # the rounded end paints from above the bright rim light along its bottom edge
+        q = psq(Q); q[:, 1] = np.maximum(q[:, 1], -(BUTT - 12.0)); return q
+    ppart.squeeze = pom_sq
     parts.append(ppart)
 
     # ================= LANYARD (charm): one closed loop of braided cord, and the knot =================

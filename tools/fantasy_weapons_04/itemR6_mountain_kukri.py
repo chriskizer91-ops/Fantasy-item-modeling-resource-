@@ -311,7 +311,7 @@ def main():
 
     flats_soft = nd.gaussian_filter((zone == 0).astype(np.float32), 2.0)
     bdet = P.det * (0.3 + 0.7 * flats_soft) * np.clip(H / 4.0, 0, 1)
-    blade_paint = blade_geo & M & ~brass & (rows < 1112) & (v < 0.42)
+    blade_paint = blade_geo & M & ~brass & ((rows < 1098) | ((rows < 1112) & (v < 0.42)))   # not the bolster's bright rim
     step_b = 0.8
     parts = []
     blade = kit.plate("blade", blade_geo, blade_prof, step_b, blade_paint, 2600, [(bdet, 0.55)])
