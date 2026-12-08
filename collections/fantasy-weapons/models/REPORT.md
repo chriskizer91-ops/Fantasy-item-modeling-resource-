@@ -1318,3 +1318,59 @@ Not fixed in the shared files; each helper worked round it in its own script.
   close camera's angle grows along the weapon. So guards and pommels look a little different from his on the sheet.
 - **The cutout took a stepped dark fringe** along the rondel's shadowed side; the rondel takes the edge where the
   steel is brighter and smooths it.
+
+## Hanging parts that move
+
+Christopher asked that "the dangly bits of each of these pieces dangle and behave appropriately in relation to a
+downward gravitational pull or movement", and then made it plainer: "I meant all of the objects that hang from their
+weapon. Like those feathers there's ribbons and they should be flowing and acting realistically". One helper wrote
+`effects/dangle.js` (how it works is in `effects/README.md`). The page has two new buttons: **Turn** (point up,
+level, point down) and **Swing**. Seven weapons have hanging parts. For each there is a strip `dangle-<id>.jpg`
+(point up, level, point down, mid-swing) and a short clip of one swing, `swing-<id>.gif`.
+
+| Weapon | What hangs | How it moves | What is still wrong |
+|---|---|---|---|
+| Faire Cutler's Knife | the knot and two ribbon tails | The tails trail, fly apart, twist and ripple, and settle with a few soft swings. | Nothing seen. |
+| The Witching Hour | two ribbon tails, the key on its curl | The tails stream out and swing back for about a second. | The key and curl move as one lump. Held level, the ribbon creeps a little until it comes to rest. |
+| Owl-Hush Knife | two feathers on cords with beads | The two fan apart and fall back, and stay stiff. | Each cord, bead and feather is one piece in the model, so a bead doesn't swing apart from its feather. |
+| The Heron Queen's Spear | the feather skirt | Hangs neatly in every pose; flaps in a swing. | The model's skirt is one sheet per side, so feathers move in clumps, and mid-swing it crumples like paper. It can shiver against the shaft after a hard snap. |
+| Peat-Cutter's Hook Knife | chain and lantern | Each link moves; the lantern swings as a weight. | Nothing seen. |
+| The Bell-Ringer's War Hammer | thong, bell, clapper | The thong bends; the bell swings as a weight. | Held point down, the bell lies against the grip and is mostly hidden. |
+| The Ironwood Camp Knife | braided loop and knot | Hangs and swings. | Bunches mid-swing, more like soft cord than a stiff braid. |
+
+For all seven: nothing moves unless the weapon moves (no breeze); held still, the parts are brought to rest after
+3 seconds; hanging pieces are only roughly kept from passing through each other, though they are kept out of the
+weapon. Two weapons needed a setting beyond the automatic rule (the spear's feathers held firmer at the root, the
+owl's feathers a little softer); they are in a small table in `tools/effects/build_effects_viewer.py`.
+
+## The coordinator's check of the second round (Dec 8, 2026)
+
+- **Made its own sheet for each changed and each new knife as it was handed back,** and read it at full size beside
+  his picture with the helper's close-ups, before putting it on the live page. All eight were accepted at the first
+  hand-back.
+    - **Seax, kukri, camp knife:** from his angle each is the same knife as before; end-on the grips, collars and caps
+      are clean ovals, and the camp knife's guard no longer stands out past the grip.
+    - **Lantern Hanger:** the mark shows on the front and on the back, each reading the right way round.
+    - **Owl-Hush Knife:** the feathers are beside the head as painted; the back of the head is barred feathers all
+      round, patterned and symmetric.
+    - **Messer:** reads as his: the long curved blade with its clip and fuller, square guard, walnut slabs with three
+      rivets, the beaked cap, the nail. From his angle the guard is a thinner bar than his chunky band. The nail lies
+      along the guard as painted, where a real messer's nail stands out from the flat.
+    - **Rondel:** reads as his: faceted spike, hammered copper disc, spiral leather grip, wheel pommel with the two
+      masks in real relief. From his angle the guard's ellipse is a little fatter than his.
+    - **Main-gauche:** reads as his: needle blade with nine notches, long quillons, the sail-shaped shell curling
+      round to the pommel with open space behind it, the side ring, the wired grip. From behind, the shell's inner
+      face is dark and streaky and the neck under the block is plain (both hidden in his picture).
+- **Rebuilt all nine from their scripts** with `run_all.sh` (5 minutes 22 seconds). All nine files came out byte for
+  byte the same as the helpers'.
+- **Hanging parts:** read the strips, and the swing frames of the ribbon knife, the glaive, the owl knife and the
+  spear, at full size. The table above is what was seen. The helper's own list of weak spots matched.
+- **Shot the effects page** for all seventeen weapons in the four looks, and the seven strips: no page errors, every
+  weapon in frame on a phone screen. The page is 16.9 MB.
+- **Not re-measured:** the sculpt triangle counts and the sizes inside each knife, which are the helpers' numbers.
+- **Questions for Christopher from this round:**
+    - The messer's nail: as painted (lying along the guard), or standing out from the flat as on a real messer?
+    - Are the oval grips and the new lengths right (seax 36 cm, kukri 40 cm, Owl-Hush Knife 32 cm)?
+    - Should the spear's feathers and the owl knife's beads be rebuilt as separate pieces so each moves on its own?
+    - Should hanging parts stir in a light breeze when the weapon is still?
+- All sizes, origins and grip points are proposals until he confirms them.
