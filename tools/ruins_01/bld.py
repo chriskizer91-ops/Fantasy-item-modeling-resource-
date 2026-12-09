@@ -555,3 +555,235 @@ def write_glb_building(path, title, mats, nodes, pivots=None, extras=None, jpeg_
     gl.set_binary_blob(b"".join(blobs))
     gl.save_binary(path)
     return os.path.getsize(path), node_tris
+
+
+# ---------------------------------------------------------------- round walls (added for the watchtower)
+# Everything below is new; nothing above was changed, so the house rebuilds the same.
+
+class Ring:
+    """A round wall face that may taper: radius R(y) (a function of height), angles theta measured from +Z
+    toward +X, so a point is (R sin theta, y, R cos theta). Its face coordinates are (u, v) = (theta * R0, y):
+    u is about metres round the wall (exactly at radius R0). `inward`: the face looks into the shaft (the
+    inside of the wall). theta0: where the angles are cut open (a point's angle is read in [theta0, theta0+2pi))."""
+    def __init__(self, R, R0, theta0=0.0, inward=False, dy=1e-3):
+        self.R, self.R0, self.t0, self.dy = R, float(R0), float(theta0), dy
+        self.sign = -1.0 if inward else 1.0
+
+    def theta(self, P):
+        t = np.arctan2(P[:, 0], P[:, 2])
+        return self.t0 + np.mod(t - self.t0, 2 * np.pi)
+
+    def frame(self, Q):
+        """Per point: the face's direction along u, along v (both in metres per unit), and its normal."""
+        t = Q[:, 0] / self.R0; y = Q[:, 1]; r = self.R(y)
+        dr = (self.R(y + self.dy) - self.R(y - self.dy)) / (2 * self.dy)
+        ea = np.c_[np.cos(t), np.zeros_like(t), -np.sin(t)] * (r / self.R0)[:, None]
+        ey = np.c_[dr * np.sin(t), np.ones_like(t), dr * np.cos(t)]
+        n = L.normalize(np.cross(ea, ey)) * self.sign
+        return ea, ey, n
+
+    def to3d(self, Q, h=None):
+        t = Q[:, 0] / self.R0; y = Q[:, 1]; r = self.R(y)
+        V = np.c_[r * np.sin(t), y, r * np.cos(t)]
+        if h is not None:
+            V = V + self.frame(Q)[2] * np.asarray(h, float)[:, None]
+        return V
+
+    def to2d(self, P):
+        """World points (on or near the face) -> face coordinates, and the face's frame there."""
+        Q = np.c_[self.theta(P) * self.R0, P[:, 1]]
+        ea, ey, n = self.frame(Q)
+        return Q, ea, ey, n
+
+
+def face2d_rows(outer, holes=(), step=0.01, rows=(), along=None):
+    """face2d, plus extra lines of points at the heights `rows` (v values), `along` apart, so the
+    triangles follow those lines (the edges of a carved band, say) even on a coarse game face."""
+    along = along or step
+    polys = [np.asarray(outer, float)] + [np.asarray(h, float) for h in holes]
+    B = []
+    for poly in polys:
+        for a, b in zip(poly, np.roll(poly, -1, 0)):
+            n = max(1, int(np.ceil(np.linalg.norm(b - a) / step - 1e-9)))
+            t = np.arange(n) / n
+            B.append(a + t[:, None] * (b - a))
+    B = np.unique(np.round(np.concatenate(B), 7), axis=0)
+    lo = polys[0].min(0); hi = polys[0].max(0)
+    us = np.arange(lo[0] + step / 2, hi[0], step); vs = np.arange(lo[1] + step / 2, hi[1], step)
+    G = np.stack(np.meshgrid(us, vs), -1).reshape(-1, 2)
+    rows = np.asarray(sorted(rows), float)
+    if len(rows) and len(G):
+        G = G[np.min(np.abs(G[:, 1:2] - rows[None]), 1) > 0.45 * step]
+    uu = np.arange(lo[0] + along / 2, hi[0], along)
+    R = [np.c_[uu, np.full(len(uu), v)] for v in rows]
+    if R:
+        G = np.r_[G, np.concatenate(R)]
+    if len(G):
+        G = G[inpoly(G, polys)]
+    if len(G):
+        d = cKDTree(B).query(G)[0]
+        G = G[d > 0.45 * min(step, along)]
+    P = np.r_[B, G]
+    tri = Delaunay(P).simplices
+    keep = inpoly(P[tri].mean(1), polys)
+    F = tri[keep]
+    a = P[F[:, 1]] - P[F[:, 0]]; b = P[F[:, 2]] - P[F[:, 0]]
+    neg = a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0] < 0
+    F[neg] = F[neg][:, [0, 2, 1]]
+    return P, F
+
+
+def loft(path_a, path_b, n_across, closed=False):
+    """A strip between two matching 3D polylines (same number of points), n_across points across.
+    Returns V, F, s (along: metres along path_a), t (0..1 across)."""
+    A = np.asarray(path_a, float); Bp = np.asarray(path_b, float); n = len(A)
+    t = np.linspace(0, 1, n_across)
+    V = (A[:, None, :] * (1 - t)[None, :, None] + Bp[:, None, :] * t[None, :, None]).reshape(-1, 3)
+    ids = np.arange(n * n_across).reshape(n, n_across)
+    if closed:
+        ids = np.r_[ids, ids[:1]]
+    a = ids[:-1, :-1]; b = ids[1:, :-1]; c = ids[:-1, 1:]; d = ids[1:, 1:]
+    F = np.r_[np.c_[a.ravel(), b.ravel(), c.ravel()], np.c_[b.ravel(), d.ravel(), c.ravel()]]
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=1))]
+    S, T = np.meshgrid(s, t, indexing="ij")
+    return V, F, S.ravel(), T.ravel()
+
+
+def bake_tex2(parts, GV, GF, GL, size, layout, ext=0.004, chunk=1_500_000, log=print):
+    """bake_tex for big texture sets (4096 px and up), done a slice of texels at a time so it fits in
+    memory, and for curved faces. Besides what bake_tex knows (p.paint2d with p.fit2d for flat faces,
+    p.paint3d, the nearest sculpt points), a part may carry:
+      p.to2d(P) -> (Q, ea, ey, n)   world -> face coordinates and the face's frame there (a Ring's to2d):
+                                    with p.paint2d(Q) -> (colour, height) each texel is painted straight
+                                    from his picture, and its normal comes from the same heights;
+                                    p.height2d(Q) -> height (optional, quicker than paint2d for the slope)
+      p.st, p.uvpaint(st) -> colour each sculpt point's own coordinates on the part (along, across ...);
+                                    a texel takes its neighbours' coordinates and is painted there."""
+    vmap, idx, uv = layout
+    GN = L.vertex_normals(GV, GF)
+    V2 = GV[vmap]; N2 = GN[vmap]; F2 = idx
+    W = H = size
+    px = uv[:, 0] * W; py = (1 - uv[:, 1]) * H
+    idimg = Image.new("I", (W, H), -1)
+    dr = ImageDraw.Draw(idimg)
+    for t, (a, b, c) in enumerate(F2):
+        dr.polygon([(px[a], py[a]), (px[b], py[b]), (px[c], py[c])], fill=int(t))
+    tid = np.asarray(idimg, np.int32).copy()
+    del idimg
+    cov = tid >= 0
+    dist, gi = nd.distance_transform_edt(~cov, return_distances=True, return_indices=True)
+    grow = (dist <= 1.5) & ~cov
+    tid[grow] = tid[gi[0][grow], gi[1][grow]]
+    del dist, gi, grow
+    cov = tid >= 0
+    rr, cc = np.nonzero(cov)
+    e1 = V2[F2[:, 1]] - V2[F2[:, 0]]; e2 = V2[F2[:, 2]] - V2[F2[:, 0]]
+    d1 = uv[F2[:, 1]] - uv[F2[:, 0]]; d2 = uv[F2[:, 2]] - uv[F2[:, 0]]
+    r_ = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]
+    r_ = np.where(np.abs(r_) < 1e-14, 1e-14, r_)
+    Tf = (e1 * d2[:, 1:2] - e2 * d1[:, 1:2]) / r_[:, None]
+    Bf = (e2 * d1[:, 0:1] - e1 * d2[:, 0:1]) / r_[:, None]
+    cimg = np.zeros((H, W, 3), np.float32); nimg = np.zeros((H, W, 3), np.float32); eimg = np.zeros((H, W), np.float32)
+    trees = {}
+    for k0 in range(0, len(rr), chunk):
+        r1, c1 = rr[k0:k0 + chunk], cc[k0:k0 + chunk]
+        t = tid[r1, c1]
+        tri = F2[t]
+        x = c1 + 0.5; y = r1 + 0.5
+        ax, ay = px[tri[:, 0]], py[tri[:, 0]]; bx, by = px[tri[:, 1]], py[tri[:, 1]]; cx, cy = px[tri[:, 2]], py[tri[:, 2]]
+        den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+        den = np.where(np.abs(den) < 1e-12, 1e-12, den)
+        w0 = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / den
+        w1 = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / den
+        w0 = np.clip(w0, -0.5, 1.5); w1 = np.clip(w1, -0.5, 1.5); w2 = 1 - w0 - w1
+        P = w0[:, None] * V2[tri[:, 0]] + w1[:, None] * V2[tri[:, 1]] + w2[:, None] * V2[tri[:, 2]]
+        Nn = L.normalize(w0[:, None] * N2[tri[:, 0]] + w1[:, None] * N2[tri[:, 1]] + w2[:, None] * N2[tri[:, 2]])
+        T = Tf[t]; Bt = Bf[t]
+        T = L.normalize(T - Nn * np.einsum("ij,ij->i", T, Nn)[:, None])
+        Bt = L.normalize(Bt - Nn * np.einsum("ij,ij->i", Bt, Nn)[:, None])
+        col = np.zeros((len(t), 3)); nrm = np.zeros((len(t), 3)); emi = np.zeros(len(t))
+        lab = GL[t]
+        for li in np.unique(lab):
+            p = parts[li]; s = lab == li
+            paint2d = getattr(p, "paint2d", None); to2d = getattr(p, "to2d", None)
+            offset = getattr(p, "C0", None) is not None and np.abs(p.C - p.C0).max() > 0.5
+            need_nn = (paint2d is None or offset or isinstance(p.emissive, np.ndarray)
+                       or getattr(p, "uvpaint", None) is not None)
+            if need_nn:
+                if li not in trees:
+                    trees[li] = cKDTree(p.V)
+                d, j = trees[li].query(P[s], k=4, workers=-1)
+                wgt = 1 / np.maximum(d, 1e-6); wgt /= wgt.sum(1, keepdims=True)
+            if paint2d is not None and to2d is not None:              # a curved face (a round wall)
+                Q, ea, ey, n0 = to2d(P[s])
+                C0, h0 = paint2d(Q)
+                hf = getattr(p, "height2d", None) or (lambda q: paint2d(q)[1])
+                ga = (hf(Q + [ext, 0]) - h0) / ext; gy = (hf(Q + [0, ext]) - h0) / ext
+                n = L.normalize(n0 - ga[:, None] * ea / np.einsum("ij,ij->i", ea, ea)[:, None]
+                                - gy[:, None] * ey / np.einsum("ij,ij->i", ey, ey)[:, None])
+                col[s] = np.asarray(C0, float) + (np.einsum("ij,ijk->ik", wgt, (p.C - p.C0)[j]) if offset else 0)
+                nrm[s] = n
+            elif paint2d is not None:                                  # a flat face, as bake_tex does it
+                Q = np.c_[P[s], np.ones(s.sum())] @ p.fit2d
+                C0, h0 = paint2d(Q)
+                _, ha = paint2d(Q + [ext, 0]); _, hy = paint2d(Q + [0, ext])
+                ga, gy = (ha - h0) / ext, (hy - h0) / ext
+                ea, ey, n0 = p.axes2d
+                n = L.normalize(n0[None] - ga[:, None] * ea[None] / (ea @ ea) - gy[:, None] * ey[None] / (ey @ ey))
+                col[s] = np.asarray(C0, float) + (np.einsum("ij,ijk->ik", wgt, (p.C - p.C0)[j]) if offset else 0)
+                nrm[s] = n
+            elif getattr(p, "uvpaint", None) is not None:              # painted at its own coordinates
+                st = np.einsum("ij,ijk->ik", wgt, np.asarray(p.st, float)[j])
+                col[s] = p.uvpaint(st)
+                nrm[s] = L.normalize(np.einsum("ij,ijk->ik", wgt, p.N[j]))
+            else:
+                paint3d = getattr(p, "paint3d", None)
+                col[s] = paint3d(P[s], Nn[s]) if paint3d is not None else np.einsum("ij,ijk->ik", wgt, p.C[j])
+                nrm[s] = L.normalize(np.einsum("ij,ijk->ik", wgt, p.N[j]))
+            if isinstance(p.emissive, np.ndarray):
+                emi[s] = np.einsum("ij,ij->i", wgt, p.emissive[j])
+            elif callable(p.emissive):
+                emi[s] = p.emissive(P[s])
+            else:
+                emi[s] = 1.0 if p.emissive else 0.0
+        tn = np.c_[np.einsum("ij,ij->i", nrm, T), np.einsum("ij,ij->i", nrm, Bt), np.einsum("ij,ij->i", nrm, Nn)]
+        tn[:, 2] = np.maximum(tn[:, 2], 0.05); tn = L.normalize(tn)
+        cimg[r1, c1] = col; nimg[r1, c1] = tn * 0.5 + 0.5; eimg[r1, c1] = emi
+    pi = nd.distance_transform_edt(~cov, return_distances=False, return_indices=True)
+    cimg = cimg[pi[0], pi[1]]; nimg = nimg[pi[0], pi[1]]; eimg = eimg[pi[0], pi[1]]
+    del pi
+    cimg = np.clip(cimg, 0, 255).astype(np.uint8)
+    nimg = np.clip(nimg * 255, 0, 255).astype(np.uint8)
+    emap = None
+    if eimg.max() > 0:
+        emap = np.clip(cimg.astype(np.float32) * eimg[..., None], 0, 255).astype(np.uint8)
+    return dict(V=V2, N=N2, F=F2, uv=uv, color=cimg, normal=nimg, emissive=emap,
+                coverage=cov.mean(), cover=cov, layout=(vmap, idx, uv))
+
+
+def bake_building2(parts, size, log=print):
+    """bake_building with bake_tex2: big texture sets and curved faces."""
+    GV, GF, GL = L.build_game(parts, log=lambda *a: None)
+    weights = [getattr(p, "weight", 1.0) for p in parts]
+    t = time.time()
+    lay = weighted_layout(GV, GF, GL, weights, size)
+    log(f"    uv layout {time.time() - t:.0f} s")
+    t = time.time()
+    g = bake_tex2(parts, GV, GF, GL, size, lay, log=log)
+    log(f"    bake {time.time() - t:.0f} s, texture used {g['coverage'] * 100:.0f}%")
+    g["GL"] = GL
+    return g
+
+
+def texel_density(g, GL, labels, parts):
+    """Texture pixels per metre for each part (the square root of texels per square metre)."""
+    vmap, idx, uv = g["layout"]; V = g["V"]; F = g["F"]; size = g["color"].shape[0]
+    a3 = 0.5 * np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1)
+    d1 = uv[F[:, 1]] - uv[F[:, 0]]; d2 = uv[F[:, 2]] - uv[F[:, 0]]
+    a2 = 0.5 * np.abs(d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) * size * size
+    out = {}
+    for li, p in enumerate(parts):
+        s = GL == li
+        if s.any() and a3[s].sum() > 0:
+            out[p.name] = float(np.sqrt(a2[s].sum() / a3[s].sum()))
+    return out
