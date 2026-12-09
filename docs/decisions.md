@@ -2,6 +2,18 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 9, 2026
+
+- **The Old Stone House looks good; it should be bigger against the walker.** "It looks good to me. I would say it
+  could be bigger compared to the perspective of the cameraman cuz it kind of feels like the camera perspective is a
+  person that's taller than the door is tall, but other than that I don't think that's you changing anything visually.
+  It's just like the scale of the perspective of the camera." Read as: nothing about the look changes; the building
+  grows against a person-sized camera (eye height stays 1.6 m). How much bigger is not decided: his artifact has
+  three size buttons to try by walking (A as now with a 1.9 m door, B 1.2 times, C 1.4 times). Claude's suggestion is
+  B. Until he names one, the saved model stays at A.
+- **More buildings.** He asked whether the next ones would be easier and "what would it take to continue". He has not
+  named the next building yet.
+
 ## December 8, 2026 (evening)
 
 - **Buildings can be walked through.** "Built into the script for writing the models of a building. We have to have

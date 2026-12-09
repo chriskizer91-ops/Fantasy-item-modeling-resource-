@@ -74,5 +74,9 @@ The first building is the Old Stone House (Dec 8, 2026). The scripts are in `too
   highlights and stretched paint. The first pass needed a second for exactly that. So check a building from its four
   corners and both ends, not only from his pictures' sides, and paint each material only from a copy of the picture
   that holds that material alone (straw from straw, roses from roses).
+- **Choosing a size by walking it.** A building's size is easier to judge on foot than from a number. The viewer takes
+  `?size=1.2` (the building 1.2 times bigger against the same walker) and `?try=1,1.2,1.4` (a row of size buttons);
+  `RUINS_TRY_SIZES=1,1.2,1.4 python3 build_artifact.py <folder>` puts those buttons in the artifact. They only scale
+  what is shown. Once he picks, rebuild the model at that size.
 - **Seeing it in the Claude app.** `tools/ruins_01/build_artifact.py` lays the walking viewer out as files for a
   claude.ai artifact. An artifact does not serve `.glb` files, so the model travels as a script of text beside the page.

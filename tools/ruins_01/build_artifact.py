@@ -16,6 +16,8 @@ from walk import walk_block
 REPO = os.path.dirname(os.path.dirname(HERE))
 LIB = "/home/claude/chriskizer91-ops/the-cast-of-five-on-thariea-/lib/three/"
 MODELS_DIR = os.environ.get("RUINS_MODELS") or os.path.join(REPO, "collections", "altar-pieces-and-places", "models")
+# RUINS_TRY_SIZES=1,1.2,1.4 adds a row of size buttons, so he can choose a building's size by walking it
+TRY = "window.TRY_SIZES=[%s];" % os.environ["RUINS_TRY_SIZES"] if os.environ.get("RUINS_TRY_SIZES") else ""
 SEARCH = ("A 3D model of a ruined stone cottage with a broken thatched roof that you can turn with one finger and "
           "walk through from a first-person camera. Buttons switch between the outside view and walking, jump "
           "inside the room, and open the door. Dark plum background with gold buttons, made for a phone. "
@@ -59,7 +61,7 @@ def main():
          "  const g = (await new GLTFLoader().parseAsync(u.buffer, '')).scene;"),
         ("try { list = await (await fetch('collections/altar-pieces-and-places/models/manifest.json')).json(); }", "try { list = MANIFEST; }"),
         ("document.title = 'Ruins viewer · ' + man.name; ", ""),
-        ('<script type="module">', '<script>const MANIFEST=' + json.dumps(man) + ';</script>\n<script type="module">'),
+        ('<script type="module">', '<script>const MANIFEST=' + json.dumps(man) + ';' + TRY + '</script>\n<script type="module">'),
     ]
     for a, b in swaps:
         assert a in h, a[:60]

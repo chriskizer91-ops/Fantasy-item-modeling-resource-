@@ -21,6 +21,8 @@ nav{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(14px + var(--s
 #hint{color:var(--soft);font:14px system-ui,sans-serif;transition:opacity .6s;text-shadow:0 1px 3px #000;text-align:center}
 .row{display:flex;gap:8px;width:min(520px,100%);pointer-events:auto}
 .row button{flex:1;min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif;cursor:pointer;padding:4px 6px}
+#sizes button{min-height:44px;font-size:14px}
+.row[hidden]{display:none}
 .row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241a10}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #msg{position:fixed;inset:0;display:grid;place-items:center;color:var(--soft);font:15px system-ui,sans-serif;pointer-events:none}
@@ -41,6 +43,7 @@ body.walk #name{font-size:18px;opacity:.8}
 <div id="stick" aria-label="Walking stick: push it the way you want to walk"><i></i></div>
 <nav>
   <div id="hint">Drag to turn the building · pinch to come closer</div>
+  <div class="row" id="sizes" hidden></div>
   <div class="row">
     <button id="walk" aria-pressed="false">Walk</button>
     <button id="inside" aria-pressed="false">Go inside</button>
@@ -78,7 +81,7 @@ scene.add(new THREE.HemisphereLight('#f4efff', '#3a2a4a', 1.7));
 const key = new THREE.DirectionalLight('#fff0dc', 2.0); scene.add(key);
 const rim = new THREE.DirectionalLight('#a9bbff', 0.9); scene.add(rim);
 
-let man = null, W = null, door = null, doorAim = 0, doorNow = 0;
+let man = null, man0 = null, root = null, bigNow = 1, W = null, door = null, doorAim = 0, doorNow = 0;
 let mode = 'out';                              // 'out' = outside view, 'walk' = walking
 let OUT_TARGET = new THREE.Vector3(0, 1.5, 0.4), outHalf = [3.7, 3.4];
 let outDist = 14, outDir = new THREE.Vector3(Math.sin(0.44) * Math.cos(0.35), Math.sin(0.35), Math.cos(0.44) * Math.cos(0.35));
@@ -193,6 +196,32 @@ function amInside() {
   return me.x > r.x[0] && me.x < r.x[1] && me.z > r.z[0] && me.z < r.z[1];
 }
 
+/* ---------- trying a size ---------- */
+function setSize(big) {
+  // Show the building `big` times its saved size against the same walker, without changing the saved model:
+  // a way to choose a building's real size by eye before it is rebuilt at that size. ?size=1.2 starts at 1.2.
+  big = Math.max(0.5, Math.min(3, big || 1));
+  const wasIn = amInside(); bigNow = big; man = JSON.parse(man0);
+  const k = v => v * big, r = man.inside.floor_rect_m;
+  man.bounds_m = man.bounds_m.map(p => p.map(k)); r.x = r.x.map(k); r.z = r.z.map(k); r.y *= big;
+  // the walker stays a person: the same distance back from the door, looking at the same height
+  const o = man.walk.start_outside, i = man.walk.start_inside, front = man.walls_m.depth / 2, floor = i.position_m[1];
+  o.position_m = [o.position_m[0] * big, o.position_m[1], front * big + (o.position_m[2] - front)];
+  o.look_at_m = [o.look_at_m[0] * big, o.look_at_m[1], o.look_at_m[2] * big];
+  i.position_m = i.position_m.map(k); i.look_at_m = [i.look_at_m[0] * big, floor * big + (i.look_at_m[1] - floor), i.look_at_m[2] * big];
+  for (const n of ['length', 'depth']) man.walls_m[n] = +(man.walls_m[n] * big).toFixed(2);
+  W = man.walk;
+  const w = man.walls_m;
+  $('nums').textContent = `${w.length} × ${w.depth} m · ${man.triangles.toLocaleString()} triangles`;
+  root.scale.setScalar(big); root.updateMatrixWorld(true);
+  T = trianglesOf(root, door, null); buildGrid(); if (door && !DT) DT = trianglesOf(door, null, door);
+  const b = man.bounds_m;                      // frame the whole model in the outside view
+  OUT_TARGET.set((b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2 - 0.4 * big, (b[0][2] + b[1][2]) / 2);
+  const rad = Math.hypot(b[1][0] - b[0][0], b[1][2] - b[0][2]) / 2;
+  outHalf = [rad * 0.66, Math.max(rad * 0.6, (b[1][1] - b[0][1]) * 0.76)];
+  if (mode === 'walk') setMode('walk', wasIn ? W.start_inside : W.start_outside); else setMode('out');
+}
+
 /* ---------- the two views ---------- */
 function fitDist() {   // back off until the building fits between the name and the buttons
   const half = Math.tan(THREE.MathUtils.degToRad(40 / 2));
@@ -274,20 +303,25 @@ window.viewerState = () => ({ mode, inside: amInside(), door: +doorNow.toFixed(2
   try { list = await (await fetch('collections/altar-pieces-and-places/models/manifest.json')).json(); }
   catch (e) { $('msg').textContent = 'Could not load the list.'; return; }
   man = list.find(m => m.id === q.get('id')) || list[0];
-  W = man.walk;
-  document.title = 'Ruins viewer · ' + man.name; $('name').textContent = man.name;
-  const w = man.walls_m;
-  $('nums').textContent = `${w.length} × ${w.depth} m · ${man.triangles.toLocaleString()} triangles`;
+  man0 = JSON.stringify(man);
   const g = (await new GLTFLoader().loadAsync('collections/altar-pieces-and-places/models/' + man.file)).scene;
-  scene.add(g); g.updateMatrixWorld(true);
+  root = g; scene.add(g);
   const sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy());      // walls seen at a slant stay sharp instead of smearing
   g.traverse(o => { if (o.isMesh) for (const k of ['map', 'normalMap', 'emissiveMap']) if (o.material[k]) { o.material[k].anisotropy = sharp; o.material[k].needsUpdate = true; } });
   door = g.getObjectByName('door');
-  T = trianglesOf(g, door, null); buildGrid(); if (door) DT = trianglesOf(door, null, door);
-  const b = man.bounds_m;                      // frame the whole model in the outside view
-  OUT_TARGET.set((b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2 - 0.4, (b[0][2] + b[1][2]) / 2);
-  const r = Math.hypot(b[1][0] - b[0][0], b[1][2] - b[0][2]) / 2;
-  outHalf = [r * 0.66, Math.max(r * 0.6, (b[1][1] - b[0][1]) * 0.76)];
+  document.title = 'Ruins viewer · ' + man.name; $('name').textContent = man.name;
+  setSize(parseFloat(q.get('size')) || 1);
+  // ?try=1,1.2,1.4 (or TRY_SIZES set by the page) shows a row of size buttons, to choose the size by walking it
+  const tries = (q.get('try') || (window.TRY_SIZES || []).join(',')).split(',').map(parseFloat).filter(n => n > 0);
+  if (tries.length > 1) {
+    $('sizes').hidden = false; $('stick').style.bottom = 'calc(180px + var(--sb))';
+    tries.forEach((n, k) => {
+      const b = document.createElement('button'); b.textContent = 'ABCDE'[k] + ' · ' + (n === 1 ? 'as now' : n + ' times');
+      b.setAttribute('aria-pressed', n === bigNow); b.dataset.size = n;
+      b.onclick = () => { setSize(n); for (const c of $('sizes').children) c.setAttribute('aria-pressed', c === b); if (still) draw(); };
+      $('sizes').append(b);
+    });
+  }
   $('msg').textContent = '';
   setMode('out');
   if (q.get('door') === 'open') { setDoor(1); doorNow = 1; }

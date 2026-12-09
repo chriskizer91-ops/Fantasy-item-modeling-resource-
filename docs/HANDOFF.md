@@ -42,7 +42,15 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   Bog Oak Knife's shape. One modeling script could make all four.
 
 ### Waiting on Christopher
-- **The Old Stone House, for him to confirm** (all proposals): the size (walls 5.8 x 3.25 m, set by a 1.9 m door), the
+- **The Old Stone House: how much bigger.** On Dec 9 he said it looks good but the walker feels "taller than the door
+  is tall", so the building should be bigger against the camera (see `docs/decisions.md`). His artifact now has three
+  size buttons (A as now, B 1.2 times, C 1.4 times; made with `RUINS_TRY_SIZES=1,1.2,1.4 build_artifact.py`). They
+  only scale the picture; the saved model is still size A (walls 5.8 x 3.25 m, 1.9 m door). When he names a size:
+  apply it to the real model (one size number in `u3_old_stone_house.py` so the GLB, the manifest and the walk
+  numbers all grow together, eye height unchanged), rerun `run_all.sh` to WALK CHECK PASSED, update the catalog's
+  `size_cm_proposal`, `REPORT.md` and the artifact (build it without `RUINS_TRY_SIZES` to drop the buttons), and use
+  the same door-to-person scale for the next buildings.
+- **Still for him to confirm** (proposals): the
   floor 0.3 m up with a step, the part names, the building budget (about 17,000 triangles, 2048 px textures), and how
   walking is steered (a ring under the left thumb walks, a drag looks round, 1.6 m eye height). Also whether the 3D
   view shows in the artifact on his phone (the artifact check here cannot draw 3D).
