@@ -63,22 +63,30 @@ class Picture:
 
 class OnlyFrom(Picture):
     """A copy of a picture (never his file) in which every pixel outside `mask` is replaced by a pixel of
-    the mask: the one mirrored across the nearest mask edge, or, where that mirror falls outside the mask
-    too, one mirrored at half, a quarter, a tenth of that distance, or else the nearest mask pixel. A part
-    painted from it can only pick up the one material the mask holds (straw, roses, stone), wherever it
-    lands, and the copied stretch keeps its texture instead of a smear. Its relief is made from the copy."""
-    def __init__(self, pic, mask):
+    the mask the same distance along its row, a whole step of `period` pixels to the right or left (the
+    nearest such step that lands in the mask), or failing that, the same up or down its column; the few
+    left after that take the nearest mask pixel. Each stretch is copied whole, by a plain shift, so it
+    keeps its texture (no smear, no mirror swirls). A part painted from it can only pick up the one
+    material the mask holds (straw, roses, stone), wherever it lands. Its relief is made from the copy."""
+    def __init__(self, pic, mask, period=(37, 29), reach=700):
         H, W = mask.shape
-        ir, ic = nd.distance_transform_edt(~mask, return_distances=False, return_indices=True)
         rr, cc = np.indices(mask.shape)
-        sr, sc = ir.copy(), ic.copy()
+        sr, sc = rr.copy(), cc.copy()
         todo = ~mask
-        for f in (1.0, 0.5, 0.25, 0.1):
-            mr = np.clip(np.round(ir + f * (ir - rr)).astype(int), 0, H - 1)
-            mc = np.clip(np.round(ic + f * (ic - cc)).astype(int), 0, W - 1)
-            ok = todo & mask[mr, mc]
-            sr[ok], sc[ok] = mr[ok], mc[ok]
+        steps = [(0, k * d) for k in range(1, reach // period[0] + 1) for d in (period[0], -period[0])]
+        steps += [(k * d, 0) for k in range(1, reach // period[1] + 1) for d in (period[1], -period[1])]
+        for dr, dc in steps:
+            if not todo.any():
+                break
+            r2, c2 = rr + dr, cc + dc
+            inside = (r2 >= 0) & (r2 < H) & (c2 >= 0) & (c2 < W)
+            ok = todo & inside
+            ok[ok] = mask[r2[ok], c2[ok]]
+            sr[ok], sc[ok] = r2[ok], c2[ok]
             todo &= ~ok
+        if todo.any():
+            ir, ic = nd.distance_transform_edt(~mask, return_distances=False, return_indices=True)
+            sr[todo], sc[todo] = ir[todo], ic[todo]
         self.rel, self.img = pic.rel, pic.img
         self.pic = pic.pic[sr, sc]
         self.mask = self.fg = mask.copy()              # relief is normalised over the mask

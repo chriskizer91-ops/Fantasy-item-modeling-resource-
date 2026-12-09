@@ -33,6 +33,10 @@ const rim = new THREE.DirectionalLight('#a9bbff', 0.9); scene.add(rim);
 window.go = async (url, specs, opt) => {
   const g = (await new GLTFLoader().loadAsync(url)).scene;
   if (opt.unlit) g.traverse(o => { if (o.isMesh) { o.material = new THREE.MeshBasicMaterial({map: o.material.map}); } });
+  // sharp textures on surfaces seen at a slant (walls seen nearly edge-on), as any game engine sets it
+  const an = opt.noaniso ? 1 : r.capabilities.getMaxAnisotropy();
+  g.traverse(o => { if (o.isMesh) for (const k of ['map', 'normalMap', 'emissiveMap']) if (o.material[k]) { o.material[k].anisotropy = an; o.material[k].needsUpdate = true; } });
+  window.aniso = an;
   scene.add(g);
   const names = []; g.traverse(o => { if (o.name) names.push(o.name); });
   const door = g.getObjectByName('door');

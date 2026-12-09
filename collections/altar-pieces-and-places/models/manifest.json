@@ -3,13 +3,13 @@
   "id": "u3-the-old-stone-house",
   "name": "The Old Stone House",
   "file": "u3-the-old-stone-house.glb",
-  "sculpt_triangles": 2350174,
-  "triangles": 15350,
-  "kb": 5396,
+  "sculpt_triangles": 2420754,
+  "triangles": 16752,
+  "kb": 5384,
   "size_m": [
    8.989,
    4.472,
-   6.899
+   6.87
   ],
   "bounds_m": [
    [
@@ -20,7 +20,7 @@
    [
     4.591,
     4.3,
-    4.267
+    4.238
    ]
   ],
   "walls_m": {
@@ -83,7 +83,7 @@
    "outside": "2048 px colour JPEG q85, 2048 px normal map JPEG q80, 2048 px glow map (window only)",
    "inside": "2048 px colour JPEG q85, 2048 px normal map JPEG q80"
   },
-  "seconds": 34,
+  "seconds": 60,
   "catalog_ids": [
    "U3-out",
    "U3-in"
@@ -95,10 +95,10 @@
   "proposal": true,
   "nodes": {
    "house": {
-    "triangles": 5163
+    "triangles": 5167
    },
    "roof": {
-    "triangles": 5286
+    "triangles": 7088
    },
    "door": {
     "triangles": 258,
@@ -109,7 +109,7 @@
     ]
    },
    "props": {
-    "triangles": 3332
+    "triangles": 2928
    },
    "ground": {
     "triangles": 1311

@@ -1,6 +1,7 @@
 """Make the proof sheet for a building: a tall page for a phone. Each of his pictures sits beside the
-game model drawn from the same side: the main painting (three-quarter), front, rear, left, right, the
-empty room inside; then the model from above (the open roof) and the numbers.
+game model drawn from the same side: the main painting (three-quarter); then the model alone from its
+four corners (the angles a player sees it from: two front corners, two back corners); then front, rear,
+left, right, the empty room inside; then the model from above (the open roof) and the numbers.
 
 Run:  python3 -I make_sheet.py out.jpg [id]      (id as in manifest.json; default the old stone house)
 Draws with render.py (one headless Chrome).
@@ -30,6 +31,10 @@ PAIRS = {
         ("right", REFS + "side-views-left-and-right.png", (920, 40, 1730, 780), "RIGHT SIDE", "Model, right side"),
         ("inside", REFS + "empty-interior.png", None, "The empty room", "Model, inside (door behind you)"),
     ]}
+# the model alone from its four corners, each turned 40 degrees off the front or back and looking 25-30
+# degrees down (the angles a player mostly sees it from): (name, azimuth, elevation, label)
+CORNERS = [("fr", 40, 25, "Model, front-right corner"), ("fl", -40, 25, "Model, front-left corner"),
+           ("br", 140, 30, "Model, back-right corner"), ("bl", -140, 30, "Model, back-left corner")]
 
 
 def font(sz, bold=False):
@@ -73,6 +78,8 @@ def main():
                 s["hide"] = ["ground"]            # the elevations: the house, as his straight-on views draw it
         specs.append(s)
     specs.append(dict(name="top", **VIEWS["top"], w=1200, h=1200, half=4.6, center=[0.0, 1.0, 0.75]))
+    for v, az, el, _ in CORNERS:
+        specs.append(dict(name=v, az=az, el=el, w=1200, h=1200, half=5.2, center=[0.0, 1.5, 0.75]))
     files, names = render(os.path.join(TMP, bid), glb, specs)
     R = {os.path.basename(f)[len(bid) + 1:-4]: Image.open(f).convert("RGB") for f in files}
     print("nodes in the GLB:", names)
@@ -88,6 +95,9 @@ def main():
         a = fit(P, TILE, h, None if v in ("inside",) else pbg)
         b = fit(R[v], TILE, h, None if v == "inside" else BG)
         rows.append((lab_a, lab_b, a, b))
+        if v == "three":                  # right after his painting: the model as a player sees it
+            for (va, *_, la), (vb, *_, lb) in zip(CORNERS[0::2], CORNERS[1::2]):
+                rows.append((la, lb, fit(R[va], TILE, 560, BG), fit(R[vb], TILE, 560, BG)))
     top = fit(R["top"], TILE, TILE, BG)
 
     nt = man["nodes"]; wm = man["walls_m"]; dr = man["door"]; ins = man["inside"]

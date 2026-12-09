@@ -37,22 +37,43 @@ HOW HIS PICTURES WERE READ (all in collections/altar-pieces-and-places/art/)
   Left      plain stone to the eaves; above it the gable is open timber framing: a tie beam, two posts,
             two rails and the end pair of rafters crossing at the peak and sticking up.
   Right     the chimney: a shallow breast (10 cm proud) tapering from 1.38 m wide at the ground to the
-            0.85 x 0.8 m stack, which rises through the roof to a wider capstone course.
+            0.85 x 0.8 m stack, which rises through the roof to a wider capstone course. His front, rear
+            and main pictures draw the stack tapering: its outer face leans in by 18 cm between 3.2 and
+            3.7 m (most of that is hidden in the thatch). The cap's top is stone laid flat from the stack's
+            own face in the right view, not its thin front edge stretched across.
   Roof      mostly gone: a ridge beam, eight pairs of rafters (plus a short pair each side of the
             chimney), broken battens, a wall plate on each long wall. Thatch remnants are thick shaggy
             slabs cut to the thatch the FRONT and REAR views show: a full-height strip at the left end,
-            a ragged fringe along both eaves, a patch against the chimney.
-  Roses     the climbing rose mass round the door is a raised mass (up to 22 cm thick) cut to the roses
-            the front view shows; above the eaves it lies on the thatch.
+            a ragged fringe along both eaves, a patch against the chimney; the side views add a band
+            along both rakes at both ends. At the eaves and the gable ends the slab thins in a long wedge
+            and bends down (the eave fringe a radian per metre, the gable fringe four), and its edge is cut
+            back into tufts, so the straw hangs and tapers to wisps instead of ending in a roll. It is
+            painted only with straw: copies of his views in which every pixel that is not clearly straw
+            (pale tips, lavender-lit straw, timber, moss, stone, background) is replaced by the straw
+            next to it. Where the straw faces the end (the hanging fringe over a gable), the end view's
+            rake is used, laid from the bend to the tips.
+  Roses     the climbing rose mass round the door is a cushion cut to the roses the front view shows:
+            flat against the wall, up to about 18 cm proud in the middle, feathering to nothing over its outer
+            16 cm, so seen from the side it hugs the wall. Above the eaves it lies at the height of the
+            thatch, half as thick. Nothing grows in the doorway. Painted from a copy of the front view
+            that holds only blooms and leaves, so its sides and gaps are rose and leaf too.
   Props     the barrel (turned, with proud hoops and a brass tap) on two stone blocks at the front-right
-            corner against the chimney gable, as the right view shows; the copper downpipe from the
-            front eaves into it; the low broken dry-stone garden wall in an L: one leg along the left gable
-            (the left view), one running from there toward the path, 1 m in front of the house at its left
-            end and 1.7 m at its broken end (where the main painting puts it); loose stones by its end.
+            corner against the chimney gable, as the right view shows; the right view's barrel is wrapped
+            all the way round it (the 50 degrees it sees are mirrored back and forth, so the hoops run on
+            unbroken). The copper downpipe is a round tube with rounded elbows and collars, from the front
+            eaves into the barrel, coloured from the pipe the right view draws. The low broken dry-stone
+            garden wall in an L: one leg along the left gable (the left view), one running from there toward
+            the path, 1 m in front of the house at its left end and 1.7 m at its broken end (where the main
+            painting puts it). Its top is the face's top courses folded over; where the top steps, and at
+            its ends, the stones just behind are folded round the corner; the short leg's game faces keep
+            the stones' relief (it is seen nearly edge-on from both ends). Loose stones by its end: rounded,
+            each painted all round from one stone his left view draws whole, sitting on the ground.
   Ground    the main painting un-perspectived onto a 1 cm plan of the ground. Where it sees the ground,
             its own pixels; behind the house, the garden wall and the barrel, overlapping patches of its
             clean grass (three stretches read off the plan, not the path or fallen stones), each mirrored
-            at random and blended. Six flagstones from the door, cut to the stones on the plan; a step.
+            at random and blended. Toward the rim of the patch (where his painting draws the patch's
+            cut edge) the copied grass takes over, so the rolled-down edge shows no streaks. Six
+            flagstones from the door, cut to the stones on the plan; a step.
   Texture   flat faces (walls, gables, door, window, chimney, fireplace, floor, ground, garden wall) are
             painted texel by texel from his pictures with the same lookups that painted the sculpt, and
             their normal maps come from the same relief heights; the thatch, the roses, the barrel and
@@ -192,7 +213,7 @@ def clone(pic, box, dx, dy, feather=6):
 
 FOUR_W = B.Picture("refs/u3-the-old-stone-house/exterior-four-views.png")   # copy for the walls
 clone(FOUR_W, (590, 712, 15, 480), 1010, 0)        # front: wall foot behind the garden wall <- rear wall foot
-clone(FOUR_W, (505, 660, 772, 812), -120, 160)     # front: right corner behind the barrel
+clone(FOUR_W, (505, 665, 772, 812), 228, 0)       # front: right corner behind the barrel <- the rear view's clean corner stones
 SIDE_W = B.Picture("refs/u3-the-old-stone-house/side-views-left-and-right.png")
 clone(SIDE_W, (590, 760, 95, 705), 0, -150)        # left: gable foot behind the garden wall <- higher up
 clone(SIDE_W, (420, 760, 1088, 1240), 400, 0)      # right: behind the barrel and downpipe <- rear part
@@ -214,14 +235,21 @@ def add(name, V, F, C, node, mat, weight=1.0, game=None, budget=None, emis=None)
     return p
 
 
-def flat(name, outline, holes, to3d, normal, paint, node, mat, step, weight=1.0, game_step=0.45):
-    """A flat face: built in its own 2D coordinates, painted and given relief by paint(P2) -> C, disp."""
+def flat(name, outline, holes, to3d, normal, paint, node, mat, step, weight=1.0, game_step=0.45, game_relief=None):
+    """A flat face: built in its own 2D coordinates, painted and given relief by paint(P2) -> C, disp.
+    game_relief: a grid spacing in metres: the game model keeps the face's relief too, at that spacing
+    (for a face that is often seen nearly edge-on, where a flat painted face looks like stripes)."""
     P2, F = B.face2d(outline, holes, step * SK)
     V0 = to3d(P2)
     F = B.orient(V0, F, normal)
     C, disp = paint(P2)
     V = V0 + np.asarray(normal, float) * disp[:, None]
     def game():
+        if game_relief:
+            Pg, Fg = B.face2d(outline, holes, game_relief)
+            dg = paint(Pg)[1]
+            Vg = to3d(Pg) + np.asarray(normal, float) * dg[:, None]
+            return Vg, B.orient(Vg, Fg, normal)
         Pg, Fg = B.face2d(outline, holes, game_step)
         Vg = to3d(Pg); return Vg, B.orient(Vg, Fg, normal)
     p = add(name, V, F, C, node, mat, weight, game=game)
@@ -602,33 +630,55 @@ def box_faces(name, x0, x1, y0, y1, z0, z1, painters, node, mat, step=0.012, ski
 def side_paint(P):          # stack's +X face: right view
     c, r = stack_s_col(P[:, 0]), stack_s_row(P[:, 1])
     return SIDE.colour(c, r), SIDE.bump(c, r, RS_PPM, STONE)
+sx0, sx1, sz = STACK["x0"], STACK["x1"], STACK["z"]
+# His front, rear and main pictures draw the stack tapering: full width where it leaves the roof, its
+# outer (+X) face then leaning in by 18 cm over half a metre, straight again up to a wider cap course.
+# The right view sees no change (it looks straight at that face).
+SX_TOP = sx1 - 0.18
+stack_x1 = B.pwl([H, 3.20, 3.70, STACK["top"]], [sx1, sx1, SX_TOP, SX_TOP])
+# the stack's outer edge in the front and rear pictures, row by row (it flares toward the roof line)
+_f_edge = B.pwl([140, 152, 230, 260, 300, 340, 385], [787, 778, 780, 790, 800, 812, 812])
+_r_edge = B.pwl([140, 165, 220, 260, 300, 340, 400], [998, 1003, 1000, 990, 982, 970, 965])
 def front_stack(P):
-    c, r = stack_f_col(P[:, 0]), stack_f_row(P[:, 1])
+    r = stack_f_row(P[:, 1])
+    c = 680 + (P[:, 0] - sx0) / (stack_x1(P[:, 1]) - sx0) * (_f_edge(r) - 680)
     return FOUR.colour(c, r), FOUR.bump(c, r, F_PPM_Y, STONE)
 def rear_stack(P):
-    c, r = stack_r_col(P[:, 0]), stack_r_row(P[:, 1])
+    r = stack_r_row(P[:, 1])
+    c = 1110 + (P[:, 0] - sx0) / (stack_x1(P[:, 1]) - sx0) * (_r_edge(r) - 1110)
     return FOUR.colour(c, r), FOUR.bump(c, r, R_PPM_Y, STONE)
 def inner_stack(P):         # the face toward the roof: nobody's picture sees it; copies the +X face
     return side_paint(np.c_[-P[:, 0], P[:, 1]])
-sx0, sx1, sz = STACK["x0"], STACK["x1"], STACK["z"]
-box_faces("stack", sx0, sx1, H, STACK["top"], -sz, sz,
-          {"+x": side_paint, "+z": front_stack, "-z": rear_stack, "-x": inner_stack}, "house", 0, step=0.011)
-cx0, cx1, cz = sx0 - 0.05, sx1 + 0.05, sz + 0.05
+_ys = [H, 3.20, 3.70, STACK["top"]]
+for k in range(3):                                   # the +X face in three pieces: straight, leaning, straight
+    ya, yb = _ys[k], _ys[k + 1]; xa, xb = float(stack_x1(ya)), float(stack_x1(yb))
+    nrm = L.normalize(np.array([yb - ya, -(xb - xa), 0.0]))
+    flat(f"stack_+x{k}", [[-sz, ya], [sz, ya], [sz, yb], [-sz, yb]], [],
+         lambda P, ya=ya, yb=yb, xa=xa, xb=xb: np.c_[xa + (P[:, 1] - ya) * (xb - xa) / (yb - ya), P[:, 1], P[:, 0]],
+         nrm, side_paint, "house", 0, 0.011, game_step=0.6)
+_outl = [[sx0, H], [sx1, H], [sx1, 3.20], [SX_TOP, 3.70], [SX_TOP, STACK["top"]], [sx0, STACK["top"]]]
+for f, zz, nrm, pf in (("+z", sz, [0, 0, 1.0], front_stack), ("-z", -sz, [0, 0, -1.0], rear_stack)):
+    flat(f"stack_{f}", _outl, [], lambda P, zz=zz: np.c_[P[:, 0], P[:, 1], np.full(len(P), zz)], np.array(nrm), pf,
+         "house", 0, 0.011, game_step=0.6)
+flat("stack_-x", [[-sz, H], [sz, H], [sz, STACK["top"]], [-sz, STACK["top"]]], [],
+     lambda P: np.c_[np.full(len(P), sx0), P[:, 1], P[:, 0]], np.array([-1.0, 0, 0]), inner_stack, "house", 0, 0.011, game_step=0.6)
+cx0, cx1, cz = sx0 - 0.05, SX_TOP + 0.05, sz + 0.05
 def cap_paint(face):
     def f(P):
         if face == "+x":
             return side_paint(np.c_[P[:, 0] * sz / cz, P[:, 1]])
         if face == "-x":
             return side_paint(np.c_[-P[:, 0] * sz / cz, P[:, 1]])
-        if face == "+z":
-            return front_stack(np.c_[sx0 + (P[:, 0] - cx0) * (sx1 - sx0) / (cx1 - cx0), P[:, 1]])
-        if face == "-z":
-            return rear_stack(np.c_[sx0 + (P[:, 0] - cx0) * (sx1 - sx0) / (cx1 - cx0), P[:, 1]])
-        # top: flat capstones (as the main painting shows them from above): the front view's cap course,
-        # laid down three times across the depth, each copy turned the other way
-        u = (P[:, 0] - cx0) / (cx1 - cx0); v = 3 * (P[:, 1] + cz) / (2 * cz)
-        t = 1 - np.abs((v % 2) - 1)
-        return front_stack(np.c_[sx0 + u * (sx1 - sx0), STACK["top"] + 0.02 + t * (STACK["cap"] - STACK["top"] - 0.04)])
+        if face in ("+z", "-z"):        # the cap course of the front (rear) picture, edge to edge
+            r = (stack_f_row if face == "+z" else stack_r_row)(P[:, 1])
+            t = (P[:, 0] - cx0) / (cx1 - cx0)
+            c = 676 + t * (787 - 676) if face == "+z" else 1112 - t * (1112 - 998)
+            return FOUR.colour(c, r), FOUR.bump(c, r, F_PPM_Y, STONE)
+        # top: stone, laid flat from the stack's own face in the right view (its upper stones, rows
+        # 115-240, at the same scale), not the cap's thin front edge stretched across
+        c = stack_s_col(P[:, 1] * sz / cz)
+        r = 115 + (P[:, 0] - cx0) / (cx1 - cx0) * 125
+        return SIDE.colour(c, r), SIDE.bump(c, r, RS_PPM, STONE)
     return f
 box_faces("cap", cx0, cx1, STACK["top"], STACK["cap"], -cz, cz, {k: cap_paint(k) for k in ("+x", "-x", "+z", "-z", "+y")},
           "house", 0, step=0.01)
@@ -819,8 +869,10 @@ straw |= FOUR.fg & _ends & (hF > 270) & (sF < 0.4) & (vF > 0.28)
 # thatch point is painted from copies of his views in which every other pixel is replaced by straw
 # (B.OnlyFrom): whatever spot a point lands on, it can only pick up straw.
 def straw_paint_mask(pic, h, s, v, rows, cuts):
+    """Clearly straw-coloured pixels of the roof, then the dark gaps between their strands (so the straw
+    keeps its depth); not the pale tips, the lavender-lit straw, timbers, moss or stone."""
     rb = pic.img[..., 0].astype(int) - pic.img[..., 2].astype(int)
-    m = pic.fg & (h > 4) & (h < 42) & (s > 0.42) & (v > 0.36) & (rb > 50)
+    m = pic.fg & (h > 5) & (h < 30) & (s > 0.42) & (s < 0.8) & (v > 0.36) & (rb > 50)
     keep = np.zeros_like(m); keep[rows[0]:rows[1]] = True
     for r0, r1, c0, c1 in cuts:
         keep[r0:r1, c0:c1] = False
@@ -828,7 +880,8 @@ def straw_paint_mask(pic, h, s, v, rows, cuts):
     lab, n = nd.label(nd.binary_closing(m, iterations=2))
     big = nd.sum(m, lab, range(1, n + 1))
     m &= np.isin(lab, 1 + np.nonzero(big > 1500)[0])            # the thatch itself, not lichen spots
-    return nd.binary_erosion(m, iterations=1)
+    gaps = nd.binary_closing(m, iterations=3) & keep & pic.fg & (v < 0.36) & (v > 0.10) & ((h < 40) | (h > 345)) & (s > 0.35)
+    return nd.binary_erosion(m | gaps, iterations=1)
 # front/rear views: not the two chimney stacks and their flared feet, not the downpipe
 STRAW4 = B.OnlyFrom(FOUR, straw_paint_mask(FOUR, hF, sF, vF, (60, 440), [(60, 250, 668, 798), (250, 335, 745, 835),
                                                                         (60, 262, 988, 1122), (370, 445, 788, 832)]))
@@ -852,18 +905,26 @@ LIFT = RAF_H / 2 + 0.045 + THATCH_T * 0.5             # mid-thatch above the raf
 S_EAVE, KB = 0.62, 1.0                                # how far the fringe reaches past the wall plate; how fast it bends down
 
 
+XG, KG = 2.85, 4.0                                    # where the straw starts to hang over a gable end; how fast
+
+
 def thatch_mid(X, s, side):
     """The middle of the thatch layer at X, s metres down the slope from the ridge: on the rafters down to
-    the wall plate; past it the fringe bends down, a radian per metre (its tips hang at about 80 degrees);
-    past the gable walls the straw sags over the gable ends, up to 18 cm at the very end."""
+    the wall plate; past it the fringe bends down, a radian per metre (its tips hang at about 80 degrees).
+    At the gable walls the straw bends down over the gable end the same way, faster (4 radians per
+    metre: hanging straight down at the very end, 26 cm below the band), so the rakes are edged by a
+    hanging fringe whose tufts end at different heights."""
     X = np.asarray(X, float); s = np.asarray(s, float)
     beta = np.arctan(slope(X)); cosb, sinb = np.cos(beta), np.sin(beta)
     sw = WP_Z / cosb
     o = np.clip(s - sw, 0, None)
     zc = np.minimum(s, sw) * cosb
-    Y = rafter_y(X, zc) + LIFT * cosb - (cosb - np.cos(beta + KB * o)) / KB - 0.6 * np.clip(np.abs(X) - 2.80, 0, None) ** 1.5
+    Y = rafter_y(X, zc) + LIFT * cosb - (cosb - np.cos(beta + KB * o)) / KB
     Z = zc + LIFT * sinb + (np.sin(beta + KB * o) - sinb) / KB
-    return np.stack([X, Y, side * Z], -1)
+    og = np.clip(np.abs(X) - XG, 0, None)
+    Xb = np.sign(X) * (np.minimum(np.abs(X), XG) + np.sin(KG * og) / KG)
+    Y = Y - (1 - np.cos(KG * og)) / KG
+    return np.stack([Xb, Y, side * Z], -1)
 
 
 def thatch_frame(X, s, side):
@@ -878,7 +939,7 @@ def thatch_frame(X, s, side):
     return P, n
 
 
-def tufts(t, seed, period=0.065, depth=0.12):
+def tufts(t, seed, period=0.11, depth=0.15):
     """Irregular tufts along an edge: how much to cut back at each point (0 .. depth metres)."""
     r = np.random.default_rng(seed).random(3) * 6
     a = 0.5 + 0.5 * np.sin(2 * np.pi * t / period + 2.5 * np.sin(2 * np.pi * t / 0.37 + r[0]) + r[1])
@@ -897,8 +958,12 @@ def thatch_slope(side, view_col, view_row, row_max, name, box):
     ci = np.clip(np.round(c).astype(int), 0, FOUR.W - 1); ri = np.clip(np.round(r).astype(int), 0, FOUR.H - 1)
     inbox = (ci >= box[0]) & (ci < box[1]) & (ri >= box[2]) & (ri < row_max)
     m = straw[ri, ci] & inbox
-    m &= ~((np.abs(Ptop[..., 2]) < sz + 0.08) & (Xg > sx0 - 0.08) & (Xg < sx1 + 0.08))     # not inside the chimney
     sw = WP_Z * np.sqrt(1 + slope(Xg) ** 2)
+    # the rakes: his side views draw straw all along both rakes at both ends, from the ridge (or the
+    # chimney) down to the eaves, overhanging the gable by about 30 cm; the front and rear views draw the
+    # roof's ends shorter at the top. The side views decide here: a band 70 cm wide at each end.
+    m |= (np.abs(Xg) > 2.55) & (np.abs(Xg) < 3.25) & (Sg > -0.03)
+    m &= ~((np.abs(Ptop[..., 2]) < sz + 0.08) & (Xg > sx0 - 0.08))                   # not inside the chimney
     m &= Sg < sw + S_EAVE + 0.10
     m = nd.binary_closing(m, iterations=2)
     m = nd.binary_opening(m, iterations=1)
@@ -907,7 +972,11 @@ def thatch_slope(side, view_col, view_row, row_max, name, box):
     holes = nd.binary_fill_holes(m) & ~m; hl, hn = nd.label(holes)
     if hn:
         hs = nd.sum(holes, hl, range(1, hn + 1)); m |= np.isin(hl, 1 + np.nonzero(hs < 2500 / SK ** 2)[0])
-    # ragged fringes: the last straw along the eaves and at each gable end is cut back into tufts, so
+    if QUICK:
+        _cx = np.nonzero(m.any(0))[0]; _l = m[:, :int((-2.6 - xs[0]) / g)].sum(); _r = m[:, int((2.6 - xs[0]) / g):].sum()
+        print(f"  {name}: X {xs[_cx[0]]:.2f}..{xs[_cx[-1]]:.2f}; cells past 2.6 m: left {_l}, right {_r}")
+    # ragged fringes: the last straw along the eaves and at each gable end is cut back into tufts (about
+    # 11 cm apart, large enough for the game model to keep them), so
     # the edge thins to wisps (as his side views draw it) instead of ending in a clean roll
     seed = 20 if side > 0 else 30
     for j in range(m.shape[1]):                                        # eaves: the bottom of each column
@@ -917,9 +986,9 @@ def thatch_slope(side, view_col, view_row, row_max, name, box):
     for i in range(m.shape[0]):                                        # gable ends: each row's two ends
         k = np.nonzero(m[i])[0]
         if len(k) and xs[k[0]] < -2.75:
-            m[i] &= ~(xs < xs[k[0]] + tufts(ss[i], seed + 1, depth=0.10))
+            m[i] &= ~(xs < xs[k[0]] + tufts(ss[i], seed + 1, depth=0.22))
         if len(k) and xs[k[-1]] > 2.75:
-            m[i] &= ~(xs > xs[k[-1]] - tufts(ss[i], seed + 2, depth=0.10))
+            m[i] &= ~(xs > xs[k[-1]] - tufts(ss[i], seed + 2, depth=0.22))
     # the slab: full thickness in the body; at the eaves and gable ends it thins in a long wedge to a
     # feather (30-35 cm), so the straw tapers and hangs instead of ending in a thick rolled edge
     def taper(x, y):
@@ -945,28 +1014,33 @@ def thatch_slope(side, view_col, view_row, row_max, name, box):
     tree = cKDTree(Vw)
     zo = z.copy()
 
-    def paint3d(P, N, U=None, Zo=None):
+    def paint3d(P, N, k=None):
         """The long view projected straight on, 4 cm inside the thatch (so a cut edge copies the straw
-        beside it, never the hole it faces). Where the thatch turns to face a gable end: that end's view,
-        read along its rake: the top of the thatch takes the top of his straw band there, and each point
-        further down through the thatch the straw that far below it, never past the band's foot."""
-        if U is None:
-            k = tree.query(P)[1]; U, Zo = u[k], zo[k]
+        beside it, never the hole it faces). Where the straw of the rake bands (the outer 70 cm at each
+        end) faces the end: that end's view, read along its rake. Across the band, the straw from the
+        top of his band down to its foot is laid from the bend over the gable to the tips of the
+        hanging fringe, so seen from the end the fringe shows his rake."""
+        if k is None:
+            k = tree.query(P)[1]
+        U = u[k]; Nf = nn[k] * np.sign(zo[k] + 1e-9)[:, None]       # the layer's own smooth facing, not the strands'
         Pi = P - N * 0.04
         C_ = STRAW4.colour(view_col(Pi[:, 0]), view_row(Pi[:, 1]))
-        depth_m = np.clip(THATCH_T / 2 - Zo, 0, None) * np.sqrt(1 + slope(U) ** 2)
         for sgn, colf, ppm, (top, deep, (ca, cb)) in ((-1, l_col, 410 / H, BAND_L), (1, s_col, 415 / H, BAND_R)):
-            w = B.smoothstep(2.68, 2.98, sgn * U) * B.smoothstep(0.0, 0.45, sgn * N[:, 0])
+            # only where the straw faces the end (the hanging fringe, its cut edges); its top, lying
+            # on the slope, keeps the long view's straw like the rest of the slope (from above, the
+            # end view's rake laid flat read as a ladder of stripes)
+            w = B.smoothstep(2.45, 2.65, sgn * U) * B.smoothstep(0.2, 0.55, np.abs(Nf[:, 0]))
             if not w.any():
                 continue
-            cc = np.clip(colf(P[:, 2]), ca + 3, cb - 3)
+            cc = colf(P[:, 2]); span = cb - ca - 6
+            cc = ca + 3 + span * np.abs(np.mod((cc - ca - 3) / span + 1, 2) - 1)            # mirrored past the ends
             t_, d_ = np.interp(cc, np.arange(len(top)), top), np.interp(cc, np.arange(len(deep)), deep)
-            rr = t_ + np.clip(depth_m * ppm, 2, d_ - 3)
-            C_ = C_ * (1 - w)[:, None] + STRAWS.colour(cc, rr) * w[:, None]
+            dd = np.abs(sgn * U - (XG - 0.02)) * ppm                        # 0 at the bend, the band's foot at the tips
+            dd = 2 + (d_ - 5) * np.abs(np.mod(dd / (d_ - 5) + 1, 2) - 1)
+            C_ = C_ * (1 - w)[:, None] + STRAWS.colour(cc, t_ + dd) * w[:, None]
         return C_
-    C = paint3d(Vw, L.vertex_normals(Vw, F), u, zo)
-    budget = int(np.clip(len(F) / 120, 1500, 5000))
-    p = add(name, Vw, F, C, "roof", 1, 0.8, budget=budget)
+    C = paint3d(Vw, L.vertex_normals(Vw, F), np.arange(len(Vw)))
+    p = add(name, Vw, F, C, "roof", 1, 0.8, budget=2400)          # enough for the tufts to survive
     p.paint3d = lambda P, N: paint3d(P, N)
     return m, xs, ss
 
@@ -996,7 +1070,7 @@ print(f"thatch {time.time() - t0:.0f} s, sculpt so far {sum(p.ntri for p in PART
 # Rose pixels of the front view (red-pink blooms, green leaves) between the window and the barrel,
 # not the door, its posts, the barrel or the downpipe; gaps between blooms closed up.
 rose_px = FOUR.fg & ((((hF > 300) | (hF < 6)) & (sF > 0.40) & (vF > 0.22)) | ((hF > 55) & (hF < 170) & (sF > 0.25) & (vF > 0.15)))
-keep = np.zeros_like(rose_px); keep[240:700, 335:792] = True
+keep = np.zeros_like(rose_px); keep[268:700, 335:792] = True     # up to the highest bloom (no further up the roof)
 keep[396:664, 486:652] = False                      # the door and its posts: nothing grows in the doorway
 keep[380:700, 772:880] = False                      # the barrel and downpipe
 rose_px &= keep
@@ -1009,16 +1083,18 @@ if hn:
 # painted from a copy of the front view that holds only blooms and leaves (the stone showing between
 # them is replaced by the blooms and leaves next to it), so its sides and gaps are rose and leaf too
 ROSES = B.OnlyFrom(FOUR, rose_px & nd.binary_erosion(rose, iterations=1))
-# where the mass lies: on the wall up to the eaves, then over the thatch fringe and the front slope
-_s = np.linspace(0, WP_Z * np.sqrt(1 + slope(0.8) ** 2) + S_EAVE, 400)
-_P, _n = thatch_frame(np.full_like(_s, 0.8), _s, 1)
-_ytop, _ztop = _P[:, 1] + _n[:, 1] * THATCH_T / 2, _P[:, 2] + _n[:, 2] * THATCH_T / 2
-_o = np.argsort(_ytop)
+# where the mass lies: flat on the wall, up past the eaves to where it meets the roof (the top of the
+# thatch, carried straight on past the wall plate), then up the front slope at that height, over the
+# thatch and over the bare rafters alike; the corner rounded over 8 cm. It does not follow the thatch
+# fringe's hanging curve (from the ends that read as a red hook). (Laid down onto the battens where the
+# roof is open, the blooms were cut up by the rafters and stretched where they dropped into the holes.)
+_cb = 1 / np.sqrt(1 + slope(0.8) ** 2)
+_A = rafter_y(0.8, 0.0) + (LIFT + THATCH_T / 2) * _cb           # the top of the thatch: Y = _A - _k z (a straight slope)
+_k = (rafter_y(0.8, 0.0) - rafter_y(0.8, 1.0))
+_dz = (LIFT + THATCH_T / 2) * slope(0.8) * _cb
 def rose_mid(Y):
-    z_roof = np.interp(Y, _ytop[_o], _ztop[_o])
-    y_tip = _ytop.min(); z_tip = float(_ztop[np.argmin(_ytop)]) + 0.03
-    hang = Z1 + 0.04 + (z_tip - Z1 - 0.04) * B.smoothstep(y_tip - 0.35, y_tip, Y)    # bulging out under the fringe
-    return np.where(Y < y_tip, hang, z_roof + 0.03)
+    a_, b_ = Z1 + 0.04, (_A - np.asarray(Y, float)) / _k + _dz + 0.03
+    return (a_ + b_ - np.sqrt((a_ - b_) ** 2 + 0.08 ** 2)) / 2          # the nearer of the wall and the slope
 def place_rose(u, v, z):
     X = X0 + (335 + u * F_PPM_Y - 85) / F_PPM_X
     Y = (695 - 700) / F_PPM_Y + v
@@ -1026,6 +1102,7 @@ def place_rose(u, v, z):
     dz = (rose_mid(Y + 0.01) - rose_mid(Y - 0.01)) / 0.02
     nrm = L.normalize(np.c_[np.zeros_like(Y), -dz, np.ones_like(Y)])
     zz = np.where(z > 0, z, 0.15 * z)                # a cushion: flat against the wall, rounded in front
+    zz = zz * (1 - 0.5 * B.smoothstep(H, H + 0.4, Y))  # half as thick where it lies over the roof
     return np.c_[X, Y, zm] + nrm * zz[:, None]
 # a cushion hugging the wall: up to 28 cm thick in the middle, feathering to nothing over its outer 16 cm
 board_rose = board("roses", rose, ROSES, (335, 792), (240, 700), F_PPM_Y, 0.28, place_rose, "house", 0,
@@ -1052,24 +1129,34 @@ rt = np.r_[0.0, barrel_r(ys), BARREL["r_end"] - 0.035, BARREL["r_end"] - 0.035, 
 yt = np.r_[by0, ys, by0 + bh, by0 + bh - 0.04, by0 + bh - 0.04]
 def barrel_mesh(rt, yt, nt):
     return L.lathe(rt, yt, None, np.array([bx, 0, bz]), axis=(0, 1, 0), ref=(1, 0, 0), n_theta=nt)
+# The barrel is painted from his right view, which sees it best, wrapped all the way round: the staves
+# between 50 degrees either side of the middle of that view (where they face it squarely, away from its
+# shaded edges) are laid round the barrel again and again, each copy turned the other way, so the
+# staves and hoops run on unbroken. In a copy of the view, the tap and the end of the downpipe are first
+# covered with the staves and rim beside them (they are made separately).
+BARREL_PIC = B.Picture("refs/u3-the-old-stone-house/side-views-left-and-right.png")
+clone(BARREL_PIC, (640, 705, 1146, 1194), -44, 0, feather=4)        # the tap <- the staves to its left
+clone(BARREL_PIC, (528, 566, 1126, 1176), 46, 0, feather=4)         # the downpipe's end <- the rim to its right
+B_CX, WRAP = s_col(bz), np.radians(50)
+def barrel_paint(P, N=None):
+    top_ = (P[:, 1] > by0 + bh - 0.045) & (np.hypot(P[:, 0] - bx, P[:, 2] - bz) < BARREL["r_end"] - 0.03)
+    phi = np.arctan2(P[:, 2] - bz, P[:, 0] - bx)                     # 0 facing +X (the right view)
+    phi_w = WRAP * (1 - np.abs(np.mod(phi / WRAP + 1, 4) - 2))      # back and forth over -50..50 degrees
+    yy = np.clip(P[:, 1], by0 + 0.01, by0 + bh - 0.01)
+    c = B_CX - barrel_r(yy) * RS_PPM * np.sin(phi_w)
+    rr = b_row(np.where(top_, by0 + bh - 0.03, yy))
+    C_ = BARREL_PIC.colour(np.where(top_, B_CX + (P[:, 2] - bz) * RS_PPM * 0.8, c), rr)
+    C_[top_] *= 0.55                                                  # the water inside, darker than the rim
+    return C_, BARREL_PIC.bump(c, rr, RS_PPM, [(0.004, 0.03, 0.006)])
 V, F = barrel_mesh(rt, yt, int(256 / SK))
-c, r = s_col(V[:, 2]), b_row(np.clip(V[:, 1], by0 + 0.01, by0 + bh - 0.01))
-top = (V[:, 1] > by0 + bh - 0.045) & (np.hypot(V[:, 0] - bx, V[:, 2] - bz) < BARREL["r_end"] - 0.03)
-r = np.where(top, b_row(by0 + bh - 0.03), r)
-C = SIDE.colour(c, r); C[top] *= 0.55                          # the water inside, darker than the rim
-d = SIDE.bump(c, r, RS_PPM, [(0.004, 0.03, 0.006)])
+C, d = barrel_paint(V)
 V = V + L.vertex_normals(V, F) * d[:, None]
 ysg = np.r_[by0, np.linspace(by0, by0 + bh, 9)[1:-1], by0 + bh]
 bar = add("barrel", V, F, C, "props", 0, 1.3,
     game=lambda: barrel_mesh(np.r_[0.0, [float(BARREL["r_end"] + (BARREL["r_mid"] - BARREL["r_end"]) * (1 - ((y - by0 - bh / 2) / (bh / 2)) ** 2)) for y in ysg],
                                    BARREL["r_end"] - 0.035, BARREL["r_end"] - 0.035, 0.0],
                              np.r_[by0, ysg, by0 + bh, by0 + bh - 0.04, by0 + bh - 0.04], 24))
-def barrel_paint(P, N=None):
-    top_ = (P[:, 1] > by0 + bh - 0.045) & (np.hypot(P[:, 0] - bx, P[:, 2] - bz) < BARREL["r_end"] - 0.03)
-    C_ = SIDE.colour(s_col(P[:, 2]), b_row(np.where(top_, by0 + bh - 0.03, np.clip(P[:, 1], by0 + 0.01, by0 + bh - 0.01))))
-    C_[top_] *= 0.55
-    return C_
-bar.paint3d = barrel_paint
+bar.paint3d = lambda P, N: barrel_paint(P)[0]
 # brass tap, toward +X (right view: column 1172, rows 660-695)
 tz, ty = 1.14, 0.45
 tx = bx + float(barrel_r(np.array([ty]))[0]) - 0.01
@@ -1081,13 +1168,48 @@ for nm, pth, rad in (("tap", tap_path, 0.013), ("tap_handle", handle, 0.008)):
 for k, zb in enumerate((bz - 0.19, bz + 0.19)):
     timber(f"barrel_block{k}", [[bx - 0.36, by0 / 2, zb], [bx + 0.36, by0 / 2, zb]], 0.36, by0, (0, 1, 0), SW_BLOCK, "props", 0,
            seed=95 + k, rough=0.05, relief=STONE)
-# copper downpipe: from the front eaves at the right corner down the corner, then into the barrel
-ctrl = np.array([[2.72, 2.37, 1.80], [2.93, 2.35, 1.78], [2.97, 2.25, 1.75], [2.98, 1.65, 1.74], [3.05, 1.45, 1.62],
-                 [3.22, 1.33, 1.42], [3.28, 1.22, 1.30], [3.30, 1.08, 1.27]])
-tt = np.linspace(0, 1, len(ctrl)); t2 = np.linspace(0, 1, 120)
-from scipy.interpolate import CubicSpline
-pipe = CubicSpline(tt, ctrl, bc_type="natural")(t2)
-timber("downpipe", pipe, 0.07, 0.07, (1, 0, 0), SW_PIPE, "props", 0, seed=97, rough=0.0, relief=[], weight=1.2)
+# Copper downpipe, a round tube 7 cm across, as his right view draws it: down from under the front eaves
+# at the corner, an elbow, a short run along the gable toward the back (to 1.33 m from the middle), an
+# elbow, straight down the gable, and a last elbow out into the barrel (the front view puts that elbow
+# 17 cm out from the wall). Joint collars where his picture draws them, at the ends of each elbow.
+def rounded_path(pts, r, step=0.004):
+    pts = np.asarray(pts, float); out = [pts[0]]
+    for i in range(1, len(pts) - 1):
+        a_, b_, c_ = pts[i - 1], pts[i], pts[i + 1]
+        u1 = L.normalize((b_ - a_)[None])[0]; u2 = L.normalize((c_ - b_)[None])[0]
+        rr_ = min(r, 0.45 * np.linalg.norm(b_ - a_), 0.45 * np.linalg.norm(c_ - b_))
+        p0, p2 = b_ - u1 * rr_, b_ + u2 * rr_
+        for t in np.linspace(0, 1, 12):
+            out.append((1 - t) ** 2 * p0 + 2 * (1 - t) * t * b_ + t ** 2 * p2)
+    out.append(pts[-1]); out = np.array(out)
+    seg = np.linalg.norm(np.diff(out, axis=0), axis=1); s0 = np.r_[0, np.cumsum(seg)]
+    ss_ = np.arange(0, s0[-1], step)
+    return np.c_[[np.interp(ss_, s0, out[:, k]) for k in range(3)]].T, ss_
+PX = X1 + 0.05
+pipe_pts = [[PX, 2.44, 1.70], [PX, 1.86, 1.70], [PX, 1.84, 1.33], [PX, 1.30, 1.33], [3.06, 1.20, 1.25], [3.12, 1.08, 1.22]]
+pipe, pipe_s = rounded_path(pipe_pts, 0.08)
+corner_s = []
+_acc = 0.0
+for i in range(1, len(pipe_pts) - 1):
+    _acc += np.linalg.norm(np.subtract(pipe_pts[i], pipe_pts[i - 1]))
+    corner_s += [_acc - 0.09, _acc + 0.09]
+collar = np.zeros(len(pipe))
+for cs in corner_s:
+    collar = np.maximum(collar, B.smoothstep(0.022, 0.012, np.abs(pipe_s - cs)))
+pipe_r = 0.035 + 0.007 * collar
+Vp, Fp = L.tube(pipe, pipe_r, n_around=32)
+# painted from his right view's straight run of pipe (column 1141, rows 450-530, 9 px either side of
+# its middle): across the tube as that view sees it, along the tube back and forth over that run
+kp = cKDTree(pipe).query(Vp)[1]
+tang = L.normalize(np.gradient(pipe, axis=0))[kp]
+rad = L.normalize(Vp - pipe[kp])
+side_dir = L.normalize(np.cross(tang, [1.0, 0, 0]) + 1e-6)
+across = np.clip((rad * side_dir).sum(1), -1, 1)
+tt = pipe_s[kp] / 0.45
+row_p = 450 + 80 * (1 - np.abs((tt % 2) - 1))
+Cp = SIDE.colour(1141 - 9 * across, row_p)
+Cp[collar[kp] > 0.5] = SIDE.colour(np.full((collar[kp] > 0.5).sum(), 1141.0), np.full((collar[kp] > 0.5).sum(), 466.0))   # a collar's brass
+add("downpipe", Vp, Fp, Cp, "props", 0, 1.2, game=lambda: L.tube(pipe[::14], pipe_r[::14], n_around=8))
 print(f"barrel and downpipe {time.time() - t0:.0f} s")
 
 # ------------------------------------------------------------------ garden wall (an L round the front-left corner)
@@ -1122,8 +1244,10 @@ for nm, lg in GW_LEGS.items():
     outl = np.r_[[[0.0, -0.05], [Lg, -0.05]], np.c_[pa, py][::-1]]
     for side, off, nrm in (("out", 0.0, n), ("in", -GW_T, -n)):
         to3d = lambda P, off=off, S=S, u=u, n=n: np.c_[S[0] + P[:, 0] * u[0] + off * n[0], P[:, 1], S[1] + P[:, 0] * u[1] + off * n[1]]
+        # the front leg is seen nearly edge-on from both ends of the house: its game faces keep the stones' relief
         flat(f"gwall_{nm}_{side}", outl, [], to3d, np.array([nrm[0], 0, nrm[1]]),
-             lambda P, paint=paint: paint(P[:, 0], P[:, 1]), "props", 0, 0.011, weight=0.9, game_step=0.5)
+             lambda P, paint=paint: paint(P[:, 0], P[:, 1]), "props", 0, 0.011, weight=0.9, game_step=0.5,
+             game_relief=0.1 if nm == "front" else None)
     # the top: the profile swept across the wall's thickness; its paint is the outer face folded over
     prof = np.c_[pa, py]
     path3 = np.c_[S[0] + prof[:, 0] * u[0], prof[:, 1], S[1] + prof[:, 0] * u[1]]
@@ -1131,7 +1255,18 @@ for nm, lg in GW_LEGS.items():
     V, F, s, wd = B.grid_strip(path3, inward, GW_T, step=0.011 * SK)
     seg = np.linalg.norm(np.diff(prof, axis=0), axis=1); s0 = np.r_[0, np.cumsum(seg)]
     ea, ey = np.interp(s, s0, prof[:, 0]), np.interp(s, s0, prof[:, 1])
-    C, d = paint(ea, ey - 0.02 - 0.35 * wd)          # the top stones: the face's top course, folded over
+    # the top: the face's top courses folded over at full size, never down into the grass and flowers at
+    # its foot (it turns back up 15 cm above the ground) nor past the leg's ends. Where the top steps up
+    # or down (a riser), it is painted like an end: the face's stones just behind the step, at their own
+    # height, folded round the corner (otherwise the fold runs diagonally across the step: zigzags).
+    room = np.maximum(ey - 0.18, 0.05)
+    C, d = paint(np.clip(ea, 0.06, Lg - 0.06), ey - 0.03 - room * np.abs(np.mod(wd / room + 1, 2) - 1))
+    sd = np.diff(prof, axis=0); sn = L.normalize(np.c_[-sd[:, 1], sd[:, 0]]); sn[sn[:, 1] < 0] *= -1
+    k_seg = np.clip(np.searchsorted(s0, s, side="right") - 1, 0, len(sd) - 1)
+    up_s, al_s = sn[k_seg, 1], sn[k_seg, 0]          # each point's own segment: how level it is; which way it faces
+    Cr, dr = paint(np.clip(ea - np.sign(al_s) * (0.03 + wd), 0.06, Lg - 0.06), np.maximum(ey, 0.12))
+    wv = B.smoothstep(0.55, 0.85, up_s)
+    C = C * wv[:, None] + Cr * (1 - wv)[:, None]; d = d * wv + dr * (1 - wv)
     tang = np.gradient(prof, axis=0); tn = L.normalize(np.c_[-tang[:, 1], tang[:, 0]])
     tn[tn[:, 1] < 0] *= -1                                       # the top's normal in (along, up), pointing up
     nrm = np.c_[tn[:, 0] * u[0], tn[:, 1], tn[:, 0] * u[1]]
@@ -1140,7 +1275,7 @@ for nm, lg in GW_LEGS.items():
     add(f"gwall_{nm}_top", V + L.normalize(nrm_v) * d[:, None] * 0.7, F, C, "props", 0, 0.7,
         game=lambda path3=path3, inward=inward, nrm=nrm: B.strip2(path3, inward * GW_T, nrm))
     # the visible end (the broken end of the front leg; the back end of the left leg): the face's own
-    # stones folded round the corner
+    # stones nearest the end, folded round the corner at full size
     for e in lg["ends"]:
         ae = Lg if e == "b" else 0.0
         back = -1.0 if e == "b" else 1.0                          # toward the wall's own stones
@@ -1150,7 +1285,7 @@ for nm, lg in GW_LEGS.items():
         to3d = lambda P, P0=P0, n=n: np.c_[P0[0] - P[:, 0] * n[0], P[:, 1], P0[1] - P[:, 0] * n[1]]
         nrm_e = -back * np.array([u[0], 0, u[1]])
         flat(f"gwall_{nm}_end", outl_e, [], to3d, nrm_e,
-             lambda P, ae=ae, back=back, paint=paint: paint(ae + back * (0.05 + 0.8 * P[:, 0]), P[:, 1]), "props", 0, 0.011, weight=0.6)
+             lambda P, ae=ae, back=back, paint=paint: paint(ae + back * (0.08 + P[:, 0]), 0.12 + np.abs(P[:, 1] - 0.12)), "props", 0, 0.011, weight=0.6)
 GW_FRONT = GW_LEGS["front"]
 print(f"garden wall {time.time() - t0:.0f} s")
 
@@ -1207,7 +1342,7 @@ def seen34(P3):
 # The ground is painted on a 1 cm plan: where the main painting sees the ground, its own pixels; behind
 # the house, the garden wall and the barrel, patches copied from the seen grass (not the path), each a
 # different stretch, blended into each other and into the seen part over 30 cm.
-GX = (-4.5, 4.4); GZ = (-2.7, 4.2)
+GX = (-4.75, 4.75); GZ = (-2.95, 4.45)          # a little past the patch's outline all round
 gr = 0.01 * (1.8 if QUICK else 1.0)
 gxs = np.arange(GX[0], GX[1], gr); gzs = np.arange(GZ[0], GZ[1], gr)
 GXg, GZg = np.meshgrid(gxs, gzs)
@@ -1265,7 +1400,10 @@ for zc_ in np.arange(GZ[0], GZ[1] + 0.3, 0.27):
 fill_c = acc / np.maximum(wsum, 1e-6)[..., None]; fill_b = accb / np.maximum(wsum, 1e-6)
 _gi = nd.distance_transform_edt(wsum < 0.05, return_distances=False, return_indices=True)   # rare gaps: nearest copy
 fill_c = fill_c[_gi[0], _gi[1]]; fill_b = fill_b[_gi[0], _gi[1]]
-ws = B.smoothstep(0.0, 0.3, depth_in)
+# the painting's own pixels, except toward the rim of the patch: there his painting draws the patch's cut
+# edge, which the model's rolled-down edge would show as streaks, so the copied grass takes over
+_e = ((np.abs(GXg / 4.35)) ** 4 + (np.abs((GZg - 0.75) / 3.35)) ** 4) ** 0.25
+ws = B.smoothstep(0.0, 0.3, depth_in) * (1 - B.smoothstep(0.80, 0.88, _e))
 GCOL = col_g * ws[..., None] + fill_c * (1 - ws[..., None])
 GBMP = bmp_g * ws + fill_b * (1 - ws)
 _dbg = np.clip(GCOL, 0, 255).astype(np.uint8).copy()
@@ -1311,19 +1449,35 @@ for k, (fx_, fz_, fw, fd, fa) in enumerate(FLAGS):
     Ff = B.orient(Vw, Ff, np.c_[np.zeros(len(Ff)), np.sign(Vf[Ff, 2].mean(1)), np.zeros(len(Ff))])
     fp_ = add(f"flagstone{k}", Vw, Ff, Cf, "ground", 0, 0.9, budget=70)
     fp_.paint3d = lambda P, N: L.bilinear(GCOL, *g_at(P[:, 0], P[:, 2]))
-# loose stones from the broken end of the garden wall (the painting shows them by the path)
-for k, (sx, sz2, rx, ry, rz) in enumerate([(0.55, 3.82, 0.26, 0.18, 0.2), (1.12, 4.12, 0.18, 0.13, 0.15),
+# loose stones from the broken end of the garden wall (the painting shows them by the path): rounded
+# blocks, each painted all round from one stone his left view draws whole (its middle 85%; mostly the
+# fallen stone at the foot of that wall, the one with the fewest pale highlights), laid on from three
+# sides and blended where the sides meet, so no side is a stretched smear
+SEEN_STONES = [(551, 742, 22, 14), (490, 658, 26, 13), (551, 742, 22, 14), (196, 637, 22, 15), (551, 742, 22, 14)]
+def stone_paint(V0, rad, st):
+    """V0: points on a unit rounded block; rad: its half sizes; st: (col, row, half width, half height)
+    of a stone in the left view."""
+    cS, rS, hw, hh = st
+    n = np.abs(L.normalize(V0)) ** 4; n = n / n.sum(1, keepdims=True)
+    q = np.clip(V0, -1, 1) * 0.85
+    C = 0; D = 0
+    for ax, (ua, va, fl) in enumerate(((2, 1, 1), (0, 2, -1), (0, 1, 1))):       # seen from +-X, from above, from +-Z
+        c = cS + q[:, ua] * hw * fl; r = rS - q[:, va] * hh
+        C = C + SIDE.colour(c, r) * n[:, ax:ax + 1]
+        D = D + SIDE.bump(c, r, LS_PPM, GW_STONE) * n[:, ax]
+    return C, D
+for k, (sx, sz2, rx, ry, rz) in enumerate([(0.55, 3.62, 0.26, 0.18, 0.2), (1.05, 3.70, 0.18, 0.13, 0.15),
                                            (2.78, 3.3, 0.19, 0.13, 0.17), (-0.35, 3.62, 0.2, 0.14, 0.17),
                                            (0.05, 3.95, 0.16, 0.1, 0.13)]):
     Vs, Fs = L.ellipsoid([0, 0, 0], [1, 1, 1], n=int(96 / SK))
-    rel = np.sign(Vs) * np.abs(Vs) ** 0.35 * [rx, ry, rz]         # a rounded block, like the wall's stones
-    Vs = np.array([sx, ry * 0.8, sz2]) + rel
-    Vs = Vs + L.normalize(rel) * (0.012 * np.sin(rel[:, 0] * 25 + k) * np.sin(rel[:, 2] * 21 + 2 * k))[:, None]
-    # painted from the front view's garden-wall stones (their faces), the top from their tops
-    c, r = 120 + 70 * k + rel[:, 0] * F_PPM_Y, 640 - rel[:, 1] * F_PPM_Y + np.abs(rel[:, 2]) * 20
-    C, d = paint_src((FOUR, c, r, F_PPM_Y), GW_STONE)
-    add(f"loose_stone{k}", Vs + L.vertex_normals(Vs, Fs) * d[:, None] * 0.5, Fs, C, "props", 0, 0.8,
-        game=lambda c_=[sx, ry * 0.8, sz2], r_=[rx, ry, rz]: (lambda V, F: (np.array(c_) + np.sign(V) * np.abs(V) ** 0.35 * r_, F))(*L.ellipsoid([0, 0, 0], [1, 1, 1], n=10)))
+    V0 = np.sign(Vs) * np.abs(Vs) ** 0.6                          # rounded, not a cube
+    rel = V0 * [rx, ry, rz]
+    gy = float(ground_h(np.array([sx]), np.array([sz2]))[0])     # sitting on the ground, also where it rolls down at the rim
+    Vs = np.array([sx, ry * 0.8 + gy, sz2]) + rel
+    C, d = stone_paint(V0, (rx, ry, rz), SEEN_STONES[k])
+    Vs = Vs + L.normalize(rel) * (0.5 * d + 0.010 * np.sin(rel[:, 0] * 25 + k) * np.sin(rel[:, 2] * 21 + 2 * k))[:, None]
+    add(f"loose_stone{k}", Vs, Fs, C, "props", 0, 0.8,
+        game=lambda c_=[sx, ry * 0.8 + gy, sz2], r_=[rx, ry, rz]: (lambda V, F: (np.array(c_) + np.sign(V) * np.abs(V) ** 0.6 * r_, F))(*L.ellipsoid([0, 0, 0], [1, 1, 1], n=10)))
 print(f"ground {time.time() - t0:.0f} s")
 
 # ------------------------------------------------------------------ bake and save

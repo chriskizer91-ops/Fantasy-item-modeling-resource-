@@ -24,12 +24,12 @@ What is new for buildings:
 | File | What it does |
 | --- | --- |
 | `u3_old_stone_house.py` | The Old Stone House: how each picture was read, its size, every part, the bake. |
-| `bld.py` | Building tools: pictures with relief, rulers, flat faces with holes, strips, beams, swatch paint, thatch slabs, corner levelling, the texel bake, the GLB writer with nodes and two materials. |
+| `bld.py` | Building tools: pictures with relief, rulers, flat faces with holes, strips, beams, swatch paint, thatch slabs that taper at their edges, material-only copies of a picture (`OnlyFrom`: every pixel that is not straw, or not rose, replaced by the straw or rose next to it, so a part can only be painted with its own material), corner levelling, the texel bake, the GLB writer with nodes and two materials. |
 | `lib17.py`, `kit.py` | The item tools, copied from `fantasy_weapons_01` (paths changed in `kit.py`). |
 | `cutout.py` | Cuts his pictures out of their plain backgrounds (small copies go in `models/cutouts/`). |
-| `render.py` | Draws the model from set views (front, rear, left, right, top, three-quarter, inside) with headless Chrome and three.js. `--door=95` opens the door. |
+| `render.py` | Draws the model from set views (front, rear, left, right, top, three-quarter, inside, or any `name=az,el`, e.g. `fr=40,25`) with headless Chrome and three.js. `--door=95` opens the door; `--size=1100` sets the picture size. Textures are filtered at the screen's best anisotropy (`--noaniso` turns that off), so faces seen at a slant stay sharp instead of smearing into stripes. |
 | `make_manifest.py` | Writes `manifest.json`: sizes, origin, nodes, door hinge, inside floor, window glow point. |
-| `make_sheet.py` | The tall proof sheet for a phone: each of his pictures beside the model from the same side. |
+| `make_sheet.py` | The tall proof sheet for a phone: his main painting beside the model at about the same angle, then the model from its four corners (the angles a player sees), then each of his straight-on pictures beside the model from the same side. |
 | `viewer_template.html`, `build_viewer.py` | The phone viewer (one finger turns, pinch zooms, "Step inside", "Open the door"), packed into one offline file. |
 | `shoot_viewer.py` | Checks the built viewer at phone size (412 x 915): loads, turns, door, inside. |
 | `run_all.sh` | Rebuilds everything (about 2 minutes). |
