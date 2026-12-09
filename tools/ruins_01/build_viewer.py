@@ -29,11 +29,11 @@ def main():
     man = json.load(open(os.path.join(MODELS_DIR, "manifest.json")))
     if ids:
         man = [m for m in man if m["id"] in ids]
-    keep = ["id", "name", "file", "triangles", "kb", "walls_m", "door", "inside", "bounds_m", "walk"]
+    keep = ["id", "name", "file", "triangles", "kb", "walls_m", "size_label", "door", "inside", "bounds_m", "walk"]
     for m in man:
         if "walk" not in m:                      # an older manifest: work the walking numbers out now
             m["walk"] = walk_block(m)
-    man = [{k: m[k] for k in keep} for m in man]
+    man = [{k: m[k] for k in keep if k in m} for m in man]
     models = {m["file"]: base64.b64encode(open(os.path.join(MODELS_DIR, m["file"]), "rb").read()).decode() for m in man}
     h = open(os.path.join(HERE, "viewer_template.html")).read()
     swaps = [

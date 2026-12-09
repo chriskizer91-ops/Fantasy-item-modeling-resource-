@@ -7,7 +7,8 @@ It proves, with pictures and numbers, that a building can be turned from outside
   8 Go outside                 9 Go inside (the jump button)  10 Outside view again
 and prints where the walker stood at each step and any page errors.
 
-Run:  python3 -I shoot_viewer.py viewer.html out_prefix      (or a page's http address in place of the file)
+Run:  python3 -I shoot_viewer.py viewer.html out_prefix [id]   (or a page's http address in place of the file;
+      id = which building, when the page holds more than one; none = the first)
 It ends with WALK CHECK PASSED or a list of what failed.
 """
 import os, sys, time
@@ -23,6 +24,7 @@ def drag(pg, x0, y0, dx, dy, steps=12):
 
 def main():
     html, pre = sys.argv[1], sys.argv[2]
+    which = "&id=" + sys.argv[3] if len(sys.argv) > 3 else ""
     url = html if html.startswith("http") else "file://" + os.path.abspath(html)      # a built file, or a served page
     errs, bad = [], []
     with sync_playwright() as p:
@@ -45,7 +47,7 @@ def main():
             pg.mouse.move(r[0], r[1]); pg.mouse.down(); pg.mouse.move(r[0] + dx, r[1] + dy, steps=4); time.sleep(seconds); pg.mouse.up()
 
         t = time.time()
-        pg.goto(url + "?noturn")
+        pg.goto(url + "?noturn" + which)
         pg.wait_for_function("document.getElementById('msg').textContent === ''", timeout=240000)
         print(f"loaded in {time.time() - t:.1f} s")
         time.sleep(1.5); shot("01-outside", "outside view")

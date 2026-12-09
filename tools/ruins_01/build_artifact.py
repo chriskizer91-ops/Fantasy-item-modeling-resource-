@@ -1,7 +1,8 @@
 """Make the folder of files for a claude.ai artifact of the ruins viewer, so he can open a building in the
 Claude app without downloading anything.
 
-Run:  python3 build_artifact.py out_folder [id]        (no id = the first building in the manifest)
+Run:  python3 build_artifact.py out_folder [id ...]    (no ids = every building in the manifest; the name at the
+      top of the page becomes a picker when there is more than one)
 Then publish out_folder's files as an artifact (index.html is the page; the rest sit beside it).
 
 It is the same page as ruins-viewer.html (outside view and walk view), but an artifact page may not carry its
@@ -22,23 +23,29 @@ SEARCH = ("A 3D model of a ruined stone cottage with a broken thatched roof that
           "walk through from a first-person camera. Buttons switch between the outside view and walking, jump "
           "inside the room, and open the door. Dark plum background with gold buttons, made for a phone. "
           "A building viewer, walk-through, 3D tour.")
+SEARCH_MANY = ("3D models of ruined fantasy buildings (a stone cottage, a broken round watchtower) that you can turn "
+               "with one finger and walk through from a first-person camera. Pick a building at the top; buttons "
+               "switch between the outside view and walking, jump inside, and open the door. Dark plum background "
+               "with gold buttons, made for a phone. A building viewer, walk-through, 3D tour.")
 
 
 def main():
-    out = sys.argv[1]; want = sys.argv[2] if len(sys.argv) > 2 else None
+    out = sys.argv[1]; want = sys.argv[2:]
     os.makedirs(out, exist_ok=True)
     man = json.load(open(os.path.join(MODELS_DIR, "manifest.json")))
-    man = [m for m in man if m["id"] == want] or man[:1]
-    keep = ["id", "name", "file", "triangles", "kb", "walls_m", "door", "inside", "bounds_m", "walk"]
+    man = [m for m in man if m["id"] in want] or man
+    keep = ["id", "name", "file", "triangles", "kb", "walls_m", "size_label", "door", "inside", "bounds_m", "walk"]
     for m in man:
         m.setdefault("walk", walk_block(m))
-    glb = os.environ.get("RUINS_GLB") or os.path.join(MODELS_DIR, man[0]["file"])
-    # an artifact serves pages, scripts and pictures but not .glb files, so the model travels as a script
-    # holding the same bytes written out as text; the page turns it back into the model
-    model_js = man[0]["file"].replace(".glb", ".model.js")
-    open(os.path.join(out, model_js), "w").write(
-        'export default "' + base64.b64encode(open(glb, "rb").read()).decode() + '";\n')
-    man = [{k: m[k] for k in keep} for m in man]
+    # an artifact serves pages, scripts and pictures but not .glb files, so each model travels as a script
+    # holding the same bytes written out as text; the page turns it back into the model when it is picked
+    for k, m in enumerate(man):
+        glb = (k == 0 and os.environ.get("RUINS_GLB")) or os.path.join(MODELS_DIR, m["file"])
+        open(os.path.join(out, m["file"].replace(".glb", ".model.js")), "w").write(
+            'export default "' + base64.b64encode(open(glb, "rb").read()).decode() + '";\n')
+    man = [{k: m[k] for k in keep if k in m} for m in man]
+    title = man[0]["name"] if len(man) == 1 else "Ruins"
+    search = SEARCH if len(man) == 1 else SEARCH_MANY
     shutil.copy(LIB + "three.module.min.js", os.path.join(out, "three.module.min.js"))
     shutil.copy(LIB + "jsm/controls/OrbitControls.js", os.path.join(out, "OrbitControls.js"))
     shutil.copy(LIB + "jsm/utils/BufferGeometryUtils.js", os.path.join(out, "BufferGeometryUtils.js"))
@@ -51,8 +58,8 @@ def main():
     swaps = [
         ('<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js"}}</script>',
          '<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>'),
-        ("<title>Ruins viewer</title>", "<title>" + man[0]["name"] + " · walk-through</title>\n"
-         '<meta name="claude:search" content="' + SEARCH + '">'),
+        ("<title>Ruins viewer</title>", "<title>" + title + " · walk-through</title>\n"
+         '<meta name="claude:search" content="' + search + '">'),
         ("import { GLTFLoader } from './lib/three/jsm/loaders/GLTFLoader.js';", "import { GLTFLoader } from './GLTFLoader.js';"),
         ("import { OrbitControls } from './lib/three/jsm/controls/OrbitControls.js';", "import { OrbitControls } from './OrbitControls.js';"),
         ("const g = (await new GLTFLoader().loadAsync('collections/altar-pieces-and-places/models/' + man.file)).scene;",
@@ -60,7 +67,7 @@ def main():
          " for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);\n"
          "  const g = (await new GLTFLoader().parseAsync(u.buffer, '')).scene;"),
         ("try { list = await (await fetch('collections/altar-pieces-and-places/models/manifest.json')).json(); }", "try { list = MANIFEST; }"),
-        ("document.title = 'Ruins viewer · ' + man.name; ", ""),
+        ("document.title = 'Ruins viewer · ' + man.name; ", "" if len(man) == 1 else "document.title = man.name + ' · walk-through'; "),
         ('<script type="module">', '<script>const MANIFEST=' + json.dumps(man) + ';' + TRY + '</script>\n<script type="module">'),
     ]
     for a, b in swaps:

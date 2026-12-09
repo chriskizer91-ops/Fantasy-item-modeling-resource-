@@ -42,14 +42,18 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   Bog Oak Knife's shape. One modeling script could make all four.
 
 ### Waiting on Christopher
-- **The Old Stone House: how much bigger.** On Dec 9 he said it looks good but the walker feels "taller than the door
-  is tall", so the building should be bigger against the camera (see `docs/decisions.md`). His artifact now has three
-  size buttons (A as now, B 1.2 times, C 1.4 times; made with `RUINS_TRY_SIZES=1,1.2,1.4 build_artifact.py`). They
-  only scale the picture; the saved model is still size A (walls 5.8 x 3.25 m, 1.9 m door). When he names a size:
-  apply it to the real model (one size number in `u3_old_stone_house.py` so the GLB, the manifest and the walk
-  numbers all grow together, eye height unchanged), rerun `run_all.sh` to WALK CHECK PASSED, update the catalog's
-  `size_cm_proposal`, `REPORT.md` and the artifact (build it without `RUINS_TRY_SIZES` to drop the buttons), and use
-  the same door-to-person scale for the next buildings.
+- **The Broken Watchtower (U1) is being modeled** (he said "let's do the tower next", Dec 9). A helper was started
+  with the building brief plus: the tower keeps the shape of his outside pictures but is sized so the round room is
+  about 5 m across inside with a person-sized double door (his roomier-rooms wish; a proposal), the stair can be
+  climbed, nodes `house`/`door`/`door_2`/`props`/`ground`, its own sheet `u1-the-broken-watchtower-sheet.jpg`. When
+  it hands back: check the sheet and the corners yourself, run the walk check with the tower's id, add its section
+  to `REPORT.md`, set the two U1 catalog rows, run `build_index.py`, update the README counts, rebuild the viewer and
+  the artifact with both buildings (`build_artifact.py <folder>` with no id; the artifact's title then wants
+  changing to cover both).
+- **The Old Stone House's size is settled: it stays as it is** (walls 5.8 x 3.25 m, 1.9 m door). He tried the size
+  buttons and kept size A; the buttons are out of the artifact again. He wants ROOMS drawn bigger in future pictures
+  instead; the paragraph for the image session is in the collection's `prompts.md` ("Roomier rooms"). If he brings
+  roomier pictures of the house, model them as a second, regular-sized house and keep this one as the tiny one.
 - **Still for him to confirm** (proposals): the
   floor 0.3 m up with a step, the part names, the building budget (about 17,000 triangles, 2048 px textures), and how
   walking is steered (a ring under the left thumb walks, a drag looks round, 1.6 m eye height). Also whether the 3D

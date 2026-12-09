@@ -16,6 +16,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 header{position:fixed;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0;text-align:center;pointer-events:none;text-shadow:0 1px 3px #000,0 0 10px #1d1626}
 #name{font-size:26px;margin:0}
+#pick{display:none;pointer-events:auto;max-width:100%;margin:0 auto;padding:6px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 20px Georgia,'Iowan Old Style',serif;text-align:center}
+body.many #pick{display:inline-block} body.many #name{display:none}
+body.walk #pick{font-size:16px;padding:4px 10px;opacity:.85}
 #nums{margin:4px 0 0;color:var(--soft);font:14px system-ui,sans-serif}
 nav{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(14px + var(--sb));display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 #hint{color:var(--soft);font:14px system-ui,sans-serif;transition:opacity .6s;text-shadow:0 1px 3px #000;text-align:center}
@@ -38,7 +41,7 @@ body.walk #name{font-size:18px;opacity:.8}
 </head>
 <body>
 <canvas id="c" aria-label="The building. Drag to turn it, pinch to come closer."></canvas>
-<header><h1 id="name">&nbsp;</h1><p id="nums"></p></header>
+<header><h1 id="name">&nbsp;</h1><select id="pick" aria-label="Which building"></select><p id="nums"></p></header>
 <div id="msg">Loading…</div>
 <div id="stick" aria-label="Walking stick: push it the way you want to walk"><i></i></div>
 <nav>
@@ -82,7 +85,9 @@ scene.add(new THREE.HemisphereLight('#f4efff', '#3a2a4a', 1.7));
 const key = new THREE.DirectionalLight('#fff0dc', 2.0); scene.add(key);
 const rim = new THREE.DirectionalLight('#a9bbff', 0.9); scene.add(rim);
 
-let man = null, man0 = null, root = null, bigNow = 1, W = null, door = null, doorAim = 0, doorNow = 0;
+let man = null, man0 = null, root = null, bigNow = 1, W = null, doorAim = 0, doorNow = 0;
+let door = null;                               // the first door leaf (a building may have none)
+let leaves = [];                               // every door leaf: {node, deg (how far it turns to open), tris (in its own frame)}
 let mode = 'out';                              // 'out' = outside view, 'walk' = walking
 let OUT_TARGET = new THREE.Vector3(0, 1.5, 0.4), outHalf = [3.7, 3.4];
 let outDist = 14, outDir = new THREE.Vector3(Math.sin(0.44) * Math.cos(0.35), Math.sin(0.35), Math.cos(0.44) * Math.cos(0.35));
@@ -90,14 +95,13 @@ let outDist = 14, outDir = new THREE.Vector3(Math.sin(0.44) * Math.cos(0.35), Ma
 /* ---------- what you bump into: the model's own triangles ---------- */
 const CELL = 0.5;
 let T = null, grid = null, gx0 = 0, gz0 = 0, gnx = 0, gnz = 0;     // everything that stands still
-let DT = null;                                                      // the door, in its own frame (it turns)
 const _v = new THREE.Vector3();
 function trianglesOf(root, skip, frame) {
-  // every triangle under root (not under skip), as 9 numbers each, in the frame of `frame` (or the world)
+  // every triangle under root (not under any node in skip), as 9 numbers each, in the frame of `frame` (or the world)
   const out = []; const inv = frame ? frame.matrixWorld.clone().invert() : null; const m = new THREE.Matrix4();
   root.traverse(o => {
     if (!o.isMesh) return;
-    for (let p = o; p; p = p.parent) if (p === skip) return;
+    for (let p = o; p; p = p.parent) if (skip.includes(p)) return;
     m.copy(o.matrixWorld); if (inv) m.premultiply(inv);
     const pos = o.geometry.attributes.position, idx = o.geometry.index;
     const n = idx ? idx.count : pos.count;
@@ -143,9 +147,9 @@ function cast(ox, oy, oz, ex, ey, ez) {
     const c = grid[j * gnx + i];
     for (let k = 0; k < c.length; k++) { const s = hitTri(T, c[k], ox, oy, oz, dx, dy, dz); if (s < best) best = s; }
   }
-  if (door && DT) {     // the door: ask the question in the door's own turning frame
-    door.worldToLocal(_a.set(ox, oy, oz)); door.worldToLocal(_b.set(ex, ey, ez));
-    const ddx = _b.x - _a.x, ddy = _b.y - _a.y, ddz = _b.z - _a.z;
+  for (const L of leaves) {     // each door leaf: ask the question in the leaf's own turning frame
+    L.node.worldToLocal(_a.set(ox, oy, oz)); L.node.worldToLocal(_b.set(ex, ey, ez));
+    const ddx = _b.x - _a.x, ddy = _b.y - _a.y, ddz = _b.z - _a.z, DT = L.tris;
     for (let t = 0; t < DT.length; t += 9) { const s = hitTri(DT, t, _a.x, _a.y, _a.z, ddx, ddy, ddz); if (s < best) { best = s; hitDoor = true; } }
   }
   return best;
@@ -193,8 +197,10 @@ function step(dt) {
   cam.position.set(me.x, me.eyeY, me.z); cam.rotation.set(me.pitch, me.yaw, 0);
 }
 function amInside() {
-  const r = man.inside && man.inside.floor_rect_m; if (!r || mode !== 'walk') return false;
-  return me.x > r.x[0] && me.x < r.x[1] && me.z > r.z[0] && me.z < r.z[1];
+  const r = man.inside && man.inside.floor_rect_m, c = man.inside && man.inside.floor_circle_m;
+  if (mode !== 'walk') return false;
+  if (c) return Math.hypot(me.x - c.x, me.z - c.z) < c.r;          // a round room
+  return !!r && me.x > r.x[0] && me.x < r.x[1] && me.z > r.z[0] && me.z < r.z[1];
 }
 
 /* ---------- trying a size ---------- */
@@ -205,6 +211,7 @@ function setSize(big) {
   const wasIn = amInside(); bigNow = big; man = JSON.parse(man0);
   const k = v => v * big, r = man.inside.floor_rect_m;
   man.bounds_m = man.bounds_m.map(p => p.map(k)); r.x = r.x.map(k); r.z = r.z.map(k); r.y *= big;
+  const c = man.inside.floor_circle_m; if (c) for (const n of ['x', 'z', 'r', 'y']) c[n] *= big;
   // the walker stays a person: the same distance back from the door, looking at the same height
   const o = man.walk.start_outside, i = man.walk.start_inside, front = man.walls_m.depth / 2, floor = i.position_m[1];
   o.position_m = [o.position_m[0] * big, o.position_m[1], front * big + (o.position_m[2] - front)];
@@ -213,9 +220,10 @@ function setSize(big) {
   for (const n of ['length', 'depth']) man.walls_m[n] = +(man.walls_m[n] * big).toFixed(2);
   W = man.walk;
   const w = man.walls_m;
-  $('nums').textContent = `${w.length} × ${w.depth} m · ${man.triangles.toLocaleString()} triangles`;
+  $('nums').textContent = (big === 1 && man.size_label ? man.size_label : `${w.length} × ${w.depth} m`) + ` · ${man.triangles.toLocaleString()} triangles`;
   root.scale.setScalar(big); root.updateMatrixWorld(true);
-  T = trianglesOf(root, door, null); buildGrid(); if (door && !DT) DT = trianglesOf(door, null, door);
+  T = trianglesOf(root, leaves.map(L => L.node), null); buildGrid();
+  for (const L of leaves) if (!L.tris) L.tris = trianglesOf(L.node, [], L.node);
   const b = man.bounds_m;                      // frame the whole model in the outside view
   OUT_TARGET.set((b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2 - 0.4 * big, (b[0][2] + b[1][2]) / 2);
   const rad = Math.hypot(b[1][0] - b[0][0], b[1][2] - b[0][2]) / 2;
@@ -247,6 +255,7 @@ function labels() {
   $('walk').textContent = walk ? 'Outside view' : 'Walk'; $('walk').setAttribute('aria-pressed', walk);
   $('inside').textContent = ins ? 'Go outside' : 'Go inside'; $('inside').setAttribute('aria-pressed', ins);
   $('door').textContent = doorAim ? 'Close door' : 'Open door'; $('door').setAttribute('aria-pressed', !!doorAim);
+  $('door').disabled = !leaves.length; $('inside').disabled = !man.inside;
   $('hint').textContent = walk ? 'Left thumb walks · drag to look round' : 'Drag to turn the building · pinch to come closer';
   wasInside = ins;
 }
@@ -286,8 +295,9 @@ addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (k.startsWi
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 
+function swing() { for (const L of leaves) { L.node.rotation.y = doorNow * THREE.MathUtils.degToRad(L.deg); L.node.updateMatrixWorld(true); } }
 function draw() {
-  if (door) { door.rotation.y = doorNow * THREE.MathUtils.degToRad(man.door.open_degrees || 95); door.updateMatrixWorld(true); }
+  swing();
   const dir = mode === 'walk' ? new THREE.Vector3(Math.sin(me.yaw), 0, Math.cos(me.yaw)) : cam.position.clone().sub(ctl.target).setY(0).normalize();
   const side = new THREE.Vector3(dir.z, 0, -dir.x);
   key.position.copy(dir).multiplyScalar(2.5).addScaledVector(side, 1.5).add(new THREE.Vector3(0, 2, 0));
@@ -303,16 +313,29 @@ window.viewerState = () => ({ mode, inside: amInside(), door: +doorNow.toFixed(2
   let list;
   try { list = MANIFEST; }
   catch (e) { $('msg').textContent = 'Could not load the list.'; return; }
-  man = list.find(m => m.id === q.get('id')) || list[0];
-  man0 = JSON.stringify(man);
-  const bin = atob(MODELS[man.file]), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
+  // more than one building in the page: the name at the top becomes a picker
+  if (list.length > 1) {
+    document.body.classList.add('many');
+    for (const m of list) { const o = document.createElement('option'); o.value = m.id; o.textContent = m.name; $('pick').append(o); }
+    $('pick').onchange = async () => { $('msg').textContent = 'Loading…'; await show(list.find(m => m.id === $('pick').value)); $('msg').textContent = ''; if (still) draw(); };
+  }
+  async function show(m) {
+    if (root) { scene.remove(root); root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const k of ['map', 'normalMap', 'emissiveMap']) if (o.material[k]) o.material[k].dispose(); o.material.dispose(); } }); }
+    man = m; man0 = JSON.stringify(man); $('pick').value = man.id; doorAim = doorNow = 0; mode = 'out'; document.body.classList.remove('walk');
+    const bin = atob(MODELS[man.file]), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
   const g = (await new GLTFLoader().parseAsync(u.buffer, '')).scene;
-  root = g; scene.add(g);
-  const sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy());      // walls seen at a slant stay sharp instead of smearing
-  g.traverse(o => { if (o.isMesh) for (const k of ['map', 'normalMap', 'emissiveMap']) if (o.material[k]) { o.material[k].anisotropy = sharp; o.material[k].needsUpdate = true; } });
-  door = g.getObjectByName('door');
-  document.title = 'Ruins viewer · ' + man.name; $('name').textContent = man.name;
-  setSize(parseFloat(q.get('size')) || 1);
+    root = g; scene.add(g);
+    const sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy());      // walls seen at a slant stay sharp instead of smearing
+    g.traverse(o => { if (o.isMesh) for (const k of ['map', 'normalMap', 'emissiveMap']) if (o.material[k]) { o.material[k].anisotropy = sharp; o.material[k].needsUpdate = true; } });
+    // the door leaves: "door", and a second leaf if the manifest names one (double doors)
+    leaves = []; door = g.getObjectByName('door');
+    if (door) leaves.push({ node: door, deg: (man.door && man.door.open_degrees) || 95, tris: null });
+    const two = man.door && man.door.second_leaf, n2 = two && g.getObjectByName(two.node);
+    if (n2) leaves.push({ node: n2, deg: two.open_degrees, tris: null });
+    document.title = 'Ruins viewer · ' + man.name; $('name').textContent = man.name;
+    setSize(parseFloat(q.get('size')) || 1);
+  }
+  await show(list.find(m => m.id === q.get('id')) || list[0]);
   // ?try=1,1.2,1.4 (or TRY_SIZES set by the page) shows a row of size buttons, to choose the size by walking it
   const tries = (q.get('try') || (window.TRY_SIZES || []).join(',')).split(',').map(parseFloat).filter(n => n > 0);
   if (tries.length > 1) {
@@ -336,7 +359,7 @@ window.viewerState = () => ({ mode, inside: amInside(), door: +doorNow.toFixed(2
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     doorNow += (doorAim - doorNow) * Math.min(1, dt * 5);          // the door swings over about a second
     if (Math.abs(doorAim - doorNow) < 0.001) doorNow = doorAim;
-    if (door) { door.rotation.y = doorNow * THREE.MathUtils.degToRad(man.door.open_degrees || 95); door.updateMatrixWorld(true); }
+    swing();
     if (mode === 'walk') { step(dt); if (amInside() !== wasInside) labels(); } else ctl.update();
     draw();
   });
