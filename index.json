@@ -5,7 +5,7 @@
   {
    "id": "fantasy-weapons",
    "title": "Fantasy Weapons",
-   "description": "Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), and six colour variants of the Bog Oak Knife (B).",
+   "description": "Knives, daggers, swords, great axes, spears and magic weapons: 30 designs from the prompts, plain realistic extras (P), realistic swords, knives, spears, pikes and staffs (R), six colour variants of the Bog Oak Knife (B), two weapons designed in words with no picture (D), and his own extra designs (X), several of them faceted, low-poly style.",
    "folder": "collections/fantasy-weapons/",
    "items": [
     {
@@ -16,7 +16,7 @@
      "magic": false,
      "size_cm_proposal": "24",
      "picture": "collections/fantasy-weapons/art/01-faire-cutlers-knife.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/01-faire-cutlers-knife.glb",
      "lore": "Made by the blade-maiden who keeps the knife stall at the Moon Faire. Every knife she sells carries her little crescent mark."
     },
     {
@@ -47,9 +47,9 @@
      "kind": "Knife",
      "group": "blade",
      "magic": false,
-     "size_cm_proposal": "27",
+     "size_cm_proposal": "32",
      "picture": "collections/fantasy-weapons/art/04-owl-hush-knife.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/04-owl-hush-knife.glb",
      "lore": "Carried by a First Coven witch who walked the Northwood dark with an owl on her arm. \"To see without light, stop asking for it.\""
     },
     {
@@ -203,7 +203,7 @@
      "magic": false,
      "size_cm_proposal": "200",
      "picture": "collections/fantasy-weapons/art/18-the-heron-queens-spear.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/18-the-heron-queens-spear.glb",
      "lore": "Taken from the Heron Queen's nest. A nod to the dragon knights of the old JRPGs: long, slender and made for leaping strikes."
     },
     {
@@ -213,7 +213,7 @@
      "group": "blade",
      "magic": false,
      "size_cm_proposal": "190",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/19-skylark-wing-spear.jpg",
      "model": null,
      "lore": "Skylarks sing as they climb straight up over the fields. Whoever carries this spear jumps the same way."
     },
@@ -224,7 +224,7 @@
      "group": "blade",
      "magic": false,
      "size_cm_proposal": "210",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/20-thornroot-partisan.jpg",
      "model": null,
      "lore": "It grew under the Thornroot Altar's arch, where the Briar Sickle was found. Its thorns carry the same drowsy sap."
     },
@@ -235,7 +235,7 @@
      "group": "magic",
      "magic": true,
      "size_cm_proposal": "170",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/m1-lunaras-answer.jpg",
      "model": null,
      "lore": "The moth goddess's own staff. When Io calls Lunara's Answer, the moth on top opens her wings."
     },
@@ -246,7 +246,7 @@
      "group": "magic",
      "magic": true,
      "size_cm_proposal": "180",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/m2-envois-quill.jpg",
      "model": null,
      "lore": "Envoi the letter wyrm, Io's great summon, wrapped round a giant pen. Every blow is signed."
     },
@@ -257,7 +257,7 @@
      "group": "magic",
      "magic": true,
      "size_cm_proposal": "190",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/m3-sealed-fate.jpg",
      "model": null,
      "lore": "Kore's greatest scythe, named for her great ritual. Where its blade meets the shaft sits a small eclipse that swallows light."
     },
@@ -302,7 +302,7 @@
      "magic": true,
      "size_cm_proposal": "200",
      "picture": "collections/fantasy-weapons/art/m7-the-witching-hour.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/m7-the-witching-hour.glb",
      "lore": "\"Ten watches and a heart. Keep them.\" A clock that counts toward the Witching Hour. When both hands reach the top, the coven's full power wakes."
     },
     {
@@ -346,7 +346,7 @@
      "magic": false,
      "size_cm_proposal": "80",
      "picture": "collections/fantasy-weapons/art/p1-plain-bearded-axe.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/p1-plain-bearded-axe.glb",
      "lore": "A plain, realistic weapon from his own picture (not from the prompt list)."
     },
     {
@@ -379,7 +379,7 @@
      "magic": false,
      "size_cm_proposal": "45",
      "picture": "collections/fantasy-weapons/art/p4-plain-lantern-hanger.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/p4-plain-lantern-hanger.glb",
      "lore": "A plain, realistic weapon from his own picture (not from the prompt list)."
     },
     {
@@ -390,7 +390,7 @@
      "magic": false,
      "size_cm_proposal": "32",
      "picture": "collections/fantasy-weapons/art/p5-plain-jester-rondel.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/p5-plain-jester-rondel.glb",
      "lore": "A plain, realistic weapon from his own picture (not from the prompt list)."
     },
     {
@@ -423,7 +423,7 @@
      "magic": false,
      "size_cm_proposal": "95",
      "picture": "collections/fantasy-weapons/art/r3-the-bladesmiths-messer.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r3-the-bladesmiths-messer.glb",
      "lore": "A long knife by law, a sword in every other way."
     },
     {
@@ -432,9 +432,9 @@
      "kind": "Knife (seax)",
      "group": "realistic",
      "magic": false,
-     "size_cm_proposal": "45",
+     "size_cm_proposal": "36",
      "picture": "collections/fantasy-weapons/art/r4-the-broken-back-seax.jpg",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r4-the-broken-back-seax.glb",
      "lore": "The oldest shape of knife in the north, and still the meanest."
     },
     {
@@ -445,7 +445,7 @@
      "magic": false,
      "size_cm_proposal": "38",
      "picture": "collections/fantasy-weapons/art/r5-the-ironwood-camp-knife.jpg",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r5-the-ironwood-camp-knife.glb",
      "lore": "Clears brush by day and keeps the fire company by night."
     },
     {
@@ -454,9 +454,9 @@
      "kind": "Knife (kukri)",
      "group": "realistic",
      "magic": false,
-     "size_cm_proposal": "45",
+     "size_cm_proposal": "40",
      "picture": "collections/fantasy-weapons/art/r6-the-mountain-kukri.jpg",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r6-the-mountain-kukri.glb",
      "lore": "Shaped to fall forward into the cut like a hatchet."
     },
     {
@@ -500,7 +500,7 @@
      "magic": false,
      "size_cm_proposal": "50",
      "picture": "collections/fantasy-weapons/art/r10-the-shell-guard-main-gauche.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r10-the-shell-guard-main-gauche.glb",
      "lore": "Held in the off hand, it catches what the sword misses."
     },
     {
@@ -599,7 +599,7 @@
      "magic": false,
      "size_cm_proposal": "175",
      "picture": "collections/fantasy-weapons/art/r19-the-gnarled-oak-staff.png",
-     "model": null,
+     "model": "collections/fantasy-weapons/models/r19-the-gnarled-oak-staff.glb",
      "lore": "Cut from a lightning-struck oak. It looks like it is waiting for something."
     },
     {
@@ -609,7 +609,7 @@
      "group": "bog-oak-variants",
      "magic": false,
      "size_cm_proposal": "31",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/b1-bog-oak-knife-ember.jpg",
      "model": null,
      "lore": "The bog oak knife after a hearth fire: the same blade, tempered in coals."
     },
@@ -642,7 +642,7 @@
      "group": "bog-oak-variants",
      "magic": false,
      "size_cm_proposal": "31",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/b4-bog-oak-knife-thorn.jpg",
      "model": null,
      "lore": "A gardener's knife for briar and rose."
     },
@@ -653,7 +653,7 @@
      "group": "bog-oak-variants",
      "magic": false,
      "size_cm_proposal": "31",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/b5-bog-oak-knife-sun.jpg",
      "model": null,
      "lore": "Made where the days are long and the clay is red."
     },
@@ -664,9 +664,185 @@
      "group": "bog-oak-variants",
      "magic": false,
      "size_cm_proposal": "31",
-     "picture": null,
+     "picture": "collections/fantasy-weapons/art/b6-bog-oak-knife-raven.jpg",
      "model": null,
      "lore": "The night version: no moon on this one, only stars."
+    },
+    {
+     "id": "D1",
+     "name": "The Comet-Tail Falchion",
+     "kind": "Falchion",
+     "group": "described",
+     "magic": true,
+     "size_cm_proposal": "78",
+     "picture": null,
+     "model": "collections/fantasy-weapons/models/d1-the-comet-tail-falchion.glb",
+     "lore": "Designed in words only, with no picture (an experiment). Five holes shrink down the blade like a comet's tail, and the crystal in the pommel glows."
+    },
+    {
+     "id": "D2",
+     "name": "The Bell-Ringer's War Hammer",
+     "kind": "War hammer",
+     "group": "described",
+     "magic": false,
+     "size_cm_proposal": "68",
+     "picture": null,
+     "model": "collections/fantasy-weapons/models/d2-the-bell-ringers-war-hammer.glb",
+     "lore": "Designed in words only, with no picture (an experiment). Its striking head is a bronze bell, and a smaller bell hangs from the pommel."
+    },
+    {
+     "id": "18b",
+     "name": "The Heron Queen's Spear (second picture)",
+     "kind": "Spear",
+     "group": "painted",
+     "magic": false,
+     "size_cm_proposal": "200",
+     "picture": "collections/fantasy-weapons/art/18b-the-heron-queens-spear-2.jpg",
+     "model": null,
+     "lore": "A second take on the Heron Queen's Spear: pearl collar, white feathers, blue and plum wraps."
+    },
+    {
+     "id": "X1",
+     "name": "The Wren's Nest Sword",
+     "kind": "Sword (vine basket hilt)",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "100",
+     "picture": "collections/fantasy-weapons/art/x1-the-wrens-nest-sword.jpg",
+     "model": null,
+     "lore": "His own design: pale green steel, a basket hilt of gold vines with a little bird on its nest, an amber pommel."
+    },
+    {
+     "id": "X2",
+     "name": "The Lantern Crook",
+     "kind": "Staff (crook)",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "170",
+     "picture": "collections/fantasy-weapons/art/x2-the-lantern-crook.jpg",
+     "model": null,
+     "lore": "His own design: a crystal shepherd's crook bound in gold, a glowing lantern hanging in the hook, a wrapped pale wood shaft."
+    },
+    {
+     "id": "X3",
+     "name": "The Falcon Scimitar",
+     "kind": "Scimitar",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "85",
+     "picture": "collections/fantasy-weapons/art/x3-the-falcon-scimitar.jpg",
+     "model": null,
+     "lore": "His own design: a broad patterned scimitar, a gold winged guard with feathers and pearls, a falcon-head pommel with a blue drop."
+    },
+    {
+     "id": "X4",
+     "name": "The Starfold Greatsword",
+     "kind": "Greatsword",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "150",
+     "picture": "collections/fantasy-weapons/art/x4-the-starfold-greatsword.jpg",
+     "model": "collections/fantasy-weapons/models/x4-the-starfold-greatsword.glb",
+     "lore": "His own design, low-poly style: a crimson faceted blade with a swirling galaxy inlay and gold stars, an amethyst in the guard."
+    },
+    {
+     "id": "X5",
+     "name": "The Stormheart Staff",
+     "kind": "Staff",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "170",
+     "picture": "collections/fantasy-weapons/art/x5-the-stormheart-staff.jpg",
+     "model": null,
+     "lore": "His own design, low-poly style: a faceted violet orb crackling with lightning, held in gold prongs among curling tendrils."
+    },
+    {
+     "id": "X6",
+     "name": "The Jester's Twin Daggers",
+     "kind": "Pair of daggers",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "35 each",
+     "picture": "collections/fantasy-weapons/art/x6-the-jesters-twin-daggers.jpg",
+     "model": null,
+     "lore": "His own design, low-poly style: curved purple-black blades, gold star guards and little bells on the guard and pommel."
+    },
+    {
+     "id": "X7",
+     "name": "The Cosmic Voidhammer",
+     "kind": "War hammer",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "110",
+     "picture": "collections/fantasy-weapons/art/x7-the-cosmic-voidhammer.jpg",
+     "model": "collections/fantasy-weapons/models/x7-the-cosmic-voidhammer.glb",
+     "lore": "His own design (the name is from the picture): dark iron head with faceted purple crystal faces and a gold star. A turnaround sheet: front, side, back and three-quarter views, which helps a model match from every side."
+    },
+    {
+     "id": "X8",
+     "name": "The Jester's Eclipse Scythe",
+     "kind": "Scythe",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "170",
+     "picture": "collections/fantasy-weapons/art/x8-the-jesters-eclipse-scythe.jpg",
+     "model": null,
+     "lore": "His own design (the name is from the picture): a glowing violet crystal blade, gold collar, bells on the snath. A turnaround sheet: front, side, back and three-quarter views, which helps a model match from every side."
+    },
+    {
+     "id": "X9",
+     "name": "The Eldritch Witch Staff",
+     "kind": "Staff",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "170",
+     "picture": "collections/fantasy-weapons/art/x9-the-eldritch-witch-staff.jpg",
+     "model": null,
+     "lore": "His own design (the name is from the picture): a twisted wooden staff whose horns cradle a glowing violet crystal orb. A turnaround sheet: front, side, back and three-quarter views, which helps a model match from every side."
+    },
+    {
+     "id": "X10",
+     "name": "The Voidreaver Greatsword",
+     "kind": "Greatsword",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "140",
+     "picture": "collections/fantasy-weapons/art/x10-the-voidreaver-greatsword.jpg",
+     "model": null,
+     "lore": "His own design (the name is from the picture): a faceted violet crystal blade with glowing runes, a spiked bronze guard. A turnaround sheet: front, side, back and three-quarter views, which helps a model match from every side."
+    },
+    {
+     "id": "X11",
+     "name": "The Crimson Cleaver",
+     "kind": "Cleaver sword",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "100",
+     "picture": "collections/fantasy-weapons/art/x11-the-crimson-cleaver.png",
+     "model": "collections/fantasy-weapons/models/x11-the-crimson-cleaver.glb",
+     "lore": "His own design, low-poly style: a broad faceted crimson blade with a gold edge and a star burst, a buckled pommel. Two views side by side on a grey background."
+    },
+    {
+     "id": "X12",
+     "name": "The Chiming Staff",
+     "kind": "Staff",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "160",
+     "picture": "collections/fantasy-weapons/art/x12-the-chiming-staff.png",
+     "model": null,
+     "lore": "His own design, low-poly style: two plum horns holding a bronze bell with a crystal clapper, over tiered plum skirts. Two views side by side on a grey background."
+    },
+    {
+     "id": "X13",
+     "name": "The Crescent Moon Sickle",
+     "kind": "Sickle staff",
+     "group": "extra",
+     "magic": false,
+     "size_cm_proposal": "90",
+     "picture": "collections/fantasy-weapons/art/x13-the-crescent-moon-sickle.png",
+     "model": "collections/fantasy-weapons/models/x13-the-crescent-moon-sickle.glb",
+     "lore": "His own design, low-poly style: a crescent blade of starry violet crystal, a bronze ring with a red orb, a wooden haft. Two views side by side on a grey background."
     }
    ]
   },

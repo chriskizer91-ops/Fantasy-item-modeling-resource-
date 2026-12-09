@@ -9,7 +9,7 @@ triangles) with colour and surface detail baked from a 1 to 4 million triangle s
 
 | Collection | What's in it | Pictures | 3D models |
 | --- | --- | ---: | ---: |
-| [Fantasy Weapons](collections/fantasy-weapons/) | Knives, daggers, swords, axes, spears and magic weapons; realistic swords, knives, spears, pikes and staffs; Bog Oak Knife variants | 24 of 60 | 2 |
+| [Fantasy Weapons](collections/fantasy-weapons/) | Knives, daggers, swords, axes, spears and magic weapons; realistic swords, knives, spears, pikes and staffs; Bog Oak Knife variants; two weapons designed in words, with no picture; his own extra designs, several faceted | 47 of 76 | 21 |
 | [Ritual Items](collections/ritual-items/) | Ritual knives and scythes, bangles, necklaces, a ring, a bell, altar pieces | 17 of 17 | 17 |
 
 Each collection folder has the same layout:
@@ -22,6 +22,7 @@ collections/<collection>/
   art/               the painted pictures (the source for every model)
   models/            GLB game models, proof sheets, a phone viewer, REPORT.md
   prompts.md         the picture prompts, where there are any
+  descriptions.md    weapons designed in words only, with no picture (Fantasy Weapons, an experiment)
 ```
 
 ## Finding things
@@ -29,8 +30,11 @@ collections/<collection>/
 - **Every item in one file:** [`index.json`](index.json) lists every item in every collection with its picture and
   model paths. Agents and scripts should start there.
 - **How the models are made:** [`docs/technique.md`](docs/technique.md), with the scripts in
-  [`tools/items_01_17/`](tools/items_01_17/) (ritual items) and [`tools/fantasy_weapons_01/`](tools/fantasy_weapons_01/)
-  (the first weapons).
+  [`tools/items_01_17/`](tools/items_01_17/) (ritual items), [`tools/fantasy_weapons_01/`](tools/fantasy_weapons_01/)
+  (the first weapons), [`tools/fantasy_weapons_02/`](tools/fantasy_weapons_02/) (spear, glaive, axe, staff),
+  [`tools/fantasy_weapons_03/`](tools/fantasy_weapons_03/) (two weapons built from words, with no picture),
+  [`tools/fantasy_weapons_04/`](tools/fantasy_weapons_04/) (nine knives) and
+  [`tools/fantasy_weapons_05/`](tools/fantasy_weapons_05/) (four faceted weapons).
 - **Decisions so far:** [`docs/decisions.md`](docs/decisions.md). **Where the work stands:** [`docs/HANDOFF.md`](docs/HANDOFF.md).
 - **After adding pictures or models:** update the collection's `catalog.csv`, then run
   `python3 tools/build_index.py` to rebuild `index.json`, the galleries and the contact sheets.

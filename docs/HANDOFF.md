@@ -2,7 +2,7 @@
 
 Read this first, then `CLAUDE.md`. Update this page at the end of every session (keep it one page).
 
-## Last updated: December 9, 2026
+## Last updated: December 8, 2026 (late night: knives finished, hanging parts move, four faceted weapons done)
 
 ### New on December 9: the objects page (nothing built yet)
 - He handed this session the weapons page work and asked for a **partner page for objects**: candles, charms, books,
@@ -20,58 +20,106 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
 
 ### Done
 - **Ritual Items** (`collections/ritual-items/`): 17 pictures, 17 models, phone viewer. Finished.
-- **Fantasy Weapons** (`collections/fantasy-weapons/`): 60 designs in `catalog.csv` and `prompts.md`, 24 of them with
-  his pictures, 2 modeled:
-    - R1 The Highland Claymore and 02 Peat-Cutter's Hook Knife (`models/`, see `models/REPORT.md`).
-    - `models/effects-viewer.html`: both, with Plain, Shadow and Fate effects.
-- **Effects** (`effects/weapon-effects.js`): Shadow and Fate (purple-black energy charging up), live on any model.
-
-### Note for whoever merges weapons batch 2 (Dec 8 morning)
-- 13 more pictures were added on `main` while batch 2 (spear 18, glaive M7, axe P1, staff R19) was being built on its
-  own branch: 19, 20, M1, M2, M3, B1, B4, B5, B6, a second picture of 18 (row `18b`), and three of his own designs
-  (X1 The Wren's Nest Sword, X2 The Lantern Crook, X3 The Falcon Scimitar). Only `art/` and `catalog.csv` were
-  changed, so the gallery, contact sheet, `index.json` and the root README counts were NOT rebuilt (to avoid clashing).
-- Later the same morning, 10 more of his own designs, made with several different image generators: X4 to X13. Four
-  of them (X7 Cosmic Voidhammer, X8 Jester's Eclipse Scythe, X9 Eldritch Witch Staff, X10 Voidreaver Greatsword) are
-  turnaround sheets with front, side, back and three-quarter views, the best kind of picture for modeling; X11 to X13
-  show two views on a grey background (the cutout step expects black, so check it).
-- **Merging the batch-2 branch (`claude/dreamy-meitner-0cq7pr`) into `main`:** `catalog.csv` will stop with a clash
-  (neighbouring rows were edited on both sides). Don't settle it by hand: run `python3 -I tools/merge_catalog.py
-  fantasy-weapons`, which merges row by row and cell by cell. Tested Dec 8, 10:55: 76 rows, the branch's 4 new models
-  and D1/D2 kept, all of main's pictures kept, nothing doubled. Then `git add` it, finish the merge, run
-  `python3 tools/build_index.py` and update the root README counts (47 pictures and 8 models of 76 designs).
-- The B1, B4, B5 and B6 pictures share one shape with each other (a curled guard and an eight-sided pommel), but not the
-  Bog Oak Knife's shape. One modeling script could make all four.
+- **Fantasy Weapons** (`collections/fantasy-weapons/`): 76 rows in `catalog.csv`, 47 with his pictures, 21 modeled
+  (see `models/REPORT.md`, batches 1 to 5):
+    - Batch 1: R1 The Highland Claymore, 02 Peat-Cutter's Hook Knife (`tools/fantasy_weapons_01/`).
+    - Batch 2: 18 The Heron Queen's Spear, M7 The Witching Hour, P1 Plain Bearded Axe, R19 The Gnarled Oak Staff
+      (`tools/fantasy_weapons_02/`).
+    - Batch 3, built from words with no picture: D1 The Comet-Tail Falchion, D2 The Bell-Ringer's War Hammer
+      (`tools/fantasy_weapons_03/`, `descriptions.md`).
+    - Batch 4, the nine knives (`tools/fantasy_weapons_04/`, `models-sheet-4.jpg` and `models-sheet-4b.jpg`): 01, 04,
+      P4, R4, R5, R6, then P5 Plain Jester Rondel, R3 The Bladesmith's Messer, R10 The Shell-Guard Main-Gauche. After
+      he saw the first six, five were changed on his word (`docs/decisions.md`): oval grips, seax 36 cm, kukri 40 cm,
+      Owl-Hush Knife 32 cm, the Lantern Hanger's mark on both sides.
+    - Batch 5, the faceted ones (`tools/fantasy_weapons_05/`, `models-sheet-5.jpg`): X4 The Starfold Greatsword,
+      X7 The Cosmic Voidhammer, X11 The Crimson Cleaver, X13 The Crescent Moon Sickle. He said "some of the faceted
+      ones" and named none; these four were the coordinator's pick. Facets are built as real flat planes with crisp
+      edges, and every view on a two-view picture or a turnaround sheet is used (`docs/technique.md`, last section).
+    - `models/effects-viewer.html`: all twenty-one, each in Plain, Shadow and Fate, with Turn and Swing buttons.
+- **Hanging parts move** (`effects/dangle.js`, see `effects/README.md`): every feather, ribbon, cord, chain and bell
+  swings under gravity and the weapon's movement, on the seven weapons that have a `charm` part. Proof pictures:
+  `models/dangle-<id>.jpg` and `models/swing-<id>.gif`. What is still wrong is in the report ("Hanging parts that move").
+- **The pictures added on `main` are merged into this branch** (X1 to X13, 19, 20, M1 to M3, B1, B4, B5, B6, 18b), with
+  `tools/merge_catalog.py`; the index, gallery and counts are rebuilt.
+- **A live page for him:** a private page on claude.ai, "Fantasy Weapons: 3D models",
+  https://claude.ai/artifact/TE6EG6Ew1HQwuDXPRZn5PH (slug `d4617f15-9dfe-4317-ab11-fc6e205ba424`). It is the effects
+  viewer with a button listing the round's models. Only he can see it. Its 3D view could not be checked from here.
+- **Effects** (`effects/weapon-effects.js`): Shadow and Fate, live on any model.
 
 ### Waiting on Christopher
-- **Which pictures to model next.** He names them; don't start one he hasn't named. Pictures without models so far:
-  01, 04, 13, 14, 18, M7, P1 to P5, R2 to R10, R17, R19 (see the `picture` and `model` columns of `catalog.csv`).
-- **More pictures.** He makes them in ChatGPT from `prompts.md` and sends them in batches.
+- **His word on the four faceted weapons,** and which faceted ones next (left: X5, X6, X8, X9, X10, X12; X6, X8 and
+  X12 have bells that hang). Their sizes: at 110 cm the hammer's grip is 5.9 cm across, and at 150 cm the greatsword's
+  is 6.6 to 6.8 cm. Giant weapons, or smaller? The backs of the greatsword, cleaver and sickle are the front mirrored.
+- **From the knives' second round:** the messer's nail (as painted, lying along the guard, or standing out from the
+  flat as on a real messer?); whether the oval grips and new lengths are right.
+- **From the hanging parts:** rebuild the spear's feathers and the owl knife's beads as separate pieces so each moves
+  on its own? A light breeze when the weapon is still?
+- **His word on the two weapons built from words** (D1, D2): keep them? more made that way?
+- **His hand-drawn blades.** He said he is "hand drawing a few blades to have those 3D modeled". Not sent yet.
+- **Pictures with no model** (he picks): 13, 14, 19, 20, M1, M2, M3, P2, P3, R2, R7, R8, R9, R17, B1, B4, B5, B6, X1,
+  X2, X3, X5, X6, X8, X9, X10, X12. `18b` is a second picture of the spear that is already modeled. The four B
+  pictures share one shape with each other (not the Bog Oak Knife's), so one script could make all four.
+- **"Three different levels of power".** Read as the three looks (Plain, Shadow, Fate). Not confirmed.
+- **Sizes from batch 2:** the axe's haft is 4.6 to 5.6 cm thick at 80 cm; the spear's shaft 4.2 cm; the staff's 6 to
+  8 cm, as painted. The Faire Cutler's blade is 12.1 cm (his prompt says 13). All sizes and grip points are proposals.
+- **The spear and the staff were the coordinator's pick** (18 over P2, R19 over R17).
 - **The license.** Not chosen ("we will come back to that"). Suggested: CC BY 4.0 for art and models, MIT for code.
 - **The Bog Oak Knife variants (B1 to B6):** his "make more of the first io knife" was read as same-shape colour
   variants; he hasn't confirmed that reading.
 
 ### Known weak spots to fix if he asks
-- Hook knife: braided cords are flat relief, darker than his picture.
-- Claymore: the wheel pommel faces straight out where his is turned; the steel looks tan under the viewer's warm light.
+- **Every weapon:** the viewer's warm light makes steel, iron, bronze, pearl and pale wood look tan or orange.
+- **Every weapon:** metal is matte (one material per model). A real fix is a roughness and metal map in
+  `lib17.write_glb_nodes` plus a sky reflection in the viewers. Offered to him, not done.
+- **Faceted weapons:** his finest facets are paint on bigger real planes; crystal doesn't look deep or see-through
+  (one plain material); the greatsword's gold is patchy and its crimson browner than his in the viewer's light.
+- **Each model's own list** is in `models/REPORT.md` under "What doesn't match". The ones he is most likely to see:
+  rims and rings run straight where his tilted camera curves them; guards look thinner than his from his angle (camp
+  knife, messer); the main-gauche's shell is dark and streaky from behind; the owl head's back is a mirrored pattern.
+- **Shared tools, found by the helpers and not yet fixed** (each item script works round it): raised detail loses its
+  colour in the bake; a thin blade's edge bakes as bright fuzz; thinning can swallow a thin blade; the cutout drops
+  very dark parts of a `.jpg`; flat ends and thin blocks get long triangles that paint as streaks; a very long blade
+  needs its texture laid out by hand. The lists are in `models/REPORT.md` and `docs/technique.md`.
+- **The live page:** a tall weapon's tip can sit under the status pill below the title.
 
 ## How to resume
 
 1. Setup (a fresh machine):
    ```
-   pip install --break-system-packages trimesh fast-simplification xatlas pygltflib manifold3d
+   pip install --break-system-packages numpy scipy scikit-image pillow trimesh fast-simplification xatlas pygltflib manifold3d playwright
    GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/chriskizer91-ops/the-cast-of-five-on-thariea- \
        /home/claude/chriskizer91-ops/the-cast-of-five-on-thariea-     # three.js only; read only
+   mkdir -p /home/claude/work
    ```
+   (If the clone lands somewhere else, link it: `ln -s <where it is>/chriskizer91-ops /home/claude/chriskizer91-ops`.)
 2. **New pictures arrive:** match each to its catalog row (or add a row: `P6`, `R20` ...), copy it to `art/` with the
    row's `art_file` name (keep his file format), set `picture` to `yes`, run `python3 tools/build_index.py`, update the
    counts in the root `README.md`, commit.
-3. **He names pictures to model:** send a helper (Opus 5.5, high or extra-high effort) with the brief in
-   `docs/modeling-brief.md`, filled in. When it hands back: look at its sheet yourself, save its `REPORT.md` (helpers
-   can't write that file; it comes in their hand-back text), add your own check at the end, set `model` to `yes`,
-   rebuild the index and the effects viewer, commit, and show him pictures.
+3. **He names pictures to model:** send helpers (Opus 5.5, high or extra-high effort) with the brief in
+   `docs/modeling-brief.md`, filled in. One helper per weapon, working at the same time, went well (four in batch 2,
+   six in batch 4 through a build lock): copy `tools/fantasy_weapons_05/` to a new batch folder first (its manifest
+   step adds to the manifest, so helpers don't collide). When each hands back: look at its sheet and close-ups yourself beside his picture and send it back if it
+   doesn't read as his picture (the staff needed that). Then run the batch's `run_all.sh`, save the `REPORT.md` text
+   (helpers can't write that file) with your own check at the end, set `model` to `yes`, rebuild the index and the
+   effects viewer, commit, and show him pictures.
 4. **Effects viewer:** `python3 -I tools/effects/build_effects_viewer.py collections/fantasy-weapons/models/effects-viewer.html fantasy-weapons:<id> ...`
-   (ids from `models/manifest.json`). Check it with `python3 -I tools/effects/shoot.py <viewer.html> <out_prefix> <index> <none|shadow|fate> <seconds>`.
-5. **New prompts:** edit `prompts.md` and `catalog.csv` by hand. Painted items end with the painted style line, realistic
+   (ids from `models/manifest.json`, all of them, in the order to show). Then the preview strips, which also check for
+   page errors: `python3 -I tools/effects/preview_strip.py <viewer.html> collections/fantasy-weapons/models <id> ...`
+   (same ids, same order). One shot: `python3 -I tools/effects/shoot.py <viewer.html> <out_prefix> <index> <none|shadow|fate> <seconds>`.
+5. **The live page:** build the folder with
+   `python3 -I tools/effects/build_live_page.py <folder> <status.json> fantasy-weapons:<id> ...` (the status file is
+   described at the top of that script; newest models first), then publish the folder's files to the page above with
+   the artifact tools (`publish_files` with the slug and the page's current version, which `get_artifact` gives; only
+   `index.html` and the new `models/<id>.json` need sending, plus anything in `lib/` that changed). Update it each
+   time a model passes your check, and still send him the HTML file (`models/effects-viewer.html`) at the end of a
+   round.
+   **Hanging parts:** after a model with a `charm` part, shoot `python3 -I tools/effects/dangle_strip.py <viewer.html>
+   collections/fantasy-weapons/models <ids in page order>` (keep the strips of weapons that have something hanging) and
+   `python3 -I tools/effects/dangle_frames.py <viewer.html> <folder> <id>` for a clip of one swing, and look at both.
+6. **A weapon from words (no picture):** write it in `collections/fantasy-weapons/descriptions.md` (next ids `D3`,
+   `D4`), check it like a drawing (`docs/technique.md`, last section), send a helper with the usual brief changed as
+   `docs/modeling-brief.md` says at its end, add the script to `tools/fantasy_weapons_03/` and its `run_all.sh`, and add
+   a catalog row with `picture` set to `described` and an empty `art_file`. Only when he asks for one.
+7. **New prompts:** edit `prompts.md` and `catalog.csv` by hand. Painted items end with the painted style line, realistic
    ones with the realistic style line; copy them from an existing prompt. Also add them to his prompts doc if he uses it
    (a claude.ai doc titled "Fantasy Weapons — Picture Prompts"; the repo is the source).
