@@ -4,6 +4,12 @@ What Christopher has decided, newest first, in his words. Anything he hasn't con
 
 ## December 9, 2026
 
+- **A distance version of every model.** After the three lanterns: "some of these things like lanterns? There could be
+  like 20 or 30 of them in a scenes like within in frame at the same time so I guess we probably should have a
+  distance version of each of these. That is significantly smaller and attached like already made."
+- **Model the rest, steadily.** "I would like to continue building the rest of the models. Just slowly working through
+  them. You're going to hit the 5-hour timeout a few times I think, but let's work through them." (Read as: the 24
+  props that have pictures and no model. Order is the coordinator's: candle, charm and books first, as in his list.)
 - **The Ritual Items page stays as it is.** Of `collections/ritual-items/models/items-viewer.html`: "that's everything
   that's already in the coven of thariea game that I'm building don't change that."
 - **What this repo is for.** "In this project we are just making fantasy objects as resources for future game builds."

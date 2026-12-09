@@ -11,7 +11,7 @@ triangles) with colour and surface detail baked from a 1 to 4 million triangle s
 | --- | --- | ---: | ---: |
 | [Fantasy Weapons](collections/fantasy-weapons/) | Knives, daggers, swords, axes, spears and magic weapons; realistic swords, knives, spears, pikes and staffs; Bog Oak Knife variants; two weapons designed in words, with no picture; his own extra designs, several faceted | 47 of 76 | 21 |
 | [Ritual Items](collections/ritual-items/) | Ritual knives and scythes, bangles, necklaces, a ring, a bell, altar pieces | 17 of 17 | 17 |
-| [Altar Pieces and Places](collections/altar-pieces-and-places/) | Candle arrangements, charms and books for altars; the outsides and insides of nomad tents and ruins, with their props. The first prop models are three lanterns | 34 of 48 | 3 |
+| [Altar Pieces and Places](collections/altar-pieces-and-places/) | Candle arrangements, charms and books for altars; the outsides and insides of nomad tents and ruins, with their props. The first prop models are three lanterns | 45 of 59 | 3 |
 
 Each collection folder has the same layout:
 
