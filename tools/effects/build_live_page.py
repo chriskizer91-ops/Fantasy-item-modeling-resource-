@@ -12,6 +12,10 @@ status.json describes the round being worked on, shown behind a small button und
    "rows": [{"name": "Faire Cutler's Knife", "state": "ready", "id": "01-faire-cutlers-knife"},
             {"name": "Owl-Hush Knife", "state": "being built"}]}
 Rows with an id that is on the page jump to that model when tapped, whatever their state. Pass "-" for no status.
+
+For the OBJECTS page (lanterns, candles, books, props; the partner of the weapons page) add --objects: the page is
+then build_objects_viewer.py's, and the picks are "collection/folder:id":
+  python3 -I tools/effects/build_live_page.py --objects out_folder status.json altar-pieces-and-places/props:<id> ...
 """
 import base64, json, os, shutil, sys
 
@@ -37,7 +41,14 @@ SEARCH = ("A phone-friendly 3D viewer of fantasy weapon game models: knives, swo
 
 
 def main():
-    out, status, picks = sys.argv[1], sys.argv[2], sys.argv[3:]
+    global V
+    objects = "--objects" in sys.argv; argv = [a for a in sys.argv[1:] if a != "--objects"]
+    if objects:
+        import build_objects_viewer as V
+    page_title = V.TITLE if objects else "Weapon effects"
+    live_title = V.LIVE_TITLE if objects else "Fantasy Weapons: 3D models"
+    search = V.SEARCH if objects else SEARCH
+    out, status, picks = argv[0], argv[1], argv[2:]
     os.makedirs(os.path.join(out, "lib"), exist_ok=True); os.makedirs(os.path.join(out, "models"), exist_ok=True)
     L = V.LIB
     shutil.copy(L + "three.module.min.js", os.path.join(out, "lib", "three.module.min.js"))
@@ -62,8 +73,8 @@ def main():
     def rep(a, b):
         nonlocal h
         assert h.count(a) == 1, a[:60]; h = h.replace(a, b)
-    rep("<title>Weapon effects</title>", "<title>Fantasy Weapons: 3D models</title>\n"
-        f'<meta name="claude:search" content="{SEARCH}">')
+    rep(f"<title>{page_title}</title>", f"<title>{live_title}</title>\n"
+        f'<meta name="claude:search" content="{search}">')
     rep("</style>", STYLE + "</style>")
     rep('<p id="nums"></p></header>', '<p id="nums"></p><button id="round"></button></header>\n'
         '<div id="sheet"><div id="panel" role="dialog" aria-modal="true" aria-labelledby="rt"><h2 id="rt"></h2><p id="ru"></p>'
@@ -96,7 +107,7 @@ def main():
         "document.getElementById('prev').onclick")
     h = h.replace("IMPORTMAP", json.dumps(imap)).replace("ITEMS_JSON", json.dumps(items))
     open(os.path.join(out, "index.html"), "w").write(h)
-    print(out, len(items), "weapons;", "files:", "index.html lib/*.js", " ".join(files))
+    print(out, len(items), "objects;" if objects else "weapons;", "files:", "index.html lib/*.js", " ".join(files))
 
 
 if __name__ == "__main__":

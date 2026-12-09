@@ -13,6 +13,9 @@ What Christopher has decided, newest first, in his words. Anything he hasn't con
   collection, which is not to be touched.)
 - **What goes in it.** "The things that have not been 3D modeled yet. Specifically, candles, charms, books, lanterns,
   the props." Made "using the same script the swords used or a similar script. You may have to change it."
+- **Which objects first.** "Yes, model the three lanterns first using the same script as the swords though I know that
+  these are not as flat as the weapons have been, so you may have to adjust the script." (Signal Lantern U1-p3,
+  Foxfire Lantern U5-p3, Faire Lantern N1-p3.)
 - **Other pages are other conversations.** "Another conversation is building the buildings so like the tents and the
   ruins and then I'll probably do an environmental one like trees and bushes and stuff or like herbal type things."
 
