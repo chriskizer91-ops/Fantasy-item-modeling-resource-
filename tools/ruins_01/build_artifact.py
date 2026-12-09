@@ -34,15 +34,19 @@ def main():
     os.makedirs(out, exist_ok=True)
     man = json.load(open(os.path.join(MODELS_DIR, "manifest.json")))
     man = [m for m in man if m["id"] in want] or man
-    keep = ["id", "name", "file", "triangles", "kb", "walls_m", "size_label", "door", "inside", "bounds_m", "walk"]
+    keep = ["id", "name", "file", "pieces", "triangles", "kb", "walls_m", "size_label", "door", "inside", "bounds_m", "walk"]
     for m in man:
         m.setdefault("walk", walk_block(m))
     # an artifact serves pages, scripts and pictures but not .glb files, so each model travels as a script
     # holding the same bytes written out as text; the page turns it back into the model when it is picked
     for k, m in enumerate(man):
         glb = (k == 0 and os.environ.get("RUINS_GLB")) or os.path.join(MODELS_DIR, m["file"])
-        open(os.path.join(out, m["file"].replace(".glb", ".model.js")), "w").write(
-            'export default "' + base64.b64encode(open(glb, "rb").read()).decode() + '";\n')
+        raw = open(glb, "rb").read(); PIECE = 15_000_000        # a piece of 15 MB of model is a 20 MB script
+        pieces = [raw[i:i + PIECE] for i in range(0, len(raw), PIECE)]
+        m["pieces"] = len(pieces)                               # an artifact file may not be over 32 MB
+        for n, piece in enumerate(pieces):
+            name = m["file"].replace(".glb", ".model.js" if n == 0 else f".model.{n + 1}.js")
+            open(os.path.join(out, name), "w").write('export default "' + base64.b64encode(piece).decode() + '";\n')
     man = [{k: m[k] for k in keep if k in m} for m in man]
     title = man[0]["name"] if len(man) == 1 else "Ruins"
     search = SEARCH if len(man) == 1 else SEARCH_MANY
@@ -63,9 +67,14 @@ def main():
         ("import { GLTFLoader } from './lib/three/jsm/loaders/GLTFLoader.js';", "import { GLTFLoader } from './GLTFLoader.js';"),
         ("import { OrbitControls } from './lib/three/jsm/controls/OrbitControls.js';", "import { OrbitControls } from './OrbitControls.js';"),
         ("const g = (await new GLTFLoader().loadAsync('collections/altar-pieces-and-places/models/' + man.file)).scene;",
-         "const bin = atob((await import('./' + man.file.replace('.glb', '.model.js'))).default), u = new Uint8Array(bin.length);"
-         " for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);\n"
-         "  const g = (await new GLTFLoader().parseAsync(u.buffer, '')).scene;"),
+         "const parts = [];\n"
+         "    for (let n = 0; n < (man.pieces || 1); n++) {\n"
+         "      const bin = atob((await import('./' + man.file.replace('.glb', n ? '.model.' + (n + 1) + '.js' : '.model.js'))).default), p = new Uint8Array(bin.length);\n"
+         "      for (let k = 0; k < bin.length; k++) p[k] = bin.charCodeAt(k);\n"
+         "      parts.push(p);\n"
+         "    }\n"
+         "    const u = new Uint8Array(parts.reduce((s, p) => s + p.length, 0)); let at = 0; for (const p of parts) { u.set(p, at); at += p.length; }\n"
+         "    const g = (await new GLTFLoader().parseAsync(u.buffer, '')).scene;"),
         ("try { list = await (await fetch('collections/altar-pieces-and-places/models/manifest.json')).json(); }", "try { list = MANIFEST; }"),
         ("document.title = 'Ruins viewer · ' + man.name; ", "" if len(man) == 1 else "document.title = man.name + ' · walk-through'; "),
         ('<script type="module">', '<script>const MANIFEST=' + json.dumps(man) + ';' + TRY + '</script>\n<script type="module">'),

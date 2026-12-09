@@ -161,6 +161,14 @@ A fantasy row of seven old books standing upright between two carved dark-wood o
 
 ## Nomad tents, outside and inside
 
+**Reference packs for the tents (Dec 9, 2026).** The tents have one outside and one inside painting each. A building
+models far better from straight-on views of every side, as the ruins' packs showed. One paragraph to take to the
+image session before the tents are modeled:
+
+```
+For each of my four nomad tents (the Cutler's Stall, the Fortune Tent, the Herders' Round Tent and the Long Tent of the Glass Desert), please make a reference pack like the ones you made for my ruins, matching that tent's existing outside and inside paintings exactly in design, colours, lighting and painted style. Each pack is four pictures: first, an exterior sheet with four straight-on views labelled FRONT, REAR, LEFT SIDE and RIGHT SIDE, all drawn at the same scale, flat with no perspective, the tent alone on the plain dark plum background, showing its poles, guy ropes, pegs, awnings and the door flap tied open in the front view; second, an interior sheet with four straight-on views of the inside labelled FRONT · ENTRY, LEFT, BACK and RIGHT, all at the same scale, showing the cloth walls, poles, hangings and the floor edge but no loose furniture; third, the empty interior seen from the doorway with the furniture taken out, showing the floor, the roof and how the poles hold it up; fourth, three of the tent's own objects, each alone on the plain dark background. Use the door opening as the measure: it is about 2 metres tall, a doorway a tall person walks through, and the inside should be roomy against it, at least three door-heights across in its shortest direction, with enough open floor for the tent's furniture and room to walk between it. Make the outside and the inside agree, so the outside is big enough to really hold that inside and the door, poles and hangings are in the same places in both.
+```
+
 ### N1. The Cutler's Stall
 
 *the Moon Faire*

@@ -6,6 +6,9 @@ It proves, with pictures and numbers, that a building can be turned from outside
   6 dragged to look down the room   7 walked on: the far end of the room stops you
   8 Go outside                 9 Go inside (the jump button)  10 Outside view again
 and prints where the walker stood at each step and any page errors.
+A building with no door (an open gateway) skips the door-pushing; one whose inside is a passage open at both ends
+(the manifest's inside.through) must let the walker in at the front and out at the back, and a side wall must stop
+a straight line across it.
 
 Run:  python3 -I shoot_viewer.py viewer.html out_prefix [id]   (or a page's http address in place of the file;
       id = which building, when the page holds more than one; none = the first)
@@ -54,31 +57,50 @@ def main():
         drag(pg, 300, 450, -170, 30); shot("02-turned", "one finger turned the building")
         pg.click("#walk"); s = shot("03-walk-start", "Walk: standing on the path, facing the door")
         if s["mode"] != "walk" or s["inside"]: bad.append("Walk did not start outside")
-        z0 = s["z"]
+        z0 = s["z"]; info = pg.evaluate("viewerInfo()")
         # The checking browser draws slowly (no graphics card), so each stretch is walked until it is done, not for
         # a set time. A real phone walks at the manifest's pace.
         t0 = time.time()
-        while state()["door"] < 0.02 and time.time() - t0 < 90:      # keep pushing the stick until the door gives
-            push_stick(0, -45, 0.5)
-        time.sleep(2.5)                           # let it swing
-        s = shot("04-at-the-door", "stick pushed forward: the door is pushed open")
-        if s["door"] < 0.9: bad.append("walking into the door did not open it")
+        if info["doors"]:
+            while state()["door"] < 0.02 and time.time() - t0 < 90:      # keep pushing the stick until the door gives
+                push_stick(0, -45, 0.5)
+            time.sleep(2.5)                           # let it swing
+            s = shot("04-at-the-door", "stick pushed forward: the door is pushed open")
+            if s["door"] < 0.9: bad.append("walking into the door did not open it")
+        else:                                         # an open gateway: just walk up to it with the stick
+            while state()["z"] > z0 - 1.0 and time.time() - t0 < 90:
+                push_stick(0, -45, 0.5)
+            s = shot("04-at-the-gate", "stick pushed forward: walking up to the open gateway")
         if not s["z"] < z0 - 0.5: bad.append("the stick did not move the walker")
         t0 = time.time()
         while not state()["inside"] and time.time() - t0 < 90:       # keep walking until the doorway is behind you
             walk("w", 0.5)
         s = shot("05-inside", "walked on through the doorway")
         if not s["inside"]: bad.append("could not walk in through the doorway")
-        drag(pg, 330, 420, -300, 30); shot("06-look-round", "dragged to look down the room")
-        last = None
-        for _ in range(60):                       # walk on until you stop moving
-            walk("w", 1.0); now = state()
-            if last and abs(now["x"] - last["x"]) + abs(now["z"] - last["z"]) < 0.01: break
-            last = now
-        s2 = shot("07-wall-stops", "walked on down the room: the far end stops you")
-        if not s2["inside"]: bad.append("walked out through a wall")
-        pg.click("#inside"); s = shot("08-go-outside", "Go outside")
-        if s["inside"]: bad.append("Go outside did not go outside")
+        if info["through"]:
+            # a passage open at both ends: a side wall must stop a straight line across it, and walking on must
+            # bring you out at the back
+            r = info["rect"]; zc = (r["z"][0] + r["z"][1]) / 2; xc = (r["x"][0] + r["x"][1]) / 2; y = r["y"] + 1.0
+            for side in (r["x"][0] - 1.0, r["x"][1] + 1.0):
+                if pg.evaluate("([a, b]) => viewerProbe(a, b).t", [[xc, y, zc], [side, y, zc]]) > 1: bad.append("a side wall of the passage did not stop a straight line")
+            drag(pg, 330, 420, -40, -60); shot("06-look-up", "dragged to look up at the vault")
+            t0 = time.time()
+            while state()["inside"] and time.time() - t0 < 120:
+                walk("w", 0.5)
+            s2 = shot("07-out-the-back", "walked on through the passage and out the back")
+            if s2["inside"] or not s2["z"] < r["z"][0]: bad.append("could not walk out through the back of the passage")
+        else:
+            drag(pg, 330, 420, -300, 30); shot("06-look-round", "dragged to look down the room")
+            last = None
+            for _ in range(60):                       # walk on until you stop moving
+                walk("w", 1.0); now = state()
+                if last and abs(now["x"] - last["x"]) + abs(now["z"] - last["z"]) < 0.01: break
+                last = now
+            s2 = shot("07-wall-stops", "walked on down the room: the far end stops you")
+            if not s2["inside"]: bad.append("walked out through a wall")
+        if s2["inside"]:
+            pg.click("#inside"); s = shot("08-go-outside", "Go outside")
+            if s["inside"]: bad.append("Go outside did not go outside")
         pg.click("#inside"); s = shot("09-go-inside", "Go inside (the jump)")
         if not s["inside"]: bad.append("Go inside did not go inside")
         drag(pg, 200, 420, 170, -40); shot("10-inside-look", "looked the other way and up")

@@ -51,6 +51,17 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   underside). A usage limit stopped the helper twice; a helper stopped that way is resumed with a message once the
   limit resets. To rebuild: `sh tools/ruins_01/run_all.sh u1` (about 4 minutes; needs the scratch folder
   `/home/claude/work/ruins01/`).
+- **The Castle Gatehouse (U4) is being modeled** (he said "let's do the gatehouse", Dec 9). A helper was started with
+  the building brief plus: the gatehouse of his outside pictures with the gate passage as the walk-through inside,
+  sized so the passage is about 4 m wide (a proposal), nodes `house`/`portcullis`/`props` (maybe `banner`)/`ground`,
+  no door, `inside.through` in the manifest, the GLB under 23 MB, its own sheet `u4-the-castle-gatehouse-sheet.jpg`.
+  The viewer and `shoot_viewer.py` already handle a doorless, walk-through building (tested with a stand-in, not yet
+  with the real model). When the helper hands back: check the sheet yourself (arch, portcullis, crest, banner, vault
+  from below), run the walk check with the gatehouse's id, add its section to `REPORT.md`, set the U4-out catalog
+  row, `build_index.py`, README counts, rebuild the viewer and the artifact. Expect to send it back for a second pass.
+  The great hall (the U4 inside pictures) is a separate building with no outside pictures: ask him how he wants it.
+- **Tents after that.** He wants "some of the tents" next but has not said which of N1 to N4. They have no reference
+  packs; a paragraph asking the image session for packs is in the collection's `prompts.md`.
 - **The Old Stone House's size is settled: it stays as it is** (walls 5.8 x 3.25 m, 1.9 m door). He tried the size
   buttons and kept size A; the buttons are out of the artifact again. He wants ROOMS drawn bigger in future pictures
   instead; the paragraph for the image session is in the collection's `prompts.md` ("Roomier rooms"). If he brings
