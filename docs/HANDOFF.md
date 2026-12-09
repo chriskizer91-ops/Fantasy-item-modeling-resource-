@@ -68,6 +68,9 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   For tents the viewer may need: cloth doorways with no door leaf (works already, "No door"), and hanging things you
   walk through such as bead strings and guy ropes (not yet: the walker bumps into every triangle except door leaves).
   The Cutler's Stall pictures disagree with each other (see decisions); ask him before modeling it.
+  `ruins-viewer.html` was already 63 MB with the gatehouse's first pass in it (GitHub warns above 50 MB and refuses
+  100 MB; his Hyperdot Arcade limit is also 100 MB), so the tents need their own viewer page (for example
+  `tents-viewer.html`, built by the same `build_viewer.py` from the tent entries only), not more buildings in this one.
 - **The Old Stone House's size is settled: it stays as it is** (walls 5.8 x 3.25 m, 1.9 m door). He tried the size
   buttons and kept size A; the buttons are out of the artifact again. He wants ROOMS drawn bigger in future pictures
   instead; the paragraph for the image session is in the collection's `prompts.md` ("Roomier rooms"). If he brings
