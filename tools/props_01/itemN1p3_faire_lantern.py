@@ -29,12 +29,13 @@ How the picture was read (numbers are pixels of his picture; Y is height in pixe
       The paper bulges very slightly (about 1 mm) between the ribs and hoops.
   The top. A brass ring 51 px across (tube 9.6 px thick, opening 32 px), facing the front, threaded through a small
       round knob; a turned cap under it (a stepped top 31 px across, then a bell flaring to 63 px), standing on the
-      top collar: a rolled upper rim 155 px across, a pierced band 146 px across of linked ovals with a diamond, and a
-      rolled lower rim 169 px across.
+      top collar: a rolled upper rim 155 px across, a pierced band 146 px across of linked ovals with a diamond, a
+      rolled lower rim 164 px across and a lip 169 px across under it (the collar heights fitted to the dark lines
+      he painted between its rims, row by row down the middle).
   The bottom. The bottom collar: rolled upper rim 158 px, pierced band 144 px, rolled lower rim 152 px (its underside
       shows). Under it a bell-shaped finial with eight leaves (93 px across at the top), a small disc and a neck.
   The charm (it hangs loose and would swing): a small brass cap, a plum bead 43 px across and 34 px tall, a brass
-      collar with two rims, and the tassel: 16 cords round the outside and 6 inside, plum-pink with gold strands and
+      collar with two rims, and the tassel: 16 cords round the outside and 8 inside, plum-pink with gold strands and
       gold ends, flaring from 33 px across under the collar to 85 px at the bottom, ending at slightly different lengths.
 How it is painted: every part takes its colour from where his picture shows it, a few pixels inside its own outline.
   The paper panels he could not show are copied from the ones he painted most squarely: the back flower window is the
@@ -44,13 +45,20 @@ How it is painted: every part takes its colour from where his picture shows it, 
   because the brass ribs and hoops are real shape and carry their own paint. Ribs he could not see copy the nearest
   seen rib; hoops copy the seen stretch of the same hoop panel by panel; collars, cap, finial and bead copy their seen
   front (mirrored, so there is no seam); hidden tassel cords copy a seen cord at the same point of their length.
+  The paper's turn-in under each collar (hidden, seen from below) copies the paper just below it, mirrored along the
+  paper's curve (not by height, which smeared the nearly flat shoulders into spokes). The top of the top collar (never
+  seen) is plain turned brass in rings, from the seen front of its upper rim. Turned parts copy a front stretch of 45
+  degrees either way, mirrored, so the copies meet with no seam at the back.
   Fine relief (wear on the brass, the leaves on the finial, the cords' strands) is raised from his picture's light and
   dark after the colours are taken; the pierced bands are painted dark in the openings and sunk 2.5 px there, not cut
   through.
-Glow: the paper (the "glow" part) glows its own painted colour, faintly at the rose-purple top and edges and fully in
-  the bright amber low in the middle (strength follows how bright he painted it); none on the brass.
+Glow: the paper (the "glow" part) glows its own painted colour, about a third as strongly at the rose-purple top and
+  edges and fully in the bright amber low in the middle (strength follows how bright he painted it); none on the brass.
+Texture: each part is unrolled flat here (turned parts round the axis, strips and cords along their length; the paper
+  is cut under three ribs) and the pieces packed by xatlas: about two thirds of the texture used, against one third
+  with lib17.uv_layout, so the paint is about 1.4 times sharper.
 Size (proposal): the globe is 30 cm across at its widest (over the brass); everything else in his proportions, which
-  makes the lantern about 56 cm from the top of the ring to the end of the tassel.
+  makes the lantern about 55.5 cm from the top of the ring to the end of the tassel.
 Origin (proposal): the inside top of the hanging ring (where a hook holds it) is 0,0,0; the lantern hangs below it
   (up is +Y); the flower window faces +Z. Nodes: "body" (all the brass), "glow" (the paper), "charm" (the bead's
   cap, the bead, its collar and the tassel), whose own origin is where it hangs from the finial.
@@ -85,7 +93,7 @@ EDGES = np.array([-155, -129, -103, -77, -51, -25, 25, 51, 77, 103, 129, 155], f
 HOOPS = [108.8, 87.1, 50.4, -4.3, -55.5, -87.3, -112.2]
 RIB_W, RIB_H, HOOP_W, HOOP_H, SINK = 5.5, 3.1, 6.0, 3.9, 1.5
 RIVET_HOOPS = [1, 2, 3, 4, 5]
-PAPER_TOP, PAPER_BOT = 118.5, -128.0
+PAPER_TOP, PAPER_BOT = 114.5, -119.5
 RING_Y, RING_R, RING_T = 234.2, 21.0, 4.8
 HANG_Y = RING_Y + RING_R - RING_T  # inside top of the ring
 BALL = (216.65, 9.4, 8.85)         # knob: height, half width, half height
@@ -96,7 +104,7 @@ CORD_TOP = -249.0
 TASSEL = np.array([(-249, 13.0), (-254, 16.5), (-257, 19.0), (-263, 21.5), (-275, 25.0), (-286.9, 27.5),
                    (-298.9, 29.5), (-310.9, 31.5), (-322.9, 33.5), (-334.9, 34.5), (-346.9, 36.5), (-358.9, 38.5),
                    (-370.9, 39.5), (-382.9, 42.5), (-395, 43.5), (-410, 44.0)])
-N_OUT, N_IN = 16, 6
+N_OUT, N_IN = 16, 8
 # where each part is in his picture, left or right of the model's axis (pixels)
 DX = {"top": 2.5, "collar": 0.0, "globe": -2.2, "finial": 1.5, "charm": 2.5}
 
@@ -148,12 +156,25 @@ def paper_r(Y):
     """Radius of the paper at height Y: the flattened globe, turned in under the two collars."""
     Y = np.asarray(Y, float)
     s = AP * np.sqrt(np.clip(1 - (Y / BP) ** 2, 1e-6, 1))
-    r = softmin(s, 78.0 + 6.0 * (116.0 - Y), 2.5)
-    return softmin(r, 74.0 + 2.4 * (Y + 126.0), 3.0)
+    r = softmin(s, 74.0 + 9.0 * (113.8 - Y), 2.0)
+    return softmin(r, 70.0 + 6.0 * (Y + 119.0), 3.0)
 
 
 def paper_dr(Y, h=0.05):
     return (paper_r(Y + h) - paper_r(Y - h)) / (2 * h)
+
+
+def mirror_Y(Y, top, bot, k=0.6):
+    """The paper's turn-in under each collar is hidden in his picture: a point there takes the paint of the point
+    reflected (along the paper's curve, shortened by k) back across the last seen height (`top`, `bot`). Measured
+    along the curve, so the nearly flat shoulders are not smeared into spokes."""
+    Y = np.asarray(Y, float)
+    Yd = np.linspace(PAPER_TOP + 3.0, PAPER_BOT - 3.0, 4000); rd = paper_r(Yd)
+    sd = np.r_[0, np.cumsum(np.hypot(np.diff(rd), np.diff(Yd)))]
+    s = np.interp(-Y, -Yd, sd)
+    st, sb = np.interp(-top, -Yd, sd), np.interp(-bot, -Yd, sd)
+    s2 = np.where(Y > top, st + k * (st - s), np.where(Y < bot, sb - k * (s - sb), s))
+    return np.where((Y > top) | (Y < bot), np.interp(s2, sd, Yd), Y)
 
 
 def panel_of(phi):
@@ -176,7 +197,9 @@ def paper_src_phi(phi):
 
 
 def fold(phi, w):
-    """Mirror an angle back and forth into -w..w (a seen stretch copied round a turned part with no seam)."""
+    """Mirror an angle back and forth into -w..w (a seen stretch copied round a turned part with no seam). w is
+    rounded so that 4w goes into 360 a whole number of times (else there is a jump at the back)."""
+    w = 90.0 / max(1, round(90.0 / w))
     t = (np.asarray(phi, float) + w) % (4 * w)
     return np.where(t < 2 * w, t, 4 * w - t) - w
 
@@ -205,6 +228,22 @@ def turned_squeeze(w, dx, y_mirror=None, prof=None):
                 k = np.where(r0 > 1e-6, r1 / np.maximum(r0, 1e-6), 1.0)
                 Q[lo, 0] *= k; Q[lo, 2] *= k; Q[lo, 1] = ys
         Q[:, 0] += dx
+        return Q
+    return sq
+
+
+def lid_squeeze(base):
+    """The top face of the top collar never shows in his picture (it is seen from below): it takes plain brass from
+    the seen front of the upper rolled rim, in rings (as turned brass is), from a narrow stretch of the front so no
+    pattern repeats round it."""
+    def sq(V):
+        Q = base(V)
+        r = np.hypot(V[:, 0], V[:, 2]); lid = (V[:, 1] > 170.8) & (r < 72.0)
+        if lid.any():
+            a = np.radians(np.interp(r[lid], [30.0, 72.0], [-25.0, 25.0]))
+            ph = np.radians(0.25 * fold(phi_of(V[lid]), 60))
+            rr, yy = 72.5 + 5.0 * np.cos(a), 166.5 + 5.0 * np.sin(a)
+            Q[lid] = np.c_[rr * np.sin(ph) + DX["collar"], yy, rr * np.cos(ph)]
         return Q
     return sq
 
@@ -272,8 +311,8 @@ def bar_section(w, h, sink, n, p=3.5):
 
 
 def bar_section_game(w, h, sink):
-    """Game version: the two sides and a two-faced top (no bottom: it sits in the paper)."""
-    return (np.array([-w / 2, -w / 2, 0.0, w / 2, w / 2]), np.array([-sink, h * 0.75, h, h * 0.75, -sink]))
+    """Game version: the two sides and a flat top (no bottom: it sits in the paper; the round shows in the normal map)."""
+    return (np.array([-w / 2, -w / 2, w / 2, w / 2]), np.array([-sink, h * 0.92, h * 0.92, -sink]))
 
 
 def rib_path(phi_deg, n):
@@ -331,7 +370,7 @@ def build_parts(det, bandrel):
             F = F[:, [0, 2, 1]]
         return V, F
 
-    thetas = np.radians(np.linspace(-180, 180, int(960 * R), endpoint=False))
+    thetas = np.radians(np.linspace(-180, 180, int(840 * R), endpoint=False))
     V, F = paper_mesh(Yrow, thetas)
     # game: 4 columns per narrow panel and 8 per flower window, rows through every hoop
     gth = []
@@ -340,16 +379,16 @@ def build_parts(det, bandrel):
         n = 8 if k in (5, 11) else 4
         gth += list(np.linspace(lo, hi, n + 1)[:-1])
     gth = np.radians(np.array(gth))
-    grow = [PAPER_TOP, 116.5, 113.5]
+    grow = [PAPER_TOP, 112.0]
     for a, b in zip(hy[1:-1], hy[2:]):
-        grow += list(np.linspace(a, b, 5 if a - b > 40 else 4)[:-1])
-    grow += [-112.2, -117.0, -121.5, -125.0, PAPER_BOT]
+        grow += list(np.linspace(a, b, 5 if a - b > 45 else (4 if a - b > 30 else 3))[:-1])
+    grow += [-112.2, -115.5, -117.8, PAPER_BOT]
     grow = np.unique(np.round(np.array(grow), 2))[::-1]
 
     def paper_sq(V):
         ph = phi_of(V); Y = V[:, 1]
         ps = paper_src_phi(ph)
-        Ys = np.where(Y > 106.0, 212.0 - Y, Y); Ys = np.where(Ys < -121.0, -242.0 - Ys, Ys)
+        Ys = mirror_Y(Y, 106.0, -118.0)
         r = paper_r(Ys); a = np.radians(ps)
         return np.c_[r * np.sin(a) + DX["globe"], Ys, r * np.cos(a)]
 
@@ -365,7 +404,7 @@ def build_parts(det, bandrel):
         Ys = rib_path(e, int(420 * R))
         P, N = surf_pts(Ys, np.full_like(Ys, e))
         V, F = sweep(P, N, su, sv)
-        Yg = np.unique(np.r_[rib_path(e, 26), np.array(HOOPS)])[::-1]
+        Yg = np.unique(np.r_[rib_path(e, 14), np.array(HOOPS)])[::-1]
 
         def g(Yg=Yg, e=e):
             Pg, Ng = surf_pts(Yg, np.full_like(Yg, e))
@@ -376,9 +415,9 @@ def build_parts(det, bandrel):
         def sq(V, e=e, src=src):
             Q = rot_y(V, src - e)
             Y = Q[:, 1]
-            hi = Y > 110.0; lo = Y < -122.0
+            hi = Y > 110.0; lo = Y < -117.0
             if hi.any() or lo.any():
-                ys = np.where(hi, 220.0 - Y, np.where(lo, -244.0 - Y, Y))
+                ys = mirror_Y(Y, 110.0, -117.0)
                 r0 = np.hypot(Q[:, 0], Q[:, 2]); k = (paper_r(ys) + (r0 - paper_r(Y))) / np.maximum(r0, 1e-6)
                 Q = np.c_[Q[:, 0] * k, ys, Q[:, 2] * k]
             Q[:, 0] += DX["globe"]
@@ -387,10 +426,10 @@ def build_parts(det, bandrel):
             "body", DX["globe"], sq, weight=0.9)
 
     # ---- hoops: 7 brass strips round the globe, passing over the ribs; rivets at the crossings
-    hu, hv = bar_section(HOOP_W, HOOP_H, SINK, max(8, int(26 * R) // 2 * 2))
+    hu, hv = bar_section(HOOP_W, HOOP_H, SINK, max(8, int(20 * R) // 2 * 2))
     gu, gv = bar_section_game(HOOP_W, HOOP_H, SINK)
     for j, Yh in enumerate(HOOPS):
-        n = int(1000 * R)
+        n = int(900 * R)
         ph = np.linspace(-180, 180, n, endpoint=False)
         P, N = surf_pts(np.full(n, Yh), ph)
         V, F = sweep(P, N, hu, hv, closed_path=True)
@@ -405,7 +444,7 @@ def build_parts(det, bandrel):
                                    top, Nc[0], Tt, n_theta=int(28 * R) + 8)
                 Vs.append(Vr); Fs.append(Fr + off); off += len(Vr)
             V, F = np.concatenate(Vs), np.concatenate(Fs)
-        gph = np.linspace(-180, 180, 48, endpoint=False)
+        gph = np.linspace(-180, 180, 40, endpoint=False)
 
         def g(Yh=Yh, gph=gph):
             Pg, Ng = surf_pts(np.full(len(gph), Yh), gph)
@@ -431,43 +470,48 @@ def build_parts(det, bandrel):
     cap = np.array([(0, 207.4), (9.0, 207.2), (11.0, 207.0), (13.0, 206.2), (14.5, 205.0), (15.3, 203.6), (15.6, 202.0),
                     (16.0, 200.6), (16.4, 199.6), (17.2, 199.2), (18.0, 198.8), (20.5, 197.8), (22.5, 196.8),
                     (24.5, 194.7), (26.0, 192.7), (26.5, 190.6), (27.5, 188.6), (29.5, 186.5), (30.5, 184.5),
-                    (31.5, 182.4), (32.5, 178.0), (33.2, 173.5), (33.4, 169.6), (0, 169.4)])
-    capd = resample(cap, 0.6 / R)
+                    (31.5, 182.4), (32.5, 178.0), (33.2, 174.5), (33.5, 171.8), (0, 171.6)])
+    capd = resample(cap, 0.8 / R)
     V, F = lathe_prof(capd, int(520 * R), None)
     add(L.Part("cap", V, F, fill="through", budget=500, relief=[(det, 0.6)],
-               game=lambda: lathe_prof(cap, 24)), "body", DX["top"],
+               game=lambda: lathe_prof(cap[[0, 1, 3, 5, 7, 8, 10, 12, 14, 16, 18, 20, 22, 23]], 20)), "body", DX["top"],
         turned_squeeze(60, DX["top"], y_mirror=182.4, prof=(cap[1:-1, 0], cap[1:-1, 1])))
 
     # ---- top collar: rolled upper rim, pierced band, rolled lower rim
-    tc = np.r_[[[0.0, 169.2]], np.c_[np.linspace(10, 68, 4), np.full(4, 169.2)],
-               arc(71.5, 163.2, 6.0, 90, -90, 20), [[69.0, 157.2], [69.0, 131.0]],
-               arc(77.0, 123.5, 7.5, 90, -110, 22), [[62.0, 116.4], [0.0, 116.4]]]
-    tcd = resample(tc, 1.0 / R)
+    def top_collar(na):
+        return np.r_[[[0.0, 171.5]], np.c_[np.linspace(12, 66, 3), np.full(3, 171.5)],
+                     arc(72.5, 166.5, 5.0, 90, -90, na), [[70.0, 161.5], [70.0, 135.0]],
+                     arc(77.5, 130.5, 4.5, 90, -90, max(4, na - 2)), [[75.8, 124.8]],
+                     arc(79.5, 118.5, 5.0, 75, -100, na), [[62.0, 113.5], [0.0, 113.5]]]
+    tc = top_collar(20)
+    tcd = resample(tc, 1.5 / R)
     V, F = lathe_prof(tcd, int(720 * R))
-    tcg = np.r_[tc[:2], tc[4:5], arc(71.5, 163.2, 6.0, 90, -90, 7), [[69.0, 131.0]],
-                arc(77.0, 123.5, 7.5, 90, -110, 8), tc[-2:]]
+    tcg = top_collar(5)
+    tcg = np.r_[tcg[:1], tcg[4:]]
     add(L.Part("top_collar", V, F, fill="through", budget=900, relief=[(det, 0.5)],
-               game=lambda: lathe_prof(tcg, 32)), "body", DX["collar"], turned_squeeze(60, DX["collar"]))
-    band = np.c_[np.full(int(40 * R) + 6, 73.0), np.linspace(158.6, 128.0, int(40 * R) + 6)]
+               game=lambda tcg=tcg: lathe_prof(tcg, 28)), "body", DX["collar"], lid_squeeze(turned_squeeze(60, DX["collar"])))
+    band = np.c_[np.full(int(40 * R) + 6, 73.2), np.linspace(162.0, 130.0, int(40 * R) + 6)]
     V, F = lathe_prof(band, int(720 * R))
     add(L.Part("top_band", V, F, fill="through", budget=200, relief=[(bandrel, 1.0)],
-               game=lambda band=band: lathe_prof(band[[0, len(band) // 2, -1]], 32)), "body", DX["collar"],
+               game=lambda band=band: lathe_prof(band[[0, len(band) // 2, -1]], 28)), "body", DX["collar"],
         turned_squeeze(60, DX["collar"]))
 
     # ---- bottom collar
-    bc = np.r_[[[0.0, -124.0]], np.c_[np.linspace(10, 70, 4), np.full(4, -124.0)],
-               arc(72.5, -130.5, 6.5, 90, -90, 20), [[69.0, -137.0], [69.0, -159.0]],
-               arc(68.5, -166.5, 7.5, 90, -120, 22), [[50.0, -172.0], [0.0, -172.0]]]
-    bcd = resample(bc, 1.0 / R)
+    def bottom_collar(na):
+        return np.r_[[[0.0, -117.2]], np.c_[np.linspace(12, 68, 3), np.full(3, -117.2)],
+                     arc(73.5, -123.0, 5.8, 90, -90, na), [[69.0, -128.8], [69.0, -156.0]],
+                     arc(70.5, -162.0, 6.0, 90, -110, na + 2), [[60.0, -169.5], [50.0, -171.3], [0.0, -171.5]]]
+    bc = bottom_collar(20)
+    bcd = resample(bc, 1.5 / R)
     V, F = lathe_prof(bcd, int(720 * R))
-    bcg = np.r_[bc[:2], bc[4:5], arc(72.5, -130.5, 6.5, 90, -90, 7), [[69.0, -159.0]],
-                arc(68.5, -166.5, 7.5, 90, -120, 8), bc[-2:]]
+    bcg = bottom_collar(5)
+    bcg = np.r_[bcg[:1], bcg[4:]]
     add(L.Part("bottom_collar", V, F, fill="through", budget=900, relief=[(det, 0.5)],
-               game=lambda: lathe_prof(bcg, 32)), "body", DX["collar"], turned_squeeze(60, DX["collar"]))
-    band = np.c_[np.full(int(40 * R) + 6, 72.0), np.linspace(-135.5, -162.0, int(40 * R) + 6)]
+               game=lambda bcg=bcg: lathe_prof(bcg, 28)), "body", DX["collar"], turned_squeeze(60, DX["collar"]))
+    band = np.c_[np.full(int(40 * R) + 6, 72.0), np.linspace(-128.0, -156.5, int(40 * R) + 6)]
     V, F = lathe_prof(band, int(720 * R))
     add(L.Part("bottom_band", V, F, fill="through", budget=200, relief=[(bandrel, 1.0)],
-               game=lambda band=band: lathe_prof(band[[0, len(band) // 2, -1]], 32)), "body", DX["collar"],
+               game=lambda band=band: lathe_prof(band[[0, len(band) // 2, -1]], 28)), "body", DX["collar"],
         turned_squeeze(60, DX["collar"]))
 
     # ---- finial: bell with eight leaves, a disc and a neck
@@ -475,7 +519,7 @@ def build_parts(det, bandrel):
                     (28.5, -185.1), (22.5, -187.0), (19.5, -188.1), (16.2, -188.6), (15.8, -189.5), (15.6, -191.5),
                     (14.8, -192.4), (12.5, -193.5), (11.2, -195.0), (10.5, -197.1), (9.0, -198.6), (7.0, -199.8),
                     (6.5, -200.1), (0, -200.1)])
-    find = resample(fin, 0.6 / R)
+    find = resample(fin, 0.8 / R)
 
     def leaves(I, T, Ys):
         y = Ys[I]
@@ -484,8 +528,7 @@ def build_parts(det, bandrel):
     V, F = L.lathe(find[:, 0], find[:, 1], len(find), [0, 0, 0], n_theta=int(600 * R),
                    rmod=lambda I, T: leaves(I, T, find[:, 1]))
     add(L.Part("finial", V, F, fill="through", budget=700, relief=[(det, 1.4)],
-               game=lambda: L.lathe(fin[:, 0], fin[:, 1], len(fin), [0, 0, 0], n_theta=32,
-                                    rmod=lambda I, T: leaves(I, T, fin[:, 1]))),
+               game=lambda: lathe_prof(fin[[0, 1, 2, 4, 6, 8, 9, 11, 13, 15, 17, 19]], 24)),
         "body", DX["finial"], turned_squeeze(60, DX["finial"]))
 
     # ---- the charm: cap, bead, collar, tassel
@@ -494,10 +537,10 @@ def build_parts(det, bandrel):
     ccd = resample(cc, 0.4 / R)
     V, F = lathe_prof(ccd, int(320 * R))
     add(L.Part("bead_cap", V, F, fill="through", budget=150, relief=[(det, 0.3)],
-               game=lambda: lathe_prof(cc, 16)), "charm", DX["charm"], turned_squeeze(60, DX["charm"]))
-    V, F = L.ellipsoid([0, BEAD[0], 0], [BEAD[1], BEAD[2], BEAD[1]], n=int(300 * R) + 40)
+               game=lambda: lathe_prof(cc[[0, 1, 3, 5, 6, 8, 10]], 16)), "charm", DX["charm"], turned_squeeze(60, DX["charm"]))
+    V, F = L.ellipsoid([0, BEAD[0], 0], [BEAD[1], BEAD[2], BEAD[1]], n=int(220 * R) + 40)
     add(L.Part("bead", V, F, fill="through", budget=500, relief=[(det, 0.25)],
-               game=lambda: L.ellipsoid([0, BEAD[0], 0], [BEAD[1], BEAD[2], BEAD[1]], n=24)),
+               game=lambda: L.ellipsoid([0, BEAD[0], 0], [BEAD[1], BEAD[2], BEAD[1]], n=20)),
         "charm", DX["charm"], turned_squeeze(50, DX["charm"]), weight=1.1)
     tcl = np.array([(0, -239.0), (11.0, -239.0), (13.5, -240.5), (15.5, -242.0), (17.2, -243.5), (17.8, -245.0),
                     (17.6, -246.5), (16.8, -247.5), (17.4, -248.5), (18.0, -250.0), (17.6, -251.8), (16.8, -253.2),
@@ -505,9 +548,9 @@ def build_parts(det, bandrel):
     tcld = resample(tcl, 0.4 / R)
     V, F = lathe_prof(tcld, int(400 * R))
     add(L.Part("tassel_collar", V, F, fill="through", budget=350, relief=[(det, 0.4)],
-               game=lambda: lathe_prof(tcl, 24)), "charm", DX["charm"], turned_squeeze(60, DX["charm"]))
+               game=lambda: lathe_prof(tcl[[0, 1, 3, 5, 7, 8, 9, 11, 13]], 20)), "charm", DX["charm"], turned_squeeze(60, DX["charm"]))
 
-    # tassel cords: 16 round the outside, 6 inside, each a round cord from inside the collar to its own end
+    # tassel cords: 16 round the outside, 8 inside, each a round cord from inside the collar to its own end
     rng = np.random.default_rng(13)
     cords = []
     for k in range(N_OUT):
@@ -516,7 +559,7 @@ def build_parts(det, bandrel):
         yend = -386.0 - 15.0 * (0.4 + 0.6 * f) * (0.5 + 0.5 * abs(np.cos(np.radians(thc + YAW))))
         cords.append(("out", thc, yend, 1.0))
     for k in range(N_IN):
-        thc = -YAW + 11.25 + 60.0 * k
+        thc = -YAW + 11.25 + 45.0 * k
         cords.append(("in", thc, -378.0 - 8.0 * rng.uniform(0, 1), 0.9))
     cam_ang = lambda t: (t + YAW + 180.0) % 360.0 - 180.0
     outs = [(i, c[1]) for i, c in enumerate(cords) if c[0] == "out"]
@@ -525,13 +568,13 @@ def build_parts(det, bandrel):
         Re = np.interp(-Y, -TASSEL[:, 0], TASSEL[:, 1])
         rr = Re - rc
         if kind == "in":
-            rr = 0.5 * rr
+            rr = 0.55 * rr
         a = np.radians(thc)
         return np.c_[rr * np.sin(a), Y, rr * np.cos(a)]
 
     def cord_r(t, kind):
-        r = 3.0 + 1.8 * t
-        r = r * (1 + 0.12 * np.clip((t - 0.9) / 0.1, 0, 1))
+        r = 3.4 + 2.5 * t
+        r = r * (1 + 0.10 * np.clip((t - 0.9) / 0.1, 0, 1))
         return r * (0.9 if kind == "in" else 1.0)
 
     vcam = L.normalize(np.array([BentCam().view_dir_world()[0], 0.0, BentCam().view_dir_world()[2]]))
@@ -547,7 +590,7 @@ def build_parts(det, bandrel):
         def radf(tt, q, rad=rad):
             return np.interp(tt[:, 0], np.linspace(0, 1, len(rad)), rad)[:, None] * np.ones_like(q)
         V, F = L.tube(Pth, radf, n_around=int(20 * R) + 6, up=[0, 0, 1])
-        sel = np.unique(np.r_[np.linspace(0, n - 1, 11).round().astype(int), n - 3, n - 1])
+        sel = np.unique(np.r_[np.linspace(0, n - 1, 7).round().astype(int), n - 3, n - 1])
 
         def g(P=Pth[sel], rr=rad[sel]):
             return L.tube(P, lambda tt, q: np.interp(tt[:, 0], np.linspace(0, 1, len(rr)), rr)[:, None] * np.ones_like(q),
@@ -574,6 +617,26 @@ def build_parts(det, bandrel):
             return Q
         add(L.Part(f"cord_{i}", V, F, fill="through", budget=120, relief=[(det, 0.5)], game=g),
             "charm", DX["charm"], sq, weight=0.7)
+
+    # how each game part is unrolled flat for the texture (see rect_layout)
+    tt = np.linspace(0, np.pi, 64)
+    ell = lambda c, rx, ry: np.c_[rx * np.sin(tt), c - ry * np.cos(tt)]
+    turn = {"paper": (np.c_[paper_r(grow), grow], [-155.0, -51.0, 51.0]),     # the paper is cut under three ribs
+            "knob": (ell(BALL[0], BALL[1], BALL[2]), None), "cap": (cap, None), "top_collar": (tcg, None),
+            "top_band": (np.array([[73.2, 162.0], [73.2, 130.0]]), None), "bottom_collar": (bcg, None),
+            "bottom_band": (np.array([[72.0, -128.0], [72.0, -156.5]]), None), "finial": (fin, None),
+            "bead_cap": (cc, None), "bead": (ell(BEAD[0], BEAD[1], BEAD[2]), None), "tassel_collar": (tcl, None)}
+    for p in parts:
+        if p.name in turn:
+            p.uvinfo = dict(kind="turn", prof=turn[p.name][0], cuts=turn[p.name][1])
+        elif p.name.startswith("rib_"):
+            p.uvinfo = dict(kind="grid", nj=4, ci=False, cj=False, caps=False)
+        elif p.name.startswith("hoop_"):
+            p.uvinfo = dict(kind="grid", nj=4, ci=True, cj=False, caps=False)
+        elif p.name == "ring":
+            p.uvinfo = dict(kind="grid", nj=8, ci=True, cj=True, caps=False)
+        elif p.name.startswith("cord_"):
+            p.uvinfo = dict(kind="grid", nj=5, ci=False, cj=True, caps=True)
     return parts, cords
 
 
@@ -603,6 +666,113 @@ def inpaint(img, hole, sigma=1.2):
     return out
 
 
+def prof_s(prof, r, y):
+    """Distance along a turned part's profile (r, y polyline) of the points (r, y): each is put on its nearest segment."""
+    P = np.asarray(prof, float); A, D = P[:-1], np.diff(P, axis=0)
+    L2 = np.maximum((D ** 2).sum(1), 1e-12)
+    Q = np.c_[r, y]
+    t = np.clip(((Q[:, None, :] - A[None]) * D[None]).sum(2) / L2[None], 0, 1)
+    d = ((Q[:, None, :] - (A[None] + t[..., None] * D[None])) ** 2).sum(2)
+    k = d.argmin(1)
+    cum = np.r_[0, np.cumsum(np.sqrt(L2))]
+    return cum[k] + t[np.arange(len(Q)), k] * np.sqrt(L2[k])
+
+
+def rect_layout(parts, GV, GF, GL, size=1024, pad=4, maxw=560.0):
+    """The texture layout, made here instead of with lib17.uv_layout (xatlas filled only about a third of the
+    texture with these turned shapes, so the paint came out softer than his picture). Each turned part is unrolled
+    round the axis (in pieces at most `maxw` long, cut at the back or the sides; the paper is cut under three ribs,
+    where the cut cannot show); each strip, ring and cord is unrolled along its length and round its section. The
+    pieces are then packed by xatlas (about two thirds of the texture used instead of one third).
+    Returns (vmap, idx, uv) as lib17.uv_layout does, faces in the same order."""
+    charts = []
+    for li, p in enumerate(parts):
+        fi = np.nonzero(GL == li)[0]
+        F = GF[fi]; off = int(F.min()); Fl = F - off
+        V = GV[off:off + int(Fl.max()) + 1]
+        info, w = p.uvinfo, p.weight
+        if info["kind"] == "turn":
+            r = np.hypot(V[:, 0], V[:, 2]); th = np.arctan2(V[:, 0], V[:, 2])
+            sv = prof_s(info["prof"], r, V[:, 1])
+            cuts = info["cuts"]
+            if cuts is None:
+                n = max(1, int(np.ceil(2 * np.pi * r.max() * w / maxw)))
+                cuts = [180.0 + 360.0 * k / n + (180.0 / n if n % 2 == 0 else 0.0) for k in range(n)]
+            cuts = np.sort((np.radians(np.asarray(cuts, float)) + np.pi) % (2 * np.pi) - np.pi)
+            C = V[Fl].mean(1); thc = np.arctan2(C[:, 0], C[:, 2])
+            piece = (np.searchsorted(cuts, thc, side="right") - 1) % len(cuts)
+            for k in range(len(cuts)):
+                sel = np.nonzero(piece == k)[0]
+                if not len(sel):
+                    continue
+                hi = cuts[k + 1] if k + 1 < len(cuts) else cuts[0] + 2 * np.pi
+                mid = (cuts[k] + hi) / 2
+                fl = Fl[sel]
+                dth = (th[fl] - mid + np.pi) % (2 * np.pi) - np.pi
+                rr = r[fl]
+                axis = rr < 1e-6
+                wrap = (np.where(axis, -9, dth).max(1) - np.where(axis, 9, dth).min(1)) > np.pi
+                dth = np.where(wrap[:, None] & (dth < 0), dth + 2 * np.pi, dth)
+                if axis.any():
+                    m = np.where(axis, np.nan, dth)
+                    dth = np.where(axis, np.nanmean(m, axis=1, keepdims=True), dth)
+                uv = np.stack([dth * rr * w, sv[fl] * w], -1)
+                charts.append((fi[sel], uv))
+        else:
+            nj, ci, cj = info["nj"], info["ci"], info["cj"]
+            ns = (len(V) - (2 if info["caps"] else 0)) // nj
+            G = V[:ns * nj].reshape(ns, nj, 3)
+            Gj = np.concatenate([G, G[:, :1]], 1) if cj else G
+            U = np.c_[np.zeros(ns), np.cumsum(np.linalg.norm(np.diff(Gj, axis=1), axis=2), 1)]
+            Gi = np.concatenate([G, G[:1]], 0) if ci else G
+            W = np.r_[np.zeros((1, nj)), np.cumsum(np.linalg.norm(np.diff(Gi, axis=0), axis=2), 0)]
+            grid = Fl < ns * nj
+            i = np.where(grid, Fl // nj, -1); j = np.where(grid, Fl % nj, -1)
+            if cj:
+                j = np.where((j == 0) & ((j == nj - 1).any(1, keepdims=True)), nj, j)
+            if ci:
+                i = np.where((i == 0) & ((i == ns - 1).any(1, keepdims=True)), ns, i)
+            ig, jg = np.maximum(i, 0), np.maximum(j, 0)
+            u = U[ig % ns, jg]; v = W[ig, jg % nj]
+            if (~grid).any():          # tube end caps: the middle point sits just inside the end of the strip
+                cen = ~grid
+                um = np.where(grid, u, 0).sum(1) / np.maximum(grid.sum(1), 1)
+                vm = np.where(grid, v, 0).sum(1) / np.maximum(grid.sum(1), 1)
+                inward = np.where(vm < W.max() / 2, 0.3, -0.3)
+                u = np.where(cen, um[:, None], u); v = np.where(cen, (vm + inward)[:, None], v)
+            uv = np.stack([u * w, v * w], -1)
+            npc = max(1, int(np.ceil(W.max() * w / maxw)))
+            ipc = np.minimum((np.where(grid, i, 10 ** 6).min(1) * npc) // max(ns, 1), npc - 1)
+            for k in range(npc):
+                sel = np.nonzero(ipc == k)[0]
+                if len(sel):
+                    charts.append((fi[sel], uv[sel]))
+    # each piece moved to its own place, then xatlas only packs them (it keeps the pieces as they are; the parts'
+    # weights go in through the positions, as lib17.uv_layout does)
+    tex = np.zeros((len(GF), 3, 2))
+    for c, (fsel, uv) in enumerate(charts):
+        tex[fsel] = uv - uv.reshape(-1, 2).min(0) + np.array([4000.0 * c, 0.0])
+    corners = np.c_[GF.reshape(-1, 1), np.round(tex.reshape(-1, 2), 4)]
+    uniq, inv = np.unique(corners, axis=0, return_inverse=True)
+    vmap0 = uniq[:, 0].astype(np.int64); idx0 = inv.reshape(-1, 3).astype(np.int64)
+    GW = GV.copy()
+    for li, p in enumerate(parts):
+        sel = np.unique(GF[GL == li]); c = GV[sel].mean(0)
+        GW[sel] = c + (GV[sel] - c) * p.weight
+    import xatlas
+    at = xatlas.Atlas()
+    at.add_mesh(GW[vmap0].astype(np.float32), idx0.astype(np.uint32), uvs=(uniq[:, 1:] / 1000.0).astype(np.float32))
+    co = xatlas.ChartOptions(); co.use_input_mesh_uvs = True
+    po = xatlas.PackOptions(); po.resolution = size; po.padding = pad; po.bilinear = True; po.bruteForce = True
+    at.generate(co, po)
+    vm2, idx, uvs = at[0]
+    vmap = vmap0[vm2.astype(np.int64)]
+    U = uvs * size; e1, e2 = U[idx[:, 1]] - U[idx[:, 0]], U[idx[:, 2]] - U[idx[:, 0]]
+    used = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]).sum() / 2 / size ** 2
+    print(f"  texture layout: {len(charts)} unrolled pieces, {100 * used:.0f}% of the texture used")
+    return vmap, idx.astype(np.int64), uvs.astype(np.float64)
+
+
 def finish(parts, cam, shape, pic, pic_paper, scale, origin, groups, pivots, extra, t0):
     """Paint, raise relief, colour, glow, thin, bake (each part with its own share of the texture), save."""
     tot = sum(p.ntri for p in parts)
@@ -618,13 +788,9 @@ def finish(parts, cam, shape, pic, pic_paper, scale, origin, groups, pivots, ext
     paper = [p for p in parts if p.node == "glow"][0]
     lum = (paper.C @ np.array([0.3, 0.55, 0.15])) / 255
     s = np.clip((lum - 0.38) / 0.5, 0, 1) ** 1.4
-    paper.emissive = (0.16 + 0.84 * s).astype(np.float32)
+    paper.emissive = (0.35 + 0.65 * s).astype(np.float32)
     GV, GF, GL = L.build_game(parts, log=lambda *a: None)
-    GW = GV.copy()
-    for li, p in enumerate(parts):
-        sel = np.unique(GF[GL == li]); c = GV[sel].mean(0)
-        GW[sel] = c + (GV[sel] - c) * p.weight
-    layout = L.uv_layout(GW, GF, 1024)
+    layout = rect_layout(parts, GV, GF, GL, 1024)
     g = L.bake(parts, GV, GF, GL, 1024, layout=layout)
     M = np.eye(3) * scale
     g2 = L.transform_game(g, M, -(M @ np.asarray(origin, float)))
@@ -721,10 +887,10 @@ def main():
         origin=("The inside top of the hanging ring, where a hook would hold it, is 0,0,0; the lantern hangs below it "
                 "(up is +Y); the painted flower window faces +Z. The charm (bead and tassel) has its own origin where "
                 "it hangs from the bottom of the finial."),
-        size_note=(f"Proposal: the globe is 30 cm across at its widest (over the brass), {cm(2 * BP + 2 * HOOP_H)} cm "
-                   f"tall; everything else as he painted it: {cm(ring_top - tassel_end)} cm from the top of the ring to "
-                   f"the end of the tassel; ring {cm(2 * (RING_R + RING_T))} cm across; collars {cm(2 * 77.5)} and "
-                   f"{cm(2 * 79.0)} cm across; bead {cm(2 * BEAD[1])} cm; tassel {cm(-254 - tassel_end)} cm long."),
+        size_note=(f"Proposal: the globe is 30 cm across at its widest (over the brass) and {cm(113.5 + 117.2)} cm "
+                   f"tall between the collars; everything else as he painted it: {cm(ring_top - tassel_end)} cm from the top of the ring to "
+                   f"the end of the tassel; ring {cm(2 * (RING_R + RING_T))} cm across; top collar {cm(2 * 84.5)} cm "
+                   f"across at its lower rim, bottom collar {cm(2 * 79.3)} cm; bead {cm(2 * BEAD[1])} cm; tassel {cm(-254 - tassel_end)} cm long."),
         hang_point=[0.0, 0.0, 0.0], top_point=w([0, ring_top, 0]), base_point=w(pivot),
         tassel_end=w([0, tassel_end, 0]),
         charm_pivot=w(pivot), charm_rest_direction=[0.0, -1.0, 0.0],

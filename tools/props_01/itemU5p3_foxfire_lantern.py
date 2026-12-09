@@ -69,16 +69,31 @@ YAW = 4.0                                          # degrees the hexagon is turn
 S_ROWS = [200, 360, 510, 940, 1060, 1260]
 S_VALS = [-0.06, -0.115, -0.135, 0.05, 0.066, 0.066]
 
-BR_C, BR_R, BR_T = (599.0, 109.0), 73.0, 17.0      # big ring: centre (col,row), radius to the wire's middle, wire radius
-SR_R, SR_T, SR_A = 42.0, 11.0, 38.0                # small ring
-HANG_ROW = BR_C[1] + BR_R - BR_T + 0.5             # the small ring's inner top rests here (0.5 px gap)
-SR_C = (603.0, HANG_ROW + SR_R - SR_T)
+# big ring: centre (col, row), radius to the wire's middle, wire radius, and its turn about the upright (degrees, its
+# right side going back): he painted it 168 px wide and about 188 px tall, so it is not flat to the viewer
+BR_C, BR_R, BR_T, BR_B = (596.0, 110.0), 77.0, 14.5, 25.0
+SR_R, SR_T, SR_A = 42.0, 10.5, 38.0                # small ring, turned 38 degrees the other way (its right side forward)
+REST_GAP = 1.5                                     # px between the small ring and the big ring where it hangs
+HANG_ROW = BR_C[1] + BR_R - BR_T - REST_GAP        # the small ring's inner top: it hangs from the big ring here
+SR_C = (600.0, HANG_ROW + SR_R - SR_T)
 KNOB = (602.0, 234.0, 23.0)
-EYE_X, EYE_TOP, EYE_BOT, EYE_RO, EYE_RI = 664.0, 65.0, 97.0, 46.0, 30.0
+EYE_X, EYE_TOP, EYE_BOT, EYE_RO, EYE_RI = 661.0, 65.0, 97.0, 46.0, 30.0
+MOUNT_Z = -27.0                                    # the bracket lies 27 px behind the lantern's axis, where the turned
+                                                   # big ring passes (centred in the eye's hole)
 STRAP_HALF, PLATE_STEP = 11.0, 6.0
 RIVETS = [(877.0, 306.0, 15.0), (883.0, 378.0, 14.0)]
 
 A_GLASS = 192.0                                    # distance of the glass from the axis at the middle of a pane
+# the front pane's opening, traced from his picture (col, row), left half from the glass's foot up to the arch's top;
+# the right half is its mirror (his right half measures the same within 2 px): straight sides, a cusp, a side lobe,
+# a second cusp, the top lobe
+ARCH_L = [(520, 893), (520, 645), (524, 640), (531, 637), (528, 630), (527, 620), (527, 610), (530, 600),
+          (535, 592), (543, 585), (552, 582), (561, 583), (568, 586), (570, 573), (575, 562), (585, 554),
+          (600, 549.5), (619.4, 547.5)]
+NICHES = (-56.0, -14.5, 12.5, 53.0)                # the bowl's hollows his picture shows (degrees round from the
+NICHE_HW, NICHE_D = 21.0, 6.0                      # front pane), their half width (px of arc) and depth (px)
+CORNER_R = 20.0                                    # the glass's rounded bottom corners
+FRAME_W = 13.0                                     # width of the cusped frame round the arch
 POST_RO, POST_HW, POST_HD = 236.0, 13.0, 9.0       # posts: outer face radius, half width, half depth
 ROW_TOPBAND_BOT, ROW_BOTBAND_TOP = 544.0, 905.0
 OWN_DEG = (72.0, 60.0)                             # round parts keep their own paint this far round from the front
@@ -126,6 +141,14 @@ def rotY(V, ang):
     ang = np.broadcast_to(ang, (len(V),))
     x = V[:, 0] - CX; z = V[:, 2]; c, s = np.cos(ang), np.sin(ang)
     V[:, 0] = CX + x * c + z * s; V[:, 2] = z * c - x * s
+    return V
+
+
+def as_painted(V):
+    """Points laid out in his picture's rows at depth z -> world: moved up or down by z * s(row), so that his slight
+    perspective shows them where he painted them (used for the rings and the bracket, which are not at depth 0)."""
+    V = np.array(V, float)
+    V[:, 1] += V[:, 2] * s_of_row(-V[:, 1])
     return V
 
 
@@ -238,6 +261,21 @@ def loft_game(rings, zs):
     return V, F
 
 
+def prism_game(mask, origin_rc, tol, z0, z1):
+    """A raised piece for the game model: each piece of the mask as a flat top at z1 with straight walls to z0."""
+    lab, n = nd.label(mask)
+    Vs, Fs, off = [], [], 0
+    for i in range(1, n + 1):
+        loop = contour(L.sdf_of_mask(lab == i), 0.3, origin_rc, tol)
+        Vt, Ft = flat_game(loop, [], z1)
+        m = len(loop)
+        Vw = np.r_[np.c_[loop, np.full(m, z0)], np.c_[loop, np.full(m, z1)]]
+        j = np.arange(m); q = (j + 1) % m
+        Fw = np.r_[np.c_[j, q, m + q], np.c_[j, m + q, m + j]]
+        Vs += [Vt, Vw]; Fs += [Ft + off, Fw + off + len(Vt)]; off += len(Vt) + len(Vw)
+    return np.concatenate(Vs), np.concatenate(Fs)
+
+
 def face_frame(psi_deg):
     ph = np.radians(psi_deg + YAW)
     n = np.array([np.sin(ph), 0.0, np.cos(ph)]); t = np.array([np.cos(ph), 0.0, -np.sin(ph)])
@@ -295,25 +333,44 @@ def green_mask(R):
     return (a[..., 1] - np.maximum(a[..., 0], a[..., 2])) > 18
 
 
-def face_masks(G, M):
-    """The front pane's glass opening in pane coordinates (u across, v up), made even left to right."""
+def pane_uv(col, row):
+    """A point painted on the front pane's glass -> (u across the pane, outline row)."""
+    n, t = face_frame(0.0)
+    col = np.asarray(col, float); row = np.asarray(row, float)
+    u = (col - CX - A_GLASS * n[0]) / t[0]
+    z = A_GLASS * n[2] + u * t[2]
+    rw = row.copy()
+    for _ in range(8):
+        rw = row - z * s_of_row(rw)
+    return u, rw
+
+
+def opening_polygon():
+    """The front pane's glass opening (u, outline row): his traced arch, mirrored, with rounded bottom corners."""
+    c = np.array([p[0] for p in ARCH_L]); r = np.array([p[1] for p in ARCH_L])
+    u, rw = pane_uv(c, r)
+    u[-1] = 0.0
+    side_u, bot = u[0], rw[0]
+    cu, cr = side_u + CORNER_R, bot - CORNER_R
+    th = np.radians(np.linspace(0, 90, 7))
+    left = [(0.0, bot)] + list(zip(cu - CORNER_R * np.sin(th), cr + CORNER_R * np.cos(th))) + list(zip(u[1:], rw[1:]))
+    right = [(-a, b) for a, b in reversed(left[1:-1])]
+    return np.array(left + right), dict(bot=bot, cusp=rw[3], apex=rw[-1], side=side_u)
+
+
+def face_masks():
+    """The front pane's opening as a signed distance (px, + inside) on the pane grid (u across, outline rows)."""
+    from skimage.draw import polygon as fillpoly
     u = np.arange(-125, 126, 1.0); rowv = np.arange(530, 920, 1.0)
-    U, RW = np.meshgrid(u, rowv)
-    Vl = np.c_[U.ravel(), -RW.ravel(), np.zeros(U.size)]
-    W = face_to_world(Vl, 0.0, A_GLASS)
-    c, r, _ = CAM.project(W)
-    H, Wd = G.shape
-    g = L.bilinear(G.astype(np.float32), c, r).reshape(U.shape)
-    g = nd.gaussian_filter(g, 1.2)
-    gs = 0.5 * (g + g[:, ::-1])
-    O = gs > 0.5
-    O &= (np.abs(U) < 104) & (RW > 548) & (RW < 900)
-    O = nd.binary_closing(O, iterations=4)
-    O = nd.binary_fill_holes(O)
-    O = nd.binary_opening(O, iterations=3)
-    O = kit.largest(O)
-    O = O | O[:, ::-1]
-    return O, u, rowv
+    poly, marks = opening_polygon()
+    k = 4                                               # drawn 4 times finer, then averaged back
+    H, W = len(rowv) * k, len(u) * k
+    jf = (poly[:, 0] - u[0] + 0.5) * k - 0.5; if_ = (poly[:, 1] - rowv[0] + 0.5) * k - 0.5
+    m = np.zeros((H, W), bool)
+    rr, cc = fillpoly(if_, jf, (H, W)); m[rr, cc] = True
+    sd = np.where(m, nd.distance_transform_edt(m) - 0.5, 0.5 - nd.distance_transform_edt(~m)) / k
+    sd = sd.reshape(len(rowv), k, len(u), k)[:, 1:3, :, 1:3].mean((1, 3))
+    return sd.astype(np.float32), u, rowv, marks
 
 
 # ------------------------------------------------------------------ build
@@ -355,8 +412,20 @@ def build(P, log=print):
     base_rads = [228, 238, 244, 249, 252, 252, 249, 242, 232, 228, 225, 223.5, 221.5, 219.5, 218, 216.5, 214, 212.5,
                  210, 207.5, 205, 201.5, 199.5, 195.5, 191.5, 187, 183.5, 178.5, 174, 169, 162, 158, 163, 165, 165, 162,
                  155, 140, 124, 112]
-    parts.append(lathe_part("base", base_rows[:-1], base_rads[:-1], 720, 1300, "base", relief=[(det, 1.2), (med, 3.5)],
-                            game_n=48, step=1.25))
+
+    def base_mod(row, rad, T):
+        # the bowl's pointed hollows (6 px deep) at the angles his picture shows them; on the hidden side they follow
+        # the same turn as the paint (round_rot), so the painted hollows and the cut ones stay together
+        phi = (np.degrees(T) + 180.0) % 360.0 - 180.0
+        psi = phi - YAW
+        own = np.where(phi < 0, -phi <= OWN_DEG[0], phi <= OWN_DEG[1])
+        psi_s = np.where(own, psi, psi - 60.0 * np.round(psi / 60.0))
+        d = np.min(np.abs((psi_s[..., None] - np.array(NICHES) + 180.0) % 360.0 - 180.0), axis=-1)
+        arc = np.radians(d) * rad
+        hw = NICHE_HW * np.clip((row - 972.0) / 16.0, 0, 1) ** 0.55 * np.clip((1037.0 - row) / 5.0, 0, 1) ** 0.5
+        return -NICHE_D * np.clip((hw - arc) / 3.5, 0, 1)
+    parts.append(lathe_part("base", base_rows[:-1], base_rads[:-1], 720, 1300, "base", rmod=base_mod,
+                            relief=[(det, 1.2), (med, 3.5)], game_n=48, step=1.25))
     fin_rows = [1073, 1074, 1080, 1086, 1092, 1098, 1104, 1108, 1112, 1118, 1122, 1125, 1128, 1131, 1134, 1140, 1144,
                 1147, 1150]
     fin_rads = [112, 122, 110, 97, 86, 79, 74.5, 72, 70.5, 66, 62, 58, 50, 40, 36, 35, 30, 22, 17]
@@ -396,24 +465,27 @@ def build(P, log=print):
         for k, prow in enumerate((652.0, 878.0)):
             parts.append(stud(f"stud_post{j}_{k}", "stud", ph, prow, POST_RO - 3.0, (14.0, 14.0, 12.0), rot))
 
-    # ---- the six panes: glass behind, a thin plate, the cusped frame, a small stud above the arch
-    O, uu, rowv = face_masks(G, M)
+    # ---- the six panes: glass behind, a thin plate, the cusped frame round the arch and a sill along the foot
+    sd_o, uu, rowv, mk = face_masks()
     origin_rc = (rowv[0], uu[0])
-    sd_o = L.sdf_of_mask(O)
+    U_, RW_ = np.meshgrid(uu, rowv)
     glassm = sd_o > -4.0
-    platem = (sd_o < 2.5) & (np.abs(uu)[None, :] < 118)
-    framem = (sd_o < 1.0) & (sd_o > -13.0) & (np.abs(uu)[None, :] < 112)
-    framem &= (rowv[:, None] > 538) & (rowv[:, None] < 912)
+    platem = (sd_o < 0.5) & (np.abs(U_) < 118)
+    arch = (sd_o < 1.0) & (sd_o > -FRAME_W) & (RW_ < mk["cusp"] + 4.0) & (np.abs(U_) < 116)
+    foot = (sd_o < 1.0) & (sd_o > -16.0) & (RW_ > mk["bot"] - CORNER_R - 6.0) & (np.abs(U_) < 104)
+    sill = (RW_ > mk["bot"] - 1.0) & (RW_ < mk["bot"] + 22.0) & (np.abs(U_) < 104)
+    framem = arch | foot | sill
+    info_face = dict(sd=sd_o, uu=uu, rowv=rowv, marks=mk, framem=framem)
     flat = lambda h: (lambda sd, x, y, e: np.full_like(sd, h))
     fprof = kit.round_prof(6.0, 7.0 / 6.0)
-    # game pieces of a pane (pane coordinates), made from outlines so their edges stay exact
-    g_glass = flat_game(contour(sd_o, -4.0, origin_rc), [], 0.01)
+    # game pieces of a pane (pane coordinates), made from outlines so their edges stay exact; the three panes his
+    # picture shows get finer outlines than the three hidden ones
     rect = np.array([[-118, -919], [118, -919], [118, -530], [-118, -530]], float)
-    g_plate = flat_game(rect, [contour(sd_o, 2.5, origin_rc)], 2.51)
-    anc = (0.0, -930.0)
-    rings = [resample_loop(contour(sd_o, lv, origin_rc), 60, anc) for lv in (1.0, -6.0, -13.0)]
-    g_frame = loft_game(rings, (2.5, 9.5, 2.5))
-    gm = {"glass": g_glass, "plate": g_plate, "frame": g_frame}
+    gm = {}
+    for fine, tol in ((True, 1.15), (False, 2.1)):
+        gm[fine] = {"glass": flat_game(contour(sd_o, -4.0, origin_rc, tol), [], 0.01),
+                    "plate": flat_game(rect, [contour(sd_o, 0.5, origin_rc, tol)], 2.51),
+                    "frame": prism_game(framem, origin_rc, tol * 1.5, 2.5, 7.5)}
     for k, psi in enumerate([-120, -60, 0, 60, 120, 180]):
         rot = sector_rot(psi)
         hidden = rot != 0
@@ -424,7 +496,7 @@ def build(P, log=print):
                                                        2.5, 0.75 if not hidden else 1.1, 260, "frame")):
             Vs, Fs = sheet(msk, origin_rc, step, prof, z0=z0)
             Vw = face_to_world(Vs, psi, A_GLASS)
-            gv, gf = gm[kind]
+            gv, gf = gm[not hidden][kind]
             p = L.Part(f"{nm}{k}", Vw, Fs, fill="map", budget=budget, relief=[(det, 0.4 if kind == "glass" else 1.2)],
                        game=lambda gv=gv, gf=gf, psi=psi: (face_to_world(gv, psi, A_GLASS), gf))
             p.kind = kind; p.rot = np.radians(rot)
@@ -432,10 +504,10 @@ def build(P, log=print):
             parts.append(p)
         # the little stud above the arch, on the plate
         n, t = face_frame(psi)
-        c = np.array([CX, -551.0, 0]) + (A_GLASS + 4.0) * n
+        c = np.array([CX, -549.0, 0]) + (A_GLASS + 4.0) * n
         ax = np.array([t, [0, 1, 0], n])
-        V, F = ell(c, (8.5, 8.5, 7.0), ax, 36)
-        sp = L.Part(f"stud_face{k}", V, F, fill="map", budget=40, game=lambda c=c, ax=ax: ell(c, (8.5, 8.5, 7.0), ax, 8))
+        V, F = ell(c, (9.5, 9.5, 7.5), ax, 36)
+        sp = L.Part(f"stud_face{k}", V, F, fill="map", budget=40, game=lambda c=c, ax=ax: ell(c, (9.5, 9.5, 7.5), ax, 8))
         sp.kind = "stud"; sp.rot = np.radians(rot)
         sp.mapfn = (lambda Q, a=sp.rot: rotY(Q, a)); sp.squeeze = (lambda Q, a=sp.rot: rotY(Q, a)) if hidden else None
         parts.append(sp)
@@ -455,19 +527,21 @@ def build(P, log=print):
     uvec = np.array([np.cos(a), 0, np.sin(a)]); vvec = np.array([0, 1.0, 0])
     tt = np.linspace(0, 2 * np.pi, 900, endpoint=False)
     sc = np.array([SR_C[0], -SR_C[1], 0.0])
-    spath = sc + SR_R * (np.cos(tt)[:, None] * uvec + np.sin(tt)[:, None] * vvec)
+    spath = as_painted(sc + SR_R * (np.cos(tt)[:, None] * uvec + np.sin(tt)[:, None] * vvec))
     V, F = L.tube(spath, SR_T, n_around=48, closed=True, up=np.cross(uvec, vvec))
-    srp = L.Part("small_ring", V, F, fill="nearest", budget=220, relief=[(det, 0.8)],
+    srp = L.Part("small_ring", V, F, fill="nearest", budget=220, relief=[(det, 0.6)],
                  game=lambda: L.tube(spath[::30], SR_T, n_around=8, closed=True, up=np.cross(uvec, vvec)))
     srp.kind = "sring"; parts.append(srp)
 
-    # ---- mount: big ring, eye, knuckle, strap with its plate and rivets
+    # ---- mount: big ring, eye, strap with its plate and rivets
     tt = np.linspace(0, 2 * np.pi, 1300, endpoint=False)
     bc = np.array([BR_C[0], -BR_C[1], 0.0])
-    bpath = bc + BR_R * np.c_[np.cos(tt), np.sin(tt), np.zeros_like(tt)]
-    V, F = L.tube(bpath, BR_T, n_around=64, closed=True, up=[0, 0, 1])
-    brp = L.Part("big_ring", V, F, fill="nearest", budget=360, relief=[(det, 1.0)],
-                 game=lambda: L.tube(bpath[::40], BR_T, n_around=10, closed=True, up=[0, 0, 1]))
+    b = np.radians(BR_B)
+    bu = np.array([np.cos(b), 0, -np.sin(b)]); bn = np.array([np.sin(b), 0, np.cos(b)])
+    bpath = as_painted(bc + BR_R * (np.cos(tt)[:, None] * bu + np.sin(tt)[:, None] * np.array([0, 1.0, 0])))
+    V, F = L.tube(bpath, BR_T, n_around=64, closed=True, up=bn)
+    brp = L.Part("big_ring", V, F, fill="nearest", budget=360, relief=[(det, 0.7)],
+                 game=lambda: L.tube(bpath[::40], BR_T, n_around=10, closed=True, up=bn))
     brp.kind = "bring"; parts.append(brp)
     # eye: a level ring, rounded edges
     rr_ = 7.0
@@ -476,25 +550,16 @@ def build(P, log=print):
     prof_y = [EYE_TOP, EYE_TOP, EYE_TOP + 1.2, EYE_TOP + rr_, EYE_BOT - rr_, EYE_BOT - 1.2, EYE_BOT, EYE_BOT,
               EYE_BOT - 3, EYE_TOP + 3, EYE_TOP]
     pr_, pyr = prof_resample(prof_y, prof_r, 0.8)
-    V, F = L.lathe(pyr, -pr_, len(pyr), [EYE_X, 0, 0], n_theta=256)
+    V, F = L.lathe(pyr, -pr_, len(pyr), [EYE_X, 0, MOUNT_Z], n_theta=256)
     gi = np.unique(np.r_[np.linspace(0, len(pyr) - 1, 12).round().astype(int)])
-    eyp = L.Part("eye", V, F, fill="nearest", budget=200, relief=[(det, 0.8)],
-                 game=lambda: L.lathe(pyr[gi], -pr_[gi], len(gi), [EYE_X, 0, 0], n_theta=20))
+    eyp = L.Part("eye", as_painted(V), F, fill="nearest", budget=200, relief=[(det, 0.8)],
+                 game=lambda: (lambda v, f: (as_painted(v), f))(*L.lathe(pyr[gi], -pr_[gi], len(gi),
+                                                                          [EYE_X, 0, MOUNT_Z], n_theta=20)))
     eyp.kind = "eye"; parts.append(eyp)
-    # knuckle: a short collar where the strap meets the eye
-    kx = np.linspace(704, 728, 30)
-    kpath = np.c_[kx, np.full_like(kx, -84.0), np.zeros_like(kx)]
-
-    def krf(t, q):
-        bul = 1 - 0.25 * (2 * t - 1) ** 2
-        return bul * (np.abs(np.cos(q) / 22.0) ** 4 + np.abs(np.sin(q) / 15.0) ** 4) ** (-0.25)
-    V, F = L.tube(kpath, krf, n_around=64, up=[0, 1, 0])
-    knp = L.Part("knuckle", V, F, fill="nearest", budget=60, relief=[(det, 1.0)],
-                 game=lambda: L.tube(kpath[::7], krf, n_around=10, up=[0, 1, 0]))
-    knp.kind = "knuckle"; parts.append(knp)
     # strap
     rows, cols = P.rows, P.cols
-    sm = M & (cols > 716) & (rows < 500) & ((rows < 240) | (cols > 835)) & ((rows < 478) | (cols > 868))
+    # its left end runs into the eye (cols 702-707 are hidden in it)
+    sm = M & (cols > 702) & (rows < 500) & ((rows < 240) | (cols > 835)) & ((rows < 478) | (cols > 868))
     sm = kit.largest(nd.binary_opening(sm, iterations=2))
     sm = nd.gaussian_filter(sm.astype(np.float32), 1.5) > 0.5
     plate_zone = sm & (cols < 906) & (rows > 252) & (rows < 414)
@@ -505,16 +570,17 @@ def build(P, log=print):
     V, F = L.slab(sm[r0:r1, c0:c1], (r0, c0), 0.7, sprof)
     front = V[:, 2] > 1e-6
     V[front, 2] += PLATE_STEP * L.bilinear(pz, V[front, 0], -V[front, 1]) * np.clip(V[front, 2] / STRAP_HALF * 1.6, 0, 1)
-    stp = L.Part("strap", V, F, fill="through", region=sm, budget=1100, relief=[(det, 1.4)])
+    V[:, 2] += MOUNT_Z
+    stp = L.Part("strap", as_painted(V), F, fill="through", region=sm, budget=1100, relief=[(det, 1.4)])
     stp.kind = "strap"; parts.append(stp)
     for i, (rx, ry, rr) in enumerate(RIVETS):
         for side, zc, rad in (("f", STRAP_HALF + PLATE_STEP - 3.0, (rr, rr, 8.0)), ("b", -STRAP_HALF + 2.5, (rr * 0.8, rr * 0.8, 5.0))):
-            c = np.array([rx, -ry, zc])
+            c = as_painted(np.array([[rx, -ry, zc + MOUNT_Z]]))[0]
             V, F = L.ellipsoid(c, rad, n=40)
             rp = L.Part(f"rivet{i}{side}", V, F, fill="through", region=M & (np.hypot(cols - rx, rows - ry) < rr + 1),
                         budget=40, relief=[(det, 0.5)], game=lambda c=c, rad=rad: L.ellipsoid(c, rad, n=8))
             rp.kind = "rivet"; parts.append(rp)
-    return parts, dict(G=G, O=O, uu=uu, rowv=rowv, sm=sm)
+    return parts, dict(G=G, sm=sm, **info_face)
 
 
 # ------------------------------------------------------------------ regions from the model's own projection
@@ -549,7 +615,10 @@ def set_regions(parts, P, info):
             continue
         reg = (own == kid[p.kind]) & M
         if p.kind == "glass":
-            reg &= nd.binary_erosion(G, iterations=1)
+            # the glass takes everything in its outline that is not orange metal (the dark glass at the top of the
+            # side arches and the yellow-white glow at the foot are not "green" but are glass)
+            metal = (P.R[..., 0].astype(np.float32) - P.R[..., 1]) > 12
+            reg &= ~nd.binary_dilation(metal, iterations=1)
         elif p.kind in ("plate", "frame"):
             reg &= ~nd.binary_dilation(G, iterations=1)
         er = nd.binary_erosion(reg, iterations=1)
@@ -591,10 +660,30 @@ TEXEL = {"glass": 1.5, "plate": 1.2, "frame": 1.25, "post": 1.1, "roof": 1.0, "b
          "knuckle": 0.95, "strap": 0.9, "rivet": 1.0}
 
 
-def finish(parts, P, scale, origin, extra, t0):
+def edge_inset(parts, sm, inset=6.0):
+    """The bracket strap's edges and the eye's flat top and bottom (seen only from above, below or the side) take their
+    colour from a few px inside his outline, not from the outline itself, where he painted a purple rim light."""
+    for p in parts:
+        if p.kind == "strap":
+            side = np.abs(p.N[:, 2]) < 0.75; mask = sm
+        elif p.kind == "eye" and p.region is not None:
+            side = np.abs(p.N[:, 1]) > 0.6; mask = p.region
+        else:
+            continue
+        sd = L.sdf_of_mask(mask); gy, gx = np.gradient(sd)
+        c, r = p.src[side, 0].copy(), p.src[side, 1].copy()
+        for _ in range(4):
+            s_ = L.bilinear(sd, c, r); a, b = L.bilinear(gx, c, r), L.bilinear(gy, c, r)
+            g2 = np.maximum(a * a + b * b, 1e-6); push = np.clip(inset - s_, 0, None)
+            c += push * a / g2; r += push * b / g2
+        p.src[side, 0], p.src[side, 1] = c, r
+
+
+def finish(parts, P, scale, origin, extra, t0, sm):
     tot = sum(p.ntri for p in parts)
     print(f"  sculpt total {tot:,} triangles")
     L.paint(parts, CAM, P.M.shape, tol=3.0, log=lambda *a: None)
+    edge_inset(parts, sm)
     for p in parts:
         if getattr(p, "roundpart", False):
             p.vis = p.vis & (round_rot(p.V) == 0)
@@ -646,7 +735,9 @@ def main():
     print(f"  built {len(parts)} parts, {sum(p.ntri for p in parts):,} triangles ({time.time() - t0:.0f}s)")
     if MODE == "overlay":
         overlay(parts, P, info, f"{SCR}/overlay.png")
-        Image.fromarray((info["O"] * 255).astype(np.uint8)).save(f"{SCR}/face_opening.png")
+        fo = np.zeros(info["sd"].shape + (3,), np.uint8)
+        fo[info["sd"] > 0] = (40, 160, 60); fo[info["framem"]] = (220, 170, 60)
+        Image.fromarray(fo).resize((fo.shape[1] * 2, fo.shape[0] * 2), Image.NEAREST).save(f"{SCR}/face_opening.png")
         return
     scale = LANTERN_M / (1207.0 - (SR_C[1] - SR_R - SR_T))
     origin = np.array([SR_C[0], -HANG_ROW, 0.0])
@@ -672,7 +763,7 @@ def main():
                    "on the right (+X); the bracket strap is 7 mm deep (a choice)",
         pic_view=dict(tilt=-2.0),
     )
-    finish(parts, P, scale, origin, extra, t0)
+    finish(parts, P, scale, origin, extra, t0, info["sm"])
 
 
 if __name__ == "__main__":

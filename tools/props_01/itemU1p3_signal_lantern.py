@@ -163,9 +163,14 @@ def hexband(hx, prof, rho, step, caps=(True, True), game=False, game_nf=2, axis_
             continue
         r0 = rings[end]; Y = r0[0, 1]
         rad = np.linalg.norm(r0[:, [0, 2]], axis=1).max()
-        ns = 2 if game else max(3, int(rad / (step * 1.6)))
+        if game:
+            svals = np.linspace(1, 0, 3)[1:-1]
+        else:                                   # rings close at the edge (where the cap shows), wider toward the middle
+            svals, s, d = [], 1.0, step * 1.5 / rad
+            while s - d > 0.04:
+                s -= d; svals.append(s); d *= 1.18
         base = len(V); lay = []
-        for s in np.linspace(1, 0, ns + 1)[1:-1]:
+        for s in svals:
             q = r0.copy(); q[:, 0] = axis_c[0] + (q[:, 0] - axis_c[0]) * s; q[:, 2] = axis_c[1] + (q[:, 2] - axis_c[1]) * s
             lay.append(q)
         ctr = np.array([[axis_c[0], Y, axis_c[1]]])
@@ -371,31 +376,46 @@ def weld(V, F, tol=1e-6):
     return V[first], inv.ravel()[F]
 
 
-STAR = dict(cy=1.0, up=82.0, side=66.0, short=17.0, wl=10.5, ws=5.5, w0=-7.0, w1=4.0)
+# His compass rose (measured on the front pane, 1 unit = 1.096 picture pixels there): a four-pointed star inside the
+# ring, its points tucked under the ring (46 up and down, 43 to the sides, notches 12.5 from the middle), and four
+# separate spikes outside the ring carrying the points on (bases on the ring, tips 80 up and down, 68 to the sides).
+STAR = dict(cy=1.0, up=46.0, side=43.0, notch=12.5, w0=-7.0, w1=4.5,
+            spikes=((0, 1, 49.0, 80.0, 6.5), (1, 0, 45.0, 68.0, 6.5), (0, -1, 48.0, 81.0, 6.5), (-1, 0, 45.0, 68.0, 6.5)),
+            sw0=-7.5, sw1=1.0, swt=-4.0)
 ROSE_U = -2.5      # he painted the compass rose 2.5 units left of the face's middle
 
 
 def star(k, step, game, hx=H0):
-    """The four-pointed star of the compass rose: a fan from a raised middle, so every point is a real ridge."""
+    """The compass rose's star: four ridged points (a fan from a raised middle, so every point is a real ridge) and
+    the four spikes outside the ring (each a ridged arrowhead, closed underneath)."""
     out = []
-    for i in range(8):
-        ang = np.pi / 2 - i * np.pi / 4                 # up, then clockwise
-        ln = (STAR["up"] if i % 4 == 0 else STAR["side"]) if i % 2 == 0 else STAR["short"]
-        out.append((ln * np.cos(ang), ln * np.sin(ang)))
-        a2 = ang - np.pi / 8
-        rv = (STAR["wl"] if i % 2 == 0 else STAR["ws"]) * 1.0
-        out.append((rv * np.cos(a2), rv * np.sin(a2)))
+    for i, (tx, ty) in enumerate(((0, STAR["up"]), (STAR["side"], 0), (0, -STAR["up"]), (-STAR["side"], 0))):
+        out.append((tx, ty))
+        a = np.pi / 4 - i * np.pi / 2                    # the notch after this point, going clockwise
+        out.append((STAR["notch"] * np.cos(a), STAR["notch"] * np.sin(a)))
     out = np.array(out)
     P2 = np.r_[[[0.0, 0.0]], out]
     Wv = np.r_[STAR["w1"], np.full(len(out), STAR["w0"])]
+    nrm = np.array([hx.n[k][0], 0, hx.n[k][1]])
     V = face_point(hx, k, rose_u(k) + P2[:, 0], STAR["cy"] + P2[:, 1], Wv)
     nO = len(out)
-    F = np.array([[0, 1 + i, 1 + (i + 1) % nO] for i in range(nO)])
-    F = orient_dir(V, F, np.array([hx.n[k][0], 0, hx.n[k][1]]))
+    F = orient_dir(V, np.array([[0, 1 + i, 1 + (i + 1) % nO] for i in range(nO)]), nrm)
+    meshes = [(V, F)]
+    for dx, dy, rb, rt, hw in STAR["spikes"]:
+        ax = np.array([dx, dy], float); pp = np.array([-dy, dx], float)
+        Q = np.array([ax * rb + pp * hw, ax * rb, ax * rb - pp * hw, ax * rt])
+        Wq = np.array([STAR["sw0"], STAR["sw1"], STAR["sw0"], STAR["swt"]])
+        Vq = face_point(hx, k, rose_u(k) + Q[:, 0], STAR["cy"] + Q[:, 1], Wq)
+        top = orient_dir(Vq, np.array([[0, 1, 3], [1, 2, 3]]), nrm)
+        under = orient_dir(Vq, np.array([[0, 2, 3]]), -nrm)
+        meshes.append((Vq, np.r_[top, under]))
     if game:
-        return V, F
-    Vs, Fs = subdiv_tris(V, F, max(8, int(STAR["up"] / step)))
-    return weld(Vs, Fs, 1e-4)
+        return merge(meshes)
+    sub = []
+    for Vm, Fm in meshes:
+        n = max(6, int(np.linalg.norm(Vm[Fm[:, 1]] - Vm[Fm[:, 0]], axis=1).max() / step / 1.6))
+        sub.append(weld(*subdiv_tris(Vm, Fm, n), 1e-4))
+    return merge(sub)
 
 
 def dome_bump(center, normal, rad, height, step, game):
@@ -500,10 +520,11 @@ FEET = [(-140.0, 165.0, 0.0), (140.0, 165.0, 0.0), (-255.0, 0.0, 90.0), (255.0, 
 def foot_mesh(X, Z, rot, step, game):
     rot = np.radians(rot)
     c, s = np.cos(rot), np.sin(rot)
+    P0 = round_poly([(-44, -33), (44, -33), (44, 33), (-44, 33)], 5.0, 99 if game else step, na=2 if game else None)
     def sec(y):
         f = (y - Y_FOOT0) / (Y_FOOT1 - Y_FOOT0)
-        hx, hz = 44 - 9 * f, 33 - 6 * f
-        P = round_poly([(-hx, -hz), (hx, -hz), (hx, hz), (-hx, hz)], 5.0, 99 if game else step, na=2 if game else None)
+        hx, hz = 44 - 9 * f, 33 - 6 * f            # each foot narrows a little upward (same points, scaled)
+        P = P0 * [hx / 44, hz / 33]
         return np.c_[X + P[:, 0] * c + P[:, 1] * s, Z - P[:, 0] * s + P[:, 1] * c]
     ys = np.linspace(Y_FOOT0, Y_FOOT1 + 1, 2 if game else max(8, int(40 / step)))
     return extrude(sec, ys)
@@ -701,7 +722,7 @@ def part_specs():
         prof = [(DOME_A0 - 30, Y_DR0), (DOME_A0, Y_DR0), (DOME_A0, Y_DR1 - 3), (DOME_A0 - 3, Y_DR1), (DOME_A0 - 14, Y_DR1)]
         pr = np.asarray(prof, float) if g else resample_profile(prof, st)[0]
         return oval_lathe(pr, lambda Y: np.full_like(Y, DOME_RATIO), 40 if g else int(2 * np.pi * DOME_A0 / st))
-    S["dome_ring"] = (dome_ring, 1.0, "round", "body")
+    S["dome_ring"] = (dome_ring, 1.0, "domefoot", "body")
     def dome(st, g):
         ys = DOME_PROF[:, 0] if g else np.arange(DOME_PROF[0, 0], DOME_PROF[-1, 0] + 0.01, st)
         if g:
@@ -792,7 +813,12 @@ def design_overlay():
 
 
 # ------------------------------------------------------------------ painting from his picture
-FACE_MIN, TOL = 0.12, 3.0
+FACE_MIN, TOL, DEEP = 0.12, 3.0, 60.0
+# how squarely a point must face the viewer to take its colour straight from the picture: glass down to a grazing
+# 0.12 (the angled panes are seen slantwise), metal 0.2, the round parts and the dome more, so the purple and cream
+# light he painted along their outlines is not stretched over their sides
+FACE_KIND = {"rot": 0.3, "round": 0.45, "dome": 0.35, "domefoot": 0.35, "ring": 0.2, "strap": 0.2, "near": 0.2}
+ROUND_WIN = np.radians(60.0)     # round parts: the front 60 degrees are painted from the picture, then repeated round
 
 
 def group_of(nm):
@@ -808,7 +834,7 @@ def group_of(nm):
         return "base"
     if nm in ("cornice", "rivets"):
         return "cornice"
-    if nm in ("dome", "ribs"):
+    if nm in ("dome", "ribs", "dome_ring"):
         return "dome"
     if nm in ("strap", "strap_rivet"):
         return "strap"
@@ -899,8 +925,14 @@ def make_mapfn(kind):
     if kind == "rot":
         return lambda V, N: (V * [-1, 1, -1], N * [-1, 1, -1])
     if kind == "round":
-        return lambda V, N: (V * [1, 1, -1], N * [1, 1, -1])
-    if kind == "dome":
+        def f(V, N):
+            th = np.arctan2(V[:, 0], V[:, 2]) - np.radians(YAW)
+            d = ((th + ROUND_WIN / 2) % ROUND_WIN - ROUND_WIN / 2) - th
+            c, s_ = np.cos(d), np.sin(d)
+            rot = lambda A: np.c_[A[:, 0] * c + A[:, 2] * s_, A[:, 1], A[:, 2] * c - A[:, 0] * s_]
+            return rot(V), rot(N)
+        return f
+    if kind in ("dome", "domefoot"):
         def f(V, N):
             phi, rho, A, rt = dome_param(V)
             k = np.round((phi - ref) / seg)
@@ -925,12 +957,62 @@ def make_mapfn(kind):
     return None
 
 
+def hex_of(nm):
+    """The six-sided plan a part follows (for painting its hidden corners from the front face's corners)."""
+    named = {"slab_bottom": HB_BS, "arcade": HB_AB, "slab_top": HB_TS, "sill": H_SILL, "cornice": H_CORN,
+             "rivets": H_CORN}
+    if nm in named:
+        return named[nm]
+    if nm.startswith(("post", "bolts", "frame", "plate", "pane", "bars", "cring", "star")):
+        return H0
+    return None
+
+
+def side_mirror(hx):
+    """Hidden points of the six-sided parts: the back-angled faces copy the side face on their own side (mirrored
+    front to back), so the purple light he painted down the right side stays on the right and the warm light on the
+    left stays on the left; the back face copies the front face turned half round (so it reads the same way round)."""
+    def f(V, N):
+        if hx is None:
+            return V * [-1, 1, -1], N * [-1, 1, -1]
+        j = np.argmax(V[:, [0, 2]] @ hx.n.T - hx.d, 1)
+        m = np.where((j == 3)[:, None], [-1.0, 1, -1], [1.0, 1, -1])
+        return V * m, N * m
+    return f
+
+
+def hex_to_front(hx):
+    """A point on face j -> the point on the front face at the same height, the same depth and the same distance
+    from the nearer corner (a corner post stays a corner post)."""
+    c = hx.corners(); ln = hx.face_len()
+    def f(V, N):
+        xz = V[:, [0, 2]]
+        j = np.argmax(xz @ hx.n.T - hx.d, 1)
+        mid = (c[j] + c[j - 1]) / 2
+        u = ((xz - mid) * hx.t[j]).sum(1); w = ((xz - mid) * hx.n[j]).sum(1)
+        u2 = np.sign(u) * (ln[0] / 2 - (ln[j] / 2 - np.abs(u)))
+        u2 = np.where(j == 0, u, u2)
+        mid0 = (c[0] + c[5]) / 2
+        q = mid0 + hx.t[0] * u2[:, None] + hx.n[0] * w[:, None]
+        Nx = N[:, [0, 2]]
+        nq = hx.t[0] * (Nx * hx.t[j]).sum(1)[:, None] + hx.n[0] * (Nx * hx.n[j]).sum(1)[:, None]
+        return np.c_[q[:, 0], V[:, 1], q[:, 1]], np.c_[nq[:, 0], N[:, 1], nq[:, 1]]
+    return f
+
+
 def paint_parts(parts, pic, M, log=print):
     H, W = M.shape
     zb, ids, gid = splat_buffer(parts, M.shape)
     log(f"  depth buffer done ({len(gid)} paint groups)")
     xm, xp = rib_warp_table()
     log(f"  dome ribs nudged by {np.round(np.degrees(xp - xm)[1:-1], 1).tolist()} degrees to meet his painted ribs")
+
+    def dome_loc(V):
+        phi, rho, A, rt = dome_param(V)
+        ph2 = np.interp(phi, xm, xp, left=np.nan, right=np.nan)
+        ph2 = np.where(np.isnan(ph2), phi + np.where(phi < xm[0], xp[0] - xm[0], xp[-1] - xm[-1]), ph2)
+        c, r, _ = proj(dome_set_phi(V, ph2, rho, A, rt))
+        return c, r
 
     def paint_loc(p, V):
         if group_of(p.name) == "dome":
@@ -943,20 +1025,31 @@ def paint_parts(parts, pic, M, log=print):
         c, r, _ = proj(V)
         return c, r
 
-    def seen(V, N, g):
+    def seen(V, N, g, fmin=FACE_MIN):
         c, r, z = proj(V)
         ci = np.clip(np.round(c).astype(int), 0, W - 1); ri = np.clip(np.round(r).astype(int), 0, H - 1)
-        facing = np.einsum("ij,ij->i", L.normalize(N), view_dirs(V)) > FACE_MIN
+        facing = np.einsum("ij,ij->i", L.normalize(N), view_dirs(V)) > fmin
         inside = (c >= 0) & (c < W) & (r >= 0) & (r < H)
-        selfocc = (z < zb[ri, ci] - TOL) & (ids[ri, ci] == gid[g])
+        # hidden: behind its own kind of part, or far behind anything (the back of the cage seen through the glass);
+        # a bar a little in front of the glass does not hide the glass: its colour layer was carried in under the bar
+        zf = zb[ri, ci]
+        selfocc = (z < zf - TOL) & ((ids[ri, ci] == gid[g]) | (z < zf - DEEP))
         return facing & inside & ~selfocc
 
     layers, details, darks = {}, {}, {}
     others_all = ids >= 0
+    # his glass is purple (more blue than green), his metal bronze (less blue than green): where the shapes and the
+    # picture disagree by a pixel or two, the glass takes no bronze and the metal no strong purple
+    bg = pic[..., 2].astype(np.float32) - pic[..., 1]
     for g, gi in gid.items():
-        own = (ids == gi) & M
+        own = (ids == gi) & M & ((bg > 12) if g == "glass" else (bg < 45))
         other = others_all & (ids != gi)
-        own = own & ~nd.binary_dilation(other, iterations=3 if g == "glass" else 2)
+        own = own & ~nd.binary_dilation(other, iterations=5 if g == "glass" else 2)
+        if g == "glass":                # leave out the bars' dark shadows on the glass: much darker than the glass round them
+            Lp = lum(pic); mf_ = own.astype(np.float32)
+            local = nd.gaussian_filter(Lp * mf_, 8) / np.maximum(nd.gaussian_filter(mf_, 8), 1e-3)
+            own &= Lp > 0.72 * local
+            own &= nd.binary_erosion(own, iterations=2)     # and the bright edges of the bars' sides
         cs, rs = [], []
         for p in parts:
             if group_of(p.name) == g:
@@ -975,26 +1068,64 @@ def paint_parts(parts, pic, M, log=print):
     for p in parts:
         g = group_of(p.name)
         N = L.vertex_normals(p.V, p.F); p.N = N
-        direct = seen(p.V, N, g)
-        c, r = paint_loc(p, p.V)
+        fmin = FACE_MIN if g == "glass" else FACE_KIND.get(p.kind, 0.2)
+        P0, N0 = p.V, N
+        if p.kind == "domefoot":
+            # the ring under the dome hides behind the cornice in his picture: it takes the dome's foot colours
+            phi = np.arctan2(p.V[:, 0], p.V[:, 2] / DOME_RATIO)
+            P0 = dome_point(phi, 343.0 + (p.V[:, 1] - Y_DR0) * 0.5, out=0.0)
+            N0 = L.normalize(np.c_[np.sin(phi), np.full(len(phi), 0.25), np.cos(phi) / DOME_RATIO])
+        direct = seen(P0, N0, g, fmin)
+        if p.kind == "round":           # only the front window straight from the picture; the rest is turned into it
+            th = np.arctan2(p.V[:, 0], p.V[:, 2]) - np.radians(YAW)
+            direct &= np.abs(th) <= ROUND_WIN / 2
+        c, r = paint_loc(p, P0)
         src = np.c_[c, r]
         hid = ~direct
-        mf = make_mapfn(p.kind)
-        if hid.any() and mf is not None:
-            q, qn = mf(p.V[hid], N[hid])
-            ok = seen(q, qn, g)
+        mfs = [make_mapfn(p.kind)]
+        if p.kind == "rot":
+            mfs = [side_mirror(hex_of(p.name))]
+            if hex_of(p.name) is not None:
+                mfs += [make_mapfn("rot"), hex_to_front(hex_of(p.name))]
+        for mf in mfs:
+            if not hid.any() or mf is None:
+                continue
+            q, qn = mf(P0[hid], N0[hid])
+            ok = seen(q, qn, g, fmin)
             c2, r2 = paint_loc(p, q)
             idx = np.nonzero(hid)[0]
             src[idx[ok]] = np.c_[c2, r2][ok]
             hid = np.zeros(len(p.V), bool); hid[idx[~ok]] = True
+        # tops he could not see (he looked up at the top of the lantern) take paint from a part he painted seen from
+        # above or squarely: the cornice's top from the base's top ledge, the collar's and cap's tops from the plain
+        # band of the dome just under the collar
+        alt = []
+        if p.name == "cornice":
+            m_ = (N[:, 1] > 0.6) & (p.V[:, 1] > Y_CORN1 - 2)
+            q = p.V[m_] * [HB_TS.xs / H_CORN.xs, 0, HB_TS.df / H_CORN.df]
+            q[:, 1] = Y_TS1; q[:, 2] = np.abs(q[:, 2])
+            c2, r2, _ = proj(q); alt.append((m_, "base", np.c_[c2, r2]))
+        if p.name in ("collar", "cap"):
+            m_ = hid & (N[:, 1] > 0.2)
+            V_ = p.V[m_]; th = np.arctan2(V_[:, 0], V_[:, 2]); rho = np.hypot(V_[:, 0], V_[:, 2])
+            q = dome_point(th, 449.0 + 19.0 * np.clip(rho / 111.0, 0, 1), out=0.0)
+            q, _ = make_mapfn("dome")(q, q * [1, 0, 1])
+            c2, r2 = dome_loc(q); alt.append((m_, "dome", np.c_[c2, r2]))
+            hid &= ~m_
         if hid.any() and direct.any():
             j = cKDTree(p.V[direct]).query(p.V[hid])[1]
             src[hid] = src[direct][j]
+        for m_, g2, s2 in alt:          # far-off picture spots, so the seam blending finds and softens their edge
+            src[m_] = s2 + 5000.0
         p.src = src; p.vis = direct
         p.C = L.bilinear(layers[g], src[:, 0], src[:, 1])
         disp = p.relief_amp * L.bilinear(details[g], src[:, 0], src[:, 1])
         if p.sink:
             disp -= p.sink * L.bilinear(darks[g], src[:, 0], src[:, 1])
+        for m_, g2, s2 in alt:
+            p.C[m_] = L.bilinear(layers[g2], s2[:, 0], s2[:, 1])
+            disp[m_] = p.relief_amp * L.bilinear(details[g2], s2[:, 0], s2[:, 1])
+            p.vis = p.vis & ~m_
         p.smoother = L.seam_smoother(p) if p.kind != "near" else None
         if p.smoother is not None:
             p.C = p.smoother(p.C, 8); disp = p.smoother(disp, 6)
@@ -1005,6 +1136,27 @@ def paint_parts(parts, pic, M, log=print):
             p.emissive = e
         log(f"    {p.name}: {direct.mean() * 100:.0f}% painted straight from the picture")
     return layers, ids, gid
+
+
+def dbg_views(parts, path, angles=(0, 60, 120, 180, 240, 300), elev=8.0, px=0.42):
+    """Check picture of the paint alone (no lighting, no bake): the coloured sculpt points seen from several sides."""
+    S_ = int(1240 * px) + 20; tiles = []
+    for ang in angles:
+        a = np.radians(ang); e = np.radians(elev)
+        img = np.full((S_, S_, 3), 30, np.uint8); zb = np.full((S_, S_), -np.inf)
+        for p in parts:
+            V = p.V; C = np.clip(p.C, 0, 255)
+            x = V[:, 0] * np.cos(a) - V[:, 2] * np.sin(a); z = V[:, 0] * np.sin(a) + V[:, 2] * np.cos(a)
+            y = V[:, 1] * np.cos(e) - z * np.sin(e); z = z * np.cos(e) + V[:, 1] * np.sin(e)
+            ci = np.round(S_ / 2 + x * px).astype(int); ri = np.round(S_ / 2 - (y - 140) * px).astype(int)
+            ok = (ci >= 0) & (ci < S_) & (ri >= 0) & (ri < S_)
+            ci, ri, z, C = ci[ok], ri[ok], z[ok], C[ok]
+            o = np.argsort(z)
+            ci, ri, z, C = ci[o], ri[o], z[o], C[o]
+            upd = z > zb[ri, ci]
+            zb[ri[upd], ci[upd]] = z[upd]; img[ri[upd], ci[upd]] = C[upd].astype(np.uint8)
+        tiles.append(img)
+    Image.fromarray(np.concatenate(tiles, 1)).save(path)
 
 
 def split_sharp(V, F, deg=35.0):
@@ -1044,16 +1196,21 @@ TEXEL = {"glass": 1.0, "rose": 1.5, "frame": 1.25, "plate": 1.1, "posts": 1.0, "
          "hinges": 1.4, "bolts": 1.5}
 
 
+SCULPT_K = 1.75     # every part's sculpt spacing times this: about 2.5 million triangles in all
+
+
 def build_parts(log=print):
     S = part_specs(); parts = []
     for nm, (fn, st, kind, node) in S.items():
-        V, F = fn(st, False)
+        V, F = fn(st * SCULPT_K, False)
         def game(fn=fn, nm=nm):
             v, f = fn(1.0, True)
             return split_sharp(v, f) if nm.startswith(SHARP) else (v, f)
         p = L.Part(nm, V, F, fill="map", budget=0, game=game)
         p.kind, p.node = kind, node
         g = group_of(nm); p.relief_amp = RELIEF.get(g, 1.0); p.sink = SINK.get(g, 0.0)
+        if nm == "dome_ring":           # painted from the dome's plain foot: no pierced holes to sink
+            p.relief_amp, p.sink = 1.2, 0.0
         parts.append(p)
     tot = sum(p.ntri for p in parts)
     log(f"  sculpt {tot:,} triangles in {len(parts)} parts")
@@ -1077,6 +1234,21 @@ def main():
             o[ids == gi] += cols_[gi] * 0.5
         Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).save(f"{SCR}/dbg_groups.png")
         Image.fromarray(np.clip(layers["glass"], 0, 255).astype(np.uint8)).save(f"{SCR}/dbg_glass_layer.png")
+        dbg_views(parts, f"{SCR}/dbg_paint_views.png")
+        # the painted sculpt drawn back with his picture's camera: where it was painted straight from the picture it
+        # must look like the picture
+        rp = np.zeros_like(img); zr = np.full(img.shape[:2], -np.inf)
+        for p in parts:
+            c0, r0, z0 = proj(p.V)
+            for dc in (-1, 0, 1):
+                for dr in (-1, 0, 1):
+                    ci = np.round(c0).astype(int) + dc; ri = np.round(r0).astype(int) + dr
+                    ok = (ci >= 0) & (ci < img.shape[1]) & (ri >= 0) & (ri < img.shape[0])
+                    ci, ri, z, C = ci[ok], ri[ok], z0[ok] - 0.5 * (abs(dc) + abs(dr)), np.clip(p.C[ok], 0, 255)
+                    o = np.argsort(z); ci, ri, z, C = ci[o], ri[o], z[o], C[o]
+                    upd = z > zr[ri, ci]; zr[ri[upd], ci[upd]] = z[upd]; rp[ri[upd], ci[upd]] = C[upd]
+        Image.fromarray(np.concatenate([img, rp], 1)).save(f"{SCR}/dbg_reproj.png")
+        dbg_views(parts, f"{SCR}/dbg_paint_top.png", angles=(0, 90, 180, 270), elev=50.0)
     GV, GF, GL = L.build_game(parts, log=lambda *a: None)
     GW = GV.copy()
     for li, p in enumerate(parts):

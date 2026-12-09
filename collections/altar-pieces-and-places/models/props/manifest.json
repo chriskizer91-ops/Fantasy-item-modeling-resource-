@@ -1,0 +1,255 @@
+[
+ {
+  "id": "n1-p3-faire-lantern",
+  "name": "Faire Lantern",
+  "group": "props",
+  "file": "n1-p3-faire-lantern.glb",
+  "sculpt_triangles": 2890304,
+  "triangles": 12248,
+  "kb": 883,
+  "size_m": [
+   0.2997,
+   0.5554,
+   0.2997
+  ],
+  "catalog_id": "N1-p3",
+  "kind": "lantern",
+  "group_label": "Props",
+  "origin": "The inside top of the hanging ring, where a hook would hold it, is 0,0,0; the lantern hangs below it (up is +Y); the painted flower window faces +Z. The charm (bead and tassel) has its own origin where it hangs from the bottom of the finial.",
+  "size_note": "Proposal: the globe is 30 cm across at its widest (over the brass) and 19.4 cm tall between the collars; everything else as he painted it: 55.5 cm from the top of the ring to the end of the tassel; ring 4.3 cm across; top collar 14.2 cm across at its lower rim, bottom collar 13.3 cm; bead 3.6 cm; tassel 12.3 cm long.",
+  "hang_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "top_point": [
+   0.0,
+   0.0081,
+   0.0
+  ],
+  "base_point": [
+   0.0,
+   -0.379,
+   0.0
+  ],
+  "tassel_end": [
+   0.0,
+   -0.5474,
+   0.0
+  ],
+  "charm_pivot": [
+   0.0,
+   -0.379,
+   0.0
+  ],
+  "charm_rest_direction": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "sides": 12,
+  "view_elevation_deg": -6.0,
+  "view_note": "Seen from 6 degrees BELOW the middle of the globe (10 at the ring, 3 at the bottom collar), turned 3 degrees; the hoops arch up in the middle.",
+  "pic_view": {
+   "tilt": -6.0
+  },
+  "glow_note": "the paper globe glows its own painted colour, brightest low in the middle where he painted it brightest",
+  "glow_center": [
+   0.0,
+   -0.2567,
+   0.0
+  ],
+  "glow_radius_m": 0.147,
+  "glow_color": "#fef2ae",
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.1498,
+    -0.5474,
+    -0.1498
+   ],
+   [
+    0.1498,
+    0.0081,
+    0.1498
+   ]
+  ],
+  "nodes": {
+   "body": {
+    "triangles": 6840
+   },
+   "glow": {
+    "triangles": 2688
+   },
+   "charm": {
+    "triangles": 2720,
+    "origin_m": [
+     0.0,
+     -0.379,
+     0.0
+    ]
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": "1024 px JPEG q85 (the paper globe glows its own painted colour, brightest low in the middle where he painted it brightest)"
+  }
+ },
+ {
+  "id": "u1-p3-signal-lantern",
+  "name": "Signal Lantern",
+  "group": "props",
+  "file": "u1-p3-signal-lantern.glb",
+  "sculpt_triangles": 2492988,
+  "triangles": 12190,
+  "kb": 1027,
+  "size_m": [
+   0.1829,
+   0.3598,
+   0.1407
+  ],
+  "catalog_id": "U1-p3",
+  "kind": "lantern",
+  "group_label": "Props",
+  "origin": "The middle of the base at floor level (y = 0 at the bottom of the feet); up is +Y; his painted front face (the one with the hinges) faces +Z.",
+  "size_note": "36 cm from the bottom of the feet to the top of the carrying ring (proposal), keeping his proportions: the six-sided body 15.8 cm across its corners and 11.9 cm front to back, the base 18.4 cm across, the carrying ring 5.0 cm round.",
+  "base_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "top_point": [
+   0.0019,
+   0.36,
+   0.0
+  ],
+  "hang_point": [
+   0.0019,
+   0.3537,
+   0.0
+  ],
+  "glow_center": [
+   0.0,
+   0.1235,
+   0.0
+  ],
+  "glow_radius_m": 0.0791,
+  "glow_color": "#d475e3",
+  "glow_note": "the six purple glass panes glow (brightest where he painted the pink-white light low in the front pane); none of the metal glows",
+  "sides": 6,
+  "view_elevation_deg": 0.0,
+  "view_note": "his picture is a perspective view from eye level at the compass roses: the base is seen a little from above, the cornice and dome a little from below",
+  "pic_view": {
+   "tilt": 4.0
+  },
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0915,
+    0.0,
+    -0.0704
+   ],
+   [
+    0.0915,
+    0.3598,
+    0.0704
+   ]
+  ],
+  "nodes": {
+   "body": {
+    "triangles": 11614
+   },
+   "glow": {
+    "triangles": 576
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": "1024 px JPEG q85 (the six purple glass panes glow (brightest where he painted the pink-white light low in the front pane); none of the metal glows)"
+  }
+ },
+ {
+  "id": "u5-p3-foxfire-lantern",
+  "name": "Foxfire Lantern",
+  "group": "props",
+  "file": "u5-p3-foxfire-lantern.glb",
+  "sculpt_triangles": 2664766,
+  "triangles": 14756,
+  "kb": 1077,
+  "size_m": [
+   0.2039,
+   0.3821,
+   0.1621
+  ],
+  "catalog_id": "U5-p3",
+  "kind": "lantern",
+  "group_label": "Props",
+  "origin": "the point the lantern hangs from: where its small ring rests on the big ring; the lantern hangs below",
+  "size_note": "proposal: the lantern is 34 cm from the top of its small ring to the bottom of the finial ball, 16 cm across its wide bands; the bracket and big ring are in proportion as painted",
+  "hang_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "base_point": [
+   0.0026,
+   -0.3332,
+   0.0
+  ],
+  "top_point": [
+   0.0,
+   0.0068,
+   0.0
+  ],
+  "mount_top_point": [
+   -0.0013,
+   0.0491,
+   0.0
+  ],
+  "glow_center": [
+   0.0019,
+   -0.1895,
+   0.0
+  ],
+  "glow_radius_m": 0.0643,
+  "glow_color": "#9fee6e",
+  "glow_note": "the six green glass panes glow, strongest where his picture is brightest (the wavy fire and the yellow-white glow at the foot of the front pane); the metal does not",
+  "sides": 6,
+  "view_elevation_deg": "about -7.5 at the upper band to +3 at the lower band (a slight perspective); 4 degrees turned",
+  "mount_note": "the bracket, its eye and the big ring (node 'mount') lie in the picture plane and reach to a wall on the right (+X); the bracket strap is 7 mm deep (a choice)",
+  "pic_view": {
+   "tilt": -2.0
+  },
+  "proposal": true,
+  "bounds_m": [
+   [
+    -0.0815,
+    -0.3332,
+    -0.0811
+   ],
+   [
+    0.1224,
+    0.0488,
+    0.0811
+   ]
+  ],
+  "nodes": {
+   "body": {
+    "triangles": 11391
+   },
+   "glow": {
+    "triangles": 975
+   },
+   "mount": {
+    "triangles": 2390
+   }
+  },
+  "textures": {
+   "color": "1024 px JPEG q85",
+   "normal": "1024 px JPEG q80",
+   "emissive": "1024 px JPEG q85 (the six green glass panes glow, strongest where his picture is brightest (the wavy fire and the yellow-white glow at the foot of the front pane); the metal does not)"
+  }
+ }
+]
