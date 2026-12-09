@@ -1125,5 +1125,483 @@
    },
    "note": "Feet positions and look-at points in the model's metres. The walker collides with the model's own triangles (the door in its own turning frame); walking into the shut door pushes it open."
   }
+ },
+ {
+  "id": "u4-the-castle-gatehouse",
+  "name": "The Castle Gatehouse",
+  "file": "u4-the-castle-gatehouse.glb",
+  "sculpt_triangles": 2757923,
+  "triangles": 51040,
+  "kb": 21170,
+  "size_m": [
+   26.098,
+   10.6,
+   23.6
+  ],
+  "bounds_m": [
+   [
+    -13.299,
+    -0.3,
+    -10.3
+   ],
+   [
+    12.799,
+    10.3,
+    13.3
+   ]
+  ],
+  "size_label": "18 m wide \u00b7 10.3 m tall",
+  "walls_m": {
+   "shape": "gatehouse",
+   "length": 18.1,
+   "depth": 6.0,
+   "towers": {
+    "banner": {
+     "centre_x": -4.65,
+     "diameter": 4.1,
+     "diameter_over_top_ring": 4.7,
+     "merlon_tops": 10.2,
+     "roof": 8.2
+    },
+    "broken": {
+     "centre_x": 4.25,
+     "diameter": 3.7,
+     "diameter_over_top_ring": 4.3,
+     "highest_stub": 10.45,
+     "rubble_floor": 7.5
+    }
+   },
+   "gate_block": {
+    "x": [
+     -2.8,
+     2.75
+    ],
+    "z": [
+     -3.0,
+     3.0
+    ],
+    "parapet_merlon_tops": 8.15,
+    "walkway": 6.8
+   },
+   "passage": {
+    "width": 4.0,
+    "length": 6.0,
+    "vaulted_length": 4.5,
+    "height_to_vault_crown": 5.9,
+    "vault_springs": 3.0
+   },
+   "front_arch": {
+    "clear_width": 4.0,
+    "springs": 2.85,
+    "crown": 5.62,
+    "width_between_column_feet": 3.2
+   },
+   "rear_arch": {
+    "clear_width": 3.0,
+    "springs": 2.9,
+    "crown": 4.75
+   },
+   "wall_stubs": {
+    "left": {
+     "t0": 1.8,
+     "t1": 7.78,
+     "top_max": 5.05,
+     "window": {
+      "t": 4.79,
+      "w": 0.47,
+      "y0": 1.65,
+      "y1": 3.03
+     }
+    },
+    "right": {
+     "t0": 1.6,
+     "t1": 7.38,
+     "top_max": 4.35,
+     "window": {
+      "t": 4.17,
+      "w": 0.32,
+      "y0": 1.66,
+      "y1": 2.89
+     }
+    }
+   },
+   "wall_stub_thickness": 0.8,
+   "height": 10.3
+  },
+  "door": {
+   "kind": "open gateway",
+   "opening_m": {
+    "x": [
+     -1.6,
+     1.6
+    ],
+    "bottom": 0.0,
+    "top": 5.62
+   },
+   "note": "No door: an open gateway. opening_m is the way in under the front arch: 3.2 m between the clustered columns at the foot, 4.0 m above their capitals (2.85 m up), 5.62 m to the crown.",
+   "portcullis": {
+    "node": "portcullis",
+    "origin_m": [
+     0.0,
+     6.2,
+     2.3
+    ],
+    "lowest_point_m": 2.86,
+    "travel_note": "Modelled where his picture has it, stuck part-way down: its spike tips 2.86 m above the paving. Its origin is the top middle of the lattice (6.2 m up, inside the masonry over the arch), so a game slides it on Y: about -2.9 m brings the tips to the ground (shut), +2.0 m hides them in the slot (fully up)."
+   }
+  },
+  "inside": {
+   "floor_rect_m": {
+    "x": [
+     -2.0,
+     2.0
+    ],
+    "z": [
+     -3.0,
+     3.0
+    ],
+    "y": 0.0
+   },
+   "through": true,
+   "clear_height_m": 5.9,
+   "note": "The gate passage: open at both ends, walked in at the front (+Z) and out at the back (-Z). Its vault runs from z 2.2 to -2.3 between the front and rear walls."
+  },
+  "glow_points_m": {
+   "passage_front": [
+    0.0,
+    3.0,
+    2.0
+   ],
+   "passage_rear": [
+    0.0,
+    3.0,
+    -2.1
+   ],
+   "warm_slit_windows": "the warm tower slits glow in the GLB's glow map"
+  },
+  "textures": {
+   "passage": "4096 px colour JPEG q85, 2048 px normal map JPEG q80, glow map",
+   "gate": "4096 px colour JPEG q85, 2048 px normal map JPEG q80",
+   "towers_low": "4096 px colour JPEG q85, 2048 px normal map JPEG q80, glow map",
+   "towers_high": "4096 px colour JPEG q85, 2048 px normal map JPEG q80, glow map",
+   "props": "2048 px colour JPEG q85, 2048 px normal map JPEG q80",
+   "ground": "2048 px colour JPEG q85, 2048 px normal map JPEG q80, glow map"
+  },
+  "texels_per_metre": {
+   "banner": 271,
+   "banner_body_high": 250,
+   "banner_body_low": 264,
+   "banner_caps": 188,
+   "banner_corbels": 148,
+   "banner_pole": 148,
+   "banner_ring_high": 250,
+   "banner_ring_in": 188,
+   "banner_roof": 125,
+   "banner_slit0_glass": 210,
+   "banner_slit0_side": 209,
+   "banner_slit1_glass": 210,
+   "banner_slit1_side": 209,
+   "banner_slit2_glass": 210,
+   "banner_slit2_side": 210,
+   "banner_slit3_glass": 132,
+   "banner_slit3_side": 133,
+   "banner_slit4_glass": 132,
+   "banner_slit4_side": 133,
+   "banner_slit5_glass": 132,
+   "banner_slit5_side": 133,
+   "banner_soffit": 125,
+   "block0": 101,
+   "block1": 101,
+   "block10": 101,
+   "block11": 101,
+   "block12": 101,
+   "block13": 101,
+   "block14": 101,
+   "block15": 101,
+   "block2": 101,
+   "block3": 101,
+   "block4": 101,
+   "block5": 101,
+   "block6": 101,
+   "block7": 101,
+   "block8": 101,
+   "block9": 101,
+   "broken_body_high": 250,
+   "broken_body_low": 264,
+   "broken_caps": 189,
+   "broken_corbels": 148,
+   "broken_ring_high": 250,
+   "broken_ring_in": 188,
+   "broken_rubble_floor": 146,
+   "broken_slit0_glass": 210,
+   "broken_slit0_side": 210,
+   "broken_slit1_glass": 210,
+   "broken_slit1_side": 209,
+   "broken_slit2_glass": 210,
+   "broken_slit2_side": 210,
+   "broken_slit3_glass": 210,
+   "broken_slit3_side": 209,
+   "broken_slit4_glass": 210,
+   "broken_slit4_side": 210,
+   "broken_slit5_glass": 133,
+   "broken_slit5_side": 133,
+   "broken_slit6_glass": 133,
+   "broken_slit6_side": 133,
+   "broken_slit7_glass": 133,
+   "broken_slit7_side": 133,
+   "broken_soffit": 125,
+   "crest": 374,
+   "foxglove0": 131,
+   "foxglove0_leaves": 80,
+   "foxglove1": 131,
+   "foxglove10": 131,
+   "foxglove10_leaves": 81,
+   "foxglove11": 131,
+   "foxglove11_leaves": 87,
+   "foxglove12": 131,
+   "foxglove12_leaves": 86,
+   "foxglove13": 131,
+   "foxglove13_leaves": 81,
+   "foxglove14": 131,
+   "foxglove14_leaves": 88,
+   "foxglove15": 131,
+   "foxglove15_leaves": 79,
+   "foxglove16": 131,
+   "foxglove16_leaves": 79,
+   "foxglove17": 131,
+   "foxglove17_leaves": 98,
+   "foxglove18": 131,
+   "foxglove18_leaves": 94,
+   "foxglove19": 131,
+   "foxglove19_leaves": 87,
+   "foxglove1_leaves": 84,
+   "foxglove2": 131,
+   "foxglove20": 131,
+   "foxglove20_leaves": 86,
+   "foxglove21": 131,
+   "foxglove21_leaves": 82,
+   "foxglove22": 131,
+   "foxglove22_leaves": 82,
+   "foxglove23": 131,
+   "foxglove23_leaves": 93,
+   "foxglove24": 131,
+   "foxglove24_leaves": 89,
+   "foxglove25": 131,
+   "foxglove25_leaves": 88,
+   "foxglove26": 131,
+   "foxglove26_leaves": 85,
+   "foxglove27": 131,
+   "foxglove27_leaves": 88,
+   "foxglove28": 131,
+   "foxglove28_leaves": 82,
+   "foxglove29": 131,
+   "foxglove29_leaves": 90,
+   "foxglove2_leaves": 80,
+   "foxglove3": 131,
+   "foxglove30": 131,
+   "foxglove30_leaves": 81,
+   "foxglove31": 131,
+   "foxglove31_leaves": 88,
+   "foxglove32": 131,
+   "foxglove32_leaves": 86,
+   "foxglove33": 131,
+   "foxglove33_leaves": 83,
+   "foxglove34": 131,
+   "foxglove34_leaves": 82,
+   "foxglove35": 131,
+   "foxglove35_leaves": 79,
+   "foxglove36": 131,
+   "foxglove36_leaves": 90,
+   "foxglove37": 131,
+   "foxglove37_leaves": 82,
+   "foxglove38": 131,
+   "foxglove38_leaves": 86,
+   "foxglove39": 131,
+   "foxglove39_leaves": 87,
+   "foxglove3_leaves": 87,
+   "foxglove4": 131,
+   "foxglove40": 131,
+   "foxglove40_leaves": 83,
+   "foxglove41": 131,
+   "foxglove41_leaves": 89,
+   "foxglove42": 131,
+   "foxglove42_leaves": 95,
+   "foxglove43": 131,
+   "foxglove43_leaves": 85,
+   "foxglove4_leaves": 83,
+   "foxglove5": 131,
+   "foxglove5_leaves": 81,
+   "foxglove6": 131,
+   "foxglove6_leaves": 89,
+   "foxglove7": 131,
+   "foxglove7_leaves": 84,
+   "foxglove8": 131,
+   "foxglove8_leaves": 90,
+   "foxglove9": 131,
+   "foxglove9_leaves": 86,
+   "front_abacus_l": 234,
+   "front_abacus_r": 234,
+   "front_arch": 234,
+   "front_col_l0": 235,
+   "front_col_l1": 234,
+   "front_col_l2": 234,
+   "front_col_r0": 235,
+   "front_col_r1": 234,
+   "front_col_r2": 234,
+   "gate_front": 233,
+   "gate_rear": 233,
+   "gate_side_l_front": 163,
+   "gate_side_l_rear": 163,
+   "gate_side_r_front": 164,
+   "gate_side_r_rear": 164,
+   "ground_l": 72,
+   "ground_r": 72,
+   "parapet_front_back": 140,
+   "parapet_front_caps": 141,
+   "parapet_rear_back": 140,
+   "parapet_rear_caps": 141,
+   "pass_col_lb0": 223,
+   "pass_col_lb1": 224,
+   "pass_col_lb2": 224,
+   "pass_col_lf0": 223,
+   "pass_col_lf1": 224,
+   "pass_col_lf2": 224,
+   "pass_col_rb0": 223,
+   "pass_col_rb1": 224,
+   "pass_col_rb2": 224,
+   "pass_col_rf0": 223,
+   "pass_col_rf1": 224,
+   "pass_col_rf2": 224,
+   "pass_corbels": 224,
+   "pass_end_front": 178,
+   "pass_end_rear": 178,
+   "pass_floor": 222,
+   "pass_slit_l_glass": 135,
+   "pass_slit_l_side": 135,
+   "pass_slit_r_glass": 135,
+   "pass_slit_r_side": 135,
+   "pass_wall_l": 222,
+   "pass_wall_r": 222,
+   "portcullis_bar0": 255,
+   "portcullis_bar1": 255,
+   "portcullis_bar2": 255,
+   "portcullis_bar3": 255,
+   "portcullis_bar4": 255,
+   "portcullis_bar5": 255,
+   "portcullis_bar6": 255,
+   "portcullis_bar7": 255,
+   "portcullis_strap0": 253,
+   "portcullis_strap1": 253,
+   "portcullis_strap2": 253,
+   "portcullis_strap3": 253,
+   "portcullis_strap4": 253,
+   "rear_arch": 234,
+   "rear_bracket_l": 191,
+   "rear_bracket_r": 191,
+   "rear_col_l0": 235,
+   "rear_col_l1": 234,
+   "rear_col_r0": 235,
+   "rear_col_r1": 234,
+   "road_front": 200,
+   "road_rear": 200,
+   "stub_left_back": 158,
+   "stub_left_caps": 133,
+   "stub_left_out": 264,
+   "stub_left_rubble0": 87,
+   "stub_left_rubble1": 87,
+   "stub_left_rubble2": 87,
+   "stub_left_rubble3": 87,
+   "stub_left_rubble4": 87,
+   "stub_left_window": 132,
+   "stub_right_back": 158,
+   "stub_right_caps": 133,
+   "stub_right_out": 264,
+   "stub_right_rubble0": 87,
+   "stub_right_rubble1": 87,
+   "stub_right_rubble2": 87,
+   "stub_right_rubble3": 87,
+   "stub_right_rubble4": 88,
+   "stub_right_window": 132,
+   "top_rubble0": 128,
+   "top_rubble1": 127,
+   "top_rubble2": 127,
+   "top_rubble3": 126,
+   "top_rubble4": 127,
+   "top_rubble5": 127,
+   "top_rubble6": 126,
+   "top_rubble7": 127,
+   "top_rubble8": 126,
+   "vault": 189,
+   "vault_bosses": 224,
+   "vault_ribs": 200,
+   "walkway": 117
+  },
+  "seconds": 235,
+  "catalog_ids": [
+   "U4-out"
+  ],
+  "kind": "ruin (gatehouse)",
+  "group": "ruins",
+  "origin": "the middle of the gate passage's floor plan at ground level (0,0,0); +Y up; the front (the crest and the banner) faces +Z; the banner tower is toward -X, on your left as you face the front from outside",
+  "size_note": "Set by the gate passage (Christopher, Dec 9 2026: rooms roomier than drawn, doorways person-sized): the passage is 4.0 m wide between its walls, a gate a cart could use, and that sets the scale of his FRONT and REAR views (the front arch's clear opening, 4.0 m above its capitals). Everything else keeps his drawn shape at that scale: the banner tower 4.1 m across (4.7 m over its top ring) with merlons 10.2 m up, the broken tower 3.7 m across (4.3 m) with its highest stub 10.45 m up; the front arch springs at 2.85 m and its crown is 5.62 m up; the clustered columns at its foot leave 3.2 m to walk through; the rear arch is 3.0 m wide and 4.75 m high. The passage is 6.0 m long, as asked, though his side views draw the gate block no deeper than the towers (about 4 m): so the gate block stands 1 m proud of the towers in front and behind. The portcullis is stuck where his picture has it, its spike tips 2.86 m above the paving. The pictures make the towers smaller and lower than first guessed (5 to 6 m across, 11 m tall). The built part with the two wall stubs is walls_m.length wide; the whole model (with the grassy base and the road) is size_m.",
+  "walk": {
+   "eye_height_m": 1.6,
+   "body_radius_m": 0.25,
+   "step_up_m": 0.45,
+   "speed_m_s": 1.4,
+   "start_outside": {
+    "position_m": [
+     0.0,
+     0.0,
+     9.0
+    ],
+    "look_at_m": [
+     0.0,
+     3.4,
+     3.0
+    ]
+   },
+   "start_inside": {
+    "position_m": [
+     0.0,
+     0.0,
+     0.3
+    ],
+    "look_at_m": [
+     0.0,
+     1.9,
+     -6.0
+    ]
+   },
+   "note": "Feet positions and look-at points in the model's metres. The walker collides with the model's own triangles (the door in its own turning frame); walking into the shut door pushes it open."
+  },
+  "proposal": true,
+  "nodes": {
+   "house": {
+    "triangles": 35443
+   },
+   "portcullis": {
+    "triangles": 464,
+    "origin_m": [
+     0.0,
+     6.2,
+     2.3
+    ]
+   },
+   "banner": {
+    "triangles": 3200,
+    "origin_m": [
+     -5.02,
+     7.25,
+     2.42
+    ]
+   },
+   "props": {
+    "triangles": 2166
+   },
+   "ground": {
+    "triangles": 9767
+   }
+  }
  }
 ]

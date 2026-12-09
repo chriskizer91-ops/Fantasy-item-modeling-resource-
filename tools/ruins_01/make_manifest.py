@@ -57,6 +57,28 @@ EXTRA = {
         # and columns frame the door in the walking view; it looks a little up at the door
         walk=dict(start_outside=dict(position_m=[0.0, 0.0, 6.8], look_at_m=[0.0, 2.3, 3.2])),
     ),
+    "u4-the-castle-gatehouse": dict(
+        catalog_ids=["U4-out"], kind="ruin (gatehouse)", group="ruins",
+        origin="the middle of the gate passage's floor plan at ground level (0,0,0); +Y up; the front (the crest and the "
+               "banner) faces +Z; the banner tower is toward -X, on your left as you face the front from outside",
+        size_note="Set by the gate passage (Christopher, Dec 9 2026: rooms roomier than drawn, doorways person-sized): "
+                  "the passage is 4.0 m wide between its walls, a gate a cart could use, and that sets the scale of his "
+                  "FRONT and REAR views (the front arch's clear opening, 4.0 m above its capitals). Everything else keeps "
+                  "his drawn shape at that scale: the banner tower 4.1 m across (4.7 m over its top ring) with merlons "
+                  "10.2 m up, the broken tower 3.7 m across (4.3 m) with its highest stub 10.45 m up; the front arch "
+                  "springs at 2.85 m and its crown is 5.62 m up; the clustered columns at its foot leave 3.2 m to walk "
+                  "through; the rear arch is 3.0 m wide and 4.75 m high. The passage is 6.0 m long, as asked, though his "
+                  "side views draw the gate block no deeper than the towers (about 4 m): so the gate block stands 1 m "
+                  "proud of the towers in front and behind. The portcullis is stuck where his picture has it, its "
+                  "spike tips 2.86 m above the paving. The pictures make the towers smaller and lower than first "
+                  "guessed (5 to 6 m across, 11 m tall). The built part with the two wall stubs is walls_m.length wide; "
+                  "the whole model (with the grassy base and the road) is size_m.",
+        # the outside starting spot stands on the road 6 m in front of the arch (not 4 to 5 m): on a phone held
+        # upright that is the nearest spot from which the whole arch, the crest and both towers' feet are in view;
+        # inside, the middle of the passage looking down it toward the rear arch
+        walk=dict(start_outside=dict(position_m=[0.0, 0.0, 9.0], look_at_m=[0.0, 3.4, 3.0]),
+                  start_inside=dict(position_m=[0.0, 0.0, 0.3], look_at_m=[0.0, 1.9, -6.0])),
+    ),
 }
 
 
@@ -90,7 +112,11 @@ def main():
         d["bounds_m"] = [[round(float(x), 3) for x in V.min(0)], [round(float(x), 3) for x in V.max(0)]]
         d["size_m"] = [round(float(b - a), 3) for a, b in zip(*d["bounds_m"])]
         d["nodes"] = {k: dict(triangles=d.get("node_triangles", {}).get(k)) for k in nodes}
-        d["nodes"]["door"]["origin_m"] = d["door"]["hinge_point_m"]
+        if "door" in d["nodes"]:                                            # an open gateway has no door node
+            d["nodes"]["door"]["origin_m"] = d["door"]["hinge_point_m"]
+        for k, o in d.pop("node_origins_m", {}).items():                    # other moving parts' own origins
+            if k in d["nodes"]:                                             # (the gatehouse's portcullis and banner)
+                d["nodes"][k]["origin_m"] = o
         if "door_2" in d["nodes"] and "second_leaf" in d["door"]:          # a double door: the second leaf's hinge
             d["nodes"]["door_2"]["origin_m"] = d["door"]["second_leaf"]["hinge_point_m"]
         d.pop("node_triangles", None)

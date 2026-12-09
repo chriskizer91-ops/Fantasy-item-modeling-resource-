@@ -787,3 +787,205 @@ def texel_density(g, GL, labels, parts):
         if s.any() and a3[s].sum() > 0:
             out[p.name] = float(np.sqrt(a2[s].sum() / a3[s].sum()))
     return out
+
+
+# ---------------------------------------------------------------- added for the gatehouse
+# Everything below is new; nothing above was changed, so the house and the tower rebuild the same. These are
+# the watchtower script's own small helpers, made shared so the next buildings can use them, and a sweep (a
+# moulding profile run along an arch).
+
+def hsv(img):
+    """Hue (degrees), saturation and value (0..1) of a picture array."""
+    a = np.asarray(Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert("HSV")).astype(np.float32)
+    return a[..., 0] * 360 / 255, a[..., 1] / 255, a[..., 2] / 255
+
+
+def poly_mask(shape, polys):
+    """A raster (rows, columns) that is True inside any of the polygons (lists of (column, row))."""
+    im = Image.new("L", (shape[1], shape[0]), 0); d = ImageDraw.Draw(im)
+    for p in polys:
+        d.polygon([tuple(map(float, q)) for q in p], fill=255)
+    return np.asarray(im) > 0
+
+
+def h01(a, b):
+    """A repeatable pseudo-random number in 0..1 for each pair (a, b)."""
+    x = np.sin(np.asarray(a, float) * 12.9898 + np.asarray(b, float) * 78.233) * 43758.5453
+    return x - np.floor(x)
+
+
+def tri(x):
+    """A triangle wave 0..1..0 with period 2 (to walk back and forth over a swatch without a jump)."""
+    return 1 - np.abs(np.mod(x, 2) - 1)
+
+
+def densify(poly, step, closed=True):
+    """Points along a polyline at most `step` apart (the corners kept)."""
+    P = np.asarray(poly, float); out = []
+    nxt = np.r_[P[1:], P[:1]] if closed else P[1:]
+    for a, b in zip(P[:len(nxt)], nxt):
+        n = max(1, int(np.ceil(np.linalg.norm(b - a) / step - 1e-9)))
+        out += [a + (b - a) * k / n for k in range(n)]
+    if not closed:
+        out.append(P[-1])
+    return np.array(out)
+
+
+def outward2d(Q, closed=False):
+    """The right-hand normal of a 2D polyline at each point (outward for a counter-clockwise outline)."""
+    d = np.gradient(Q, axis=0) if not closed else (np.roll(Q, -1, 0) - np.roll(Q, 1, 0))
+    n = np.c_[d[:, 1], -d[:, 0]]
+    return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+
+
+class BlockStone:
+    """Stone laid block by block: each block of a face's grid takes its face from its own block-sized piece of
+    one of his pictures, a piece where only that stone shows (chosen at random among every such piece), its light
+    evened out a little toward the others. Stone from stone, whole blocks, no smear and no mirrored repeats."""
+    def __init__(self, pic, mask, ppm, bw, ch, cover=0.9):
+        self.pic, self.ppm, self.bw, self.ch = pic, ppm, bw, ch
+        pw, ph = int(np.ceil(bw * ppm)) + 2, int(np.ceil(ch * ppm)) + 2
+        ii = np.pad(mask.astype(np.int64).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+        rr, cc = np.mgrid[0:mask.shape[0] - ph:2, 0:mask.shape[1] - pw:2]
+        area = ii[rr + ph, cc + pw] - ii[rr, cc + pw] - ii[rr + ph, cc] + ii[rr, cc]
+        ok = area >= cover * pw * ph
+        self.org = np.c_[cc[ok], rr[ok]].astype(float)
+        assert len(self.org) > 50, len(self.org)
+        P = pic.pic.astype(np.float64) * mask[..., None]
+        iiC = np.pad(P.cumsum(0).cumsum(1), ((1, 0), (1, 0), (0, 0)))
+        r0, c0 = rr[ok], cc[ok]
+        sums = iiC[r0 + ph, c0 + pw] - iiC[r0, c0 + pw] - iiC[r0 + ph, c0] + iiC[r0, c0]
+        self.mean = sums / np.maximum(area[ok], 1)[:, None]
+        self.target = np.median(self.mean, 0)
+
+    def colour(self, key, lx, ly, even=0.6):
+        """key: a number per block; lx, ly: metres from the block's left end and its top."""
+        k = (np.mod(np.asarray(key, float), 1.0) * len(self.org)).astype(int)
+        c = self.org[k, 0] + 1 + np.asarray(lx) * self.ppm; r = self.org[k, 1] + 1 + np.asarray(ly) * self.ppm
+        gain = (self.target / np.maximum(self.mean[k], 1.0)) ** even
+        return L.bilinear(self.pic.pic, c, r) * gain
+
+    def lum(self, key, lx, ly):
+        k = (np.mod(np.asarray(key, float), 1.0) * len(self.org)).astype(int)
+        c = self.org[k, 0] + 1 + np.asarray(lx) * self.ppm; r = self.org[k, 1] + 1 + np.asarray(ly) * self.ppm
+        return L.bilinear(self.pic.lum, c, r)
+
+
+def grid_paint(bs, u, v, seed=0.0, joint=0.2, relief=False):
+    """Paint a face at its own coordinates (u along, v up, metres) block by block from a BlockStone (and, with
+    relief, the blocks' relief: faces a little proud, joints sunk)."""
+    u = np.asarray(u, float); v = np.asarray(v, float)
+    ci = np.floor(v / bs.ch); x = u + h01(ci, 5.0 + seed) * bs.bw
+    bi = np.floor(x / bs.bw); lx = x - bi * bs.bw; ly = (ci + 1) * bs.ch - v
+    col = bs.colour(h01(ci * 57.0 + bi, 13.0 + seed), lx, ly)
+    e = np.minimum(np.minimum(lx, bs.bw - lx), np.minimum(ly, bs.ch - ly))
+    j = 1 - smoothstep(0.006, 0.02, e)
+    col = col * (1 - joint * j)[:, None]
+    if relief:
+        return col, 0.008 * smoothstep(0.0, 0.06, e) - 0.012 * j
+    return col
+
+
+def homog_fit(src, dst):
+    """The plane-to-picture warp (a 3x3 homography) through matching points: src (metres) -> dst (pixels)."""
+    A = []
+    for (x, y), (u, v) in zip(src, dst):
+        A.append([x, y, 1, 0, 0, 0, -u * x, -u * y, -u]); A.append([0, 0, 0, x, y, 1, -v * x, -v * y, -v])
+    return np.linalg.svd(np.array(A, float))[2][-1].reshape(3, 3)
+
+
+def noise3(P, seed, f=1.0, k=3):
+    """Smooth 3D noise about -1..1: a few sine waves in random directions, octave by octave."""
+    rng = np.random.default_rng(seed); out = np.zeros(len(P)); a = 1.0; tot = 0.0
+    for o in range(k):
+        for _ in range(3):
+            d = L.normalize(rng.normal(size=3)[None])[0]
+            out += a * np.sin(P @ d * f * (2.1 ** o) * 2 * np.pi + rng.random() * 6.283); tot += a
+        a *= 0.5
+    return out / tot * 2.2
+
+
+def cube_mesh(n):
+    """A welded cube [-1,1]^3, each face an n x n grid, faces turned outward."""
+    g = np.linspace(-1, 1, n); A, Bq = [m.ravel() for m in np.meshgrid(g, g, indexing="ij")]
+    ids = np.arange(n * n).reshape(n, n)
+    q = np.c_[ids[:-1, :-1].ravel(), ids[1:, :-1].ravel(), ids[:-1, 1:].ravel(), ids[1:, 1:].ravel()]
+    Fq = np.r_[q[:, [0, 1, 2]], q[:, [1, 3, 2]]]
+    Vs, Fs, off = [], [], 0
+    for ax in range(3):
+        for s in (-1.0, 1.0):
+            P = np.zeros((n * n, 3)); P[:, ax] = s; P[:, (ax + 1) % 3] = A; P[:, (ax + 2) % 3] = Bq
+            Vs.append(P); Fs.append(Fq + off); off += n * n
+    V = np.concatenate(Vs); F = np.concatenate(Fs)
+    _, idx, inv = np.unique(np.round(V * 1e5).astype(np.int64), axis=0, return_index=True, return_inverse=True)
+    V = V[idx]; F = inv.ravel()[F]
+    F = F[(F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 0] != F[:, 2])]
+    return V, orient(V, F, V[F].mean(1))
+
+
+def sphere_mesh(n):
+    """A unit sphere of latitude/longitude rings, faces turned outward."""
+    lat = np.linspace(0, np.pi, n + 1)[1:-1]; lon = np.linspace(0, 2 * np.pi, 2 * n, endpoint=False)
+    La, Lo = np.meshgrid(lat, lon, indexing="ij")
+    V = np.c_[(np.sin(La) * np.sin(Lo)).ravel(), np.cos(La).ravel(), (np.sin(La) * np.cos(Lo)).ravel()]
+    V = np.r_[V, [[0, 1, 0], [0, -1, 0]]]
+    ids = np.arange(len(lat) * len(lon)).reshape(len(lat), len(lon))
+    a = ids[:-1]; b = np.roll(a, -1, 1); c = ids[1:]; d = np.roll(c, -1, 1)
+    F = np.r_[np.c_[a.ravel(), c.ravel(), b.ravel()], np.c_[b.ravel(), c.ravel(), d.ravel()],
+              np.c_[np.full(len(lon), len(V) - 2), ids[0], np.roll(ids[0], -1)],
+              np.c_[np.full(len(lon), len(V) - 1), np.roll(ids[-1], -1), ids[-1]]]
+    return V, orient(V, F, V[F].mean(1))
+
+
+def rot_y(a_deg):
+    a = np.radians(a_deg)
+    return np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+
+
+def rot_x(a_deg):
+    a = np.radians(a_deg)
+    return np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
+
+
+def sweep(path, normals, depth_dir, profile, closed=False):
+    """A moulding: the 2D `profile` (K points (n, d): n out from the path in the face's plane, d back into the
+    wall along depth_dir) run along `path` (N points in 3D, with `normals` (N,3) in the face's plane). Returns
+    V (N*K,3), F, s (metres along the path per vertex), w (metres along the profile per vertex), k (profile
+    index per vertex). The caller turns the faces."""
+    P = np.asarray(path, float); Nn = np.asarray(normals, float); D = np.asarray(depth_dir, float)
+    pr = np.asarray(profile, float); K = len(pr); n = len(P)
+    V = (P[:, None, :] + pr[None, :, 0:1] * Nn[:, None, :] + pr[None, :, 1:2] * D).reshape(-1, 3)
+    ids = np.arange(n * K).reshape(n, K)
+    if closed:
+        ids = np.r_[ids, ids[:1]]
+    a = ids[:-1, :-1]; b = ids[1:, :-1]; c = ids[:-1, 1:]; d = ids[1:, 1:]
+    F = np.r_[np.c_[a.ravel(), b.ravel(), c.ravel()], np.c_[b.ravel(), d.ravel(), c.ravel()]]
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    w = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pr, axis=0), axis=1))]
+    S, Wd = np.meshgrid(s, w, indexing="ij")
+    k = np.tile(np.arange(K), n)
+    return V, F, S.ravel(), Wd.ravel(), k
+
+
+def pointed_arch(half, y_spring, y_crown, n=40, y0=None, n_side=0):
+    """A two-centred pointed arch (a Gothic arch) as a polyline from the left foot (or spring) over the crown to
+    the right: half the clear width, the height where it springs, its crown. Each arc's centre is on the spring
+    line on the far side of the middle. Returns points (x, y) and, per point, the outward normal in the plane
+    (away from the opening)."""
+    h = y_crown - y_spring
+    c = (h * h - half * half) / (2 * half)          # the left arc's centre is at x = +c (c may be < 0: a blunt arch)
+    R = half + c
+    a0 = np.pi; a1 = np.arctan2(h, -c)              # from the left spring (angle pi about (c, ys)) to the crown
+    t = np.linspace(a0, a1, n)
+    left = np.c_[c + R * np.cos(t), y_spring + R * np.sin(t)]
+    nl = np.c_[np.cos(t), np.sin(t)]
+    right = left[::-1].copy(); right[:, 0] *= -1
+    nr = nl[::-1].copy(); nr[:, 0] *= -1
+    P = np.r_[left, right[1:]]; N = np.r_[nl, nr[1:]]
+    k = n - 1                                         # the crown: a mitre between the two arcs
+    N[k] = L.normalize((nl[-1] + nr[0])[None])[0] / max(np.cos(0.5 * np.arccos(np.clip(nl[-1] @ nr[0], -1, 1))), 0.3)
+    if y0 is not None and n_side > 0:
+        ys = np.linspace(y0, y_spring, n_side + 1)[:-1]
+        P = np.r_[np.c_[np.full(n_side, -half), ys], P, np.c_[np.full(n_side, half), ys[::-1]]]
+        N = np.r_[np.tile([-1.0, 0.0], (n_side, 1)), N, np.tile([1.0, 0.0], (n_side, 1))]
+    return P, N

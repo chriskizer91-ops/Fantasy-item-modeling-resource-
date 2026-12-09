@@ -5,7 +5,9 @@ left, right, the empty room inside; then the model from above (the open roof) an
 
 Run:  python3 -I make_sheet.py out.jpg [id]      (id as in manifest.json; default the old stone house)
 For the round tower (u1-the-broken-watchtower) the page also has his four inside walls beside the model's,
-the look up the shaft, the look down from the stair's broken end and the look in through the breach.
+the look up the shaft, the look down from the stair's broken end and the look in through the breach. For the
+gatehouse (u4-the-castle-gatehouse): his four passage walls and the passage in perspective beside the model's, the
+walk's start, under the portcullis, the vault, the passage both ways, the crest, the banner and the broken top.
 Draws with render.py (one headless Chrome).
 """
 import json, os, sys
@@ -182,11 +184,144 @@ def main_tower(out, bid, man):
     print(out, S.size, round(os.path.getsize(out) / 1e6, 2), "MB")
 
 
+# ---- the gatehouse (U4): his main painting, the four outside views, the four walls of the gate passage and the
+# passage in perspective, each beside the model from the same side; then the corners, from above, the walk's start,
+# under the portcullis, the passage from its middle both ways, the crest, the banner (front and back), the broken
+# tower's top, and the numbers
+GR_ = "refs/u4-the-castle-gatehouse/"
+GATE = {
+    "u4-the-castle-gatehouse": dict(
+        pairs=[
+            ("main", "u4-out-the-castle-gatehouse.png", None, "His painting", "Model, about the same angle",
+             dict(persp=True, pos=[-13.5, 8.5, 17.0], look=[0.3, 3.6, 0.0], fov=40), "out"),
+            ("front", GR_ + "exterior-four-views.png", (60, 100, 900, 700), "FRONT", "Model, front",
+             dict(az=0, el=0, center=[0.1, 5.3, 0], half=6.0), "out"),
+            ("rear", GR_ + "exterior-four-views.png", (880, 100, 1774, 700), "REAR", "Model, rear",
+             dict(az=180, el=0, center=[-0.68, 5.3, 0], half=6.0), "out"),
+            ("left", GR_ + "side-views-left-and-right.png", (0, 0, 880, 860), "LEFT SIDE", "Model, left side",
+             dict(az=-90, el=0, center=[-4.65, 4.69, -0.88], half=5.95), "out"),
+            ("right", GR_ + "side-views-left-and-right.png", (880, 0, 1774, 860), "RIGHT SIDE", "Model, right side",
+             dict(az=90, el=0, center=[4.25, 4.69, -0.86], half=5.95), "out"),
+            ("p_front", GR_ + "gate-passage-interior-four-walls.png", (0, 0, 764, 460), "Passage: FRONT (entry)",
+             "Model, looking out the front", dict(persp=True, pos=[0.0, 1.7, -2.0], look=[0.0, 2.6, 3.0], fov=68), "in"),
+            ("p_left", GR_ + "gate-passage-interior-four-walls.png", (772, 0, 1536, 460), "Passage: LEFT wall",
+             "Model, left wall", dict(persp=True, pos=[1.75, 1.7, 0.0], look=[-2.0, 2.0, 0.0], fov=72), "in"),
+            ("p_back", GR_ + "gate-passage-interior-four-walls.png", (0, 512, 764, 972), "Passage: BACK",
+             "Model, looking out the back", dict(persp=True, pos=[0.0, 1.7, 2.0], look=[0.0, 2.6, -3.0], fov=68), "in"),
+            ("p_right", GR_ + "gate-passage-interior-four-walls.png", (772, 512, 1536, 972), "Passage: RIGHT wall",
+             "Model, right wall", dict(persp=True, pos=[-1.75, 1.7, 0.0], look=[2.0, 2.0, 0.0], fov=72), "in"),
+            ("p_empty", GR_ + "gate-passage-empty-interior.png", None, "The passage", "Model, from the front arch",
+             dict(persp=True, pos=[0.0, 1.7, 3.6], look=[0.0, 2.3, -3.0], fov=62), "in"),
+        ],
+        corners=[("fr", 40, 22, "Model, front-right corner"), ("fl", -40, 22, "Model, front-left corner"),
+                 ("br", 140, 26, "Model, back-right corner"), ("bl", -140, 26, "Model, back-left corner")],
+        extra=[("top", dict(az=0, el=90, center=[-0.5, 0, 1.5], half=12.5), "From above"),
+               ("walk", dict(persp=True, pos=[0.0, 1.6, 9.0], look=[0.0, 3.4, 3.0], fov=62),
+                "The walk's start: eye 1.6 m on the road"),
+               ("under", dict(persp=True, pos=[0.0, 1.6, 1.6], look=[0.0, 5.6, 2.45], fov=80),
+                "Under the portcullis, looking up"),
+               ("vault", dict(persp=True, pos=[0.0, 1.6, 0.0], look=[0.0, 6.0, -0.4], fov=85), "The vault from below"),
+               ("mid_rear", dict(persp=True, pos=[0.0, 1.6, 0.3], look=[0.0, 1.9, -6.0], fov=70),
+                "Middle of the passage, looking out the back"),
+               ("mid_front", dict(persp=True, pos=[0.0, 1.6, -0.3], look=[0.0, 1.9, 6.0], fov=70),
+                "Middle of the passage, looking out the front"),
+               ("crest", dict(persp=True, pos=[0.4, 6.4, 7.2], look=[0.0, 6.55, 3.0], fov=34), "The crest close up"),
+               ("banner", dict(persp=True, pos=[-4.4, 4.4, 9.5], look=[-5.0, 4.6, 2.4], fov=46), "The banner close up"),
+               ("banner_back", dict(persp=True, pos=[-7.6, 2.8, 3.8], look=[-5.0, 4.4, 2.4], fov=55),
+                "The banner from the side (its back)"),
+               ("broken_top", dict(persp=True, pos=[7.0, 14.0, 5.0], look=[4.25, 8.4, 0.0], fov=40),
+                "Into the broken tower's top")],
+    )}
+
+
+def main_gate(out, bid, man):
+    T = GATE[bid]; glb = os.path.join(OUT, man["file"])
+    os.makedirs(TMP, exist_ok=True)
+    specs = []
+    for v, pic, box, la, lb, sp, kind in T["pairs"]:
+        s = dict(name=v, **sp)
+        if kind == "in":
+            s.update(w=1280, h=800)
+        elif v == "main":
+            s.update(w=1440, h=960)
+        else:
+            s.update(w=1200, h=860)
+        specs.append(s)
+    for v, az, el, _ in T["corners"]:
+        specs.append(dict(name=v, az=az, el=el, w=1000, h=900, center=[-0.3, 4.6, -0.5], half=7.4))
+    for v, sp, _ in T["extra"]:
+        specs.append(dict(name=v, **sp, w=1000, h=1000 if v in ("top", "under", "vault", "banner", "banner_back") else 760))
+    files, names = render(os.path.join(TMP, bid), glb, specs)
+    R = {os.path.basename(f)[len(bid) + 1:-4]: Image.open(f).convert("RGB") for f in files}
+    print("nodes in the GLB:", names)
+
+    rows = []; f_lab = font(30, True); f_sm = font(26)
+    for v, pic, box, la, lb, sp, kind in T["pairs"]:
+        P = Image.open(os.path.join(ART, pic)).convert("RGB")
+        if box:
+            P = P.crop(box)
+        pbg = tuple(int(x) for x in np.median(np.asarray(P)[:6].reshape(-1, 3), 0))
+        if kind == "in" or v == "main":
+            h = 470 if kind == "in" else 520
+            rows.append((la, lb, fit(P, TILE, h), fit(R[v], TILE, h)))
+        else:
+            rows.append((la, lb, fit(P, TILE, 560, pbg), fit(R[v], TILE, 560)))
+        if v == "main":                   # right after his painting: the model as a player sees it
+            for (va, *_, la2), (vb, *_, lb2) in zip(T["corners"][0::2], T["corners"][1::2]):
+                rows.append((la2, lb2, fit(R[va], TILE, 640, BG), fit(R[vb], TILE, 640, BG)))
+    ex = {v: (lab, fit(R[v], TILE, TILE if v in ("top", "under", "vault", "banner", "banner_back") else 530)) for v, _, lab in T["extra"]}
+    order = [("top", "walk"), ("under", "vault"), ("mid_rear", "mid_front"), ("crest", "broken_top"), ("banner", "banner_back")]
+    for a, b in order:
+        A, Bq = ex[a][1], ex[b][1]
+        hh = max(A.height, Bq.height)
+        if A.height != hh:
+            A = fit(A, TILE, hh)
+        if Bq.height != hh:
+            Bq = fit(Bq, TILE, hh)
+        rows.append((ex[a][0], ex[b][0], A, Bq))
+
+    nt = man["nodes"]; wm = man["walls_m"]; dr = man["door"]; ins = man["inside"]; pa = wm["passage"]
+    tw = wm["towers"]; fa, ra = wm["front_arch"], wm["rear_arch"]; pc = dr["portcullis"]
+    lines = [
+        (f"Sculpt {man['sculpt_triangles']:,} triangles", INK),
+        (f"Game model {man['triangles']:,} triangles", INK),
+        ("  " + " · ".join(f"{k} {v['triangles']:,}" for k, v in list(nt.items())[:3]), SOFT),
+        ("  " + " · ".join(f"{k} {v['triangles']:,}" for k, v in list(nt.items())[3:]), SOFT),
+        (f"GLB {man['kb'] / 1024:.1f} MB · {len(man['textures'])} texture sets", INK),
+        ("SIZE (a proposal for you to confirm)", GOLD),
+        (f"Passage {pa['width']:.1f} m wide, {pa['length']:.1f} m long, {pa['height_to_vault_crown']} m to the vault", INK),
+        (f"Front arch {fa['clear_width']:.1f} m wide ({fa['width_between_column_feet']} m between the column feet),", INK),
+        (f"  {fa['crown']} m to its crown · rear arch {ra['clear_width']:.1f} m wide, {ra['crown']} m high", SOFT),
+        (f"Portcullis spike tips {pc['lowest_point_m']} m above the paving", INK),
+        (f"Banner tower {tw['banner']['diameter']} m across, {tw['banner']['merlon_tops']} m to its merlons", INK),
+        (f"Broken tower {tw['broken']['diameter']} m across, {tw['broken']['highest_stub']} m at its highest", INK),
+        (f"Front with the wall stubs {wm['length']} m wide", INK),
+        ("No door: an open gateway you walk through", SOFT),
+    ]
+    head_h = 170; lab_h = 46
+    H = head_h + sum(lab_h + r[2].height + GAP for r in rows) + lab_h + 46 * len(lines) + 60
+    S = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(S)
+    d.text((W // 2, 50), man["name"], fill=INK, font=font(56, True), anchor="mm")
+    d.text((W // 2, 115), "his pictures (left) beside the game model (right)", fill=SOFT, font=font(30), anchor="mm")
+    y = head_h; x0, x1 = (W - 2 * TILE - GAP) // 2, (W + GAP) // 2
+    for la, lb, a, b in rows:
+        d.text((x0 + 6, y + 8), la, fill=GOLD, font=f_lab); d.text((x1 + 6, y + 8), lb, fill=GOLD, font=f_lab)
+        y += lab_h
+        S.paste(a, (x0, y)); S.paste(b, (x1, y)); y += a.height + GAP
+    d.text((x0 + 6, y + 8), "Numbers", fill=GOLD, font=f_lab); y += lab_h
+    for t, c in lines:
+        d.text((x0 + 10, y), t, fill=c, font=f_sm); y += 46
+    S.save(out, quality=86)
+    print(out, S.size, round(os.path.getsize(out) / 1e6, 2), "MB")
+
+
 def main():
     out = sys.argv[1]; bid = sys.argv[2] if len(sys.argv) > 2 else "u3-the-old-stone-house"
     man = {m["id"]: m for m in json.load(open(os.path.join(OUT, "manifest.json")))}[bid]
     if bid in TOWER:
         return main_tower(out, bid, man)
+    if bid in GATE:
+        return main_gate(out, bid, man)
     glb = os.path.join(OUT, man["file"])
     os.makedirs(TMP, exist_ok=True)
     specs = []
