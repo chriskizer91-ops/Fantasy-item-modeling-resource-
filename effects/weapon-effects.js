@@ -7,6 +7,7 @@
 //   const fx = new WeaponEffects(THREE, weapon, { base: [0, 0.16, 0], tip: [0, 1.1, 0] });
 //   fx.setViewport(canvasHeightInPixels, camera.fov);   // once, and again on resize
 //   fx.set('fate');                                       // 'none' | 'shadow' | 'fate'
+//   fx.setBackdrop(true);                                 // only on a light background (white): see below
 //   // every frame:  fx.update(secondsSinceLastFrame);
 //
 // `weapon` is the loaded model (for example gltf.scene). base and tip are in the model's own metres, as given in each
@@ -53,6 +54,16 @@ export class WeaponEffects {
   setViewport(heightPx, fovDeg) {
     const px = heightPx / (2 * Math.tan(fovDeg * Math.PI / 360));
     for (const s of [this.smoke, this.glow, this.spark]) s.obj.material.uniforms.uPx.value = px;
+  }
+
+  // Tell the effects when the background is light (white, pale sky). Glow and sparks are normally added as light,
+  // which shows nothing on white; on a light background they are drawn as darker coloured motes instead.
+  setBackdrop(light) {
+    const T = this.T;
+    for (const s of [this.glow, this.spark]) {
+      const m = s.obj.material; m.blending = light ? T.NormalBlending : T.AdditiveBlending;
+      m.uniforms.uCore.value = light ? 0 : 1; m.uniforms.uTint.value = light ? 0.55 : 1; m.needsUpdate = true;
+    }
   }
 
   update(dt) {
@@ -211,15 +222,16 @@ export class WeaponEffects {
     g.setAttribute('aSize', new T.BufferAttribute(new Float32Array(max), 1).setUsage(T.DynamicDrawUsage));
     g.setDrawRange(0, 0);
     const m = new T.ShaderMaterial({
-      uniforms: { uScale: { value: 1 }, uPx: { value: 800 }, uCore: { value: blending === T.NormalBlending ? 0 : 1 } },
+      uniforms: { uScale: { value: 1 }, uPx: { value: 800 }, uCore: { value: blending === T.NormalBlending ? 0 : 1 },
+                  uTint: { value: 1 } },
       vertexShader: `attribute vec4 aColor; attribute float aSize; uniform float uScale; uniform float uPx;
         varying vec4 vC;
         void main(){ vC = aColor; vec4 mv = modelViewMatrix * vec4(position, 1.0);
           gl_PointSize = max(1.5, aSize * uScale * uPx / max(0.001, -mv.z)); gl_Position = projectionMatrix * mv; }`,
-      fragmentShader: `varying vec4 vC; uniform float uCore;
+      fragmentShader: `varying vec4 vC; uniform float uCore; uniform float uTint;
         void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; float a = smoothstep(1.0, 0.0, d);
           float core = smoothstep(0.4, 0.0, d) * uCore;
-          vec3 c = mix(vC.rgb, vec3(1.0), core * 0.55);
+          vec3 c = mix(vC.rgb, vec3(1.0), core * 0.55) * uTint;
           gl_FragColor = vec4(c, vC.a * (a * a * (1.0 - 0.3 * uCore) + core * 0.7)); }`,
       transparent: true, depthWrite: false, blending });
     const obj = new T.Points(g, m); obj.frustumCulled = false; obj.renderOrder = blending === T.NormalBlending ? 2 : 3;

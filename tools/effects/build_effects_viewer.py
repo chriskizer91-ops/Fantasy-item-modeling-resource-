@@ -31,7 +31,9 @@ PAGE = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#120d18"><title>Weapon effects</title>
 <style>
-:root{--bg:#120d18;--card:#241c2e;--ink:#f3e8d6;--soft:#b9a9c4;--gold:#e7b96a;--line:#3e3150}
+:root{--bg:#120d18;--card:#241c2e;--ink:#f3e8d6;--soft:#b9a9c4;--gold:#e7b96a;--line:#3e3150;--pill:rgba(18,13,24,.6);--ongold:#241a10}
+:root[data-bg=black]{--bg:#000;--card:#17131c;--line:#3a3340;--pill:rgba(0,0,0,.6)}
+:root[data-bg=white]{--bg:#fff;--card:#f1ecf5;--ink:#241a2e;--soft:#5d5068;--gold:#855510;--line:#cdc2d6;--pill:rgba(255,255,255,.75);--ongold:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,serif;overflow:hidden}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -40,20 +42,20 @@ header{position:fixed;left:0;right:0;top:0;padding:calc(14px + env(safe-area-ins
 nav{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;align-items:center}
 .chips{display:flex;gap:8px}
 .chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:15px system-ui,sans-serif}
-.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241a10}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ongold)}
 .row{display:flex;gap:10px;align-items:center;width:min(520px,100%)}
 .row button{flex:1;min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 22px system-ui,sans-serif}
 #count{min-width:64px;text-align:center;color:var(--soft);font:14px system-ui,sans-serif}
-.acts{display:flex;gap:8px}
-.acts button{min-height:44px;min-width:92px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:rgba(18,13,24,.6);color:var(--gold);font:15px system-ui,sans-serif}
-.acts button:active{background:var(--gold);color:#241a10}
+.acts{display:flex;gap:6px}
+.acts button{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--gold);background:var(--pill);color:var(--gold);font:14px system-ui,sans-serif;white-space:nowrap}
+.acts button:active{background:var(--gold);color:var(--ongold)}
 </style>
 <script type="importmap">IMPORTMAP</script></head>
 <body>
 <canvas id="c" aria-label="Weapon model. Drag to turn it, pinch to zoom."></canvas>
 <header><h1 id="name">&nbsp;</h1><p id="nums"></p></header>
 <nav>
-  <div class="acts"><button id="turn" aria-label="Turn the weapon: point up, level, point down">Turn ↻</button><button id="swing" aria-label="Swing the weapon once">Swing</button></div>
+  <div class="acts"><button id="turn" aria-label="Turn the weapon: point up, level, point down">Turn ↻</button><button id="swing" aria-label="Swing the weapon once">Swing</button><button id="bg" aria-label="Change the background: dark, black, white">Background</button><button id="light" aria-label="Make the light on the weapon brighter: 1, 2, 3">Light 1</button></div>
   <div class="chips" id="fx"><button data-fx="none">Plain</button><button data-fx="shadow">Shadow</button><button data-fx="fate">Fate</button></div>
   <div class="row"><button id="prev" aria-label="Previous weapon">‹</button><span id="count"></span><button id="next" aria-label="Next weapon">›</button></div>
 </nav>
@@ -69,14 +71,29 @@ const cv = document.getElementById('c');
 const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: still });
 r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#120d18');
-scene.add(new THREE.HemisphereLight('#fff3e0', '#2a1f36', 1.5));
+const hemi = new THREE.HemisphereLight('#fff3e0', '#2a1f36', 1.5); scene.add(hemi);
 const key = new THREE.DirectionalLight('#ffe2b0', 2.2); key.position.set(1.5, 2, 2.5); scene.add(key);
 const rim = new THREE.DirectionalLight('#b59fff', 1.2); rim.position.set(-2, 1, -2); scene.add(rim);
+// his two view choices: the background (dark plum, solid black, white) and how bright the light on the weapon is.
+// The page remembers them; a still picture takes them from the address (?bg=white&light=3) and remembers nothing.
+const loader = new GLTFLoader(), cache = new Map();
+const BGS = { dark: '#120d18', black: '#000000', white: '#ffffff' }, LIGHTS = [1, 1.7, 2.8];
+function saved(k) { try { return still ? null : localStorage.getItem(k); } catch (e) { return null; } }
+let bgName = q.get('bg') || saved('fw-bg'); if (!BGS[bgName]) bgName = 'dark';
+let lightI = q.has('light') ? +q.get('light') - 1 : +(saved('fw-light') || 0); if (!LIGHTS[lightI]) lightI = 0;
+function look() {
+  document.documentElement.dataset.bg = bgName; scene.background.set(BGS[bgName]);
+  document.querySelector('meta[name=theme-color]').content = BGS[bgName];
+  const k = LIGHTS[lightI]; hemi.intensity = 1.5 * k; key.intensity = 2.2 * k; rim.intensity = 1.2 * k;
+  document.getElementById('light').textContent = 'Light ' + (lightI + 1);
+  for (const e of cache.values()) e.fx.setBackdrop(bgName === 'white');
+  if (!still) try { localStorage.setItem('fw-bg', bgName); localStorage.setItem('fw-light', lightI); } catch (e) {}
+}
+look();
 const cam = new THREE.PerspectiveCamera(32, 1, 0.01, 50); cam.position.set(0, 0.2, 3);
 const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true; ctl.enablePan = false;
 ctl.autoRotate = !still; ctl.autoRotateSpeed = 1.2;
 let idx = +(q.get('i') || 0), fxName = q.get('fx') || 'shadow', cur = null, fx = null;
-const loader = new GLTFLoader(), cache = new Map();
 // how the weapon is held: it turns about the screen's depth axis (up, level, down) and can play one swing
 const held = new THREE.Group(); scene.add(held);
 const POSES = ['up', 'level', 'down'];
@@ -149,6 +166,7 @@ async function show() {
       if (dangle.ok) { piv = new THREE.Vector3(...m.charm_pivot).applyMatrix4(g.matrixWorld); lc = dangle.len * k; } else dangle = null;
     }
     const fxo = new WeaponEffects(THREE, g, { base: m.blade_base, tip: m.tip, halfWidth: m.blade_half_width, length: m.length });
+    fxo.setBackdrop(bgName === 'white');
     // the weapon's half width as it turns and its half height; the charm's pivot and length for the other poses
     holder.updateMatrixWorld(true);
     const hb = new THREE.Box3().setFromObject(holder, true);   // measured with the charm hanging
@@ -184,6 +202,8 @@ document.getElementById('turn').onclick = () => {
   turnDur = poseI ? 0.5 : 0.8; turnK = 0; zoom();
 };
 document.getElementById('swing').onclick = () => { if (swingT < 0) { swingT = 0; zoom(); } };
+document.getElementById('bg').onclick = () => { const n = Object.keys(BGS); bgName = n[(n.indexOf(bgName) + 1) % n.length]; look(); };
+document.getElementById('light').onclick = () => { lightI = (lightI + 1) % LIGHTS.length; look(); };
 document.getElementById('prev').onclick = () => { idx--; show(); };
 document.getElementById('next').onclick = () => { idx++; show(); };
 size(); await show();

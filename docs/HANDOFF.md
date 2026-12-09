@@ -2,7 +2,7 @@
 
 Read this first, then `CLAUDE.md`. Update this page at the end of every session (keep it one page).
 
-## Last updated: December 8, 2026 (late night: knives finished, hanging parts move, four faceted weapons done)
+## Last updated: December 9, 2026 (viewer: Background and Light buttons; before that: knives, hanging parts, four faceted weapons)
 
 ### Done
 - **Ritual Items** (`collections/ritual-items/`): 17 pictures, 17 models, phone viewer. Finished.
@@ -21,7 +21,9 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
       X7 The Cosmic Voidhammer, X11 The Crimson Cleaver, X13 The Crescent Moon Sickle. He said "some of the faceted
       ones" and named none; these four were the coordinator's pick. Facets are built as real flat planes with crisp
       edges, and every view on a two-view picture or a turnaround sheet is used (`docs/technique.md`, last section).
-    - `models/effects-viewer.html`: all twenty-one, each in Plain, Shadow and Fate, with Turn and Swing buttons.
+    - `models/effects-viewer.html`: all twenty-one, each in Plain, Shadow and Fate, with Turn and Swing buttons, a
+      Background button (dark plum, solid black, white) and a Light button (1, 2, 3). He asked for those two on
+      December 9; the page remembers his choice.
 - **Hanging parts move** (`effects/dangle.js`, see `effects/README.md`): every feather, ribbon, cord, chain and bell
   swings under gravity and the weapon's movement, on the seven weapons that have a `charm` part. Proof pictures:
   `models/dangle-<id>.jpg` and `models/swing-<id>.gif`. What is still wrong is in the report ("Hanging parts that move").
@@ -67,6 +69,9 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   very dark parts of a `.jpg`; flat ends and thin blocks get long triangles that paint as streaks; a very long blade
   needs its texture laid out by hand. The lists are in `models/REPORT.md` and `docs/technique.md`.
 - **The live page:** a tall weapon's tip can sit under the status pill below the title.
+- **On the white background:** Fate's glow is weak (light added to white shows nothing, so the sparks are drawn as
+  dark motes instead), and thin gaps in a model show as white slivers (the greatsword's guard has a few).
+- **Light 3** washes pale crystal and bright steel toward white (the sickle's crescent, the knives' blades).
 
 ## How to resume
 

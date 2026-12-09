@@ -19,6 +19,7 @@ const weapon = (await new GLTFLoader().loadAsync('r1-the-highland-claymore.glb')
 const fx = new WeaponEffects(THREE, weapon, { base: m.blade_base, tip: m.tip });  // m = the model's manifest entry
 fx.setViewport(renderer.domElement.height, camera.fov);
 fx.set('fate');                       // 'none' | 'shadow' | 'fate'
+fx.setBackdrop(true);                 // only when the background is light (white): see below
 // in the game loop:
 fx.update(dt);
 ```
@@ -27,12 +28,19 @@ The effects follow the blade's real surface (the GLB node named `blade` when the
 curved knives and hooked blades all work. Sizes scale with the blade's length, so a 26 cm knife and a 140 cm sword
 look alike.
 
+Glow and sparks are added as light, which shows nothing against white. On a light background call
+`fx.setBackdrop(true)`: they are then drawn as darker coloured motes. Fate still reads weaker on white than on dark.
+
 ## See it on a phone
 
 `tools/effects/build_effects_viewer.py` packs models, three.js and these effects into one HTML file that works
 offline. Tap Plain, Shadow or Fate; the arrows change weapon. Each collection's `models/` folder has its built viewer.
 The page fits each weapon to the screen, so a knife and a 2 m spear both fill it. `tools/effects/preview_strip.py`
 shoots each weapon in four looks (Plain, Shadow, Fate charging, Fate releasing) into one strip and reports page errors.
+
+Two buttons change how the weapon is shown, and the page remembers them: **Background** steps through dark plum,
+solid black and white; **Light** steps through 1, 2 and 3 (the light on the weapon 1, 1.7 and 2.8 times as strong).
+For a still picture, put them in the address: `?still&i=<n>&bg=dark|black|white&light=1|2|3`.
 
 `tools/effects/build_live_page.py` makes the same viewer as a small folder instead of one file (the page, three.js,
 and one small file per model), with a list of the models still being built. It is for a page that is published

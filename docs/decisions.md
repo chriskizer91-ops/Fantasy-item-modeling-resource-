@@ -2,6 +2,18 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 9, 2026 (the viewer page)
+
+He said (typed by voice): "Yes, can you do option of a white background in an option of a solid black background and
+also an option to brighten the light shining on the models would that be easy to do all of those"
+
+- **The viewer page has a white background and a solid black background to choose,** beside the dark plum it had.
+  One button, Background, steps through the three.
+- **The light on the models can be made brighter.** One button, Light, steps through 1 (as before), 2 and 3
+  (1.7 and 2.8 times as strong; the steps are the coordinator's choice, not his).
+- His "Yes" at the start was not taken as an answer to any of the open questions (sizes, backs, which faceted ones
+  next); those are still his to answer.
+
 ## December 8, 2026 (late night, after more pictures were added)
 
 He said (typed by voice): "Okay so there are a lot more weapons now added to this repo. Will you go see how many you

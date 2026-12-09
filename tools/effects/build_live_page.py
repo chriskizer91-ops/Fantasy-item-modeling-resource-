@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import build_effects_viewer as V
 
 STYLE = """
-#round{pointer-events:auto;margin:8px auto 0;display:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(36,28,46,.85);color:var(--gold);font:14px system-ui,sans-serif}
+#round{pointer-events:auto;margin:8px auto 0;display:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--pill);color:var(--gold);font:14px system-ui,sans-serif}
 #sheet{position:fixed;inset:0;background:rgba(8,5,12,.72);display:none;align-items:flex-end;justify-content:center;z-index:5}
 #sheet.open{display:flex}
 #panel{width:min(520px,100%);max-height:80%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
@@ -33,7 +33,9 @@ STYLE = """
 SEARCH = ("A phone-friendly 3D viewer of fantasy weapon game models: knives, swords, a spear, a glaive, an axe, a staff "
           "and a war hammer. Drag to turn a weapon, pinch to zoom, step through the weapons with the arrows, and switch "
           "between three looks: Plain, Shadow (dark purple smoke) and Fate (purple energy charging up). A button under "
-          "the title lists the models being worked on now. Dark plum background with gold buttons.")
+          "the title lists the models being worked on now. Turn and Swing move the weapon so what hangs from it moves. "
+          "A Background button switches between dark plum, solid black and white, and a Light button makes the light "
+          "on the weapon brighter in three steps.")
 
 
 def main():
