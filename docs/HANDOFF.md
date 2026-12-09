@@ -2,7 +2,21 @@
 
 Read this first, then `CLAUDE.md`. Update this page at the end of every session (keep it one page).
 
-## Last updated: December 8, 2026
+## Last updated: December 9, 2026
+
+### New on December 9: the objects page (nothing built yet)
+- He handed this session the weapons page work and asked for a **partner page for objects**: candles, charms, books,
+  lanterns and the props (his words are in `docs/decisions.md`). A viewer file plus a live claude.ai page, like the
+  weapons pair. Working name: "Fantasy 3D Resources: Ritual Items". Do not change `collections/ritual-items/` or its
+  `items-viewer.html` (that set is already in his game).
+- **Where the weapons pair is:** the 21.6 MB `collections/fantasy-weapons/models/effects-viewer.html` (21 weapons) is
+  on branch `claude/dreamy-meitner-0cq7pr`, not merged to `main` (main has the old 2-weapon page). The live page is
+  "Fantasy Weapons: 3D models", slug `d4617f15-9dfe-4317-ab11-fc6e205ba424`, same 21.
+- **Pictures on hand for objects** (`collections/altar-pieces-and-places/`): 27 props, none modeled. U1 to U5 props
+  (15) are on `main`; N1 to N4 tent props (12) are only on the buildings branch `claude/ecstatic-gauss-9phwpg`, which
+  another conversation is still working on. Candles C1 to C6, charms H1 to H3 and books K1 to K5 have prompts but no
+  pictures.
+- **Waiting on him:** which of the 27 to model first.
 
 ### Done
 - **Ritual Items** (`collections/ritual-items/`): 17 pictures, 17 models, phone viewer. Finished.

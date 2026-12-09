@@ -2,6 +2,20 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 9, 2026
+
+- **The Ritual Items page stays as it is.** Of `collections/ritual-items/models/items-viewer.html`: "that's everything
+  that's already in the coven of thariea game that I'm building don't change that."
+- **What this repo is for.** "In this project we are just making fantasy objects as resources for future game builds."
+- **A second page, partner to the weapons one.** A new viewer file and a matching live page, beside the weapons effects
+  viewer and its live page: "weapons will be one and then ritual items the one we build now. Call it Fantasy 3D
+  resources, ritual items or something to that effect." (The name is still loose; it is not the old `ritual-items`
+  collection, which is not to be touched.)
+- **What goes in it.** "The things that have not been 3D modeled yet. Specifically, candles, charms, books, lanterns,
+  the props." Made "using the same script the swords used or a similar script. You may have to change it."
+- **Other pages are other conversations.** "Another conversation is building the buildings so like the tents and the
+  ruins and then I'll probably do an environmental one like trees and bushes and stuff or like herbal type things."
+
 ## December 8, 2026
 
 - **First weapons to model.** "R1 Highland Claymore" and "02 Peat-Cutter's Hook Knife" (picked from choices offered).
