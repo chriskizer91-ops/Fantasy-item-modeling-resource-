@@ -1,7 +1,9 @@
 """Pack the ruins viewer, the 3D engine and the building models into ONE html file that works
 offline (open it straight from a phone's Downloads).
 
-Run:  python3 build_viewer.py out.html [id ...]      (no ids = every building in the manifest)
+Run:  python3 build_viewer.py out.html [id ...]      (no ids = every building in the manifest;
+      group:ruins or group:tents in place of ids = every building of that group: the ruins and the tents each
+      have their own page, because all of them in one page would pass 100 MB)
 three.js is read from his Cast of Five repo (read only), the same copy his other viewers use.
 Each page must stay under 100 MB to go into his Hyperdot Arcade; one house is about 9 MB.
 The page has an outside view and a walk view for every building; the walking numbers come from walk.py.
@@ -28,7 +30,11 @@ def main():
     imap = {"imports": {"three": du(three), "bgu": du(bgu), "gltf": du(gl), "orbit": du(oc)}}
     man = json.load(open(os.path.join(MODELS_DIR, "manifest.json")))
     if ids:
-        man = [m for m in man if m["id"] in ids]
+        groups = [i[6:] for i in ids if i.startswith("group:")]
+        man = [m for m in man if m["id"] in ids or m.get("group") in groups]
+    if not man:
+        sys.exit("no building in the manifest matches " + " ".join(ids))
+    tents = all(m.get("group") == "tents" for m in man)
     keep = ["id", "name", "file", "triangles", "kb", "walls_m", "size_label", "door", "inside", "bounds_m", "walk"]
     for m in man:
         if "walk" not in m:                      # an older manifest: work the walking numbers out now
@@ -52,6 +58,9 @@ def main():
     for a, b in swaps:
         assert a in h, a[:60]
         h = h.replace(a, b)
+    if tents:                                    # the page's name in the browser tab
+        assert "Ruins viewer" in h
+        h = h.replace("Ruins viewer", "Tents viewer")
     open(out, "w").write(h)
     print(out, round(os.path.getsize(out) / 1e6, 1), "MB")
 

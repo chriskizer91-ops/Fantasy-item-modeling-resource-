@@ -13,7 +13,13 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
     - **Walking is built in** (his rule, Dec 8): `models/ruins-viewer.html` has an outside view and a walk view, made
       by `tools/ruins_01/` for any building (`walk.py`, `viewer_template.html`, `shoot_viewer.py`).
     - **In the Claude app:** an artifact of the same viewer, "Ruins · walk-through" (all three buildings; the name at the top is a picker)
-      (`https://claude.ai/artifact/JqmZktBvDtPNZbQ59MFGo1`, private to him), made with `build_artifact.py`.
+      (`https://claude.ai/artifact/JqmZktBvDtPNZbQ59MFGo1`, private to him), made with `build_artifact.py group:ruins`.
+      Slug `907a85ae-8920-40b9-babd-23f0be611078`; live version after the gatehouse went in: `1796834136-ef7d`. Its
+      files: index.html, four three.js files, and each model as `.model.js` pieces of 20 MB (an artifact file may not
+      pass 32 MB; one publish may not pass 64 MB, so send only the files that changed).
+    - **One page per group.** `build_viewer.py out.html group:ruins` (and `group:tents`), the same for
+      `build_artifact.py`: the ruins page is 67 MB with three buildings, so the tents get `models/tents-viewer.html`
+      and their own artifact.
 - **Ritual Items** (`collections/ritual-items/`): 17 pictures, 17 models, phone viewer. Finished.
 - **Fantasy Weapons** (`collections/fantasy-weapons/`): 60 designs in `catalog.csv` and `prompts.md`, 24 of them with
   his pictures, 2 modeled:

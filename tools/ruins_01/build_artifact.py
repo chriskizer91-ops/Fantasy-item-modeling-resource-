@@ -33,7 +33,9 @@ def main():
     out = sys.argv[1]; want = sys.argv[2:]
     os.makedirs(out, exist_ok=True)
     man = json.load(open(os.path.join(MODELS_DIR, "manifest.json")))
-    man = [m for m in man if m["id"] in want] or man
+    groups = [w[6:] for w in want if w.startswith("group:")]       # group:ruins or group:tents, as build_viewer.py
+    man = [m for m in man if m["id"] in want or m.get("group") in groups] or man
+    kind = "Tents" if all(m.get("group") == "tents" for m in man) else "Ruins"
     keep = ["id", "name", "file", "pieces", "triangles", "kb", "walls_m", "size_label", "door", "inside", "bounds_m", "walk"]
     for m in man:
         m.setdefault("walk", walk_block(m))
@@ -48,7 +50,7 @@ def main():
             name = m["file"].replace(".glb", ".model.js" if n == 0 else f".model.{n + 1}.js")
             open(os.path.join(out, name), "w").write('export default "' + base64.b64encode(piece).decode() + '";\n')
     man = [{k: m[k] for k in keep if k in m} for m in man]
-    title = man[0]["name"] if len(man) == 1 else "Ruins"
+    title = man[0]["name"] if len(man) == 1 else kind
     search = SEARCH if len(man) == 1 else SEARCH_MANY
     shutil.copy(LIB + "three.module.min.js", os.path.join(out, "three.module.min.js"))
     shutil.copy(LIB + "jsm/controls/OrbitControls.js", os.path.join(out, "OrbitControls.js"))
