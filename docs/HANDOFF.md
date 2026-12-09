@@ -25,7 +25,11 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
 - **Pictures on hand for objects:** 27 props, 3 now modeled. The 12 tent props' pictures (N1 to N4) are only on the
   buildings branch; only the Faire Lantern's picture and catalog row were copied here. Candles C1 to C6, charms H1 to
   H3 and books K1 to K5 have prompts but no pictures.
-- **In progress (Dec 9, evening), on his word** "we probably should have a distance version of each of these ...
+- **PAUSED on his word (Dec 9, evening): "Actually, can you just pause".** All four helpers below had also stopped on
+  the 5-hour usage limit. Do not resume them until he says to go on. What is on disk is unfinished and unchecked: the
+  first parts of three item scripts in `tools/props_01/` (candlestick, ward, ledger; no models yet) and the start of
+  `tools/lod/`. No distance versions exist yet.
+- **What was in progress (Dec 9, evening), on his word** "we probably should have a distance version of each of these ...
   significantly smaller and attached like already made" and "continue building the rest of the models. Just slowly
   working through them": (1) a tool for distance versions, `tools/lod/make_far.py`, writing `models/props/far/<id>.glb`
   and a Near/Far button on the objects page; (2) the next props, three helpers at a time with the brief in

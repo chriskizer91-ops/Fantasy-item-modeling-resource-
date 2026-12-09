@@ -4,6 +4,8 @@ What Christopher has decided, newest first, in his words. Anything he hasn't con
 
 ## December 9, 2026
 
+- **Pause.** While the next props and the distance versions were being made: "Actually, can you just pause". Nothing
+  is resumed until he says so.
 - **A distance version of every model.** After the three lanterns: "some of these things like lanterns? There could be
   like 20 or 30 of them in a scenes like within in frame at the same time so I guess we probably should have a
   distance version of each of these. That is significantly smaller and attached like already made."
