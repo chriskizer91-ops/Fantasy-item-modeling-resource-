@@ -2,6 +2,24 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 9, 2026 (later)
+
+- **The Old Stone House stays the size it is.** "I think size wise actually as it is now ... before you change the
+  size." (Size A: walls 5.8 x 3.25 m, a 1.9 m door, eye height 1.6 m.) The size buttons were only a try-out.
+- **Rooms should be drawn bigger from now on.** "We just need to keep that in mind and make the image prompts for the
+  rooms bigger ... so that it feels like there's more space inside the room." His worry: "if we put 3D model things
+  like chairs and tables inside this little tiny house it will be too crowded." He asked for one paragraph to take
+  back to the session that made the pictures; it is in `collections/altar-pieces-and-places/prompts.md` under
+  "Roomier rooms". He also allowed "editing stretching on future models".
+- **Two houses, maybe.** "Don't change this model unless you think you can do it easily and then we end up with two
+  houses, one that's tiny and one that is more like a regular house." Not done by stretching (it would widen the door
+  and every stone). The plan: this model stays as the tiny house; a regular-sized one is modeled from the roomier
+  pictures when he brings them.
+- **Next building: the tower.** "Let's do the tower next" = U1 The Broken Watchtower. Proposal for its size, following
+  his roomier-rooms wish: the tower keeps the shape of his outside pictures but is sized so the round room is about
+  5 m across inside, with a person-sized door, instead of sizing the whole tower from the door as drawn (which would
+  give a room under 3 m across).
+
 ## December 9, 2026
 
 - **The Old Stone House looks good; it should be bigger against the walker.** "It looks good to me. I would say it

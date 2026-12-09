@@ -235,6 +235,14 @@ Inside a fantasy desert nomads' long tent: layers of patterned carpets covering 
 
 ## Ruins, outside and inside
 
+**Roomier rooms (Dec 9, 2026).** Walking through the first model (the Old Stone House) showed the rooms were drawn
+small: fine against the door, but too crowded once tables and chairs go in. One paragraph to take back to the image
+session that made the reference packs:
+
+```
+For every building reference pack you made for me (the main outside painting, the exterior four views, the side views, the interior four walls, the empty interior and the furnished interior), please remake the pictures so the rooms are bigger compared to a person, in exactly the same painted style, colours, lighting, labels and layout as before. Use the front door as the measure: the door is about 2 metres tall, a doorway a tall person walks through, and everything else is sized from it. The main room should feel like a place people can live and move about in: for a small house at least four door-heights long and three door-heights deep inside, with walls at least one and a half door-heights tall before the roof starts; a hall or a chapel bigger still; a round tower or hut about three door-heights across inside. Leave enough open floor to stand a table, chairs, a bed and shelves in the room and still walk between them. Make the outside and the inside agree: the outside views must show a building wide and deep enough to really hold that room, so the door and windows look smaller against longer, taller walls than before, and the inside views must show the same door, windows, fireplace and stairs in the same places as the outside. Draw all four outside views at the same scale as each other and all four inside walls at the same scale as each other, straight-on and flat with no perspective, and keep each building alone on the plain dark plum background with nothing else in the picture. Keep each building recognisably the same design as before, only roomier: the same details, damage, plants and glow, just with more wall between them.
+```
+
 ### U1. The Broken Watchtower
 
 *Frostcrown*
