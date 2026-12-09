@@ -1,5 +1,357 @@
 [
  {
+  "id": "n2-the-fortune-tent",
+  "name": "The Fortune Tent",
+  "file": "n2-the-fortune-tent.glb",
+  "sculpt_triangles": 2046624,
+  "triangles": 45369,
+  "kb": 13442,
+  "size_m": [
+   17.0,
+   5.194,
+   17.0
+  ],
+  "bounds_m": [
+   [
+    -8.5,
+    -0.45,
+    -8.5
+   ],
+   [
+    8.5,
+    4.744,
+    8.5
+   ]
+  ],
+  "size_label": "6.2 m across \u00b7 4.7 m tall",
+  "walls_m": {
+   "shape": "round",
+   "length": 6.21,
+   "depth": 6.21,
+   "outside_diameter": 6.21,
+   "outside_diameter_at_wall_top": 5.04,
+   "eaves_m": {
+    "height": 2.52,
+    "valance_diameter": 5.2
+   },
+   "inside_diameter": 6.0,
+   "inside_diameter_at_wall_top": 4.88,
+   "thickness": 0.08,
+   "wall_height": 2.48,
+   "height": 4.66,
+   "floor": 0.05,
+   "roof": {
+    "cap_foot_m": 3.84,
+    "cap_top_m": 4.36,
+    "moth_top_m": 4.66,
+    "inside_crown_ring_m": 3.67,
+    "inside_crown_ring_diameter_m": 0.84,
+    "crown_disc": "a painted disc closes the crown ring inside (his round opening with its moonlit sky, faintly glowing); it is not a hole",
+    "brass_ribs": 12
+   },
+   "outside_posts": 11,
+   "inside_posts": 12,
+   "carpet_m": {
+    "diameter": 8.0,
+    "fringe_to_diameter": 8.25,
+    "top": 0.025
+   },
+   "ground_patch_diameter_m": 17.0,
+   "guy_ropes": {
+    "count": 9,
+    "degrees": [
+     -150.0,
+     -120.0,
+     -90.0,
+     -60.0,
+     60.0,
+     90.0,
+     120.0,
+     150.0,
+     180.0
+    ],
+    "peg_radius_m": 3.75,
+    "peg_height_m": 0.34,
+    "rope_diameter_m": 0.048,
+    "note": "angles from the door (+Z) toward +X; none within 60 degrees of the door, so the path to the door is clear for more than 1.2 m each side"
+   },
+   "crook_poles": {
+    "x_m": [
+     -1.82,
+     1.82
+    ],
+    "z_m": 3.05,
+    "lanterns_x_m": [
+     -1.42,
+     1.42
+    ]
+   },
+   "note": "the cloth wall leans outward toward the ground (as his outside views draw it); the inside posts follow it"
+  },
+  "door": {
+   "kind": "open curtained doorway (no leaf)",
+   "opening_m": {
+    "x": [
+     -0.98,
+     0.98
+    ],
+    "bottom": 0.025,
+    "top": 2.24
+   },
+   "clear_way_m": {
+    "x": [
+     -0.52,
+     0.52
+    ],
+    "bottom": 0.05,
+    "top": 2.0,
+    "note": "between the tied-back curtains: at least 1.04 m wide from the floor up to 2.0 m"
+   },
+   "curtains_tied_at_m": 1.15,
+   "beads": {
+    "strings": 11,
+    "x_m": [
+     -0.5,
+     0.5
+    ],
+    "rod_m": 2.23,
+    "lowest_m": 0.55,
+    "node": "beads",
+    "note": "pass-through: the walker goes through them; a game can sway them"
+   }
+  },
+  "inside": {
+   "floor_rect_m": {
+    "x": [
+     -2.122,
+     2.122
+    ],
+    "z": [
+     -2.122,
+     2.122
+    ],
+    "y": 0.05
+   },
+   "floor_circle_m": {
+    "x": 0.0,
+    "z": 0.0,
+    "r": 2.941,
+    "y": 0.05
+   },
+   "clear_height_m": 2.43,
+   "clear_height_note": "the wall meets the ceiling 2.43 m above the floor; the ceiling rises to the crown ring 3.62 m above it; the lanterns, the herbs and the star chart hang against the wall"
+  },
+  "glow_points_m": {
+   "crook_lanterns": [
+    [
+     -1.42,
+     1.88,
+     3.05
+    ],
+    [
+     1.42,
+     1.88,
+     3.05
+    ]
+   ],
+   "inside_lanterns": [
+    [
+     1.152,
+     1.88,
+     1.825
+    ],
+    [
+     -1.152,
+     1.88,
+     1.825
+    ],
+    [
+     -1.869,
+     1.88,
+     1.079
+    ],
+    [
+     -1.869,
+     1.88,
+     -1.079
+    ],
+    [
+     -1.079,
+     1.88,
+     -1.869
+    ],
+    [
+     0.0,
+     1.88,
+     -2.158
+    ],
+    [
+     1.079,
+     1.88,
+     -1.869
+    ],
+    [
+     1.869,
+     1.88,
+     -1.079
+    ],
+    [
+     1.869,
+     1.88,
+     1.079
+    ]
+   ],
+   "crown_disc": [
+    0.0,
+    3.67,
+    0.0
+   ]
+  },
+  "textures": {
+   "outside": "4096 px colour JPEG q85, 2048 px normal map JPEG q80, glow map",
+   "roof": "4096 px colour JPEG q85, 2048 px normal map JPEG q80",
+   "inside": "4096 px colour JPEG q85, 2048 px normal map JPEG q80, glow map",
+   "brass": "2048 px colour JPEG q85, 2048 px normal map JPEG q80",
+   "props": "2048 px colour JPEG q85, 2048 px normal map JPEG q80, glow map",
+   "ground": "2048 px colour JPEG q85, 2048 px normal map JPEG q80"
+  },
+  "texels_per_metre": {
+   "beads": 454,
+   "cap": 713,
+   "carpet": 146,
+   "carpet_edge": 31,
+   "ceiling": 333,
+   "crook_l": 208,
+   "crook_pole_l": 333,
+   "crook_pole_r": 333,
+   "crook_r": 208,
+   "crown_disc": 296,
+   "crown_ring": 209,
+   "curtain_l": 564,
+   "curtain_l_back": 282,
+   "curtain_l_edge": 143,
+   "curtain_r": 564,
+   "curtain_r_back": 282,
+   "curtain_r_edge": 143,
+   "curtain_rod": 127,
+   "door_side_l": 142,
+   "door_side_r": 142,
+   "door_top": 97,
+   "eaves_ring": 209,
+   "floor": 333,
+   "floor_edge": 76,
+   "fringe": 52,
+   "ground": 63,
+   "ground_edge": 21,
+   "guy_ropes": 363,
+   "herbs_0": 357,
+   "herbs_0_stalks": 107,
+   "herbs_1": 357,
+   "herbs_1_stalks": 109,
+   "herbs_2": 357,
+   "herbs_2_stalks": 106,
+   "in_posts": 332,
+   "lantern_brackets": 260,
+   "lantern_chain_l": 53,
+   "lantern_chain_r": 53,
+   "lantern_in_0": 402,
+   "lantern_in_1": 402,
+   "lantern_in_2": 402,
+   "lantern_in_3": 402,
+   "lantern_in_4": 403,
+   "lantern_in_5": 402,
+   "lantern_in_6": 403,
+   "lantern_in_7": 402,
+   "lantern_in_8": 402,
+   "lantern_out_l": 623,
+   "lantern_out_r": 623,
+   "moth_antenna_-1": 148,
+   "moth_antenna_1": 148,
+   "moth_body": 428,
+   "moth_wings": 855,
+   "pegs": 250,
+   "posts": 334,
+   "ribs": 250,
+   "roof_out": 710,
+   "star_chart": 623,
+   "star_chart_back": 45,
+   "star_chart_edge": 45,
+   "star_chart_rod_foot": 91,
+   "star_chart_rod_top": 88,
+   "tassels": 425,
+   "tieback_l": 181,
+   "tieback_r": 182,
+   "tieback_tassel_l": 358,
+   "tieback_tassel_r": 358,
+   "valance_edge": 142,
+   "valance_in": 141,
+   "valance_out": 516,
+   "wall_in": 370,
+   "wall_out": 469
+  },
+  "seconds": 251,
+  "catalog_ids": [
+   "N2-out",
+   "N2-in"
+  ],
+  "kind": "tent (round, pointed)",
+  "group": "tents",
+  "origin": "middle of the round floor plan at ground level (0,0,0); +Y up; the doorway faces +Z. There is no door leaf: the doorway is an open gap between tied-back curtains, with strings of glass beads and little bells hanging in it (their own node, 'beads', which the walker goes through and a game can sway)",
+  "size_note": "Set by the room, not the door (Christopher, Dec 9 2026: rooms roomier than drawn, doorways person-sized). The tent keeps the shape of his four outside views, scaled so the round room is 6.0 m across inside at the floor (87.7 pixels a metre). The cloth wall and the roof are 0.08 m thick. The wall leans outward toward the ground as he draws it: 6.2 m across at its foot outside, 4.9 m across inside where it meets the ceiling, 2.48 m up. The valance hangs from the eaves at 2.52 m. The cone roof rises to the gold cap at 3.84 m; the moth's wing tips are 4.7 m up. Inside, the ceiling rises to the brass crown ring at 3.67 m. The doorway is 1.96 m wide at the floor and 2.24 m tall under its rod; the curtains are tied back so at least 1.04 m is clear from the floor up to 2.0 m. The stone floor is 0.05 m above the ground. The round fringed carpet the tent stands on is 8.0 m across (8.25 m over its fringe); nine guy ropes run from the post tops to brass pegs on the carpet 3.75 m from the middle, none within 60 degrees of the door. The plain ground round the carpet (17 m across) is there so the walker has ground under its feet on the way in.",
+  "walk": {
+   "eye_height_m": 1.6,
+   "body_radius_m": 0.25,
+   "step_up_m": 0.45,
+   "speed_m_s": 1.4,
+   "start_outside": {
+    "position_m": [
+     0.0,
+     0.0,
+     7.6
+    ],
+    "look_at_m": [
+     0.0,
+     1.75,
+     3.0
+    ]
+   },
+   "start_inside": {
+    "position_m": [
+     0.3,
+     0.05,
+     -0.4
+    ],
+    "look_at_m": [
+     0.0,
+     1.35,
+     -3.0
+    ]
+   },
+   "note": "Feet positions and look-at points in the model's metres. The walker collides with the model's own triangles. There is no door: walk across the carpet, between the crook lanterns and through the bead strings into the room.",
+   "pass_through": [
+    "beads"
+   ]
+  },
+  "proposal": true,
+  "nodes": {
+   "house": {
+    "triangles": 19720
+   },
+   "roof": {
+    "triangles": 10330
+   },
+   "beads": {
+    "triangles": 4840
+   },
+   "props": {
+    "triangles": 6853
+   },
+   "ground": {
+    "triangles": 3626
+   }
+  }
+ },
+ {
   "id": "n3-the-herders-round-tent",
   "name": "The Herders' Round Tent",
   "file": "n3-the-herders-round-tent.glb",

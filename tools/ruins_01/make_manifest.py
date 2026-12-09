@@ -101,6 +101,32 @@ EXTRA = {
         # so the whole door, its frame and the ram's horns are in view on a phone held upright
         walk=dict(start_outside=dict(position_m=[0.0, 0.0, 5.6], look_at_m=[0.0, 1.8, 3.0])),
     ),
+    "n2-the-fortune-tent": dict(
+        catalog_ids=["N2-out", "N2-in"], kind="tent (round, pointed)", group="tents",
+        origin="middle of the round floor plan at ground level (0,0,0); +Y up; the doorway faces +Z. There is no door "
+               "leaf: the doorway is an open gap between tied-back curtains, with strings of glass beads and little bells "
+               "hanging in it (their own node, 'beads', which the walker goes through and a game can sway)",
+        size_note="Set by the room, not the door (Christopher, Dec 9 2026: rooms roomier than drawn, doorways person-sized). "
+                  "The tent keeps the shape of his four outside views, scaled so the round room is 6.0 m across inside at "
+                  "the floor (87.7 pixels a metre). The cloth wall and the roof are 0.08 m thick. The wall leans outward "
+                  "toward the ground as he draws it: 6.2 m across at its foot outside, 4.9 m across inside where it meets "
+                  "the ceiling, 2.48 m up. The valance hangs from the eaves at 2.52 m. The cone roof rises to the gold cap "
+                  "at 3.84 m; the moth's wing tips are 4.7 m up. Inside, the ceiling rises to the brass crown ring at "
+                  "3.67 m. The doorway is 1.96 m wide at the floor and 2.24 m tall under its rod; the curtains are tied "
+                  "back so at least 1.04 m is clear from the floor up to 2.0 m. The stone floor is 0.05 m above the "
+                  "ground. The round fringed carpet the tent stands on is 8.0 m across (8.25 m over its fringe); nine "
+                  "guy ropes run from the post tops to brass pegs on the carpet 3.75 m from the middle, none within 60 "
+                  "degrees of the door. The plain ground round the carpet (17 m across) is there so the walker has "
+                  "ground under its feet on the way in.",
+        # the outside starting spot stands 4.5 m in front of the doorway, on the plain ground past the carpet's fringe,
+        # so the whole doorway, both crook lanterns and the valance over the door are in view on a phone held upright
+        walk=dict(pass_through=["beads"],
+                  start_outside=dict(position_m=[0.0, 0.0, 7.6], look_at_m=[0.0, 1.75, 3.0]),
+                  start_inside=dict(position_m=[0.3, 0.05, -0.4], look_at_m=[0.0, 1.35, -3.0]),
+                  note="Feet positions and look-at points in the model's metres. The walker collides with the model's "
+                       "own triangles. There is no door: walk across the carpet, between the crook lanterns and through "
+                       "the bead strings into the room."),
+    ),
 }
 
 

@@ -388,6 +388,84 @@ TENT = {
                ("mid", dict(persp=True, pos=[0.3, 1.7, 0.2], look=[-2.0, 1.5, -2.0], fov=80, w=412, h=915),
                 "Standing in the middle (phone)")],
     )}
+# ---- the fortune tent (N2): as the round tent, with no door leaf: the doorway with its beads from outside and inside,
+# the cap and moth, a tassel, a guy rope with its peg and a crook lantern close up from two sides each
+N2R = "refs/n2-the-fortune-tent/"
+
+
+def _n2_lines(man):
+    nt = man["nodes"]; wm = man["walls_m"]; dr = man["door"]; op = dr["opening_m"]; cw = dr["clear_way_m"]
+    return [
+        (f"Sculpt {man['sculpt_triangles']:,} triangles", INK),
+        (f"Game model {man['triangles']:,} triangles", INK),
+        ("  " + " · ".join(f"{k} {v['triangles']:,}" for k, v in list(nt.items())[:3]), SOFT),
+        ("  " + " · ".join(f"{k} {v['triangles']:,}" for k, v in list(nt.items())[3:]), SOFT),
+        (f"GLB {man['kb'] / 1024:.1f} MB · {len(man['textures'])} texture sets", INK),
+        ("SIZE (a proposal for you to confirm)", GOLD),
+        (f"Room inside {wm['inside_diameter']} m across at the floor", INK),
+        (f"Tent {wm['outside_diameter']} m across at its foot outside", INK),
+        (f"  {wm['height']} m to the moth's wings", SOFT),
+        (f"Wall meets the ceiling {wm['wall_height']} m up", INK),
+        (f"  cloth {wm['thickness']} m thick; eaves {wm['eaves_m']['height']} m", SOFT),
+        (f"Gold cap from {wm['roof']['cap_foot_m']} m; inside crown {wm['roof']['inside_crown_ring_m']} m", INK),
+        (f"Doorway {op['x'][1] - op['x'][0]:.2f} m wide, {op['top']:.2f} m tall", INK),
+        (f"  curtains leave {cw['x'][1] - cw['x'][0]:.2f} m clear up to {cw['top']} m", SOFT),
+        (f"Floor {wm['floor']} m up; carpet {wm['carpet_m']['diameter']} m across", INK),
+        (f"{wm['guy_ropes']['count']} guy ropes, pegs {wm['guy_ropes']['peg_radius_m']} m out", INK),
+        (f"No door leaf: {dr['beads']['strings']} bead strings", SOFT), ("  you walk through them", SOFT),
+    ]
+
+
+TENT["n2-the-fortune-tent"] = dict(
+    pairs=[
+        ("main", "n2-out-the-fortune-tent.png", None, "His painting", "Model, about the same angle",
+         dict(persp=True, pos=[-3.84, 7.8, 14.3], look=[0.0, 1.8, 0.0], fov=28), "main"),
+        ("front", N2R + "exterior-four-views.png", (0, 0, 728, 480), "FRONT", "Model, front",
+         dict(az=0, el=0, center=[0, 2.4, 0], half=4.0, hide=["ground"]), "out"),
+        ("rear", N2R + "exterior-four-views.png", (728, 0, 1456, 480), "REAR", "Model, rear",
+         dict(az=180, el=0, center=[0, 2.4, 0], half=4.0, hide=["ground"]), "out"),
+        ("left", N2R + "exterior-four-views.png", (0, 520, 728, 1015), "LEFT SIDE", "Model, left side",
+         dict(az=-90, el=0, center=[0, 2.4, 0], half=4.0, hide=["ground"]), "out"),
+        ("right", N2R + "exterior-four-views.png", (728, 520, 1456, 1015), "RIGHT SIDE", "Model, right side",
+         dict(az=90, el=0, center=[0, 2.4, 0], half=4.0, hide=["ground"]), "out"),
+        ("in_front", N2R + "interior-four-walls.png", (30, 108, 712, 452), "Inside: FRONT (entry)", "Model, door wall",
+         dict(persp=True, pos=[0, 1.45, -2.2], look=[0, 1.45, 2.8], fov=58), "in"),
+        ("in_left", N2R + "interior-four-walls.png", (743, 108, 1425, 452), "Inside: LEFT", "Model, left wall",
+         dict(persp=True, pos=[2.2, 1.45, 0.0], look=[-2.8, 1.45, 0.0], fov=58), "in"),
+        ("in_back", N2R + "interior-four-walls.png", (30, 583, 712, 927), "Inside: BACK", "Model, back wall",
+         dict(persp=True, pos=[0, 1.45, 2.2], look=[0, 1.45, -2.8], fov=58), "in"),
+        ("in_right", N2R + "interior-four-walls.png", (743, 583, 1425, 927), "Inside: RIGHT", "Model, right wall",
+         dict(persp=True, pos=[-2.2, 1.45, 0.0], look=[2.8, 1.45, 0.0], fov=58), "in"),
+        ("room", N2R + "empty-interior.png", None, "The empty room", "Model, from the doorway",
+         dict(persp=True, pos=[0, 1.6, 2.15], look=[0, 1.75, -2.5], fov=74, hide=["beads"]), "in"),
+        ("furnished", "n2-in-the-fortune-tent.png", None, "His furnished room",
+         "Model (no furniture: not part of it)", dict(persp=True, pos=[0, 1.6, 2.15], look=[0, 1.6, -2.5], fov=66,
+                                                      hide=["beads"]), "in"),
+    ],
+    corners=[("fr", 40, 22, "Model, front-right corner"), ("fl", -40, 22, "Model, front-left corner"),
+             ("br", 140, 26, "Model, back-right corner"), ("bl", -140, 26, "Model, back-left corner")],
+    corner_view=dict(center=[0, 2.1, 0], half=4.6),
+    extra=[("top", dict(az=0, el=90, center=[0, 0, 0], half=4.4), "From straight above"),
+           ("lowback", dict(persp=True, pos=[-2.5, 0.5, -8.5], look=[0, 2.2, 0], fov=50), "From low behind"),
+           ("roofclose", dict(persp=True, pos=[1.3, 5.0, 2.2], look=[0, 4.15, 0], fov=34), "The cap and moth close up"),
+           ("roofback", dict(persp=True, pos=[-1.0, 5.2, -2.3], look=[0, 4.15, 0], fov=34), "The cap and moth from behind"),
+           ("door_out", dict(persp=True, pos=[0.3, 1.5, 6.0], look=[0, 1.3, 3.0], fov=46), "The doorway and beads, outside"),
+           ("door_in", dict(persp=True, pos=[0.2, 1.5, 0.2], look=[0, 1.3, 3.0], fov=62), "The doorway and beads, inside"),
+           ("tassel_a", dict(persp=True, pos=[1.95, 2.1, 3.15], look=[1.39, 2.06, 2.25], fov=36), "A tassel, from outside"),
+           ("tassel_b", dict(persp=True, pos=[2.35, 2.1, 1.70], look=[1.39, 2.06, 2.25], fov=36), "The same tassel, from its side"),
+           ("rope_a", dict(persp=True, pos=[3.9, 1.0, 3.4], look=[3.15, 0.45, 1.85], fov=46), "A guy rope and its peg"),
+           ("rope_b", dict(persp=True, pos=[4.8, 0.9, 0.7], look=[3.15, 0.45, 1.85], fov=46), "The same, from the other side"),
+           ("lant_a", dict(persp=True, pos=[1.75, 1.95, 5.0], look=[1.6, 2.0, 3.05], fov=42), "The purple lantern on its crook"),
+           ("lant_b", dict(persp=True, pos=[3.7, 2.1, 3.5], look=[1.6, 2.0, 3.05], fov=42), "The same, from the side"),
+           ("up", dict(persp=True, pos=[0.2, 1.6, 0.3], look=[0, 6, 0], fov=85), "Straight up at the ceiling"),
+           ("floor", dict(persp=True, pos=[0, 3.35, 0.01], look=[0, 0, 0], fov=96), "The floor from above"),
+           ("walk", None, "The walk's start (phone, eye 1.6 m)"),
+           ("mid", dict(persp=True, pos=[0.3, 1.7, 0.2], look=[-2.0, 1.5, -2.0], fov=80, w=412, h=915),
+            "Standing in the middle (phone)")],
+    order=[("top", "lowback"), ("roofclose", "roofback"), ("door_out", "door_in"), ("tassel_a", "tassel_b"),
+           ("rope_a", "rope_b"), ("lant_a", "lant_b"), ("up", "floor"), ("walk", "mid")],
+    lines=_n2_lines,
+)
 SQUARE_T = ("top", "up", "floor", "roofclose", "door_out", "door_out_open", "door_in", "door_in_open")
 
 
@@ -400,7 +478,7 @@ def main_tent(out, bid, man):
         s.update(w=1280, h=800) if kind == "in" else (s.update(w=1440, h=960) if kind == "main" else s.update(w=1100, h=900))
         specs.append(s)
     for v, az, el, _ in T["corners"]:
-        specs.append(dict(name=v, az=az, el=el, w=1000, h=900, center=[0, 1.9, 0], half=4.4))
+        specs.append(dict(name=v, az=az, el=el, w=1000, h=900, **T.get("corner_view", dict(center=[0, 1.9, 0], half=4.4))))
     wk = man["walk"]; so = wk["start_outside"]; eye = wk["eye_height_m"]
     for v, sp, _ in T["extra"]:
         if v == "walk":           # the viewer's walking camera on a phone held upright: 80 degrees up and down
@@ -430,15 +508,15 @@ def main_tent(out, bid, man):
         else:
             rows.append((la, lb, fit(P, TILE, 470, pbg), fit(R[v], TILE, 470, BG)))
     ex = {v: (lab, R[v]) for v, _, lab in T["extra"]}
-    order = [("top", "lowback"), ("roofclose", "eaves"), ("door_out", "door_out_open"), ("door_in", "door_in_open"),
-             ("leaf_edge", "hang_back"), ("up", "floor"), ("walk", "mid")]
+    order = T.get("order", [("top", "lowback"), ("roofclose", "eaves"), ("door_out", "door_out_open"),
+                            ("door_in", "door_in_open"), ("leaf_edge", "hang_back"), ("up", "floor"), ("walk", "mid")])
     for a, b in order:
         A, Bq = ex[a][1], ex[b][1]
         hh = 1000 if a == "walk" else (TILE if a in SQUARE_T else 530)
         rows.append((ex[a][0], ex[b][0], fit(A, TILE, hh, BG if a == "top" else None, 4), fit(Bq, TILE, hh, None, 4)))
 
     nt = man["nodes"]; wm = man["walls_m"]; dr = man["door"]; op = dr["opening_m"]
-    lines = [
+    lines = T["lines"](man) if "lines" in T else [
         (f"Sculpt {man['sculpt_triangles']:,} triangles", INK),
         (f"Game model {man['triangles']:,} triangles", INK),
         ("  " + " · ".join(f"{k} {v['triangles']:,}" for k, v in list(nt.items())[:3]), SOFT),
