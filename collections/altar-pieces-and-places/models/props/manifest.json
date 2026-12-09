@@ -102,8 +102,8 @@
   "group": "props",
   "file": "u1-p3-signal-lantern.glb",
   "sculpt_triangles": 2722166,
-  "triangles": 12238,
-  "kb": 1024,
+  "triangles": 12538,
+  "kb": 1551,
   "size_m": [
    0.1829,
    0.3598,
@@ -131,11 +131,11 @@
   ],
   "glow_center": [
    0.0,
-   0.122,
+   0.1177,
    0.0
   ],
   "glow_radius_m": 0.0791,
-  "glow_color": "#d675e6",
+  "glow_color": "#d575e5",
   "glow_note": "the six purple glass panes glow (brightest where he painted the pink-white light low in the front pane); none of the metal glows",
   "sides": 6,
   "view_elevation_deg": 0.0,
@@ -158,7 +158,7 @@
   ],
   "nodes": {
    "body": {
-    "triangles": 11662
+    "triangles": 11962
    },
    "glow": {
     "triangles": 576

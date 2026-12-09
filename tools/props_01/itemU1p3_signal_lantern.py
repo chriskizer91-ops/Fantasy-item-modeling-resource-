@@ -1522,7 +1522,11 @@ def own_layout(GV, GF, own, w_face, cls, size, pad=4):
     fi = np.nonzero(own)[0]; F = GF[fi]
     key = np.c_[F.ravel(), np.repeat(cls[fi], 3)]
     uk, inv = np.unique(key, axis=0, return_inverse=True)
-    V1 = GV[uk[:, 0]] + np.c_[5000.0 * uk[:, 1], np.zeros(len(uk)), np.zeros(len(uk))]
+    # each share class moved to its own spot, so xatlas never joins them (kept within 10^5 units: single precision)
+    def spot(i, gap):
+        i = np.asarray(i, np.int64)
+        return np.c_[i % 32, (i // 32) % 32, i // 1024].astype(np.float64) * gap
+    V1 = GV[uk[:, 0]] + spot(uk[:, 1], 3000.0)
     F1 = inv.reshape(-1, 3)
     at = xatlas.Atlas(); at.add_mesh(V1.astype(np.float32), F1.astype(np.uint32))
     po = xatlas.PackOptions(); po.resolution = 1024; po.padding = 2
@@ -1533,9 +1537,9 @@ def own_layout(GV, GF, own, w_face, cls, size, pad=4):
     nch, vlab = sp.csgraph.connected_components(A, directed=False)
     flab = vlab[idx1[:, 0]]
     cw = np.zeros(nch); np.maximum.at(cw, flab, w_face[fi])
-    P = V1[vm1] - np.c_[5000.0 * uk[vm1, 1], np.zeros(nv), np.zeros(nv)]
+    P = V1[vm1] - spot(uk[vm1, 1], 3000.0)
     cc = np.zeros((nch, 3)); np.add.at(cc, vlab, P); cc /= np.bincount(vlab, minlength=nch)[:, None]
-    P = cc[vlab] + (P - cc[vlab]) * np.sqrt(cw)[vlab, None] + np.c_[4000.0 * vlab, np.zeros(nv), np.zeros(nv)]
+    P = (P - cc[vlab]) * np.sqrt(cw)[vlab, None] + spot(vlab, 2500.0)
     at2 = xatlas.Atlas(); at2.add_mesh(P.astype(np.float32), idx1.astype(np.uint32), uvs=uv1.astype(np.float32))
     co = xatlas.ChartOptions(); co.use_input_mesh_uvs = True
     po = xatlas.PackOptions(); po.resolution = size; po.padding = pad; po.bilinear = True; po.bruteForce = True
@@ -1605,6 +1609,10 @@ def share_layout(parts, GV, GF, GL, size, log=print):
     _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
     inv = inv.ravel()
     vmap, uv, idx = vmap[first], uv[first], inv[idx]
+    U = uv[idx] * size; a = U[:, 1] - U[:, 0]; b = U[:, 2] - U[:, 0]
+    A3 = np.linalg.norm(np.cross(GV[GF[:, 1]] - GV[GF[:, 0]], GV[GF[:, 2]] - GV[GF[:, 0]]), axis=1) / 2
+    flat = int(((np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]) < 0.1) & (A3 > 0.5)).sum())
+    log(f"  faces left with no texture area: {flat}")
     return (vmap, idx, uv), src < 0, dict(shown=shown, seen=seen, w_face=w_face)
 
 
