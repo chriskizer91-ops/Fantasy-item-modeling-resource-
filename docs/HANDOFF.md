@@ -5,8 +5,8 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
 ## Last updated: December 9, 2026
 
 ### Done
-- **Altar Pieces and Places** (`collections/altar-pieces-and-places/`): 47 items, 33 with pictures (4 tents and 5 ruins,
-  outside and inside, with reference packs and 15 props for the ruins), 1 building modeled:
+- **Altar Pieces and Places** (`collections/altar-pieces-and-places/`): 59 items, 45 with pictures (4 tents and 5 ruins,
+  outside and inside, each with a reference pack and 3 props: 27 props in all), 1 building modeled:
     - **U3 The Old Stone House** (`models/`, see `models/REPORT.md`): the first building. He left the pick to Claude
       ("pick one that you think would be easiest"); it took two passes. One GLB with the parts `house`, `roof`, `door`,
       `props`, `ground`.
@@ -60,8 +60,14 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   from below), run the walk check with the gatehouse's id, add its section to `REPORT.md`, set the U4-out catalog
   row, `build_index.py`, README counts, rebuild the viewer and the artifact. Expect to send it back for a second pass.
   The great hall (the U4 inside pictures) is a separate building with no outside pictures: ask him how he wants it.
-- **Tents after that.** He wants "some of the tents" next but has not said which of N1 to N4. They have no reference
-  packs; a paragraph asking the image session for packs is in the collection's `prompts.md`.
+- **Tents after that.** He wants "some of the tents" next. On December 9 he brought a reference pack for each of the
+  four (`art/refs/n1-...` to `n4-...`: outside four views, inside four walls, empty inside, three props; the 12 props
+  are catalog rows N1-p1 to N4-p3). He has not said which first. Proposed order and sizes are in `docs/decisions.md`
+  ("December 9, 2026 (night)"): the Herders' Round Tent first. Do not run a tent helper while the gatehouse helper is
+  running: they would edit the same scripts and `manifest.json`, and two helpers use his allowance twice as fast.
+  For tents the viewer may need: cloth doorways with no door leaf (works already, "No door"), and hanging things you
+  walk through such as bead strings and guy ropes (not yet: the walker bumps into every triangle except door leaves).
+  The Cutler's Stall pictures disagree with each other (see decisions); ask him before modeling it.
 - **The Old Stone House's size is settled: it stays as it is** (walls 5.8 x 3.25 m, 1.9 m door). He tried the size
   buttons and kept size A; the buttons are out of the artifact again. He wants ROOMS drawn bigger in future pictures
   instead; the paragraph for the image session is in the collection's `prompts.md` ("Roomier rooms"). If he brings

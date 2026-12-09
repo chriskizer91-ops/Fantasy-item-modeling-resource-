@@ -1022,7 +1022,7 @@
   {
    "id": "altar-pieces-and-places",
    "title": "Altar Pieces and Places",
-   "description": "Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for the ruins. The first building model is the Old Stone House.",
+   "description": "Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House and the Broken Watchtower.",
    "folder": "collections/altar-pieces-and-places/",
    "items": [
     {
@@ -1541,6 +1541,138 @@
      "picture": "collections/altar-pieces-and-places/art/refs/u5-the-peat-cutters-hut/objects/foxfire-lantern.png",
      "model": null,
      "lore": "A prop from The Peat-Cutter's Hut, from his reference pack."
+    },
+    {
+     "id": "N1-p1",
+     "name": "Velvet Crescent Stool",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n1-the-cutlers-stall/objects/velvet-crescent-stool.png",
+     "model": null,
+     "lore": "A prop from The Cutler's Stall, from his reference pack."
+    },
+    {
+     "id": "N1-p2",
+     "name": "Stall Ledger",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n1-the-cutlers-stall/objects/stall-ledger.png",
+     "model": null,
+     "lore": "A prop from The Cutler's Stall, from his reference pack."
+    },
+    {
+     "id": "N1-p3",
+     "name": "Faire Lantern",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n1-the-cutlers-stall/objects/faire-lantern.png",
+     "model": null,
+     "lore": "A prop from The Cutler's Stall, from his reference pack."
+    },
+    {
+     "id": "N2-p1",
+     "name": "Coal Brazier",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n2-the-fortune-tent/objects/coal-brazier.png",
+     "model": null,
+     "lore": "A prop from The Fortune Tent, from his reference pack."
+    },
+    {
+     "id": "N2-p2",
+     "name": "Crystal Ball",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n2-the-fortune-tent/objects/crystal-ball.png",
+     "model": null,
+     "lore": "A prop from The Fortune Tent, from his reference pack."
+    },
+    {
+     "id": "N2-p3",
+     "name": "Star Cushion",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n2-the-fortune-tent/objects/star-cushion.png",
+     "model": null,
+     "lore": "A prop from The Fortune Tent, from his reference pack."
+    },
+    {
+     "id": "N3-p1",
+     "name": "Painted Chest",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n3-the-herders-round-tent/objects/painted-chest.png",
+     "model": null,
+     "lore": "A prop from The Herders' Round Tent, from his reference pack."
+    },
+    {
+     "id": "N3-p2",
+     "name": "Tent Stove",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n3-the-herders-round-tent/objects/tent-stove.png",
+     "model": null,
+     "lore": "A prop from The Herders' Round Tent, from his reference pack."
+    },
+    {
+     "id": "N3-p3",
+     "name": "Hanging Cradle",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n3-the-herders-round-tent/objects/hanging-cradle.png",
+     "model": null,
+     "lore": "A prop from The Herders' Round Tent, from his reference pack."
+    },
+    {
+     "id": "N4-p1",
+     "name": "Painted Water Jar",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n4-the-long-tent-of-the-glass-desert/objects/painted-water-jar.png",
+     "model": null,
+     "lore": "A prop from The Long Tent of the Glass Desert, from his reference pack."
+    },
+    {
+     "id": "N4-p2",
+     "name": "Brass Coffee Pot",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n4-the-long-tent-of-the-glass-desert/objects/brass-coffee-pot.png",
+     "model": null,
+     "lore": "A prop from The Long Tent of the Glass Desert, from his reference pack."
+    },
+    {
+     "id": "N4-p3",
+     "name": "Woven Floor Cushion",
+     "kind": "Prop",
+     "group": "props",
+     "magic": false,
+     "size_cm_proposal": null,
+     "picture": "collections/altar-pieces-and-places/art/refs/n4-the-long-tent-of-the-glass-desert/objects/woven-floor-cushion.png",
+     "model": null,
+     "lore": "A prop from The Long Tent of the Glass Desert, from his reference pack."
     }
    ]
   }

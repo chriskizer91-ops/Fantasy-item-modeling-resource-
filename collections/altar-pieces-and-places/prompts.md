@@ -161,7 +161,8 @@ A fantasy row of seven old books standing upright between two carved dark-wood o
 
 ## Nomad tents, outside and inside
 
-**Reference packs for the tents (Dec 9, 2026).** The tents have one outside and one inside painting each. A building
+**Reference packs for the tents (Dec 9, 2026).** He took the paragraph below to the image session and brought back all
+four packs the same day; they are in `art/refs/n1-...` to `art/refs/n4-...`. Before that, the tents had one outside and one inside painting each. A building
 models far better from straight-on views of every side, as the ruins' packs showed. One paragraph to take to the
 image session before the tents are modeled:
 

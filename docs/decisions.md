@@ -2,6 +2,26 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 9, 2026 (night)
+
+- **The tent pictures.** "Here are the tent pictures": a reference pack for each of the four tents (the Cutler's
+  Stall, the Fortune Tent, the Herders' Round Tent, the Long Tent of the Glass Desert), each with an outside four-view
+  sheet, an inside four-wall sheet, the empty inside and a sheet of three props. Filed in
+  `collections/altar-pieces-and-places/art/refs/`. He asked for "some of the tents" after the gatehouse and has now
+  brought packs for all four; he has not said which to model first.
+- **Proposals, not decided** (sizes measured from each front view with the door opening taken as 2.0 m tall, as his
+  picture prompt asked):
+  - order: the Herders' Round Tent first (round like the tower, with a real door that swings), then the Fortune Tent,
+    the Long Tent, and the Cutler's Stall last;
+  - Herders' Round Tent: about 5.7 m across outside, wall 2.5 m, roof ring 3.4 m, chimney top 4.1 m;
+  - Fortune Tent: about 5.5 m across at the ground and 4.5 m at the eaves, eaves 2.4 m, peak 3.7 m, moth 4.3 m;
+  - Long Tent: about 11 m long and 4.6 m deep, eaves 2.5 m, ridge 3.9 m, with an awning about 1.9 m deep along the front;
+  - Cutler's Stall: about 7.3 m wide and 5.7 m deep (the wagon is about 3 m of the depth), eaves 2.8 m, peak 4.1 m.
+- **Where the Cutler's Stall pictures disagree** (for him to settle before it is modeled): the outside is an open
+  stall with two knife counters and a narrow way through between them; the inside is one big closed room with cloth
+  walls on all four sides and the wagon's end coming in at the left. The outside views also put the wagon in
+  different places (at the left end in the front view, behind the stall in the side views).
+
 ## December 9, 2026 (evening)
 
 - **Next building: the gatehouse.** "Let's do the gatehouse. I think that's the most complicated one." = U4 The Castle

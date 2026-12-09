@@ -1,8 +1,8 @@
 # Altar Pieces and Places
 
-Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for the ruins. The first building model is the Old Stone House.
+Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House and the Broken Watchtower.
 
-**47 items · 33 pictures · 2 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**59 items · 45 pictures · 2 3D models.** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -57,3 +57,15 @@ Also here: [the picture prompts](prompts.md) and [a phone viewer of the models](
 | <img src="art/refs/u5-the-peat-cutters-hut/objects/bog-herb-jar.png" width="120" alt="Bog Herb Jar"> | U5-p1 | Bog Herb Jar | Prop |  | not yet |
 | <img src="art/refs/u5-the-peat-cutters-hut/objects/fen-witch-ward.png" width="120" alt="Fen Witch Ward"> | U5-p2 | Fen Witch Ward | Prop |  | not yet |
 | <img src="art/refs/u5-the-peat-cutters-hut/objects/foxfire-lantern.png" width="120" alt="Foxfire Lantern"> | U5-p3 | Foxfire Lantern | Prop |  | not yet |
+| <img src="art/refs/n1-the-cutlers-stall/objects/velvet-crescent-stool.png" width="120" alt="Velvet Crescent Stool"> | N1-p1 | Velvet Crescent Stool | Prop |  | not yet |
+| <img src="art/refs/n1-the-cutlers-stall/objects/stall-ledger.png" width="120" alt="Stall Ledger"> | N1-p2 | Stall Ledger | Prop |  | not yet |
+| <img src="art/refs/n1-the-cutlers-stall/objects/faire-lantern.png" width="120" alt="Faire Lantern"> | N1-p3 | Faire Lantern | Prop |  | not yet |
+| <img src="art/refs/n2-the-fortune-tent/objects/coal-brazier.png" width="120" alt="Coal Brazier"> | N2-p1 | Coal Brazier | Prop |  | not yet |
+| <img src="art/refs/n2-the-fortune-tent/objects/crystal-ball.png" width="120" alt="Crystal Ball"> | N2-p2 | Crystal Ball | Prop |  | not yet |
+| <img src="art/refs/n2-the-fortune-tent/objects/star-cushion.png" width="120" alt="Star Cushion"> | N2-p3 | Star Cushion | Prop |  | not yet |
+| <img src="art/refs/n3-the-herders-round-tent/objects/painted-chest.png" width="120" alt="Painted Chest"> | N3-p1 | Painted Chest | Prop |  | not yet |
+| <img src="art/refs/n3-the-herders-round-tent/objects/tent-stove.png" width="120" alt="Tent Stove"> | N3-p2 | Tent Stove | Prop |  | not yet |
+| <img src="art/refs/n3-the-herders-round-tent/objects/hanging-cradle.png" width="120" alt="Hanging Cradle"> | N3-p3 | Hanging Cradle | Prop |  | not yet |
+| <img src="art/refs/n4-the-long-tent-of-the-glass-desert/objects/painted-water-jar.png" width="120" alt="Painted Water Jar"> | N4-p1 | Painted Water Jar | Prop |  | not yet |
+| <img src="art/refs/n4-the-long-tent-of-the-glass-desert/objects/brass-coffee-pot.png" width="120" alt="Brass Coffee Pot"> | N4-p2 | Brass Coffee Pot | Prop |  | not yet |
+| <img src="art/refs/n4-the-long-tent-of-the-glass-desert/objects/woven-floor-cushion.png" width="120" alt="Woven Floor Cushion"> | N4-p3 | Woven Floor Cushion | Prop |  | not yet |

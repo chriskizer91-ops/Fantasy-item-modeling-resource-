@@ -24,8 +24,8 @@ COLLECTIONS = {
                      "Ritual knives and scythes, bangles, necklaces, a ring, a bell and altar pieces. All 17 are modeled."),
     "altar-pieces-and-places": ("Altar Pieces and Places",
                                 "Candle arrangements, charms and books for altars, and the outsides and insides of nomad "
-                                "tents and ruins, with reference packs and props for the ruins. The first building "
-                                "model is the Old Stone House."),
+                                "tents and ruins, with reference packs and props for both. Building models so far: "
+                                "the Old Stone House and the Broken Watchtower."),
 }
 FIELDS = ["id", "name", "kind", "group", "carried_by", "land_or_tie", "size_cm_proposal", "magic", "art_file",
           "picture", "model", "model_file", "game_triangles", "sculpt_triangles", "prompt", "lore"]
