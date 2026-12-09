@@ -2,56 +2,75 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#1d1626">
-<title>Ruins viewer · The Old Stone House</title>
+<title>Ruins viewer</title>
 <style>
 /* VOICE: standing in front of an old ruin at dusk; nothing between you and the house
-   PICTURE: the house in the middle of the screen, turning with one finger
+   PICTURE: the building in the middle of the screen, turning with one finger; or its room, seen from your own eyes
    COLOUR and TYPE: night plum like the item sheets, parchment text, gold for the pressed button
-   LAYOUT: name on top, house in the middle, two big buttons at the thumb */
+   LAYOUT: name on top, building in the middle, three big buttons at the thumb, a walking stick above them */
 :root{--bg:#1d1626;--card:#2c2338;--ink:#f3e8d6;--soft:#bfae99;--gold:#e7b96a;--line:#4a3c5a;--sb:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,'Iowan Old Style',serif;overflow:hidden}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,'Iowan Old Style',serif;overflow:hidden;overscroll-behavior:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 header{position:fixed;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0;text-align:center;pointer-events:none;text-shadow:0 1px 3px #000,0 0 10px #1d1626}
 #name{font-size:26px;margin:0}
 #nums{margin:4px 0 0;color:var(--soft);font:14px system-ui,sans-serif}
-nav{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(14px + var(--sb));display:flex;flex-direction:column;gap:8px;align-items:center}
-#hint{color:var(--soft);font:14px system-ui,sans-serif;transition:opacity .6s;text-shadow:0 1px 3px #000}
-.row{display:flex;gap:10px;width:min(520px,100%)}
-.row button{flex:1;min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px system-ui,sans-serif;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(14px + var(--sb));display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+#hint{color:var(--soft);font:14px system-ui,sans-serif;transition:opacity .6s;text-shadow:0 1px 3px #000;text-align:center}
+.row{display:flex;gap:8px;width:min(520px,100%);pointer-events:auto}
+.row button{flex:1;min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif;cursor:pointer;padding:4px 6px}
 .row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241a10}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #msg{position:fixed;inset:0;display:grid;place-items:center;color:var(--soft);font:15px system-ui,sans-serif;pointer-events:none}
+/* the walking stick: a ring for the left thumb, shown only while walking */
+#stick{position:fixed;left:18px;bottom:calc(128px + var(--sb));width:132px;height:132px;border-radius:50%;border:2px solid rgba(243,232,214,.45);background:rgba(44,35,56,.45);touch-action:none;display:none}
+#stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(231,185,106,.85);pointer-events:none}
+body.walk #stick{display:block}
+body.walk #nums{display:none}
+body.walk #name{font-size:18px;opacity:.8}
+@media (max-height:480px){#stick{bottom:calc(84px + var(--sb))} #hint{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js"}}</script>
 </head>
 <body>
-<canvas id="c" aria-label="The house. Drag to walk round it, pinch to come closer."></canvas>
+<canvas id="c" aria-label="The building. Drag to turn it, pinch to come closer."></canvas>
 <header><h1 id="name">&nbsp;</h1><p id="nums"></p></header>
 <div id="msg">Loading…</div>
+<div id="stick" aria-label="Walking stick: push it the way you want to walk"><i></i></div>
 <nav>
-  <div id="hint">Drag to walk round · pinch to come closer</div>
+  <div id="hint">Drag to turn the building · pinch to come closer</div>
   <div class="row">
-    <button id="inside" aria-pressed="false">Step inside</button>
-    <button id="door" aria-pressed="false">Open the door</button>
+    <button id="walk" aria-pressed="false">Walk</button>
+    <button id="inside" aria-pressed="false">Go inside</button>
+    <button id="door" aria-pressed="false">Open door</button>
   </div>
 </nav>
 <script type="module">
+/* The ruins viewer: two ways to look at a building.
+   OUTSIDE VIEW  one finger turns the building, a pinch comes closer.
+   WALK          a camera at eye height. The left thumb walks, a drag looks round. You can walk in through the
+                 doorway (walking into the door pushes it open), round the room and out again. Walls, the barrel
+                 and the garden wall stop you; steps are climbed; the edge of the ground patch is the edge of the world.
+   Nothing here is written for one building. The walls you bump into are the model's own triangles, and the eye
+   height, the body's width and the two starting spots come from the "walk" entry that make_manifest.py writes
+   for every building (see walk.py). Any building made with these scripts can be walked. */
 import * as THREE from 'three';
 import { GLTFLoader } from './lib/three/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from './lib/three/jsm/controls/OrbitControls.js';
 
 const q = new URLSearchParams(location.search);
 const still = q.has('still');                 // for screenshots: draw once and stop
-const cv = document.getElementById('c');
+const $ = id => document.getElementById(id);
+const cv = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: still });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#1d1626');
 const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+cam.rotation.order = 'YXZ';
 const ctl = new OrbitControls(cam, cv);
 ctl.enableDamping = true; ctl.enablePan = false;
 // the same lights as the proof sheet: sky light, a key light that follows you round, a cool rim
@@ -59,82 +78,231 @@ scene.add(new THREE.HemisphereLight('#f4efff', '#3a2a4a', 1.7));
 const key = new THREE.DirectionalLight('#fff0dc', 2.0); scene.add(key);
 const rim = new THREE.DirectionalLight('#a9bbff', 0.9); scene.add(rim);
 
-// outside: walk round the house. inside: stand in the middle of the room, clear of the open door, facing the fireplace.
-const OUT_TARGET = new THREE.Vector3(0, 1.5, 0.4);
-const IN_EYE = new THREE.Vector3(-0.3, 1.6, 0.2), IN_LOOK = new THREE.Vector3(2.3, 1.25, -0.15);
-let inside = false, outDist = 14, outDir = new THREE.Vector3(Math.sin(0.44) * Math.cos(0.35), Math.sin(0.35), Math.cos(0.44) * Math.cos(0.35));
-let door = null, doorAim = 0, doorNow = 0, man = null;
+let man = null, W = null, door = null, doorAim = 0, doorNow = 0;
+let mode = 'out';                              // 'out' = outside view, 'walk' = walking
+let OUT_TARGET = new THREE.Vector3(0, 1.5, 0.4), outHalf = [3.7, 3.4];
+let outDist = 14, outDir = new THREE.Vector3(Math.sin(0.44) * Math.cos(0.35), Math.sin(0.35), Math.cos(0.44) * Math.cos(0.35));
 
-function fitDist() {
-  // back off until the house (about 8 m across with its garden wall, 4.5 m tall) fits between the name and the buttons
-  const half = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
-  return Math.max(3.7 / (half * cam.aspect), 3.4 / half);
+/* ---------- what you bump into: the model's own triangles ---------- */
+const CELL = 0.5;
+let T = null, grid = null, gx0 = 0, gz0 = 0, gnx = 0, gnz = 0;     // everything that stands still
+let DT = null;                                                      // the door, in its own frame (it turns)
+const _v = new THREE.Vector3();
+function trianglesOf(root, skip, frame) {
+  // every triangle under root (not under skip), as 9 numbers each, in the frame of `frame` (or the world)
+  const out = []; const inv = frame ? frame.matrixWorld.clone().invert() : null; const m = new THREE.Matrix4();
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    for (let p = o; p; p = p.parent) if (p === skip) return;
+    m.copy(o.matrixWorld); if (inv) m.premultiply(inv);
+    const pos = o.geometry.attributes.position, idx = o.geometry.index;
+    const n = idx ? idx.count : pos.count;
+    for (let k = 0; k < n; k++) {
+      _v.fromBufferAttribute(pos, idx ? idx.getX(k) : k).applyMatrix4(m); out.push(_v.x, _v.y, _v.z);
+    }
+  });
+  return new Float32Array(out);
+}
+function buildGrid() {
+  // sort the still triangles into half-metre squares of the ground plan, so each step only tests the few nearby
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+  for (let k = 0; k < T.length; k += 3) { x0 = Math.min(x0, T[k]); x1 = Math.max(x1, T[k]); z0 = Math.min(z0, T[k + 2]); z1 = Math.max(z1, T[k + 2]); }
+  gx0 = x0 - CELL; gz0 = z0 - CELL; gnx = Math.ceil((x1 - gx0) / CELL) + 2; gnz = Math.ceil((z1 - gz0) / CELL) + 2;
+  grid = Array.from({ length: gnx * gnz }, () => []);
+  for (let t = 0; t < T.length; t += 9) {
+    const ax = Math.min(T[t], T[t + 3], T[t + 6]), bx = Math.max(T[t], T[t + 3], T[t + 6]);
+    const az = Math.min(T[t + 2], T[t + 5], T[t + 8]), bz = Math.max(T[t + 2], T[t + 5], T[t + 8]);
+    for (let i = Math.floor((ax - gx0) / CELL); i <= Math.floor((bx - gx0) / CELL); i++)
+      for (let j = Math.floor((az - gz0) / CELL); j <= Math.floor((bz - gz0) / CELL); j++) grid[j * gnx + i].push(t);
+  }
+}
+function hitTri(A, t, ox, oy, oz, dx, dy, dz) {
+  // where along the stretch o -> o+d (0..1) it crosses triangle t of array A, or 2 if it doesn't
+  const e1x = A[t + 3] - A[t], e1y = A[t + 4] - A[t + 1], e1z = A[t + 5] - A[t + 2];
+  const e2x = A[t + 6] - A[t], e2y = A[t + 7] - A[t + 1], e2z = A[t + 8] - A[t + 2];
+  const px = dy * e2z - dz * e2y, py = dz * e2x - dx * e2z, pz = dx * e2y - dy * e2x;
+  const det = e1x * px + e1y * py + e1z * pz; if (Math.abs(det) < 1e-12) return 2;
+  const inv = 1 / det, sx = ox - A[t], sy = oy - A[t + 1], sz = oz - A[t + 2];
+  const u = (sx * px + sy * py + sz * pz) * inv; if (u < 0 || u > 1) return 2;
+  const qx = sy * e1z - sz * e1y, qy = sz * e1x - sx * e1z, qz = sx * e1y - sy * e1x;
+  const v = (dx * qx + dy * qy + dz * qz) * inv; if (v < 0 || u + v > 1) return 2;
+  const s = (e2x * qx + e2y * qy + e2z * qz) * inv; return (s >= 0 && s <= 1) ? s : 2;
+}
+let hitDoor = false;
+const _a = new THREE.Vector3(), _b = new THREE.Vector3();
+function cast(ox, oy, oz, ex, ey, ez) {
+  // the first thing the straight stretch o -> e runs into: 0..1 along it, or 2 for nothing
+  let best = 2; hitDoor = false; const dx = ex - ox, dy = ey - oy, dz = ez - oz;
+  const i0 = Math.max(0, Math.floor((Math.min(ox, ex) - gx0) / CELL)), i1 = Math.min(gnx - 1, Math.floor((Math.max(ox, ex) - gx0) / CELL));
+  const j0 = Math.max(0, Math.floor((Math.min(oz, ez) - gz0) / CELL)), j1 = Math.min(gnz - 1, Math.floor((Math.max(oz, ez) - gz0) / CELL));
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+    const c = grid[j * gnx + i];
+    for (let k = 0; k < c.length; k++) { const s = hitTri(T, c[k], ox, oy, oz, dx, dy, dz); if (s < best) best = s; }
+  }
+  if (door && DT) {     // the door: ask the question in the door's own turning frame
+    door.worldToLocal(_a.set(ox, oy, oz)); door.worldToLocal(_b.set(ex, ey, ez));
+    const ddx = _b.x - _a.x, ddy = _b.y - _a.y, ddz = _b.z - _a.z;
+    for (let t = 0; t < DT.length; t += 9) { const s = hitTri(DT, t, _a.x, _a.y, _a.z, ddx, ddy, ddz); if (s < best) { best = s; hitDoor = true; } }
+  }
+  return best;
+}
+function floorUnder(x, z, y) {     // the height of what you would stand on at (x, z), looking down from y; null = nothing there
+  const s = cast(x, y, z, x, y - 2.5, z); return s > 1 ? null : y - 2.5 * s;
+}
+
+/* ---------- walking ---------- */
+const me = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, eyeY: 0 };       // feet position, where you look, the eye's height just now
+const stick = { x: 0, y: 0, id: null }, keys = {};
+function place(spot) {
+  me.x = spot.position_m[0]; me.z = spot.position_m[2];
+  const f = floorUnder(me.x, me.z, spot.position_m[1] + W.step_up_m + 0.2); me.y = f === null ? spot.position_m[1] : f;
+  const lx = spot.look_at_m[0] - me.x, ly = spot.look_at_m[1] - (me.y + W.eye_height_m), lz = spot.look_at_m[2] - me.z;
+  me.yaw = Math.atan2(-lx, -lz); me.pitch = Math.atan2(ly, Math.hypot(lx, lz)); me.eyeY = me.y + W.eye_height_m;
+}
+function free(x, z, ux, uz, reach) {
+  // can a body stand at (x, z) having come from the direction (ux, uz)? Feelers at shin, waist and head height,
+  // in the middle and at both shoulders. Walking into the door pushes it open.
+  const R = W.body_radius_m, px = -uz, pz = ux;
+  for (const h of [W.step_up_m, 1.0, W.eye_height_m]) for (const s of [0, -R * 0.85, R * 0.85]) {
+    const ox = me.x + px * s, oz = me.z + pz * s;
+    if (cast(ox, me.y + h, oz, ox + ux * reach, me.y + h, oz + uz * reach) <= 1) { if (hitDoor && doorAim === 0) setDoor(1); return false; }
+  }
+  const f = floorUnder(x, z, me.y + W.step_up_m + 0.05);
+  if (f === null || me.y - f > 1.2) return false;                  // no ground there, or a drop
+  free.floor = f; return true;
+}
+function step(dt) {
+  let fx = stick.x + (keys.d ? 1 : 0) - (keys.a ? 1 : 0), fz = stick.y + (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0);
+  me.yaw += ((keys.arrowleft ? 1 : 0) - (keys.arrowright ? 1 : 0)) * 1.8 * dt;
+  const len = Math.hypot(fx, fz);
+  if (len > 0.05) {
+    if (len > 1) { fx /= len; fz /= len; }
+    const sn = Math.sin(me.yaw), cs = Math.cos(me.yaw), d = W.speed_m_s * dt;
+    const mx = (-sn * fz + cs * fx) * d, mz = (-cs * fz - sn * fx) * d;     // forward is where you look
+    // try the whole step; if a wall is in the way, slide along it
+    for (const [ax, az] of [[mx, mz], [mx, 0], [0, mz]]) {
+      const l = Math.hypot(ax, az); if (l < 1e-5) continue;
+      if (free(me.x + ax, me.z + az, ax / l, az / l, l + W.body_radius_m)) { me.x += ax; me.z += az; me.y = free.floor; break; }
+    }
+  }
+  me.eyeY += (me.y + W.eye_height_m - me.eyeY) * Math.min(1, dt * 10);       // steps are climbed smoothly
+  cam.position.set(me.x, me.eyeY, me.z); cam.rotation.set(me.pitch, me.yaw, 0);
+}
+function amInside() {
+  const r = man.inside && man.inside.floor_rect_m; if (!r || mode !== 'walk') return false;
+  return me.x > r.x[0] && me.x < r.x[1] && me.z > r.z[0] && me.z < r.z[1];
+}
+
+/* ---------- the two views ---------- */
+function fitDist() {   // back off until the building fits between the name and the buttons
+  const half = Math.tan(THREE.MathUtils.degToRad(40 / 2));
+  return Math.max(outHalf[0] / (half * cam.aspect), outHalf[1] / half);
 }
 function size() {
-  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-  if (!inside) { outDist = fitDist(); ctl.minDistance = 4; ctl.maxDistance = outDist * 1.6; cam.position.copy(OUT_TARGET).addScaledVector(outDir, outDist); }
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
+  cam.fov = mode === 'walk' ? (cam.aspect < 1 ? 80 : 62) : 40; cam.updateProjectionMatrix();
+  if (mode === 'out') { outDist = fitDist(); ctl.minDistance = 4; ctl.maxDistance = outDist * 1.6; cam.position.copy(OUT_TARGET).addScaledVector(outDir, outDist); }
 }
-function goOutside() {
-  inside = false; cam.fov = 40;
-  ctl.target.copy(OUT_TARGET); ctl.rotateSpeed = 1; ctl.enableZoom = true;
-  ctl.minPolarAngle = 0.15; ctl.maxPolarAngle = 1.48;          // never under the ground
-  size();
+function setMode(m, spot) {
+  mode = m; document.body.classList.toggle('walk', m === 'walk'); ctl.enabled = m === 'out'; ctl.autoRotate = false;
+  if (m === 'out') { ctl.target.copy(OUT_TARGET); ctl.minPolarAngle = 0.15; ctl.maxPolarAngle = 1.48; }
+  else place(spot || W.start_outside);
+  size(); labels(); if (m === 'walk') step(0);
+  if (still) draw();
 }
-function goInside() {
-  inside = true; ctl.autoRotate = false; cam.fov = cam.aspect < 1 ? 92 : 70; cam.updateProjectionMatrix();
-  // look round from one spot: the controls turn round a point a hair in front of your eyes
-  const d = IN_LOOK.clone().sub(IN_EYE).normalize();
-  cam.position.copy(IN_EYE); ctl.target.copy(IN_EYE).addScaledVector(d, 0.01);
-  ctl.minDistance = ctl.maxDistance = 0.01; ctl.enableZoom = false; ctl.rotateSpeed = -0.45;
-  ctl.minPolarAngle = 0.6; ctl.maxPolarAngle = 2.3;
+function setDoor(a) { doorAim = a; if (still) doorNow = a; labels(); }
+let wasInside = null;
+function labels() {
+  const walk = mode === 'walk', ins = amInside();
+  $('walk').textContent = walk ? 'Outside view' : 'Walk'; $('walk').setAttribute('aria-pressed', walk);
+  $('inside').textContent = ins ? 'Go outside' : 'Go inside'; $('inside').setAttribute('aria-pressed', ins);
+  $('door').textContent = doorAim ? 'Close door' : 'Open door'; $('door').setAttribute('aria-pressed', !!doorAim);
+  $('hint').textContent = walk ? 'Left thumb walks · drag to look round' : 'Drag to turn the building · pinch to come closer';
+  wasInside = ins;
 }
 addEventListener('resize', size);
+$('walk').onclick = () => setMode(mode === 'walk' ? 'out' : 'walk');
+$('inside').onclick = () => setMode('walk', amInside() ? W.start_outside : W.start_inside);
+$('door').onclick = () => { setDoor(doorAim ? 0 : 1); if (still) draw(); };
 
-const btnIn = document.getElementById('inside'), btnDoor = document.getElementById('door');
-btnIn.onclick = () => {
-  if (inside) goOutside(); else goInside();
-  btnIn.textContent = inside ? 'Step outside' : 'Step inside'; btnIn.setAttribute('aria-pressed', inside);
-  document.getElementById('hint').textContent = inside ? 'Drag to look round' : 'Drag to walk round · pinch to come closer';
-  if (still) draw();
-};
-btnDoor.onclick = () => {
-  doorAim = doorAim ? 0 : 1;
-  btnDoor.textContent = doorAim ? 'Close the door' : 'Open the door'; btnDoor.setAttribute('aria-pressed', !!doorAim);
-  if (still) { doorNow = doorAim; draw(); }
-};
-cv.addEventListener('pointerdown', () => { ctl.autoRotate = false; document.getElementById('hint').style.opacity = 0.35; });
+// looking round: drag anywhere on the picture. The picture follows your finger, like turning your head the other way.
+const look = { id: null, x: 0, y: 0 };
+cv.addEventListener('pointerdown', e => {
+  $('hint').style.opacity = 0.35; ctl.autoRotate = false;
+  if (mode !== 'walk' || look.id !== null) return;
+  look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove', e => {
+  if (mode !== 'walk' || e.pointerId !== look.id) return;
+  const k = 0.0045 * (cam.fov / 80);
+  me.yaw += (e.clientX - look.x) * k; me.pitch = Math.max(-1.35, Math.min(1.35, me.pitch + (e.clientY - look.y) * k));
+  look.x = e.clientX; look.y = e.clientY;
+});
+const lookEnd = e => { if (e.pointerId === look.id) look.id = null; };
+cv.addEventListener('pointerup', lookEnd); cv.addEventListener('pointercancel', lookEnd);
+// walking: the stick under the left thumb (up = forward), or W A S D and the arrow keys
+const st = $('stick'), knob = st.firstElementChild;
+function stickAt(e) {
+  const r = st.getBoundingClientRect(), R = r.width / 2;
+  let x = (e.clientX - r.left - R) / (R * 0.75), y = -(e.clientY - r.top - R) / (R * 0.75);
+  const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; }
+  stick.x = x; stick.y = y; knob.style.transform = `translate(${x * R * 0.6}px,${-y * R * 0.6}px)`;
+}
+st.addEventListener('pointerdown', e => { stick.id = e.pointerId; st.setPointerCapture(e.pointerId); stickAt(e); e.preventDefault(); });
+st.addEventListener('pointermove', e => { if (e.pointerId === stick.id) stickAt(e); });
+const stickEnd = e => { if (e.pointerId === stick.id) { stick.id = null; stick.x = stick.y = 0; knob.style.transform = ''; } };
+st.addEventListener('pointerup', stickEnd); st.addEventListener('pointercancel', stickEnd);
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (k.startsWith('arrow') || 'wasd'.includes(k)) { keys[k] = true; if (mode !== 'walk') setMode('walk'); e.preventDefault(); } });
+addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 
 function draw() {
-  if (door) door.rotation.y = doorNow * THREE.MathUtils.degToRad(man.door.open_degrees || 95);
-  const dir = cam.position.clone().sub(ctl.target).setY(0).normalize();
+  if (door) { door.rotation.y = doorNow * THREE.MathUtils.degToRad(man.door.open_degrees || 95); door.updateMatrixWorld(true); }
+  const dir = mode === 'walk' ? new THREE.Vector3(Math.sin(me.yaw), 0, Math.cos(me.yaw)) : cam.position.clone().sub(ctl.target).setY(0).normalize();
   const side = new THREE.Vector3(dir.z, 0, -dir.x);
   key.position.copy(dir).multiplyScalar(2.5).addScaledVector(side, 1.5).add(new THREE.Vector3(0, 2, 0));
   rim.position.copy(dir).multiplyScalar(-2).addScaledVector(side, -2).add(new THREE.Vector3(0, 1, 0));
   renderer.render(scene, cam);
   if (still) document.body.dataset.ready = '1';
 }
+// for the check script: what a straight stretch from a to b runs into, and where the walker is just now
+window.viewerProbe = (a, b) => { const t = cast(a[0], a[1], a[2], b[0], b[1], b[2]); return { t: +t.toFixed(3), door: hitDoor, floor: floorUnder(b[0], b[2], a[1]) }; };
+window.viewerState = () => ({ mode, inside: amInside(), door: +doorNow.toFixed(2), x: +me.x.toFixed(2), y: +me.y.toFixed(2), z: +me.z.toFixed(2), eye: +me.eyeY.toFixed(2) });
 
 (async () => {
   let list;
   try { list = await (await fetch('collections/altar-pieces-and-places/models/manifest.json')).json(); }
-  catch (e) { document.getElementById('msg').textContent = 'Could not load the list.'; return; }
-  man = list.find(m => m.id === (q.get('id') || 'u3-the-old-stone-house')) || list[0];
-  document.getElementById('name').textContent = man.name;
+  catch (e) { $('msg').textContent = 'Could not load the list.'; return; }
+  man = list.find(m => m.id === q.get('id')) || list[0];
+  W = man.walk;
+  document.title = 'Ruins viewer · ' + man.name; $('name').textContent = man.name;
   const w = man.walls_m;
-  document.getElementById('nums').textContent = `${w.length} × ${w.depth} m · ${man.triangles.toLocaleString()} triangles`;
+  $('nums').textContent = `${w.length} × ${w.depth} m · ${man.triangles.toLocaleString()} triangles`;
   const g = (await new GLTFLoader().loadAsync('collections/altar-pieces-and-places/models/' + man.file)).scene;
-  scene.add(g);
+  scene.add(g); g.updateMatrixWorld(true);
+  const sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy());      // walls seen at a slant stay sharp instead of smearing
+  g.traverse(o => { if (o.isMesh) for (const k of ['map', 'normalMap', 'emissiveMap']) if (o.material[k]) { o.material[k].anisotropy = sharp; o.material[k].needsUpdate = true; } });
   door = g.getObjectByName('door');
-  document.getElementById('msg').textContent = '';
-  goOutside();
-  if (q.get('mode') === 'inside') btnIn.onclick();
-  if (q.get('door') === 'open') { btnDoor.onclick(); doorNow = 1; }
-  ctl.autoRotate = !still && !q.has('noturn'); ctl.autoRotateSpeed = 0.6;
+  T = trianglesOf(g, door, null); buildGrid(); if (door) DT = trianglesOf(door, null, door);
+  const b = man.bounds_m;                      // frame the whole model in the outside view
+  OUT_TARGET.set((b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2 - 0.4, (b[0][2] + b[1][2]) / 2);
+  const r = Math.hypot(b[1][0] - b[0][0], b[1][2] - b[0][2]) / 2;
+  outHalf = [r * 0.66, Math.max(r * 0.6, (b[1][1] - b[0][1]) * 0.76)];
+  $('msg').textContent = '';
+  setMode('out');
+  if (q.get('door') === 'open') { setDoor(1); doorNow = 1; }
+  if (q.get('mode') === 'walk') setMode('walk');
+  if (q.get('mode') === 'inside') setMode('walk', W.start_inside);
+  ctl.autoRotate = mode === 'out' && !still && !q.has('noturn'); ctl.autoRotateSpeed = 0.6;
   if (still) { ctl.update(); draw(); return; }
-  renderer.setAnimationLoop(() => {
-    doorNow += (doorAim - doorNow) * 0.08;                    // the door swings over about a second
+  let last = performance.now();
+  renderer.setAnimationLoop(now => {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    doorNow += (doorAim - doorNow) * Math.min(1, dt * 5);          // the door swings over about a second
     if (Math.abs(doorAim - doorNow) < 0.001) doorNow = doorAim;
-    ctl.update(); draw();
+    if (door) { door.rotation.y = doorNow * THREE.MathUtils.degToRad(man.door.open_degrees || 95); door.updateMatrixWorld(true); }
+    if (mode === 'walk') { step(dt); if (amInside() !== wasInside) labels(); } else ctl.update();
+    draw();
   });
 })();
 </script>

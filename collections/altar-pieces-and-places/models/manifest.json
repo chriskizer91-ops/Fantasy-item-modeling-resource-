@@ -114,6 +114,37 @@
    "ground": {
     "triangles": 1311
    }
+  },
+  "walk": {
+   "eye_height_m": 1.6,
+   "body_radius_m": 0.25,
+   "step_up_m": 0.45,
+   "speed_m_s": 1.4,
+   "start_outside": {
+    "position_m": [
+     1.01,
+     0.0,
+     3.425
+    ],
+    "look_at_m": [
+     1.01,
+     1.3,
+     1.625
+    ]
+   },
+   "start_inside": {
+    "position_m": [
+     -0.3,
+     0.3,
+     0.0
+    ],
+    "look_at_m": [
+     2.45,
+     1.3,
+     0.0
+    ]
+   },
+   "note": "Feet positions and look-at points in the model's metres. The walker collides with the model's own triangles (the door in its own turning frame); walking into the shut door pushes it open."
   }
  }
 ]

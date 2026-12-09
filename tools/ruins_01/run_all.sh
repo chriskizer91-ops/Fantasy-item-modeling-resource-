@@ -1,6 +1,6 @@
 #!/bin/sh
 # Rebuild the old stone house (about 40 seconds), the manifest, the proof sheet and the phone viewer,
-# then check the viewer at phone size.
+# then walk through the viewer at phone size (it must end with WALK CHECK PASSED).
 cd "$(dirname "$0")"
 export PYTHONDONTWRITEBYTECODE=1
 M=../../collections/altar-pieces-and-places/models

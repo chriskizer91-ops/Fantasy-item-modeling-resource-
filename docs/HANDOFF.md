@@ -2,9 +2,18 @@
 
 Read this first, then `CLAUDE.md`. Update this page at the end of every session (keep it one page).
 
-## Last updated: December 8, 2026
+## Last updated: December 9, 2026
 
 ### Done
+- **Altar Pieces and Places** (`collections/altar-pieces-and-places/`): 47 items, 33 with pictures (4 tents and 5 ruins,
+  outside and inside, with reference packs and 15 props for the ruins), 1 building modeled:
+    - **U3 The Old Stone House** (`models/`, see `models/REPORT.md`): the first building. He left the pick to Claude
+      ("pick one that you think would be easiest"); it took two passes. One GLB with the parts `house`, `roof`, `door`,
+      `props`, `ground`.
+    - **Walking is built in** (his rule, Dec 8): `models/ruins-viewer.html` has an outside view and a walk view, made
+      by `tools/ruins_01/` for any building (`walk.py`, `viewer_template.html`, `shoot_viewer.py`).
+    - **In the Claude app:** an artifact of the same viewer, "The Old Stone House · walk-through"
+      (`https://claude.ai/artifact/JqmZktBvDtPNZbQ59MFGo1`, private to him), made with `build_artifact.py`.
 - **Ritual Items** (`collections/ritual-items/`): 17 pictures, 17 models, phone viewer. Finished.
 - **Fantasy Weapons** (`collections/fantasy-weapons/`): 60 designs in `catalog.csv` and `prompts.md`, 24 of them with
   his pictures, 2 modeled:
@@ -13,6 +22,9 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
 - **Effects** (`effects/weapon-effects.js`): Shadow and Fate (purple-black energy charging up), live on any model.
 
 ### Note for whoever merges weapons batch 2 (Dec 8 morning)
+- Dec 9: `index.json` was rebuilt on the branch `claude/ecstatic-gauss-9phwpg` to add the Old Stone House, so it now
+  lists the 74 weapon rows of this branch's catalog. The weapons gallery, its contact sheet and the weapons counts in
+  the root README were left alone, as below. After any merge just run `python3 tools/build_index.py` again.
 - 13 more pictures were added on `main` while batch 2 (spear 18, glaive M7, axe P1, staff R19) was being built on its
   own branch: 19, 20, M1, M2, M3, B1, B4, B5, B6, a second picture of 18 (row `18b`), and three of his own designs
   (X1 The Wren's Nest Sword, X2 The Lantern Crook, X3 The Falcon Scimitar). Only `art/` and `catalog.csv` were
@@ -30,6 +42,12 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   Bog Oak Knife's shape. One modeling script could make all four.
 
 ### Waiting on Christopher
+- **The Old Stone House, for him to confirm** (all proposals): the size (walls 5.8 x 3.25 m, set by a 1.9 m door), the
+  floor 0.3 m up with a step, the part names, the building budget (about 17,000 triangles, 2048 px textures), and how
+  walking is steered (a ring under the left thumb walks, a drag looks round, 1.6 m eye height). Also whether the 3D
+  view shows in the artifact on his phone (the artifact check here cannot draw 3D).
+- **Which building or prop next.** The other four ruins are harder shapes (round hut, tower with a broken-open stair,
+  chapel with a tree through the roof, gatehouse with two towers). The props (U1-p1 to U5-p3) are item-sized.
 - **Which pictures to model next.** He names them; don't start one he hasn't named. Pictures without models so far:
   01, 04, 13, 14, 18, M7, P1 to P5, R2 to R10, R17, R19 (see the `picture` and `model` columns of `catalog.csv`).
 - **More pictures.** He makes them in ChatGPT from `prompts.md` and sends them in batches.
@@ -38,6 +56,9 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   variants; he hasn't confirmed that reading.
 
 ### Known weak spots to fix if he asks
+- Old Stone House: the thatch is darker, shorter and neater than his long pale straw; the chimney is narrower and
+  plainer than his; the roses look like crumpled leaves close up; the ground away from the door is soft. Full list in
+  its `REPORT.md`.
 - Hook knife: braided cords are flat relief, darker than his picture.
 - Claymore: the wheel pommel faces straight out where his is turned; the steel looks tan under the viewer's warm light.
 
@@ -56,8 +77,13 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
    `docs/modeling-brief.md`, filled in. When it hands back: look at its sheet yourself, save its `REPORT.md` (helpers
    can't write that file; it comes in their hand-back text), add your own check at the end, set `model` to `yes`,
    rebuild the index and the effects viewer, commit, and show him pictures.
-4. **Effects viewer:** `python3 -I tools/effects/build_effects_viewer.py collections/fantasy-weapons/models/effects-viewer.html fantasy-weapons:<id> ...`
+4. **A building:** start from `tools/ruins_01/` and the buildings part of `docs/modeling-brief.md`. `./run_all.sh`
+   rebuilds the model, manifest, sheet and viewer and must end with WALK CHECK PASSED. Check the model from its four
+   corners and both ends yourself. For the Claude app: `python3 tools/ruins_01/build_artifact.py <folder>`, then publish
+   that folder's files to the artifact above (a new version, not a new artifact). Also needs
+   `pip install --break-system-packages scipy scikit-image playwright`.
+5. **Effects viewer:** `python3 -I tools/effects/build_effects_viewer.py collections/fantasy-weapons/models/effects-viewer.html fantasy-weapons:<id> ...`
    (ids from `models/manifest.json`). Check it with `python3 -I tools/effects/shoot.py <viewer.html> <out_prefix> <index> <none|shadow|fate> <seconds>`.
-5. **New prompts:** edit `prompts.md` and `catalog.csv` by hand. Painted items end with the painted style line, realistic
+6. **New prompts:** edit `prompts.md` and `catalog.csv` by hand. Painted items end with the painted style line, realistic
    ones with the realistic style line; copy them from an existing prompt. Also add them to his prompts doc if he uses it
    (a claude.ai doc titled "Fantasy Weapons — Picture Prompts"; the repo is the source).

@@ -15,12 +15,15 @@ Fields (one entry per building):
   door                                 hinge point and swing axis, which way it opens, the opening
   inside                               floor rectangle (at the floor's height) and the clear height
   window_glow_point_m                  where a light for the glowing window could go
+  walk                                 what a camera needs to walk through it: eye height, the walker's width,
+                                       the tallest step it climbs, and a spot to stand outside and inside (walk.py)
   textures, seconds
 """
 import json, os, glob, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from walk import walk_block
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(REPO, "collections", "altar-pieces-and-places", "models")
@@ -70,6 +73,7 @@ def main():
         d["nodes"] = {k: dict(triangles=d.get("node_triangles", {}).get(k)) for k in nodes}
         d["nodes"]["door"]["origin_m"] = d["door"]["hinge_point_m"]
         d.pop("node_triangles", None)
+        d["walk"] = walk_block(d, EXTRA.get(d["id"], {}).get("walk"))     # so the building can be walked through
         items.append(d)
     json.dump(items, open(os.path.join(OUT, "manifest.json"), "w"), indent=1)
     print(len(items), "building(s) in manifest")

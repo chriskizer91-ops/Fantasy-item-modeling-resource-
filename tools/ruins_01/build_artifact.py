@@ -1,0 +1,73 @@
+"""Make the folder of files for a claude.ai artifact of the ruins viewer, so he can open a building in the
+Claude app without downloading anything.
+
+Run:  python3 build_artifact.py out_folder [id]        (no id = the first building in the manifest)
+Then publish out_folder's files as an artifact (index.html is the page; the rest sit beside it).
+
+It is the same page as ruins-viewer.html (outside view and walk view), but an artifact page may not carry its
+3D engine inside itself the way the one-file viewer does, so the engine, the loader and the model are separate
+files beside the page (the model as a script of text, because an artifact does not serve .glb files). The one change to the engine's loader: pictures inside the model are opened as plain
+images, which an artifact page allows.
+"""
+import base64, json, os, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from walk import walk_block
+REPO = os.path.dirname(os.path.dirname(HERE))
+LIB = "/home/claude/chriskizer91-ops/the-cast-of-five-on-thariea-/lib/three/"
+MODELS_DIR = os.environ.get("RUINS_MODELS") or os.path.join(REPO, "collections", "altar-pieces-and-places", "models")
+SEARCH = ("A 3D model of a ruined stone cottage with a broken thatched roof that you can turn with one finger and "
+          "walk through from a first-person camera. Buttons switch between the outside view and walking, jump "
+          "inside the room, and open the door. Dark plum background with gold buttons, made for a phone. "
+          "A building viewer, walk-through, 3D tour.")
+
+
+def main():
+    out = sys.argv[1]; want = sys.argv[2] if len(sys.argv) > 2 else None
+    os.makedirs(out, exist_ok=True)
+    man = json.load(open(os.path.join(MODELS_DIR, "manifest.json")))
+    man = [m for m in man if m["id"] == want] or man[:1]
+    keep = ["id", "name", "file", "triangles", "kb", "walls_m", "door", "inside", "bounds_m", "walk"]
+    for m in man:
+        m.setdefault("walk", walk_block(m))
+    glb = os.environ.get("RUINS_GLB") or os.path.join(MODELS_DIR, man[0]["file"])
+    # an artifact serves pages, scripts and pictures but not .glb files, so the model travels as a script
+    # holding the same bytes written out as text; the page turns it back into the model
+    model_js = man[0]["file"].replace(".glb", ".model.js")
+    open(os.path.join(out, model_js), "w").write(
+        'export default "' + base64.b64encode(open(glb, "rb").read()).decode() + '";\n')
+    man = [{k: m[k] for k in keep} for m in man]
+    shutil.copy(LIB + "three.module.min.js", os.path.join(out, "three.module.min.js"))
+    shutil.copy(LIB + "jsm/controls/OrbitControls.js", os.path.join(out, "OrbitControls.js"))
+    shutil.copy(LIB + "jsm/utils/BufferGeometryUtils.js", os.path.join(out, "BufferGeometryUtils.js"))
+    gl = open(LIB + "jsm/loaders/GLTFLoader.js").read()
+    a = "'../utils/BufferGeometryUtils.js'"; assert a in gl; gl = gl.replace(a, "'./BufferGeometryUtils.js'")
+    a = "this.textureLoader = new ImageBitmapLoader( this.options.manager );"
+    assert a in gl; gl = gl.replace(a, "this.textureLoader = new TextureLoader( this.options.manager );")
+    open(os.path.join(out, "GLTFLoader.js"), "w").write(gl)
+    h = open(os.path.join(HERE, "viewer_template.html")).read()
+    swaps = [
+        ('<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js"}}</script>',
+         '<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>'),
+        ("<title>Ruins viewer</title>", "<title>" + man[0]["name"] + " · walk-through</title>\n"
+         '<meta name="claude:search" content="' + SEARCH + '">'),
+        ("import { GLTFLoader } from './lib/three/jsm/loaders/GLTFLoader.js';", "import { GLTFLoader } from './GLTFLoader.js';"),
+        ("import { OrbitControls } from './lib/three/jsm/controls/OrbitControls.js';", "import { OrbitControls } from './OrbitControls.js';"),
+        ("const g = (await new GLTFLoader().loadAsync('collections/altar-pieces-and-places/models/' + man.file)).scene;",
+         "const bin = atob((await import('./' + man.file.replace('.glb', '.model.js'))).default), u = new Uint8Array(bin.length);"
+         " for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);\n"
+         "  const g = (await new GLTFLoader().parseAsync(u.buffer, '')).scene;"),
+        ("try { list = await (await fetch('collections/altar-pieces-and-places/models/manifest.json')).json(); }", "try { list = MANIFEST; }"),
+        ("document.title = 'Ruins viewer · ' + man.name; ", ""),
+        ('<script type="module">', '<script>const MANIFEST=' + json.dumps(man) + ';</script>\n<script type="module">'),
+    ]
+    for a, b in swaps:
+        assert a in h, a[:60]
+        h = h.replace(a, b)
+    open(os.path.join(out, "index.html"), "w").write(h)
+    for f in sorted(os.listdir(out)):
+        print(f"{f:<32}{os.path.getsize(os.path.join(out, f)) / 1e6:6.2f} MB")
+
+
+if __name__ == "__main__":
+    main()

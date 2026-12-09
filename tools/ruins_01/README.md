@@ -16,6 +16,9 @@ What is new for buildings:
 - **Timbers from swatches.** Each beam is painted from a straight stretch of timber in one of his pictures.
 - **Texel painting.** Flat faces remember how they were painted, so the bake paints every texel straight from
   his picture (sharper than the sculpt's points) and makes the normal map from the same relief heights.
+- **Walking.** Every building can be walked through from a camera's point of view (his rule, Dec 8, 2026). The
+  model is made for it: the doorway is a real opening, the door its own part, and the floor, the step and the
+  ground real surfaces. See `walk.py` and `shoot_viewer.py` below.
 - **Named parts and two materials.** The GLB has the nodes `house`, `roof`, `door` (its own origin on the hinge,
   so it can swing), `props` and `ground`; an `outside` and an `inside` texture set.
 
@@ -28,10 +31,12 @@ What is new for buildings:
 | `lib17.py`, `kit.py` | The item tools, copied from `fantasy_weapons_01` (paths changed in `kit.py`). |
 | `cutout.py` | Cuts his pictures out of their plain backgrounds (small copies go in `models/cutouts/`). |
 | `render.py` | Draws the model from set views (front, rear, left, right, top, three-quarter, inside, or any `name=az,el`, e.g. `fr=40,25`) with headless Chrome and three.js. `--door=95` opens the door; `--size=1100` sets the picture size. Textures are filtered at the screen's best anisotropy (`--noaniso` turns that off), so faces seen at a slant stay sharp instead of smearing into stripes. |
-| `make_manifest.py` | Writes `manifest.json`: sizes, origin, nodes, door hinge, inside floor, window glow point. |
+| `make_manifest.py` | Writes `manifest.json`: sizes, origin, nodes, door hinge, inside floor, window glow point, and the `walk` entry. |
 | `make_sheet.py` | The tall proof sheet for a phone: his main painting beside the model at about the same angle, then the model from its four corners (the angles a player sees), then each of his straight-on pictures beside the model from the same side. |
-| `viewer_template.html`, `build_viewer.py` | The phone viewer (one finger turns, pinch zooms, "Step inside", "Open the door"), packed into one offline file. |
-| `shoot_viewer.py` | Checks the built viewer at phone size (412 x 915): loads, turns, door, inside. |
+| `walk.py` | Walking, built in for every building: works out the eye height, the walker's width, the tallest step it climbs and a spot to stand outside and inside, from the building's door and floor. `make_manifest.py` saves them as the manifest's `walk` entry. |
+| `viewer_template.html`, `build_viewer.py` | The phone viewer, packed into one offline file. Two views: **outside** (one finger turns the building, a pinch comes closer) and **walk** (a camera at eye height: the left thumb's ring walks, a drag looks round, walking into the door pushes it open, "Go inside" jumps into the room). The walker bumps into the model's own triangles, so nothing is set up by hand for a building. |
+| `shoot_viewer.py` | Walks the built viewer at phone size (412 x 915): turns the building, walks up the path, pushes the door open, goes in through the doorway, looks round, is stopped by a wall, and comes out. Saves a picture of each step and ends with WALK CHECK PASSED or what failed. |
+| `build_artifact.py` | Lays the same viewer out as a folder of files for a claude.ai artifact, so he can open a building in the Claude app (the model travels as a script of text, because an artifact does not serve `.glb` files). |
 | `run_all.sh` | Rebuilds everything (about 2 minutes). |
 
 ## Run them

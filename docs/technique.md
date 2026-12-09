@@ -69,3 +69,10 @@ The first building is the Old Stone House (Dec 8, 2026). The scripts are in `too
   door and the floor, and saves them in the manifest's `walk` entry for the viewer and for games.
   `shoot_viewer.py` then walks the route at phone size (up the path, through the door, round the room) and must end
   with WALK CHECK PASSED.
+- **What the first building taught.** The straight-on views can match while the corners don't: the surfaces no picture
+  sees (thatch ends, the sides of thin sheets, wall tops, the far side of a barrel) picked up background, pale
+  highlights and stretched paint. The first pass needed a second for exactly that. So check a building from its four
+  corners and both ends, not only from his pictures' sides, and paint each material only from a copy of the picture
+  that holds that material alone (straw from straw, roses from roses).
+- **Seeing it in the Claude app.** `tools/ruins_01/build_artifact.py` lays the walking viewer out as files for a
+  claude.ai artifact. An artifact does not serve `.glb` files, so the model travels as a script of text beside the page.

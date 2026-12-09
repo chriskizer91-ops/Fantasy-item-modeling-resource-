@@ -72,7 +72,7 @@ def contact_sheet(folder, rows, out):
 
 def gallery(key, title, desc, rows, folder):
     done_p = sum(r["picture"] == "yes" for r in rows)
-    done_m = sum(r["model"] == "yes" for r in rows)
+    done_m = len({r["model_file"] for r in rows if r["model"] == "yes"})   # a building's outside and inside rows share one model
     lines = [f"# {title}", "", desc, "",
              f"**{len(rows)} items · {done_p} pictures · {done_m} 3D models.** "
              "Every item, with its paths, is also in the repo's `index.json`.", ""]
@@ -124,7 +124,7 @@ def main():
     for c in index["collections"]:
         n = len(c["items"])
         print(f'{c["id"]}: {n} items, {sum(1 for i in c["items"] if i["picture"])} pictures, '
-              f'{sum(1 for i in c["items"] if i["model"])} models')
+              f'{len({i["model"] for i in c["items"] if i["model"]})} models')
 
 
 if __name__ == "__main__":

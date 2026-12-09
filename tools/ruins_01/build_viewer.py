@@ -4,13 +4,15 @@ offline (open it straight from a phone's Downloads).
 Run:  python3 build_viewer.py out.html [id ...]      (no ids = every building in the manifest)
 three.js is read from his Cast of Five repo (read only), the same copy his other viewers use.
 Each page must stay under 100 MB to go into his Hyperdot Arcade; one house is about 9 MB.
+The page has an outside view and a walk view for every building; the walking numbers come from walk.py.
 """
 import base64, json, os, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from walk import walk_block
 REPO = os.path.dirname(os.path.dirname(HERE))
 LIB = "/home/claude/chriskizer91-ops/the-cast-of-five-on-thariea-/lib/three/"
-MODELS_DIR = os.path.join(REPO, "collections", "altar-pieces-and-places", "models")
+MODELS_DIR = os.environ.get("RUINS_MODELS") or os.path.join(REPO, "collections", "altar-pieces-and-places", "models")
 
 
 def du(s):
@@ -27,7 +29,10 @@ def main():
     man = json.load(open(os.path.join(MODELS_DIR, "manifest.json")))
     if ids:
         man = [m for m in man if m["id"] in ids]
-    keep = ["id", "name", "file", "triangles", "kb", "walls_m", "door", "inside"]
+    keep = ["id", "name", "file", "triangles", "kb", "walls_m", "door", "inside", "bounds_m", "walk"]
+    for m in man:
+        if "walk" not in m:                      # an older manifest: work the walking numbers out now
+            m["walk"] = walk_block(m)
     man = [{k: m[k] for k in keep} for m in man]
     models = {m["file"]: base64.b64encode(open(os.path.join(MODELS_DIR, m["file"]), "rb").read()).decode() for m in man}
     h = open(os.path.join(HERE, "viewer_template.html")).read()
@@ -37,7 +42,7 @@ def main():
         ("import { GLTFLoader } from './lib/three/jsm/loaders/GLTFLoader.js';", "import { GLTFLoader } from 'gltf';"),
         ("import { OrbitControls } from './lib/three/jsm/controls/OrbitControls.js';", "import { OrbitControls } from 'orbit';"),
         ("const g = (await new GLTFLoader().loadAsync('collections/altar-pieces-and-places/models/' + man.file)).scene;",
-         "const b = atob(MODELS[man.file]), u = new Uint8Array(b.length); for (let k = 0; k < b.length; k++) u[k] = b.charCodeAt(k);\n"
+         "const bin = atob(MODELS[man.file]), u = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);\n"
          "  const g = (await new GLTFLoader().parseAsync(u.buffer, '')).scene;"),
         ("try { list = await (await fetch('collections/altar-pieces-and-places/models/manifest.json')).json(); }",
          "try { list = MANIFEST; }"),
