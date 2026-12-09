@@ -224,7 +224,10 @@ function setSize(big) {
   root.scale.setScalar(big); root.updateMatrixWorld(true);
   T = trianglesOf(root, leaves.map(L => L.node), null); buildGrid();
   for (const L of leaves) if (!L.tris) L.tris = trianglesOf(L.node, [], L.node);
-  const b = man.bounds_m;                      // frame the whole model in the outside view
+  // frame the building itself in the outside view, not its ground: a gatehouse on a wide grassy base would start small
+  const bb = new THREE.Box3(); let isG = o => { for (let q = o; q && q !== root; q = q.parent) if (/^ground/.test(q.name)) return true; return false; };
+  root.traverse(o => { if (o.isMesh && !isG(o)) bb.expandByObject(o); });
+  const b = bb.isEmpty() ? man.bounds_m : [[bb.min.x - 1, Math.min(bb.min.y, 0), bb.min.z - 1], [bb.max.x + 1, bb.max.y, bb.max.z + 1]];
   OUT_TARGET.set((b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2 - 0.4 * big, (b[0][2] + b[1][2]) / 2);
   const rad = Math.hypot(b[1][0] - b[0][0], b[1][2] - b[0][2]) / 2;
   outHalf = [rad * 0.66, Math.max(rad * 0.6, (b[1][1] - b[0][1]) * 0.76)];

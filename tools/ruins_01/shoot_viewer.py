@@ -87,8 +87,9 @@ def main():
             t0 = time.time()
             while state()["inside"] and time.time() - t0 < 120:
                 walk("w", 0.5)
+            walk("w", 1.5)                            # and on, clear of the rear arch (not just over the floor's edge)
             s2 = shot("07-out-the-back", "walked on through the passage and out the back")
-            if s2["inside"] or not s2["z"] < r["z"][0]: bad.append("could not walk out through the back of the passage")
+            if s2["inside"] or not s2["z"] < r["z"][0] - 0.5: bad.append("could not walk out through the back of the passage")
         else:
             drag(pg, 330, 420, -300, 30); shot("06-look-round", "dragged to look down the room")
             last = None

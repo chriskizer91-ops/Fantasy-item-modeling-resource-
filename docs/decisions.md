@@ -22,6 +22,12 @@ What Christopher has decided, newest first, in his words. Anything he hasn't con
   walls on all four sides and the wagon's end coming in at the left. The outside views also put the wagon in
   different places (at the left end in the front view, behind the stall in the side views).
 
+- **Gatehouse sizes, proposed after it was modeled** (not confirmed): the passage 4.0 m wide, 3.8 m long and 5.9 m to
+  the vault; towers about 4 m across and 10.3 m tall; the whole front 18 m wide with the wall stubs; portcullis
+  spikes 2.9 m above the paving; the towers cannot be entered; the portcullis and the banner are their own parts.
+  The 6 m long passage first asked of the helper was the coordinator's idea, not his, and was dropped because it
+  pushed the gate block out in front of the towers, which his pictures do not show.
+
 ## December 9, 2026 (evening)
 
 - **Next building: the gatehouse.** "Let's do the gatehouse. I think that's the most complicated one." = U4 The Castle

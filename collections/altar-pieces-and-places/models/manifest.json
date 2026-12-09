@@ -1132,7 +1132,7 @@
   "file": "u4-the-castle-gatehouse.glb",
   "sculpt_triangles": 2635807,
   "triangles": 51962,
-  "kb": 21796,
+  "kb": 21789,
   "size_m": [
    25.922,
    10.6,
@@ -1562,7 +1562,7 @@
    "vault_ribs": 275,
    "walkway": 122
   },
-  "seconds": 243,
+  "seconds": 255,
   "catalog_ids": [
    "U4-out"
   ],

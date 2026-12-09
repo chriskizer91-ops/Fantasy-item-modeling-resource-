@@ -1064,8 +1064,12 @@ def impost(name, x0, x1, z0, z1, ytop, h=0.24, n=None, mat=None):
     st = np.c_[u, V[:, 1]]
     def paint(st_):
         st_ = np.asarray(st_, float)
-        c = 34.0 + tri(st_[:, 0] * 2.5) * 24.0; r = 145.0 - np.clip((st_[:, 1] - (ytop - h)) / h, 0, 1) * 40.0
-        return PASS.colour(c, r) * col_even(c, "cap") * COL_GAIN
+        yy = np.clip((st_[:, 1] - (ytop - h)) / h, 0, 1)
+        # the block's flat top would repeat the single highlight row at the capital's upper edge as pale stripes:
+        # paint it from the middle of his capital instead, a little darker (it faces up into the arch's shadow)
+        top = yy > 0.985
+        c = 34.0 + tri(st_[:, 0] * 2.5) * 24.0; r = 145.0 - np.where(top, 0.55, yy) * 40.0
+        return PASS.colour(c, r) * col_even(c, "cap") * COL_GAIN * np.where(top, 0.72, 1.0)[:, None]
     Vg, _, _ = plc(Ug)
     cen = np.array([cx_, ytop - h / 2, cz_])
     Fu = B.orient(V, Fu, (V - cen)[Fu].mean(1)); Fug = B.orient(Vg, Fug, (Vg - cen)[Fug].mean(1))

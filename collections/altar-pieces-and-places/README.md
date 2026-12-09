@@ -1,8 +1,8 @@
 # Altar Pieces and Places
 
-Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House and the Broken Watchtower.
+Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House, the Broken Watchtower and the Castle Gatehouse.
 
-**59 items · 45 pictures · 2 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**59 items · 45 pictures · 3 3D models.** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -38,7 +38,7 @@ Also here: [the picture prompts](prompts.md) and [a phone viewer of the models](
 | <img src="art/u2-in-the-bell-chapel.png" width="120" alt="The Bell Chapel (inside)"> | U2-in | The Bell Chapel (inside) | Ruin, inside |  | not yet |
 | <img src="art/u3-out-the-old-stone-house.png" width="120" alt="The Old Stone House (outside)"> | U3-out | The Old Stone House (outside) | Ruin, outside | 580 x 325 cm | [GLB](models/u3-the-old-stone-house.glb) |
 | <img src="art/u3-in-the-old-stone-house.png" width="120" alt="The Old Stone House (inside)"> | U3-in | The Old Stone House (inside) | Ruin, inside | 580 x 325 cm | [GLB](models/u3-the-old-stone-house.glb) |
-| <img src="art/u4-out-the-castle-gatehouse.png" width="120" alt="The Castle Gatehouse (outside)"> | U4-out | The Castle Gatehouse (outside) | Ruin, outside |  | not yet |
+| <img src="art/u4-out-the-castle-gatehouse.png" width="120" alt="The Castle Gatehouse (outside)"> | U4-out | The Castle Gatehouse (outside) | Ruin, outside | 1810 wide x 1030 tall cm | [GLB](models/u4-the-castle-gatehouse.glb) |
 | <img src="art/u4-in-the-castle-gatehouse.png" width="120" alt="The Castle Gatehouse (inside)"> | U4-in | The Castle Gatehouse (inside) | Ruin, inside |  | not yet |
 | <img src="art/u5-out-the-peat-cutters-hut.png" width="120" alt="The Peat-Cutter's Hut (outside)"> | U5-out | The Peat-Cutter's Hut (outside) | Ruin, outside |  | not yet |
 | <img src="art/u5-in-the-peat-cutters-hut.png" width="120" alt="The Peat-Cutter's Hut (inside)"> | U5-in | The Peat-Cutter's Hut (inside) | Ruin, inside |  | not yet |

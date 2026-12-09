@@ -6,13 +6,13 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
 
 ### Done
 - **Altar Pieces and Places** (`collections/altar-pieces-and-places/`): 59 items, 45 with pictures (4 tents and 5 ruins,
-  outside and inside, each with a reference pack and 3 props: 27 props in all), 1 building modeled:
+  outside and inside, each with a reference pack and 3 props: 27 props in all), 3 buildings modeled (U3 house, U1 tower, U4 gatehouse):
     - **U3 The Old Stone House** (`models/`, see `models/REPORT.md`): the first building. He left the pick to Claude
       ("pick one that you think would be easiest"); it took two passes. One GLB with the parts `house`, `roof`, `door`,
       `props`, `ground`.
     - **Walking is built in** (his rule, Dec 8): `models/ruins-viewer.html` has an outside view and a walk view, made
       by `tools/ruins_01/` for any building (`walk.py`, `viewer_template.html`, `shoot_viewer.py`).
-    - **In the Claude app:** an artifact of the same viewer, "Ruins · walk-through" (both buildings; the name at the top is a picker)
+    - **In the Claude app:** an artifact of the same viewer, "Ruins · walk-through" (all three buildings; the name at the top is a picker)
       (`https://claude.ai/artifact/JqmZktBvDtPNZbQ59MFGo1`, private to him), made with `build_artifact.py`.
 - **Ritual Items** (`collections/ritual-items/`): 17 pictures, 17 models, phone viewer. Finished.
 - **Fantasy Weapons** (`collections/fantasy-weapons/`): 60 designs in `catalog.csv` and `prompts.md`, 24 of them with
@@ -51,23 +51,14 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   underside). A usage limit stopped the helper twice; a helper stopped that way is resumed with a message once the
   limit resets. To rebuild: `sh tools/ruins_01/run_all.sh u1` (about 4 minutes; needs the scratch folder
   `/home/claude/work/ruins01/`).
-- **Gatehouse state, Dec 9 late:** the helper's second build (commit d869f2b: 50,997 triangles, 21.5 MB, sheet, walk
-  check passed) was checked and NOT accepted. Sent back for a third pass with seven points: the wall stubs are not
-  solid (not drawn from behind or above), the battlements are paper-thin plates, the gate block stands 1 m proud of
-  the towers (the 6 m passage was the coordinator's ask, now dropped: about 4 m long, flush between the towers), the
-  portcullis reads as a timber wall instead of an iron grid, the arch columns are smeared orange with flat brown
-  capitals, the towers' slits show pale panels from behind, plus foxgloves and the walkway paving. Nothing of the
-  gatehouse is in REPORT.md, the catalog or the artifact yet. When it hands back, check each point with your own
-  pictures (from above, from behind each stub, the tower tops, the road view at phone size).
-- **The Castle Gatehouse (U4) is being modeled** (he said "let's do the gatehouse", Dec 9). A helper was started with
-  the building brief plus: the gatehouse of his outside pictures with the gate passage as the walk-through inside,
-  sized so the passage is about 4 m wide (a proposal), nodes `house`/`portcullis`/`props` (maybe `banner`)/`ground`,
-  no door, `inside.through` in the manifest, the GLB under 23 MB, its own sheet `u4-the-castle-gatehouse-sheet.jpg`.
-  The viewer and `shoot_viewer.py` already handle a doorless, walk-through building (tested with a stand-in, not yet
-  with the real model). When the helper hands back: check the sheet yourself (arch, portcullis, crest, banner, vault
-  from below), run the walk check with the gatehouse's id, add its section to `REPORT.md`, set the U4-out catalog
-  row, `build_index.py`, README counts, rebuild the viewer and the artifact. Expect to send it back for a second pass.
-  The great hall (the U4 inside pictures) is a separate building with no outside pictures: ask him how he wants it.
+- **The Castle Gatehouse (U4) is modeled** (Dec 9; three passes; section in `models/REPORT.md`). 51,962 triangles,
+  22.3 MB, parts `house`, `portcullis`, `banner`, `props`, `ground`; no door, a passage you walk straight through
+  (`inside.through`). Sizes are proposals: passage 4.0 m wide, 3.8 m long; towers about 4 m across, 10.3 m tall;
+  18 m wide with the wall stubs. Weak points he may raise: foxgloves, thin portcullis bars, columns' repeating paint,
+  the passage shorter than his passage pictures. The great hall (his U4 inside pictures, catalog row U4-in) is a
+  separate building with no outside pictures and is NOT modeled: he was asked how he wants it, no answer yet.
+  Lesson for every building: the helper's sheet did not show the wall stubs from behind or above, where they were
+  missing faces. Take your own pictures from above and from behind every free-standing wall before accepting.
 - **Tents after that.** He wants "some of the tents" next. On December 9 he brought a reference pack for each of the
   four (`art/refs/n1-...` to `n4-...`: outside four views, inside four walls, empty inside, three props; the 12 props
   are catalog rows N1-p1 to N4-p3). He has not said which first. Proposed order and sizes are in `docs/decisions.md`
@@ -87,9 +78,9 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   floor 0.3 m up with a step, the part names, the building budget (about 17,000 triangles, 2048 px textures), and how
   walking is steered (a ring under the left thumb walks, a drag looks round, 1.6 m eye height). Also whether the 3D
   view shows in the artifact on his phone (the artifact check here cannot draw 3D).
-- **Which building or prop next.** Three ruins are left: the chapel with a tree through the roof (a box like the
-  house), the round thatched hut and the gatehouse with two towers (both can reuse the tower's round-wall tools in
-  `bld.py`). The props (U1-p1 to U5-p3) are item-sized.
+- **Which building or prop next.** The tents come next (above). Two ruins are left: the chapel with a tree through the roof (a box like the
+  house) and the round thatched hut (which can reuse the tower's round-wall tools in `bld.py`). The props (U1-p1 to
+  U5-p3 and N1-p1 to N4-p3) are item-sized.
 - **Which pictures to model next.** He names them; don't start one he hasn't named. Pictures without models so far:
   01, 04, 13, 14, 18, M7, P1 to P5, R2 to R10, R17, R19 (see the `picture` and `model` columns of `catalog.csv`).
 - **More pictures.** He makes them in ChatGPT from `prompts.md` and sends them in batches.

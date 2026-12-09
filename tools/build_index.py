@@ -25,7 +25,7 @@ COLLECTIONS = {
     "altar-pieces-and-places": ("Altar Pieces and Places",
                                 "Candle arrangements, charms and books for altars, and the outsides and insides of nomad "
                                 "tents and ruins, with reference packs and props for both. Building models so far: "
-                                "the Old Stone House and the Broken Watchtower."),
+                                "the Old Stone House, the Broken Watchtower and the Castle Gatehouse."),
 }
 FIELDS = ["id", "name", "kind", "group", "carried_by", "land_or_tie", "size_cm_proposal", "magic", "art_file",
           "picture", "model", "model_file", "game_triangles", "sculpt_triangles", "prompt", "lore"]

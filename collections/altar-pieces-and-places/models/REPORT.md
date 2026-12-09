@@ -281,3 +281,188 @@ repo's viewer and in the artifact's files (all passed; the house's manifest entr
   - From the doorway the stair's underside still crosses the view as a dark band.
 - **In the artifact check** the same limit as before applies: the 3D view inside the Claude app cannot be drawn by
   the check here, so it was confirmed by the artifact's files passing the walk check on this machine.
+
+# The Castle Gatehouse (U4): the model
+
+![His pictures beside the model](u4-the-castle-gatehouse-sheet.jpg)
+
+The third building: two round towers, a gate block between them with a vaulted passage you walk straight through, a
+portcullis stuck part-way down, a banner, a gold crest, and two stubs of ruined curtain wall. It has no door, just an
+open gateway. He chose it: "Let's do the gatehouse. I think that's the most complicated one."
+
+## What was made
+
+A game model of his gatehouse, made by Opus 5.5 at extra-high effort, in three passes.
+
+- It started as a detailed sculpt of 2.64 million triangles. That sculpt has:
+  - every stone course and block, the moulded arch orders and clustered columns with their capitals;
+  - the corbels and the vault's ribs and bosses;
+  - the battlements as separate chunky blocks, and the broken tower's jagged top;
+  - the portcullis bars, rivets and spikes;
+  - the crest's scrollwork, crescent and heart;
+  - the banner's folds and tattered edge;
+  - the paving stones, the fallen blocks, the foxgloves and the grass's relief.
+- It was baked onto a 51,962-triangle game model, painted from his pictures.
+- You can walk it: along the road, in under the portcullis, through the passage and out of the rear arch onto the
+  ground behind, and round the outside of both towers and both wall stubs.
+- The towers cannot be entered (his pictures draw no doors into them):
+  - the banner tower has a flat stone roof behind its battlements, 8.2 m up;
+  - the broken tower is open and hollow at its top, with a rubble floor 7.5 m up.
+- Proof sheet: `u4-the-castle-gatehouse-sheet.jpg`. His pictures sit beside the model: the main painting, the four
+  outside views, the four passage walls and the passage in perspective; then the corners, from above, behind each
+  wall stub, the tower tops, the walk's start (eye 1.6 m on the road), the vault from below, the crest and the banner.
+
+Parts:
+
+- `house`: towers, gate block, arches, passage, vault, wall stubs, crest, rear brackets.
+- `portcullis`: its own part, with its origin at the top middle of the lattice, so a game can slide it up and down.
+- `banner`: the cloth, with its origin on the pole, so it can sway.
+- `props`: the pole and its brackets, loose blocks.
+- `ground`: the grassy base, the paved road, rubble, foxgloves.
+
+Origin: the middle of the passage floor at ground level. The front (crest and banner) faces +Z, and the banner tower
+is toward -X, on your left as you face the front.
+
+## Numbers (every size is a proposal for him to confirm)
+
+| | |
+|---|---|
+| Passage | 4.0 m wide, 3.8 m long (2.45 m of it vaulted), 5.9 m up to the vault's crown: a gate a cart could use |
+| Front arch | 4.0 m wide above its capitals (2.85 m up), 3.2 m between the column feet, 5.62 m to the crown |
+| Rear arch | 3.0 m wide, 4.75 m to the crown |
+| Portcullis | spike tips 2.86 m above the paving; stuck where his picture has it |
+| Banner tower | 4.1 m across (4.7 m over its top ring), 10.2 m to its merlons |
+| Broken tower | 3.7 m across (4.3 m), 10.3 m at its highest stub |
+| Gate block | 5.55 m wide, 3.8 m deep, walkway 6.8 m up, merlons 8.15 m |
+| Whole front | 18.1 m wide with the wall stubs; the grassy base is 25.9 x 23.4 m |
+| Wall stubs | 0.8 m thick; left 6.0 m long, up to 5.05 m tall; right 5.8 m long, up to 4.35 m tall; each with a real window opening |
+| Banner | 1.76 m wide, hanging from 7.3 m down to 1.9 m |
+| Sculpt | 2,635,807 triangles |
+| Game model | 51,962 triangles (house 36,228 · portcullis 880 · banner 3,200 · props 2,166 · ground 9,488) |
+| File | 22.3 MB GLB; six texture sets (four 4096 px, two 2048 px); glow for the warm slit windows and the passage's warm light |
+| Detail | about 300 texture pixels a metre in the passage; about 245 to 265 on the arches, portcullis, tower feet and stubs' outer faces; about 120 to 160 on the grass, the stubs' back faces and the towers above 4.5 m |
+
+How the size was set: the passage is 4.0 m wide (his wish for roomier insides and person-sized doorways), and that
+sets the scale of his FRONT and REAR views at 50 pixels a metre. Everything else keeps his drawn shape at that scale.
+So the towers are smaller than a real castle's: about 4 m across and 10 m tall.
+
+## How each picture was read
+
+- **FRONT** (`exterior-four-views.png`, top left). The arch's clear opening is the passage's 4.0 m. It gives the
+  towers' outlines and heights (base ledge 1.1 m, string course 5.05 m, corbels and top ring about 7.6 to 9.15 m,
+  merlons 10.2 m), the front arch with its three moulded orders on clustered columns, the portcullis (8 bars, spike
+  tips 2.86 m up), the crest, the banner and its pole, the front parapet, the slit windows, and the paint of the front
+  half of each tower and of the gate block's front.
+- **REAR** (top right). The rear arch, the two bronze brackets beside it, the small arrow loops, the corbel table and
+  parapet, the stubs' back faces and the rear half of each tower.
+- **LEFT and RIGHT SIDE** (`side-views-left-and-right.png`). They paint each tower's side and give the wall stubs:
+  each stub's broken top edge was traced column by column, and its window is the largest hole enclosed in it. On each
+  tower all four views are pinned to the same heights, so the stone courses run level all the way round.
+- **The main painting**: the "same angle" check; the ground (his grass, moss, dark soil and fallen petals at the foot
+  of the left tower); the loose blocks and the foxgloves.
+- **The four passage walls**: LEFT and RIGHT paint the side walls with their corbels, ribs and slit windows;
+  FRONT·ENTRY and BACK give the end arches on their clustered columns, and the columns' stone.
+- **The empty passage** (perspective): the paving, un-perspectived from the near stretch where his slabs are big
+  enough to read; the vault (ribs on corbels and a ridge rib with bosses).
+- **Not modelled:** the great hall pictures and the interior painting (a separate building with no outside
+  pictures); the night sky, moon, courtyard and far castle seen out of the BACK view (a model has no sky).
+- **Materials:** each is painted only from a copy of a picture holding that material alone. Stone from stone (the
+  crest, banner, brackets and slits taken out and replaced by the stone next to them); ivy and wisteria as relief
+  within the wall paint; gold from the crest; cloth from the banner; iron, rivets and spikes from the lattice;
+  bronze from the pole and brackets; grass, soil, foxglove bells and leaves and fallen blocks each from their own copy.
+
+## Where his pictures disagree, and what was done (the outside decides the shape)
+
+- **The base ledge.** His side views draw it at 1.8 m and the FRONT and REAR views at 1.1 m. The FRONT view decides,
+  so the courses line up all round.
+- **The wall stubs.** They reach much further back in the side views than in the FRONT view. Each is one straight
+  wall turned back (about 52 degrees on the left, 60 on the right) so it reaches about as far as both views draw it.
+- **The rear opening** is narrower (3.0 m) than the passage (4.0 m), so the rear wall closes the passage's corners.
+- **The passage pictures** are drawn at their own scale and as a longer room than the outside can hold. They were
+  fitted to the passage the outside views make (3.8 m long), with one slit window in each side wall.
+- **One slit window on the banner tower** was moved a few degrees round so it sits beside the banner, not behind it.
+
+## What still doesn't match (honest list, after the third pass)
+
+- **The wall stubs run back** at a steep angle. In his main painting they run out more sideways.
+- **The passage is short** (3.8 m) because the gate block is no deeper than his towers. His passage pictures show a
+  longer vaulted room.
+- **The crest** reads as a gold crescent over a plum heart in scrollwork. Up close the scroll edges are a little
+  jagged and speckled, and the crescent is thinner than his.
+- **The portcullis** is now a see-through iron grid with a rivet at every crossing and spikes below. Its bars are
+  thinner than his, and from the road the vault's ribs still show through it.
+- **The arch columns** are his plum stone with drum joints and moulded capitals. Close up their paint repeats a small
+  mottled pattern, and they are plainer than his.
+- **The foxgloves** are pale lilac spikes, not his full spires of bells. Close up they look like pale cones.
+- **The right wall stub's faces** differ in tone: one face reads darker and bluer than the stone next to it.
+- **Ivy and wisteria** are painted relief on the walls. His hanging wisteria does not hang free when seen from the side.
+- **The battlements** are now separate thick blocks, but squarer and more regular than his worn, rounded ones.
+- **The vault from directly below** reads as a plain ribbed barrel. His ribs and bosses stand out more.
+- **His warm light pool** on the passage floor is evened out, because the paving repeats. In the straight FRONT view
+  the passage shows dark where his shows a lit floor.
+- **Ground detail.** The grass is a blend of one band of his ground: from above a faint diagonal grain repeats, and
+  up close it is soft. The road repeats the near stretch of his paving, which shows as a regular pattern from above.
+- **The towers above 4.5 m** have half the detail of the parts below. Fine from the ground, softer up close.
+- **Surfaces no picture shows** copy his stone of the same kind, so their pattern is made up: the stubs' caps, the
+  banner tower's roof, the broken tower's inside and rubble floor, the walkway, the banner's back.
+- **The portcullis** can be raised only 0.6 m before its top comes up through the walkway; no slot is modelled above.
+- **Sky, moon, courtyard and far castle** seen out of his BACK view are not part of the model.
+
+## Second pass (the helper's own check of its first sheet)
+
+The first full build read as his gatehouse and passed the walk check. The helper's look at its sheet found six
+problems, all fixed: mirrored X marks in the grass; the grassy base a hard rectangle; the road and passage floor
+smeared; the portcullis paint missing the shadowed parts of its bars; the comparison view too close; and the detail
+rebalanced (the road and grass sharper, the towers' upper halves lighter).
+
+## Third pass (after the coordinator's check)
+
+The coordinator's own pictures of the second build found faults the sheet had not shown. Seven points went back:
+
+1. **The wall stubs were not solid**: paper-thin from behind and invisible from above (their caps faced down).
+   Fixed: each is a real wall 0.8 m thick, drawn from every side, with a stepped broken top.
+2. **The battlements were flat plates.** Fixed: every merlon and parapet is a block about 0.45 m thick.
+3. **The gate block stood a metre proud of the towers**, because the coordinator had asked for a 6 m passage. Fixed:
+   the block sits between the towers as his pictures draw it, and the passage is 3.8 m long.
+4. **The portcullis read as a timber wall.** Fixed: square iron bars both ways with a bright rivet at each crossing.
+5. **The arch columns were smeared orange with flat brown capitals.** Fixed: his plum stone, with moulded capitals.
+6. **The towers' slits showed pale panels from behind**, and the banner tower had a patch of mismatched stone.
+   Fixed: each slit is a dark recess with a warm glow at its foot.
+7. **Foxgloves and the walkway's paving.** Partly: the foxgloves are fuller but still read as pale spikes; the
+   walkway is paved like the road.
+
+The usage limit stopped the helper while it was reading its last sheet, so the coordinator finished the check. One
+more small fix was made by the coordinator: the capital blocks' flat tops were pale striped (they repeated a single
+highlight row of his picture) and now use the middle of his capital, a little darker.
+
+## Walking through it
+
+- `shoot_viewer.py` with the gatehouse's id ends with **WALK CHECK PASSED**: onto the road, up to the gateway and in
+  under the portcullis, a look up at the vault, on through the passage and out of the back, then the jump inside and
+  the outside view again. A straight line into each side wall is stopped.
+- The helper also tested the model's own triangles with straight lines: the road, the passage and the ground behind
+  are clear for a walker 0.5 m wide; nothing hangs below 2.0 m over the passage's middle; the portcullis's lowest
+  point is 2.86 m; loops round each tower and each stub end are clear.
+
+## Timing
+
+- A full rebuild takes about 4.5 minutes; the sheet about 20 seconds; the viewer build and the walk check about
+  2 minutes. `sh run_all.sh u4` takes about 7 minutes.
+- The helper made four full builds over three passes and was stopped by the usage limit twice.
+
+## Coordinator's check (Dec 9, 2026)
+
+- Read the helper's second sheet at full size and took separate pictures from above, from behind each wall stub, of
+  the tower tops and from the road at phone size. That is what found points 1 to 6 above; the stubs' fault could not
+  be seen on the helper's sheet, because none of its views looked at a stub from behind or from above.
+- Checked the third build the same way: the stubs show from above and behind, the battlements are blocks, the gate
+  block sits between the towers, the portcullis reads as a grid, the columns are stone. Measured in the GLB: each
+  stub has faces on both sides 0.8 m apart and caps between them.
+- Ran the walk check myself on the final files: WALK CHECK PASSED for the gatehouse, the tower and the house.
+- The house's and the tower's manifest entries are unchanged.
+- What I would still call weak, in order: the foxgloves, the thin portcullis bars with the ribs showing through, the
+  columns' repeating paint, the short passage against his passage pictures.
+- Two changes of my own to the shared tools, both re-checked on all three buildings: the outside view now frames
+  the building itself instead of its whole ground (the gatehouse started small on its wide grassy base), and the walk
+  check now walks 1.5 m clear of a passage's rear arch before it judges (it had stopped exactly on the floor's edge).
+- The 3D view inside the Claude app still cannot be drawn by the check here.

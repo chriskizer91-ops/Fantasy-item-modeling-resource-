@@ -1022,7 +1022,7 @@
   {
    "id": "altar-pieces-and-places",
    "title": "Altar Pieces and Places",
-   "description": "Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House and the Broken Watchtower.",
+   "description": "Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House, the Broken Watchtower and the Castle Gatehouse.",
    "folder": "collections/altar-pieces-and-places/",
    "items": [
     {
@@ -1339,9 +1339,9 @@
      "kind": "Ruin, outside",
      "group": "ruins",
      "magic": false,
-     "size_cm_proposal": null,
+     "size_cm_proposal": "1810 wide x 1030 tall",
      "picture": "collections/altar-pieces-and-places/art/u4-out-the-castle-gatehouse.png",
-     "model": null,
+     "model": "collections/altar-pieces-and-places/models/u4-the-castle-gatehouse.glb",
      "lore": "The knights who kept the Long Quiet lived here. Only the gatehouse and the great hall still stand."
     },
     {
