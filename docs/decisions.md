@@ -22,6 +22,11 @@ What Christopher has decided, newest first, in his words. Anything he hasn't con
   walls on all four sides and the wagon's end coming in at the left. The outside views also put the wagon in
   different places (at the left end in the front view, behind the stall in the side views).
 
+- **Herders' Round Tent sizes, proposed after it was modeled** (not confirmed): the room 6.0 m across inside, the
+  tent 6.3 m across outside, wall 2.5 m, 4.7 m to the pipe's cap; the door opening 1.47 m wide and 2.15 m tall, the
+  door hinged on its left as you face it and swinging into the room; 11 guy ropes, none in front of the door. Where
+  his pictures disagree the outside decided: a pipe and cap on top (no open sky inside), the rolled felt outside only.
+  His saddle, barrel and bundles outside were not made, because he did not name them.
 - **First tent started: the Herders' Round Tent.** He was told it would go first "unless you name another" and named
   none; his "Try again" after the usage limit restarted the work. Proposal for its size: the round room 6.0 m across
   inside (his wish for roomier rooms), which makes his door opening about 2.1 m tall.

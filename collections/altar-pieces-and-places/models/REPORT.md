@@ -466,3 +466,128 @@ highlight row of his picture) and now use the middle of his capital, a little da
   the building itself instead of its whole ground (the gatehouse started small on its wide grassy base), and the walk
   check now walks 1.5 m clear of a passage's rear arch before it judges (it had stopped exactly on the floor's edge).
 - The 3D view inside the Claude app still cannot be drawn by the check here.
+
+# The Herders' Round Tent (N3): the model
+
+![His pictures beside the model](n3-the-herders-round-tent-sheet.jpg)
+
+The first of the four nomad tents, and the fourth building. His pictures: `art/n3-out-the-herders-round-tent.png`
+and `art/n3-in-the-herders-round-tent.png`, plus the reference pack in `art/refs/n3-the-herders-round-tent/`. He
+asked for "some of the tents, nomadic people's buildings" after the gatehouse and brought the packs; he was told
+this one would go first "unless you name another" and named none. Made by Opus 5.5 at high effort, in one pass with
+the helper's own round of fixes. The script is `tools/ruins_01/n3_herders_round_tent.py`.
+
+## What was made
+- A felt round tent, like a yurt. It is the first of the four nomad tents.
+- One game model: `n3-the-herders-round-tent.glb`.
+- It has five parts:
+  - **house:** the felt wall with its band and braid, the lattice and quilted lining inside, the door frame with the ram's horns and crest, the threshold and the plank floor.
+  - **roof:** the felt roof with its straps and spirals, 40 roof poles, the wooden crown ring and 8 spokes, the brass collar, cap and stove pipe.
+  - **door:** the orange door leaf. It turns on its hinge.
+  - **props:** 11 guy ropes with pegs and brass rings, 11 tassels, the rolled felt, 3 wall hangings, 4 lanterns and the door mat.
+  - **ground:** a round patch of his ground.
+- The lanterns and the inside felt glow warm.
+- It has its own page: `tents-viewer.html`. Turn the tent from outside, or walk in through the door.
+- Sheet: `n3-the-herders-round-tent-sheet.jpg`.
+
+## Numbers
+- Detailed sculpt: 2,032,223 triangles.
+- Game model: 32,026 triangles.
+  - house 15,098 · roof 10,124 · door 112
+  - props 4,756 · ground 1,936
+- File: 15.6 MB. Page: 23.0 MB.
+- 6 texture sets.
+- Sharpness, in texture pixels per metre:
+  - felt wall 421, roof 608, inside 424
+  - floor 325, door 512, ground 152
+- Size. This is a proposal for you to confirm:
+  - The room is 6.0 m across inside.
+  - The felt is 0.14 m thick.
+  - The tent is 6.3 m across outside.
+  - The wall is 2.49 m high.
+  - The crown ring's collar is 3.81 m up.
+  - The pipe's cap is 4.70 m up.
+  - The door is 1.47 m wide and 2.15 m tall: 2.03 m clear over a 0.12 m step.
+  - The floor is 0.10 m up.
+  - The pegs are 3.95 m out.
+  - The ground patch is 12 m across.
+
+## How each picture was read
+- **Four outside views:** the shape.
+  - Scaled so the room is 6.0 m across inside: 84.5 pixels a metre.
+  - The wall's width was read row by row: it leans in a little as it rises.
+  - Then the dome, up to the crown ring.
+  - Each view paints the quarter of the felt that faces it.
+  - First, a copy was made with the ropes, pegs, tassels, straps, spirals, door and roll taken out, and its light evened out.
+  - The roof is painted from his rear view's strap-to-strap pieces, so the straps line up with the rings and ropes.
+- **Main painting:**
+  - The door's outside face.
+  - The mat, un-warped from its corners.
+  - The ground (grass, earth and lavender), laid round the tent.
+  - The brass ring's top.
+- **Four inside walls:** the lattice and quilted lining. Each panel paints its quarter, at 96 pixels a metre.
+  - The hangings keep his size: the rams 2.0 x 1.85 m, the flower 1.9 x 2.0 m. They follow the wall's curve.
+  - The door's inside face comes from the entry panel.
+- **Empty room:**
+  - The plank floor, un-perspectived.
+  - The wood of the poles and crown ring.
+  - The ceiling felt: whole strips between his painted poles, so his poles do not come along.
+- **Furnished room:** its big lantern paints the four lanterns. No furniture.
+- **Three objects:** not part of this model.
+
+## Where his pictures disagree
+- Outside he draws a pipe with smoke; inside, an open sky with the moon.
+  - Built as the outside: cap and pipe, no smoke.
+  - Inside: the crown ring and spokes, with the cap dark above them. A model has no sky.
+- He draws the door open outward.
+  - It is modelled shut, hinged on the left as you face it from outside.
+  - It swings into the room, so walking into it pushes it open.
+- The inside pictures look bigger than the outside allows. They are fitted to the 6.0 m room.
+- His wall leans in, but his door frame stands upright. The felt stands upright for a short stretch round the door.
+- His views put the ropes in different places. The model has 11, evenly spaced, none in front of the door.
+- Inside he draws the rolled felt by the door; outside he draws it outside. It is outside only.
+
+## What still doesn't match (honest list)
+- The outside felt is blotchier than his soft ribbed wool.
+- The tassels and ropes are thinner than his.
+- The horns are simple curled tubes, not his ridged horns.
+- The ceiling reads darker and more purple than his lantern-lit pink.
+- The wooden crown ring is painted with the poles' wood, not his studded ring.
+- The lanterns are smaller than his.
+- The ground patch is bigger than his (12 m against about 9 m), with a seam at the front and back.
+- His saddle, barrel, bundles and stones are not made.
+- Up close, the felt beside the right door post looks a little smeared.
+
+## Walking through it
+- The walk starts on the grass 2.5 m in front of the door, so the whole door and the horns fit on a phone.
+- Walk in: the door swings open into the room.
+- The open door misses the lanterns and the hangings.
+- Nothing hangs lower than 2.05 m over the floor, except at the wall.
+- The ropes and pegs leave a clear path at least 1.2 m wide on each side of the door.
+- The walk check ends with WALK CHECK PASSED.
+
+## Timing
+- Building the model: about 3.5 minutes.
+- The sheet: about 2 minutes. The walk check: about 2 minutes.
+- Helper's own check:
+  - The first whole build, then the sheet looked at.
+  - One round of fixes: ceiling, hangings, roll, door edge, ground, ropes and tassels.
+  - Then the final build.
+
+## Coordinator's check (Dec 9, 2026)
+
+- Read the helper's sheet at full size, all of it, and took my own pictures: the ropes, rings and pegs from low
+  behind, the eaves and a tassel close up, straight up at the crown, the wall's foot and a hanging from inside, and
+  the felt beside the right door post. The gatehouse's faults are not here: the felt, the hangings, the door leaf and
+  the ropes are solid and drawn from every side.
+- Ran the walk check myself at phone size on `tents-viewer.html`: WALK CHECK PASSED (onto the grass, the door pushed
+  open, in over the threshold, across the room until the wall stops you, out and back in by the buttons).
+- Accepted without a second pass. It reads clearly as his tent, outside and in, and what is left is a matter of
+  finish, not of anything broken.
+- What I would still call weak, in order: the tassels (plain striped cones where his are soft and full); the ropes
+  and pegs (pencil-thin ropes and small pegs where his are thick rope on chunky stakes); the ceiling, which is
+  darker and more purple than his warm pink felt; the ground, a 12 m disc laid in rings that looks man-made from
+  above; the horns, smooth where his are ridged.
+- The door leaf is 1.45 m wide, wider than a house door. That follows his outside front view at the 6.0 m room size;
+  it is a proposal like every other size.
+- The 3D view inside the Claude app still cannot be drawn by the check here.

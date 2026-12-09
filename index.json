@@ -1022,7 +1022,7 @@
   {
    "id": "altar-pieces-and-places",
    "title": "Altar Pieces and Places",
-   "description": "Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House, the Broken Watchtower and the Castle Gatehouse.",
+   "description": "Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House, the Broken Watchtower, the Castle Gatehouse and the Herders' Round Tent.",
    "folder": "collections/altar-pieces-and-places/",
    "items": [
     {
@@ -1229,9 +1229,9 @@
      "kind": "Tent, outside",
      "group": "tents",
      "magic": false,
-     "size_cm_proposal": null,
+     "size_cm_proposal": "630 across x 470 tall",
      "picture": "collections/altar-pieces-and-places/art/n3-out-the-herders-round-tent.png",
-     "model": null,
+     "model": "collections/altar-pieces-and-places/models/n3-the-herders-round-tent.glb",
      "lore": "Taken down in an hour, put up in an hour, and warm through the worst winter."
     },
     {
@@ -1240,9 +1240,9 @@
      "kind": "Tent, inside",
      "group": "tents",
      "magic": false,
-     "size_cm_proposal": null,
+     "size_cm_proposal": "630 across x 470 tall",
      "picture": "collections/altar-pieces-and-places/art/n3-in-the-herders-round-tent.png",
-     "model": null,
+     "model": "collections/altar-pieces-and-places/models/n3-the-herders-round-tent.glb",
      "lore": "Taken down in an hour, put up in an hour, and warm through the worst winter."
     },
     {

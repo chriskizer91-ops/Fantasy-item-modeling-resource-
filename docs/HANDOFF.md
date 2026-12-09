@@ -14,6 +14,9 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
       by `tools/ruins_01/` for any building (`walk.py`, `viewer_template.html`, `shoot_viewer.py`).
     - **In the Claude app:** an artifact of the same viewer, "Ruins · walk-through" (all three buildings; the name at the top is a picker)
       (`https://claude.ai/artifact/JqmZktBvDtPNZbQ59MFGo1`, private to him), made with `build_artifact.py group:ruins`.
+      The tents have their own: "Tents · walk-through" (`https://claude.ai/artifact/QB1di6QGmNa249mcdPj7KZ`, private to
+      him; the Herders' Round Tent so far), made with `build_artifact.py <folder> group:tents`. Add later tents to it
+      as new versions.
       Slug `907a85ae-8920-40b9-babd-23f0be611078`; live version after the gatehouse went in: `1796834136-ef7d`. Its
       files: index.html, four three.js files, and each model as `.model.js` pieces of 20 MB (an artifact file may not
       pass 32 MB; one publish may not pass 64 MB, so send only the files that changed).
@@ -65,19 +68,18 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   separate building with no outside pictures and is NOT modeled: he was asked how he wants it, no answer yet.
   Lesson for every building: the helper's sheet did not show the wall stubs from behind or above, where they were
   missing faces. Take your own pictures from above and from behind every free-standing wall before accepting.
-- **The Herders' Round Tent (N3) is being modeled** (started Dec 9 after the gatehouse; he had been told it would go
-  first unless he named another, and named none). A helper (Opus 5.5, high effort) has the building brief plus: the
-  room 6.0 m across inside (a proposal), nodes `house`/`roof`/`door`/`props`/`ground`, the door swinging into the
-  room, `group: "tents"` in the manifest, its own page `models/tents-viewer.html` (`group:tents`), sheet
-  `n3-the-herders-round-tent-sheet.jpg`, script `tools/ruins_01/n3_herders_round_tent.py`, stage log in
-  `/home/claude/work/ruins01/n3/NOTES.md`. If the usage limit stops it, resume the same helper. When it hands back:
-  take your own pictures (above, behind, door both sides, crown from inside, phone size), run the walk check, save its
-  REPORT.md section with your check, set the N3-out and N3-in catalog rows, `build_index.py`, the README counts, and
-  publish a new "Tents · walk-through" artifact (`build_artifact.py <folder> group:tents`).
+- **The Herders' Round Tent (N3) is modeled** (Dec 9; one pass, accepted after the coordinator's own check; section
+  in `models/REPORT.md`). 32,026 triangles, 16.4 MB, parts `house`/`roof`/`door`/`props`/`ground`, `group: "tents"`
+  in the manifest, its own page `models/tents-viewer.html` (23 MB, `build_viewer.py ... group:tents`) and its own
+  artifact (see "Artifacts" below). Sizes are proposals: room 6.0 m across inside, 6.3 m across outside, 4.7 m to the
+  pipe's cap, door opening 1.47 m wide by 2.15 m. Weak points he may raise: plain cone tassels, thin ropes and small
+  pegs, a ceiling darker and more purple than his, a 12 m ringed ground disc, smooth horns. His saddle, barrel and
+  bundles outside are not made (he did not name them). Script `tools/ruins_01/n3_herders_round_tent.py`; the round
+  tools it added (`Rev`, `CropPic`, `even_light`) are at the end of `bld.py` for the next round tent.
 - **Tents after that.** He wants "some of the tents" next. On December 9 he brought a reference pack for each of the
   four (`art/refs/n1-...` to `n4-...`: outside four views, inside four walls, empty inside, three props; the 12 props
-  are catalog rows N1-p1 to N4-p3). He has not said which first. Proposed order and sizes are in `docs/decisions.md`
-  ("December 9, 2026 (night)"): the Herders' Round Tent first. Do not run a tent helper while the gatehouse helper is
+  are catalog rows N1-p1 to N4-p3). He has not said which next. Proposed order and sizes are in `docs/decisions.md`
+  ("December 9, 2026 (night)"): the Herders' Round Tent (done), then the Fortune Tent, the Long Tent, the Cutler's Stall. Do not run a tent helper while the gatehouse helper is
   running: they would edit the same scripts and `manifest.json`, and two helpers use his allowance twice as fast.
   For tents the viewer may need: cloth doorways with no door leaf (works already, "No door"), and hanging things you
   walk through such as bead strings and guy ropes (not yet: the walker bumps into every triangle except door leaves).
