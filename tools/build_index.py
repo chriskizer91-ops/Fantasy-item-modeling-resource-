@@ -72,7 +72,7 @@ def contact_sheet(folder, rows, out):
 
 def gallery(key, title, desc, rows, folder):
     done_p = sum(r["picture"] == "yes" for r in rows)
-    done_m = sum(r["model"] == "yes" for r in rows)
+    done_m = len({r["model_file"] for r in rows if r["model"] == "yes"})   # a building's outside and inside rows share one model
     done_d = sum(r["picture"] == "described" and r["model"] == "yes" for r in rows)
     lines = [f"# {title}", "", desc, "",
              f"**{len(rows)} items · {done_p} pictures · {done_m} 3D models"
@@ -85,8 +85,9 @@ def gallery(key, title, desc, rows, folder):
         extras.append("[the picture prompts](prompts.md)")
     if os.path.exists(os.path.join(folder, "descriptions.md")):
         extras.append("[the weapons designed in words](descriptions.md)")
-    if os.path.exists(os.path.join(folder, "models", "items-viewer.html")):
-        extras.append("[a phone viewer of the models](models/items-viewer.html) (download it, then open it)")
+    for viewer in ("items-viewer.html", "ruins-viewer.html"):
+        if os.path.exists(os.path.join(folder, "models", viewer)):
+            extras.append(f"[a phone viewer of the models](models/{viewer}) (download it, then open it)")
     if os.path.exists(os.path.join(folder, "models", "props", "objects-viewer.html")):
         extras.append("[a phone viewer of the lanterns and other objects](models/props/objects-viewer.html) "
                       "(download it, then open it)")

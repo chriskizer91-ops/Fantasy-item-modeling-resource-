@@ -1,8 +1,8 @@
 # Altar Pieces and Places
 
-Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins. Prompts written; pictures and models to come.
+Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with their props. The first prop models are three lanterns.
 
-**47 items · 33 pictures · 0 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**48 items · 34 pictures · 2 3D models.** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -56,4 +56,5 @@ Also here: [the picture prompts](prompts.md).
 | <img src="art/refs/u4-the-castle-gatehouse/objects/torn-castle-banner.png" width="120" alt="Torn Castle Banner"> | U4-p3 | Torn Castle Banner | Prop |  | not yet |
 | <img src="art/refs/u5-the-peat-cutters-hut/objects/bog-herb-jar.png" width="120" alt="Bog Herb Jar"> | U5-p1 | Bog Herb Jar | Prop |  | not yet |
 | <img src="art/refs/u5-the-peat-cutters-hut/objects/fen-witch-ward.png" width="120" alt="Fen Witch Ward"> | U5-p2 | Fen Witch Ward | Prop |  | not yet |
-| <img src="art/refs/u5-the-peat-cutters-hut/objects/foxfire-lantern.png" width="120" alt="Foxfire Lantern"> | U5-p3 | Foxfire Lantern | Prop |  | not yet |
+| <img src="art/refs/u5-the-peat-cutters-hut/objects/foxfire-lantern.png" width="120" alt="Foxfire Lantern"> | U5-p3 | Foxfire Lantern | Prop | 34 tall (lantern; 38 with bracket) cm | [GLB](models/props/u5-p3-foxfire-lantern.glb) |
+| <img src="art/refs/n1-the-cutlers-stall/objects/faire-lantern.png" width="120" alt="Faire Lantern"> | N1-p3 | Faire Lantern | Prop | 30 across the globe; 56 ring to tassel cm | [GLB](models/props/n1-p3-faire-lantern.glb) |
