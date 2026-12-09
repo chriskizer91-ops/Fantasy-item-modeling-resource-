@@ -25,6 +25,14 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
 - **Pictures on hand for objects:** 27 props, 3 now modeled. The 12 tent props' pictures (N1 to N4) are only on the
   buildings branch; only the Faire Lantern's picture and catalog row were copied here. Candles C1 to C6, charms H1 to
   H3 and books K1 to K5 have prompts but no pictures.
+- **In progress (Dec 9, evening), on his word** "we probably should have a distance version of each of these ...
+  significantly smaller and attached like already made" and "continue building the rest of the models. Just slowly
+  working through them": (1) a tool for distance versions, `tools/lod/make_far.py`, writing `models/props/far/<id>.glb`
+  and a Near/Far button on the objects page; (2) the next props, three helpers at a time with the brief in
+  `/home/claude/work/props01/BRIEF2.md` (scratch; its rules are also in `docs/modeling-brief.md`): first the Altar
+  Candlestick, the Fen Witch Ward and the Observation Ledger. The order for the other 21 and the helpers' ids are in
+  `/home/claude/work/props01/agents.md` (scratch). All 27 prop pictures are now on this branch (the 11 tent ones copied
+  unchanged from the buildings branch). A model is marked `yes` in the catalog only after the coordinator's check.
 - **When the buildings branch and this one meet,** `catalog.csv` merges with `python3 -I tools/merge_catalog.py
   altar-pieces-and-places`; `tools/build_index.py` and the root `README.md` table differ on both and need joining by
   hand (this branch already counts a shared model once and links `ruins-viewer.html`, as that branch does).
