@@ -103,7 +103,7 @@
   "file": "u1-p3-signal-lantern.glb",
   "sculpt_triangles": 2492988,
   "triangles": 12190,
-  "kb": 1027,
+  "kb": 1022,
   "size_m": [
    0.1829,
    0.3598,
@@ -131,11 +131,11 @@
   ],
   "glow_center": [
    0.0,
-   0.1235,
+   0.1236,
    0.0
   ],
   "glow_radius_m": 0.0791,
-  "glow_color": "#d475e3",
+  "glow_color": "#d474e5",
   "glow_note": "the six purple glass panes glow (brightest where he painted the pink-white light low in the front pane); none of the metal glows",
   "sides": 6,
   "view_elevation_deg": 0.0,
@@ -177,7 +177,7 @@
   "file": "u5-p3-foxfire-lantern.glb",
   "sculpt_triangles": 2664766,
   "triangles": 14756,
-  "kb": 1077,
+  "kb": 1075,
   "size_m": [
    0.2039,
    0.3821,
@@ -218,7 +218,7 @@
   "glow_note": "the six green glass panes glow, strongest where his picture is brightest (the wavy fire and the yellow-white glow at the foot of the front pane); the metal does not",
   "sides": 6,
   "view_elevation_deg": "about -7.5 at the upper band to +3 at the lower band (a slight perspective); 4 degrees turned",
-  "mount_note": "the bracket, its eye and the big ring (node 'mount') lie in the picture plane and reach to a wall on the right (+X); the bracket strap is 7 mm deep (a choice)",
+  "mount_note": "the bracket, its eye and the big ring (node 'mount') reach to a wall on the right (+X); the strap is 7 mm deep (a choice) and lies 9 mm behind the lantern's axis, where the big ring (turned 25 degrees, as painted) passes through its eye",
   "pic_view": {
    "tilt": -2.0
   },

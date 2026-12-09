@@ -6,22 +6,25 @@ How his picture was read (picture pixels; 1 px is about 0.32 mm at the proposed 
              3 degrees above). So each height is painted from its own slight angle (the table S_ROWS / S_VALS below,
              read from the curves of the dome ring, dome band, both wide bands and the flange). Rows on the outline
              (the sides) give the true heights; the front of a band sits a little higher or lower in the picture.
-             The lantern is turned 4 degrees about its upright axis: the front pane's middle is 14 px right of the
-             axis (the posts beside it are 106 px left and 134 px right of the axis at col 606).
+             The lantern is turned 4 degrees about its upright axis: the front pane's middle is 13 px right of the
+             axis (the posts beside it are about 104 px left and 130 px right of the axis at col 606).
   Sides      SIX, not eight: one full pane faces the viewer, the two panes beside it show at half width (they face
-             60 degrees away) and the outermost posts stand right on the outline (106 / 134 / 235 px from the axis
-             fit a hexagon with posts 240 px out, turned 4 degrees). No further slivers are painted.
+             60 degrees away) and the outermost posts stand right on the outline (the posts fit a hexagon with posts
+             227 px out, turned 4 degrees). No further slivers are painted.
   From the top down (rows on the outline):
-    big ring    the large round ring, outer radius 90.5 px round (599, 109), as thick as 34 px: a real open ring.
-    bracket     a flat forged iron strap in the picture plane: its upper left end is a flat round eye lying level
-                (cols 618-710, rows 65-97) and the big ring passes down through the eye's hole with a gap all round;
-                a knuckle where strap and eye meet; the strap reaches right, arcs down the right side, a riveted plate
-                with two big rivets is laid on its upright part (rows 252-414), and it ends in a small upturned curl.
-                Its depth is not in the picture: 22 px (7 mm) chosen, the plate 6 px proud of it. Read as reaching to
-                a wall on the right (+X). Bracket, eye, knuckle and big ring are the "mount" part.
-    small ring  links the big ring to the ball knob: radius 42 px to the middle of a 11 px thick wire, turned 38 degrees
-                (its right side comes forward and passes in front of the big ring, as painted); it rests on the big
-                ring and passes through the knob. It is part of the body (it does not swing on its own).
+    big ring    a real open ring: 77 px to the middle of a wire 29 px thick, centre (596, 110). He painted it 168 px
+                wide and about 188 px tall, so it is turned 25 degrees about the upright (its right side going back).
+    bracket     a flat forged iron strap: its upper left end is a flat round eye lying level (cols 615-707, rows
+                65-97); the big ring passes down through the eye's hole with about 4 px to spare all round. The strap
+                runs from the eye to the right, arcs down the right side, has a riveted plate with two big rivets on
+                its upright part (rows 252-414), and ends in a small upturned curl. Its depth is not in the picture:
+                22 px (7 mm) chosen, the plate 6 px proud of it. It lies 27 px (9 mm) behind the lantern's axis, where
+                the turned big ring passes, and is read as reaching to a wall on the right (+X). Bracket, eye and big
+                ring are the "mount" part.
+    small ring  links the big ring to the ball knob: 42 px to the middle of a wire 21 px thick, turned 38 degrees the
+                other way (its right side comes forward and passes in front of the big ring, as painted). The two
+                rings are then about 63 degrees apart, enough for one to hang in the other: it hangs 1.5 px clear of
+                the big ring and passes into the knob. Part of the body (it does not swing on its own).
     knob        a ball, radius 23 px, on the cap.
     cap         a small dome with a rounded brim (radius 80 px at rows 300-304).
     vent        a round collar, radius 64 px, rows 314-350, with 12 upright slots: painted dark and sunk a little
@@ -30,25 +33,30 @@ How his picture was read (picture pixels; 1 px is about 0.32 mm at the proposed 
                 the posts and two round holes per panel (painted dark, sunk a little, not cut through), the dome's
                 lower band with six studs, then the wide upper band (radius 250 px, rows 495-541) with six ball studs
                 over the posts. Moss on the right shoulder is paint and relief.
-    body        six riveted posts (26 x 18 px) at the corners, each with two ball studs; six flat panes. Each pane has
-                a cusped arched frame (traced from the front pane, made even left to right) standing on a thin plate,
-                the green glass is set behind the frame, and a little ball stud sits above each arch.
+    body        six riveted posts (26 x 18 px) at the corners, each with two ball studs; six flat panes. Each pane's
+                opening is traced from his front pane (ARCH_L, made even left to right): straight sides, a cusp, a
+                side lobe, a second cusp and a round top lobe, with rounded corners at the foot. A cusped frame 13 px
+                wide stands round the arch down to the lower cusps, a sill runs along the foot, both on a thin plate;
+                the glass sits behind; a little ball stud sits above each arch.
     glow        the six glass panes: everything he painted behind the glass (the wavy green fire, the yellow-white
                 glow at the foot of the middle pane) is painted on the pane. The glow map follows his brightness.
-                The three panes the picture shows keep their own paint; the three hidden ones copy the front pane
-                turned round the axis, so its bright fire repeats on every hidden pane.
-    base        the wide lower band (radius 252 px, rows 909-958) with six studs, a bowl with a ring of pointed
-                petals (paint and relief, sunk where he painted the gaps dark), a flat flange (radius 165 px), three
-                ball feet under its rim (two show, at the sides; the third is behind), a turned finial with a ring,
-                a collar and a ball (radius 28.5 px, bottom at row 1207).
-  Hidden sides: round parts keep his paint up to 72 degrees round from the front; beyond that each point copies the
-  same place one, two or three panels round (60, 120, 180 degrees), so posts, ribs, studs and petals line up; the
-  seams are blended. The back of the bracket copies its front straight through (its rivets go through, so the back
-  has rivet heads too).
+                The three panes the picture shows keep their own paint (the two side panes are painted softer and
+                paler by him, and are seen at half width, so they are softer still on the model); the three hidden
+                ones copy the front pane turned round the axis, so its bright fire repeats on every hidden pane.
+    base        the wide lower band (radius 252 px, rows 909-958) with six studs; a bowl with raised flat leaves and
+                pointed hollows between them (cut 6 px deep where his picture shows them: about 56 and 15 degrees
+                left of the front pane, 12 and 53 degrees right; round the back they follow the paint's turn, two
+                per panel); a flat flange (radius 165 px); three ball feet under its rim (two show, at the sides; the
+                third is behind); a turned finial with a ring, a collar and a ball (radius 28.5 px, bottom row 1207).
+  Hidden sides: round parts keep his paint up to 72 degrees round from the front on the left and 60 on the right (his
+  right side carries a purple rim light); beyond that each point copies the same place one, two or three panels
+  round (60, 120, 180 degrees), so posts, ribs, studs and hollows line up; the seams are blended. The back of the
+  bracket copies its front straight through (its rivets go through, so the back has rivet heads too); its edges take
+  their colour from just inside his outline, not from the purple rim light on it.
 Size (proposal): the lantern is 34 cm from the top of its small ring to the bottom of the finial ball; the bracket
 and big ring in proportion as painted.
-Origin: the point the lantern hangs from (where the small ring rests on the big ring), y = 0 there, the lantern below,
-up +Y, his painted front toward +Z. Nodes: body, glow, mount.
+Origin: the point the lantern hangs from (the top of the small ring's hole, where it hangs on the big ring), y = 0
+there, the lantern below, up +Y, his painted front toward +Z. Nodes: body, glow, mount.
 """
 import os, sys, time, json
 import numpy as np
@@ -759,8 +767,9 @@ def main():
                   "yellow-white glow at the foot of the front pane); the metal does not",
         sides=6,
         view_elevation_deg="about -7.5 at the upper band to +3 at the lower band (a slight perspective); 4 degrees turned",
-        mount_note="the bracket, its eye and the big ring (node 'mount') lie in the picture plane and reach to a wall "
-                   "on the right (+X); the bracket strap is 7 mm deep (a choice)",
+        mount_note="the bracket, its eye and the big ring (node 'mount') reach to a wall on the right (+X); the strap "
+                   "is 7 mm deep (a choice) and lies 9 mm behind the lantern's axis, where the big ring (turned 25 "
+                   "degrees, as painted) passes through its eye",
         pic_view=dict(tilt=-2.0),
     )
     finish(parts, P, scale, origin, extra, t0, info["sm"])

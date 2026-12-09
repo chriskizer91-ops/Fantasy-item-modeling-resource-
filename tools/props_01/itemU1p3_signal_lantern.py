@@ -377,10 +377,11 @@ def weld(V, F, tol=1e-6):
 
 
 # His compass rose (measured on the front pane, 1 unit = 1.096 picture pixels there): a four-pointed star inside the
-# ring, its points tucked under the ring (46 up and down, 43 to the sides, notches 12.5 from the middle), and four
-# separate spikes outside the ring carrying the points on (bases on the ring, tips 80 up and down, 68 to the sides).
-STAR = dict(cy=1.0, up=46.0, side=43.0, notch=12.5, w0=-7.0, w1=4.5,
-            spikes=((0, 1, 49.0, 80.0, 6.5), (1, 0, 45.0, 68.0, 6.5), (0, -1, 48.0, 81.0, 6.5), (-1, 0, 45.0, 68.0, 6.5)),
+# ring, its points tucked under the ring (46 up and down, 43 to the sides, notches 16 from the middle, each point a
+# little full-bellied: 8.3 wide half way out), and four separate spikes outside the ring carrying the points on (bases
+# on the ring, tips 80 up and down, 68 to the sides).
+STAR = dict(cy=1.0, up=46.0, side=43.0, notch=16.0, belly=(0.52, 8.3), w0=-7.0, w1=4.5,
+            spikes=((0, 1, 50.0, 80.0, 7.3), (1, 0, 46.0, 68.0, 7.6), (0, -1, 50.0, 81.0, 7.3), (-1, 0, 46.0, 68.0, 7.6)),
             sw0=-7.5, sw1=1.0, swt=-4.0)
 ROSE_U = -2.5      # he painted the compass rose 2.5 units left of the face's middle
 
@@ -389,10 +390,17 @@ def star(k, step, game, hx=H0):
     """The compass rose's star: four ridged points (a fan from a raised middle, so every point is a real ridge) and
     the four spikes outside the ring (each a ridged arrowhead, closed underneath)."""
     out = []
-    for i, (tx, ty) in enumerate(((0, STAR["up"]), (STAR["side"], 0), (0, -STAR["up"]), (-STAR["side"], 0))):
+    fb, hb = STAR["belly"]
+    tips = [(0, STAR["up"]), (STAR["side"], 0), (0, -STAR["up"]), (-STAR["side"], 0)]
+    for i, (tx, ty) in enumerate(tips):
+        ax = np.array([tx, ty]) / np.hypot(tx, ty); pp = np.array([ax[1], -ax[0]])      # pp: clockwise side
+        ln = np.hypot(tx, ty)
         out.append((tx, ty))
-        a = np.pi / 4 - i * np.pi / 2                    # the notch after this point, going clockwise
+        out.append(tuple(ax * ln * fb + pp * hb))                     # the point's clockwise flank
+        a = np.pi / 4 - i * np.pi / 2                                  # the notch after this point, going clockwise
         out.append((STAR["notch"] * np.cos(a), STAR["notch"] * np.sin(a)))
+        nx, ny = tips[(i + 1) % 4]; ax2 = np.array([nx, ny]) / np.hypot(nx, ny); ln2 = np.hypot(nx, ny)
+        out.append(tuple(ax2 * ln2 * fb - np.array([ax2[1], -ax2[0]]) * hb))   # the next point's other flank
     out = np.array(out)
     P2 = np.r_[[[0.0, 0.0]], out]
     Wv = np.r_[STAR["w1"], np.full(len(out), STAR["w0"])]
@@ -604,7 +612,7 @@ def plate_mesh(k, step, game):
 
 SPOKES = dict(top_meet=51.0, low_out=-172.5, low_meet=-36.0)   # the bars meet at the ring's top and bottom
 H_BAR_Y = 1.5
-ROSE_RING = dict(rx=39.5, ry=44.5, cy=1.0)            # the compass ring is painted taller than wide
+ROSE_RING = dict(rx=40.6, ry=45.0, cy=1.0, half_w=6.3)   # the compass ring: painted taller than wide, a broad band
 
 
 def rose_u(k):
@@ -621,7 +629,7 @@ def bars_meshes(k, step, game):
 
 
 def compass_ring_mesh(k, step, game):
-    return ring_on_face(k, rose_u(k), ROSE_RING["cy"], (ROSE_RING["rx"], ROSE_RING["ry"]), 4.5, 5.0, W_GLASS + 5.5,
+    return ring_on_face(k, rose_u(k), ROSE_RING["cy"], (ROSE_RING["rx"], ROSE_RING["ry"]), ROSE_RING["half_w"], 5.0, W_GLASS + 5.5,
                         step, game)
 
 
