@@ -189,3 +189,33 @@ not paint, and that turns the usual order round.
   coarse. A mirrored back can share the front's texture.
 - **What it doesn't solve:** his finest facets stay paint on bigger real planes; faint lines in dark areas are a
   best guess; crystal doesn't look deep, because the models have one plain material.
+
+## What the lanterns taught (three props: a standing iron lantern, a bracket lantern, a paper globe)
+
+A weapon is a nearly flat shape seen side-on. A lantern is round or many-sided, seen from the front, and the picture
+shows about a third of it. The five steps are the same; the reading of the picture is what changes.
+
+- **Count the sides before anything else, and count them from the panes.** If the front pane shows at full width and
+  the two beside it at about half, there are six sides; at about 0.7 there are eight. Two of the three first readings
+  were wrong (eight for six; five hoops for seven), so the helper counts again and the picture wins.
+- **Find where the picture looks from, level by level.** Rims and bands are ellipses. If they arch up in the middle
+  the lantern is seen from below, if they dip it is seen from above, and a close view changes angle from top to
+  bottom (the paper globe: 10 degrees at the ring, 3 at the bottom). Paint each height through its own small tilt.
+- **Build every side as real shape,** then paint the hidden sides by turning a seen stretch round the middle by a
+  whole number of panels, so posts, ribs, studs and rivets line up all the way round.
+- **Every pane copies the front pane.** The side panes he painted are squeezed to half width and soft; turned to face
+  the viewer they are muddy. Copying the front pane's glass onto all of them keeps each crisp. The price: from his own
+  angle the side panes are brighter and sharper than he painted. Say so in the report.
+- **Keep the paint as sharp as his picture.** A lantern has many small parts, and the usual layout spreads them thin
+  (0.6 texture pixels for each pixel of his picture looked blurred). Unroll each part and pack the pieces, let sides
+  that carry the same paint share one piece of the texture, and aim for one texture pixel per picture pixel or better.
+- **Light in the air is not lantern.** A painted halo round the globe is left out of the cut-out; the page adds its
+  own soft halo when the light is on.
+- **Lit glass and paper are solid paint with a glow map,** brightest where he painted it brightest and black on the
+  metal. Small pierced work (vent slots, dome holes, linked bands) is painted dark and pressed in. Rings are real
+  holes, and two linked rings must be turned so one truly hangs in the other.
+- **Name the parts for what a game does with them:** `body`, `glow`, `charm` for what hangs loose (a tassel), `mount`
+  for a wall bracket that stays still. A hanging lantern's origin is its hang point, so it swings about the origin.
+- **Check it turned.** His angle beside the model is not enough for a round thing: look at every pane face-on, at the
+  back, from above and below, and once with the glow dimmed in a side light to see that the metalwork is real shape.
+- **`python3 -I` still writes `__pycache__`.** Use `python3 -I -B`.

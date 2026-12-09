@@ -93,6 +93,27 @@ Add these to the brief for his faceted designs (batch 5, `tools/fantasy_weapons_
 - Glow only where the picture shows a part lit from inside, and keep it modest.
 - Report every depth the picture doesn't show as a proposal, and the grip's width and depth at the proposed size.
 
+## Extra rules for an object that is not flat (lanterns and other props)
+
+Add these to the brief for a prop (`tools/props_01/`). The full brief the three lantern helpers had is the model.
+
+- Read `docs/technique.md`, "What the lanterns taught", and the three lantern scripts: the Faire Lantern for a round
+  body and for packing the texture, the Foxfire Lantern for a many-sided body, linked rings and a bracket.
+- Work out the real shape first and write it at the top of the script: how many sides (counted from the panes), the
+  angle the picture looks from at each level, the radius at each height. The coordinator's reading is a guess; the
+  picture wins, and the hand-back says where they differ.
+- Build it all the way round. Paint hidden sides from seen sides turned round the middle by whole panels. All lit
+  panes copy the front pane.
+- Nodes: `body`, `glow` (lit glass or paper, with the glow map), `charm` (only what hangs loose), `mount` (only a
+  fixed bracket). Up is +Y, his side faces +Z. Origin: the middle of the base for a thing that stands, the hang point
+  for a thing that hangs.
+- Save in the numbers: `catalog_id`, `kind`, `group_label: "Props"`, `origin`, `size_note`, `base_point`, `top_point`,
+  `hang_point`, `glow_center`, `glow_radius_m`, `glow_color`, `glow_note`, `sides`, `view_elevation_deg`, `pic_view`.
+- Game model 8,000 to 15,000 triangles, GLB under about 1.3 MB (up to about 1.6 MB if a 2048 px colour map is what
+  keeps the paint sharp). Paint at one texture pixel per picture pixel or better.
+- Check every pane face-on, the back, above and below, and once with the glow dimmed in a side light.
+- Run the tools with `python3 -I -B`, and item scripts through the batch's lock.
+
 ## For the coordinator: describing a picture
 
 Say what each part is and how thick it should be, but let the helper choose how to build it. In batch 2 the brief told

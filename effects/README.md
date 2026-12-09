@@ -39,6 +39,20 @@ and one small file per model), with a list of the models still being built. It i
 privately and updated while a batch is being made:
 `python3 -I tools/effects/build_live_page.py out_folder status.json fantasy-weapons:<id> ...`
 
+## Objects that are not weapons (lanterns and other props)
+
+`tools/effects/build_objects_viewer.py` builds the partner page for objects: the same Plain, Shadow and Fate looks
+(with no `blade` part the effects run over the whole model), plus two buttons that show only when they apply.
+
+- **Light on / off**: for a model with a glow map. The glow flickers gently and a soft halo in the model's
+  `glow_color` sits at its `glow_center`.
+- **Sway**: for a model that hangs (its `hang_point` is the origin). It swings and settles like a lantern that was
+  nudged. A `mount` part (a wall bracket) stays still, and a bracket lantern swings front to back.
+
+`python3 -I -B tools/effects/build_objects_viewer.py out.html altar-pieces-and-places/props:<id> ...`
+`tools/effects/objects_strip.py` shoots each object lit, unlit, in Shadow, in Fate and mid-sway into one strip and
+reports page errors. `build_live_page.py --objects out_folder status.json ...` makes the same page as a folder.
+
 ## Hanging parts that dangle
 
 `dangle.js` makes a weapon's hanging part (the GLB node named `charm`: a ribbon, cord, feathers, a bell, a lantern)
