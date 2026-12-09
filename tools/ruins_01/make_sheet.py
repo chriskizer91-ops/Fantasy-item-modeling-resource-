@@ -6,8 +6,9 @@ left, right, the empty room inside; then the model from above (the open roof) an
 Run:  python3 -I make_sheet.py out.jpg [id]      (id as in manifest.json; default the old stone house)
 For the round tower (u1-the-broken-watchtower) the page also has his four inside walls beside the model's,
 the look up the shaft, the look down from the stair's broken end and the look in through the breach. For the
-gatehouse (u4-the-castle-gatehouse): his four passage walls and the passage in perspective beside the model's, the
-walk's start, under the portcullis, the vault, the passage both ways, the crest, the banner and the broken top.
+gatehouse (u4-the-castle-gatehouse): his four passage walls and the passage in perspective beside the model's, from
+above, behind each wall stub, the battlements, the walk's start, under the portcullis, the vault, the passage both
+ways, the crest, the banner, the broken top and the banner tower's back.
 Draws with render.py (one headless Chrome).
 """
 import json, os, sys
@@ -203,35 +204,49 @@ GATE = {
             ("right", GR_ + "side-views-left-and-right.png", (880, 0, 1774, 860), "RIGHT SIDE", "Model, right side",
              dict(az=90, el=0, center=[4.25, 4.69, -0.86], half=5.95), "out"),
             ("p_front", GR_ + "gate-passage-interior-four-walls.png", (0, 0, 764, 460), "Passage: FRONT (entry)",
-             "Model, looking out the front", dict(persp=True, pos=[0.0, 1.7, -2.0], look=[0.0, 2.6, 3.0], fov=68), "in"),
+             "Model, looking out the front", dict(persp=True, pos=[0.0, 1.7, -1.15], look=[0.0, 2.6, 3.0], fov=70), "in"),
             ("p_left", GR_ + "gate-passage-interior-four-walls.png", (772, 0, 1536, 460), "Passage: LEFT wall",
              "Model, left wall", dict(persp=True, pos=[1.75, 1.7, 0.0], look=[-2.0, 2.0, 0.0], fov=72), "in"),
             ("p_back", GR_ + "gate-passage-interior-four-walls.png", (0, 512, 764, 972), "Passage: BACK",
-             "Model, looking out the back", dict(persp=True, pos=[0.0, 1.7, 2.0], look=[0.0, 2.6, -3.0], fov=68), "in"),
+             "Model, looking out the back", dict(persp=True, pos=[0.0, 1.7, 1.0], look=[0.0, 2.6, -3.0], fov=70), "in"),
             ("p_right", GR_ + "gate-passage-interior-four-walls.png", (772, 512, 1536, 972), "Passage: RIGHT wall",
              "Model, right wall", dict(persp=True, pos=[-1.75, 1.7, 0.0], look=[2.0, 2.0, 0.0], fov=72), "in"),
             ("p_empty", GR_ + "gate-passage-empty-interior.png", None, "The passage", "Model, from the front arch",
-             dict(persp=True, pos=[0.0, 1.7, 3.6], look=[0.0, 2.3, -3.0], fov=62), "in"),
+             dict(persp=True, pos=[0.0, 1.7, 2.6], look=[0.0, 2.3, -3.0], fov=62), "in"),
         ],
         corners=[("fr", 40, 22, "Model, front-right corner"), ("fl", -40, 22, "Model, front-left corner"),
                  ("br", 140, 26, "Model, back-right corner"), ("bl", -140, 26, "Model, back-left corner")],
         extra=[("top", dict(az=0, el=90, center=[-0.5, 0, 1.5], half=12.5), "From above"),
-               ("walk", dict(persp=True, pos=[0.0, 1.6, 9.0], look=[0.0, 3.4, 3.0], fov=62),
+               ("above_back", dict(az=200, el=52, center=[0.0, 3.0, -1.5], half=11.0), "From above, behind"),
+               ("stubL_back", dict(persp=True, pos=[-3.0, 3.0, -7.6], look=[-7.7, 2.0, -3.9], fov=60),
+                "Behind the left wall stub"),
+               ("stubR_back", dict(persp=True, pos=[1.3, 3.0, -6.9], look=[6.5, 2.0, -3.9], fov=60),
+                "Behind the right wall stub"),
+               ("battle", dict(persp=True, pos=[-1.5, 12.5, 6.0], look=[-4.65, 9.5, 0.5], fov=50),
+                "The banner tower's battlements"),
+               ("battleg", dict(persp=True, pos=[1.5, 10.5, 6.5], look=[0.0, 7.8, 1.5], fov=50),
+                "The gate's battlements"),
+               ("slit_back", dict(persp=True, pos=[-3.5, 2.6, -7.5], look=[-5.4, 3.0, -1.9], fov=50),
+                "Banner tower's back: its slits"),
+               ("walk", dict(persp=True, pos=[0.0, 1.6, 7.9], look=[0.0, 3.4, 1.9], fov=62),
                 "The walk's start: eye 1.6 m on the road"),
-               ("under", dict(persp=True, pos=[0.0, 1.6, 3.4], look=[0.0, 5.0, 1.0], fov=80),
-                "Under the arch, looking up"),
+               ("under", dict(persp=True, pos=[0.0, 1.6, 1.6], look=[0.0, 5.5, 0.0], fov=80),
+                "Under the portcullis, looking up"),
                ("vault", dict(persp=True, pos=[0.0, 1.6, 0.0], look=[0.0, 6.0, -0.4], fov=85), "The vault from below"),
-               ("mid_rear", dict(persp=True, pos=[0.0, 1.6, 0.3], look=[0.0, 1.9, -6.0], fov=70),
-                "Middle of the passage, looking out the back"),
-               ("mid_front", dict(persp=True, pos=[0.0, 1.6, -0.3], look=[0.0, 1.9, 6.0], fov=70),
-                "Middle of the passage, looking out the front"),
-               ("crest", dict(persp=True, pos=[0.4, 6.4, 7.2], look=[0.0, 6.55, 3.0], fov=34), "The crest close up"),
+               ("mid_rear", dict(persp=True, pos=[0.0, 1.6, 0.6], look=[0.0, 2.6, -6.0], fov=88),
+                "Mid-passage, looking out the back"),
+               ("mid_front", dict(persp=True, pos=[0.0, 1.6, -0.6], look=[0.0, 2.6, 6.0], fov=88),
+                "Mid-passage, looking out the front"),
+               ("crest", dict(persp=True, pos=[0.4, 6.4, 6.1], look=[0.0, 6.55, 1.9], fov=34), "The crest close up"),
                ("banner", dict(persp=True, pos=[-4.4, 4.4, 9.5], look=[-5.0, 4.6, 2.4], fov=46), "The banner close up"),
                ("banner_back", dict(persp=True, pos=[-7.6, 2.8, 3.8], look=[-5.0, 4.4, 2.4], fov=55),
                 "The banner from the side (its back)"),
                ("broken_top", dict(persp=True, pos=[7.0, 14.0, 5.0], look=[4.25, 8.4, 0.0], fov=40),
                 "Into the broken tower's top")],
     )}
+
+
+SQUARE_G = ("top", "above_back", "under", "vault", "banner", "banner_back")
 
 
 def main_gate(out, bid, man):
@@ -250,7 +265,7 @@ def main_gate(out, bid, man):
     for v, az, el, _ in T["corners"]:
         specs.append(dict(name=v, az=az, el=el, w=1000, h=900, center=[-0.3, 4.6, -0.5], half=7.4))
     for v, sp, _ in T["extra"]:
-        specs.append(dict(name=v, **sp, w=1000, h=1000 if v in ("top", "under", "vault", "banner", "banner_back") else 760))
+        specs.append(dict(name=v, **sp, w=1000, h=1000 if v in SQUARE_G else 760))
     files, names = render(os.path.join(TMP, bid), glb, specs)
     R = {os.path.basename(f)[len(bid) + 1:-4]: Image.open(f).convert("RGB") for f in files}
     print("nodes in the GLB:", names)
@@ -269,8 +284,9 @@ def main_gate(out, bid, man):
         if v == "main":                   # right after his painting: the model as a player sees it
             for (va, *_, la2), (vb, *_, lb2) in zip(T["corners"][0::2], T["corners"][1::2]):
                 rows.append((la2, lb2, fit(R[va], TILE, 640, BG), fit(R[vb], TILE, 640, BG)))
-    ex = {v: (lab, fit(R[v], TILE, TILE if v in ("top", "under", "vault", "banner", "banner_back") else 530)) for v, _, lab in T["extra"]}
-    order = [("top", "walk"), ("under", "vault"), ("mid_rear", "mid_front"), ("crest", "broken_top"), ("banner", "banner_back")]
+    ex = {v: (lab, fit(R[v], TILE, TILE if v in SQUARE_G else 530)) for v, _, lab in T["extra"]}
+    order = [("top", "above_back"), ("stubL_back", "stubR_back"), ("battle", "battleg"), ("walk", "crest"), ("under", "vault"),
+             ("mid_rear", "mid_front"), ("broken_top", "slit_back"), ("banner", "banner_back")]
     for a, b in order:
         A, Bq = ex[a][1], ex[b][1]
         hh = max(A.height, Bq.height)
@@ -296,6 +312,8 @@ def main_gate(out, bid, man):
         (f"Banner tower {tw['banner']['diameter']} m across, {tw['banner']['merlon_tops']} m to its merlons", INK),
         (f"Broken tower {tw['broken']['diameter']} m across, {tw['broken']['highest_stub']} m at its highest", INK),
         (f"Front with the wall stubs {wm['length']} m wide", INK),
+        (f"Gate block between the towers, {wm['depth']:.1f} m deep", INK),
+        ("Wall stubs 0.8 m thick, every merlon 0.45 m thick", INK),
         ("No door: an open gateway you walk through", SOFT),
     ]
     head_h = 170; lab_h = 46

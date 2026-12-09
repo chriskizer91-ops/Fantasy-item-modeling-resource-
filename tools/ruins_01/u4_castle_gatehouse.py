@@ -40,7 +40,9 @@ HOW HIS PICTURES WERE READ (all in collections/altar-pieces-and-places/art/; the
   Where pictures disagree, the OUTSIDE four views decide the shape and the passage is painted to fit (see the
   notes at each part). The main ones:
     - the passage pictures are drawn at their own scale: they are fitted to the passage the outside views make (4.0 m
-      wide, 6.0 m long face to face, its pointed vault 5.9 m up, one slit window in each side wall);
+      wide, 3.8 m long face to face, its pointed vault 5.9 m up, one slit window in each side wall); his passage walls
+      are drawn longer (six corbels each) than the gate block his outside views draw, so only their middle stretch
+      is used and the vault has three ribs between its end arches;
     - his side views draw the base ledge higher (1.8 m) than the FRONT and REAR views (1.1 m): the FRONT view decides;
     - the wall stubs reach further back in the side views than in the FRONT view: each is one straight wall turned so
       it reaches about as far as both draw it (and clear of the towers' slit windows);
@@ -53,15 +55,18 @@ HOW HIS PICTURES WERE READ (all in collections/altar-pieces-and-places/art/; the
   SIZE (PROPOSAL; Christopher, Dec 9 2026: rooms should be roomier than drawn, doors person-sized): the passage is
   4.0 m wide between its walls (a castle gate a cart could use) and that sets the scale of the FRONT and REAR views
   (50 pixels a metre). The towers keep his drawn size at that scale: the banner tower is 4.1 m across (4.7 m over
-  its top ring), the broken one 3.7 m (4.3 m); the banner tower's merlons are 10.2 m up, the broken tower's highest
-  stub 10.3 m. The built front (towers and wall stubs) is about 18 m wide. The passage is 6.0 m long from the front
-  face to the rear face (his side views draw the gate block no deeper than the towers, about 4 m; it is made 6.0 m
-  as asked, so the gate block stands 1 m proud of the towers in front and behind).
+  its top ring), the broken one 3.7 m (4.3 m); the banner tower's merlons are about 10.2 m up, the broken tower's
+  highest stub 10.3 m. The built front (towers and wall stubs) is about 18 m wide. The gate block sits between the
+  towers, no deeper than they are (his pictures): the passage is 3.8 m long from the front face to the rear face, the
+  banner tower's round front 0.15 m forward of the arch's face and the broken tower's level with it (their flared
+  bases further). Its front wall is 0.75 m thick (three moulded orders and the portcullis slot), its rear wall 0.6 m;
+  the vaulted stretch between them is 2.45 m. The walls of the wall stubs are 0.8 m thick, every parapet and merlon
+  0.45 m.
 
   The front arch is 4.0 m wide above its capitals (2.85 m up; 3.2 m between the clustered columns at the foot) and
   5.62 m to its crown; the rear arch 3.0 m wide, 4.75 m to its crown; the portcullis's spike tips 2.86 m up.
 
-  Run       python3 u4_castle_gatehouse.py  (about 5 minutes; SK=2.0, about 2.7 million sculpt triangles). QUICK=1
+  Run       python3 u4_castle_gatehouse.py  (about 5 minutes; SK=2.0, about 2.6 million sculpt triangles). QUICK=1
             for a fast low-detail try, U4_PREVIEW=1 to write it to /home/claude/work/ruins01/u4/preview/ instead.
   Nodes     house (towers, gate block, arches, passage, vault, wall stubs, crest, rear brackets), portcullis (its own
             node, origin at the top middle of the lattice, so a game can slide it up and down on Y), banner (the
@@ -86,7 +91,7 @@ from cutout import save_cutout
 
 NAME, TITLE = "u4-the-castle-gatehouse", "The Castle Gatehouse"
 QUICK = os.environ.get("QUICK") == "1"
-SK = 2.6 if QUICK else float(os.environ.get("SK", "2.0"))   # sculpt spacing multiplier (2.0: about 2.8 million triangles)
+SK = 2.6 if QUICK else float(os.environ.get("SK", "2.0"))   # sculpt spacing multiplier (2.0: about 2.6 million triangles)
 TEX_BIG = int(os.environ.get("TEX", "1024" if QUICK else "4096"))
 TEX_SMALL = TEX_BIG // 2
 # U4_PREVIEW=1: write the GLB and the numbers to /home/claude/work/ruins01/u4/preview/ (not the models folder)
@@ -105,18 +110,39 @@ def wrap180(d):
     return (np.asarray(d, float) + 180) % 360 - 180
 
 
+def round_corners(P, r=0.05, n=4, min_turn=25.0):
+    """A polyline with each sharp corner (turning more than min_turn degrees) replaced by a short curve of about
+    radius r: the merlons' and broken tops' edges are worn round like his, not knife-sharp."""
+    P = np.asarray(P, float); out = [P[0]]
+    for i in range(1, len(P) - 1):
+        a, v, b = P[i - 1], P[i], P[i + 1]
+        la, lb = np.linalg.norm(a - v), np.linalg.norm(b - v)
+        if la < 1e-9 or lb < 1e-9:
+            continue
+        u1, u2 = (a - v) / la, (b - v) / lb
+        turn = 180.0 - np.degrees(np.arccos(np.clip(u1 @ u2, -1, 1)))
+        if turn < min_turn:
+            out.append(v); continue
+        rr = min(r, 0.45 * la, 0.45 * lb)
+        p1, p2 = v + u1 * rr, v + u2 * rr
+        for t in np.linspace(0, 1, n):
+            out.append((1 - t) ** 2 * p1 + 2 * (1 - t) * t * v + t ** 2 * p2)
+    out.append(P[-1])
+    return np.array(out)
+
+
 # ------------------------------------------------------------------ size and layout (PROPOSAL)
 PW = 2.0                       # half the passage's width (the front arch's clear opening, 4.0 m)
-ZF, ZR = 3.0, -3.0             # the gate block's front and rear faces
-ZFI, ZRI = 2.2, -2.3           # where the front and rear walls end inside: the vault runs between these
-ZPORT = 2.3                    # the portcullis's plane (in a slot behind the front arch)
+ZF, ZR = 1.9, -1.9             # the gate block's front and rear faces: it sits between the towers, no deeper than they are
+ZFI, ZRI = 1.15, -1.3          # where the front (0.75 m thick) and rear (0.6 m) walls end inside: the vault runs between
+ZPORT = 1.25                   # the portcullis's plane (in a slot in the front arch's soffit, 0.65 m behind its face)
 BX0, BX1 = -2.8, 2.75          # the gate block's sides
 WALK_Y = 6.8                   # the walkway on top of the gate block, behind the parapets
-PAR_T = 0.4                    # parapet thickness
+PAR_T = 0.45                   # parapet thickness (the merlons are solid blocks this thick)
 FRONT_ARCH = dict(half=PW, spring=2.85, crown=5.62)       # clear opening above the capitals (FRONT view)
 REAR_ARCH = dict(half=1.5, spring=2.9, crown=4.75)        # clear opening (REAR view: columns 1222 to 1370, crown row 427)
 VAULT = dict(half=PW, spring=3.0, crown=5.9)              # the passage's pointed barrel vault
-SLIT_PASS = dict(z=1.0, y0=1.5, y1=2.85, w=0.26)          # one slit window in each side wall (a recess)
+SLIT_PASS = dict(z=-0.05, y0=1.5, y1=2.85, w=0.26)        # one slit window in each side wall (a recess), mid-passage
 
 TOWERS = {
     # middle x, body radius, base ledge, string course, corbels' foot, ring foot, ring top, top, roof / rubble floor
@@ -227,7 +253,8 @@ print(f"crest: {CREST_M.sum()} pixels, banner: {BANNER_M.sum()} pixels")
 
 # ------------------------------------------------------------------ the towers' views
 # Slit windows (angle from +Z toward +X, bottom, top), read in each view at three times size. They are recesses
-# 0.25 m deep (the towers have no doors and cannot be entered: closed shells), their glass painted from his slits.
+# 0.25 m deep (the towers have no doors and cannot be entered: closed shells), their backs dark with a warm glow
+# at the foot (the colours of his slits' insides).
 SLITS = {"banner": [(-53, 5.0, 7.0), (-92, 5.0, 7.0), (-140, 5.0, 7.0), (31, 2.0, 3.9), (-92, 2.0, 3.9), (-159, 2.0, 3.9)],
          "broken": [(13, 5.75, 7.35), (51, 5.4, 7.2), (90, 5.4, 7.2), (131, 5.4, 7.2), (172, 5.4, 7.2),
                     (13, 1.8, 3.8), (90, 1.8, 3.8), (172, 1.8, 3.8)]}
@@ -314,6 +341,13 @@ for _t in TVIEWS.values():
         v["W"] = TW_FOUR if v["pic"] is FOUR else TW_SIDE
         v["leaf"] = LEAF_FOUR if v["pic"] is FOUR else LEAF_SIDE
 STONE = [(0.015, 0.12, 0.028), (0.005, 0.025, 0.005)]       # stone relief from his light and dark: (small, big, amount) m
+# his slit windows' insides (FRONT and REAR views): the dark of the opening and the warm light low in the warm ones
+_slit_in = poly_mask(FOUR.fg.shape, sum([slit_boxes(t, vn) for t, vn in (("banner", "front"), ("banner", "rear"),
+                                                                           ("broken", "front"), ("broken", "rear"))], []))
+_slit_in = nd.binary_erosion(_slit_in, iterations=3) & FOUR.fg
+SLIT_DARK = np.median(FOUR.pic[_slit_in & (_fv < 0.22)], 0)
+SLIT_WARM = np.median(FOUR.pic[_slit_in & (_fh > 12) & (_fh < 55) & (_fv > 0.45) & (_fs > 0.35)], 0)
+print("  slit insides: dark", SLIT_DARK.round(), "warm", SLIT_WARM.round())
 
 
 def _level(tname):
@@ -389,7 +423,10 @@ def tower_paint_fn(tname, Rfn, bump_fn=None):
 # Behind the banner (FRONT view, 37 degrees left to 14 right of the front, 2.2 to 7.4 m up) his FRONT view shows only
 # the banner; the wall there copies the REAR view's plain stone at the same height (turned half way round), so the
 # gaps between the banner's tails show real wall (no slit windows are there in the REAR view).
-PATCHES = {"banner": [(-40.0, 17.0, 2.0, 7.6, "rear", 180.0)]}
+# The REAR view draws the banner tower's lower back slit (columns 1554-1588, rows 466-566) 6 degrees away from where
+# the model has it; filled with shifted stone it showed as a mismatched patch, so that stretch (2 to 4 m up, 146 to
+# 172 degrees round toward the back) copies the REAR view's plain stone 30 degrees further round at the same height.
+PATCHES = {"banner": [(-40.0, 17.0, 2.0, 7.6, "rear", 180.0), (-172.0, -146.0, 1.75, 4.25, "rear", -30.0)]}
 
 
 def tower_macro_fn(tname, Rfn, bump_fn=None):
@@ -558,9 +595,10 @@ def top_profile(tname):
         # degrees), 19 degrees wide, embrasure sills at the ring's top
         ph = np.arange(s0, s0 + 360.0001, 0.25)
         def hgt(p):
-            q = wrap180(p - 10.0)
-            m = np.abs(wrap180(q - 36.0 * np.round(q / 36.0))) < 9.5
-            return np.where(m, T["top"], T["ring1"])
+            # each merlon a little different, as his are: up to 8 cm lower or higher, a degree or so wider or narrower
+            q = wrap180(p - 10.0); k = np.round(q / 36.0)
+            m = np.abs(wrap180(q - 36.0 * k)) < 9.5 + 1.4 * (h01(k, 61.0) - 0.5)
+            return np.where(m, T["top"] + 0.16 * (h01(k, 63.0) - 0.5), T["ring1"])
         hh = hgt(ph)
         prof = [(ph[0], hh[0])]
         for i in range(1, len(ph)):
@@ -574,6 +612,12 @@ def top_profile(tname):
             prof += [(a0, y), (a1, y)]
     prof = np.array(prof, float)
     return prof[::-1]
+
+
+def top_q_of(tname):
+    """The tower top's outline in its face coordinates (metres round the wall, height), corners worn round."""
+    prof = top_profile(tname)
+    return round_corners(np.c_[prof[:, 0] * D2R * TOWERS[tname]["R0"], prof[:, 1]], r=0.06)
 
 
 def build_tower(tname):
@@ -596,8 +640,7 @@ def build_tower(tname):
     paint_b = tower_paint_fn(tname, R_body, string_bump); macro_b = tower_macro_fn(tname, R_body, string_bump)
     ring_wall(f"{tname}_body", RB, body, holes, paint_b, macro_b, 0.02 * SK, 0.33, rows, (TL, TH), (1.0, 0.6))
     # the top ring: its outside (painted from the views, the merlons or the broken top) and its inside
-    prof = top_profile(tname)
-    top_q = np.c_[prof[:, 0] * D2R * R0, prof[:, 1]]
+    top_q = top_q_of(tname)
     out_ol = np.r_[[[u(s0), T["ring0"]], [u(s0 + 360), T["ring0"]]], top_q]
     in_ol = np.r_[[[u(s0), T["floor"]], [u(s0 + 360), T["floor"]]], top_q]
     paint_r = tower_paint_fn(tname, R_ring); macro_r = tower_macro_fn(tname, R_ring)
@@ -607,17 +650,18 @@ def build_tower(tname):
     # caps: the tops of the merlons and the broken edges, from the outside face of the ring to its inside
     Qs = densify(top_q, 0.02 * SK, closed=False)
     keep = np.r_[True, np.linalg.norm(np.diff(Qs, axis=0), axis=1) > 1e-7]; Qs = Qs[keep]
-    n2 = -B.outward2d(Qs)                          # the run goes right to left: outward (up) is its left-hand normal
+    n2 = B.outward2d(Qs)                           # the run goes right to left: its right-hand normal is outward (up)
     _, ho = paint_r(Qs, colour=False)
     Po = RRo.to3d(Qs, ho); Pi = RRi.to3d(Qs)
     na = max(4, int(np.ceil(PARA / (0.02 * SK))))
     V, F, s, tt = B.loft(Po, Pi, na)
     n3 = np.repeat(to3d_dir(Qs, n2, R0), na, 0)
     st = np.repeat(Qs, na, 0) + np.repeat(-n2, na, 0) * (tt * PARA)[:, None]
-    V = V + n3 * (0.012 * np.sin(np.pi * tt) * B.h01(np.round(np.repeat(Qs[:, 0], na) / 0.45), 3.0))[:, None]
+    # domed a little across the thickness (3 to 4.5 cm), block by block: worn, not sawn
+    V = V + n3 * ((0.03 + 0.015 * B.h01(np.round(np.repeat(Qs[:, 0], na) / 0.45), 3.0)) * np.sin(np.pi * tt))[:, None]
     F = B.orient(V, F, n3[F].mean(1))
     Qg = densify(top_q, 0.4, closed=False); keep = np.r_[True, np.linalg.norm(np.diff(Qg, axis=0), axis=1) > 1e-7]; Qg = Qg[keep]
-    ng = -B.outward2d(Qg)
+    ng = B.outward2d(Qg)
     Vg, Fg, _, _ = B.loft(RRo.to3d(Qg, macro_r(Qg)), RRi.to3d(Qg), 2)
     Fg = B.orient(Vg, Fg, np.repeat(to3d_dir(Qg, ng, R0), 2, 0)[Fg].mean(1))
     uv_part(f"{tname}_caps", V, F, st, lambda st_: grey(st_, 5.0), "house", TH, 0.45, game=lambda a=Vg, b=Fg: (a, b))
@@ -665,29 +709,53 @@ def build_tower(tname):
         axis_c = (Po.mean(0) + Pn.mean(0)) / 2
         F = B.orient(V, F, axis_c - V[F].mean(1))
         Vg, Fg, _, _ = B.loft(Po, Pn, 2, closed=True); Fg = B.orient(Vg, Fg, axis_c - Vg[Fg].mean(1))
-        uv_part(f"{tname}_slit{i}_side", V, F, np.c_[s, tt * SLIT_D], lambda st_: grey(st_, 11.0 + i, 0.8), "house",
+        # the sides darken toward the back (little light gets in)
+        uv_part(f"{tname}_slit{i}_side", V, F, np.c_[s, tt * SLIT_D],
+                lambda st_, i=i: grey(st_, 11.0 + i, 0.8) * (1.0 - 0.55 * np.clip(np.asarray(st_)[:, 1:2] / SLIT_D, 0, 1)), "house",
                 TL if y1 < SPLIT_Y else TH, 0.5, game=lambda a=Vg, b=Fg: (a, b))
-        # the glass at the back: from the view that sees this slit best (his slit's own dark or warm pane)
-        vbest = max([v for v in TVIEWS[tname] if not v.get("mirror")], key=lambda v: float(view_weight(v, np.array([phi]))[0]))
+        # the back: a dark opening (his slits' dark insides), warm at the bottom where his warm slits glow; the same
+        # from every side (it used to copy a view's pixels there, which from the sides caught his pale frames)
         P2, F2 = B.face2d(Qo, [], 0.02 * SK)
         Vb = RBn.to3d(P2); F2 = B.orient(Vb, F2, RBn.frame(P2[F2].mean(1))[2])
-        def glass(st_, v=vbest, phi=phi, y0=y0, y1=y1):
-            st_ = np.asarray(st_, float)
-            c = view_col(v, phi, T["R"]) + st_[:, 0] * v["k"] * 0.8
-            r = v["rows"](y0 + (st_[:, 1] - y0) * 0.92 + 0.05)
-            return v["pic"].colour(c, r)
+        vbest = max([v for v in TVIEWS[tname] if not v.get("mirror")], key=lambda v: float(view_weight(v, np.array([phi]))[0]))
+        cs = view_col(vbest, phi, T["R"]) + np.linspace(-0.06, 0.06, 5)[:, None] * vbest["k"]
+        rs = vbest["rows"](np.linspace(y0 + 0.1, y1 - 0.3, 9))[None, :]
+        cs, rs = [np.ravel(q) for q in np.broadcast_arrays(cs, rs)]
+        hh, ss, vv = hsv(vbest["pic"].colour(cs, rs)[None])
+        warm_k = float(np.mean((hh[0] > 12) & (hh[0] < 55) & (vv[0] > 0.45)))
+        def glass(st_, y0=y0, y1=y1, wk=warm_k):
+            st_ = np.asarray(st_, float); y = st_[:, 1]
+            w = (0.55 + 0.35 * min(1.0, wk * 4)) * B.smoothstep(y0 + 0.7, y0 + 0.02, y)
+            nz = 1.0 + 0.10 * (B.h01(np.round(st_[:, 0] / 0.03) + 31 * np.round(y / 0.05), 7.0) - 0.5)
+            return (SLIT_DARK[None] * (1 - w[:, None]) + SLIT_WARM[None] * w[:, None]) * nz[:, None]
+        def glow(P, y0=y0, wk=warm_k):
+            return (0.35 + 0.35 * min(1.0, wk * 4)) * B.smoothstep(y0 + 0.75, y0 + 0.02, P[:, 1])
         stg = np.c_[(P2[:, 0] - u(ph)) * R_body(T, P2[:, 1]) / R0, P2[:, 1]]
-        Cg = glass(stg)
-        hh, ss, vv = hsv(Cg[None])
-        warm = float(np.mean((hh[0] > 12) & (hh[0] < 55) & (vv[0] > 0.45)))
         Pgg, Fgg = B.face2d(Qo, [], 0.5); Vgg = RBn.to3d(Pgg); Fgg = B.orient(Vgg, Fgg, RBn.frame(Pgg[Fgg].mean(1))[2])
         uv_part(f"{tname}_slit{i}_glass", Vb, F2, stg, glass, "house", TL if y1 < SPLIT_Y else TH, 0.5,
-                game=lambda a=Vgg, b=Fgg: (a, b), emis=(0.55 if warm > 0.15 else 0.12))
+                game=lambda a=Vgg, b=Fgg: (a, b), emis=glow)
     return RB, RRo, RRi
 
 
 TOWER_RINGS = {k: build_tower(k) for k in TOWERS}
 print(f"towers {time.time() - t0:.0f} s")
+
+
+# ---- the passage walls' stone (gate-passage-interior-four-walls.png, LEFT and RIGHT: 98 pixels a metre): copied here,
+# before the gate block, because the arches' jambs are laid in it too
+_ph, _ps, _pv = hsv(PASS.img)
+_pwall = poly_mask(PASS.fg.shape, [[(850, 140), (1470, 140), (1470, 432), (850, 432)], [(850, 653), (1462, 653), (1462, 945), (850, 945)]])
+_pfox = nd.binary_dilation(leafy(_ph, _ps, _pv) & ~((_ps < 0.5) & (_ph > 35) & (_ph < 75)), iterations=3) & poly_mask(
+    PASS.fg.shape, [[(850, 340), (1470, 340), (1470, 432), (850, 432)], [(850, 853), (1462, 853), (1462, 945), (850, 945)]])
+_pslit = poly_mask(PASS.fg.shape, [[(964, 168), (987, 168), (987, 268), (964, 268)], [(1316, 678), (1339, 678), (1339, 778), (1316, 778)]])
+_pstone = ~nd.binary_dilation(leafy(_ph, _ps, _pv), iterations=2) & (_pv > 0.12)
+PASS_W = fill_copy(PASS, _pwall, _pfox | _pslit, _pstone, period=(52, 36))
+PASS_B = B.BlockStone(PASS, _pwall & ~_pfox & ~nd.binary_dilation(_pslit, iterations=25) & _pstone, 98.0, 0.52, 0.36, cover=0.9)
+P_STONE = [(0.010, 0.08, 0.016), (0.003, 0.015, 0.003)]
+# the jambs' and columns' stone evened toward his towers' lilac stone (GREY_B: his FRONT and REAR views' tower walls,
+# unlit; the jambs and columns his FRONT view draws are lit orange by the passage, which smeared when copied)
+JAMB_GAIN = np.clip(GREY_B.target / np.maximum(PASS_B.target, 1.0), 0.75, 1.3)
+print('  jamb gain', np.round(JAMB_GAIN, 2))
 
 
 # ------------------------------------------------------------------ the gate block: front, arches, crest, rear, parapets
@@ -753,9 +821,11 @@ def order_profile(W, n_orders, step_d, d_end, r=0.055, cavetto=0.012):
 
 
 def arch_surround(name, clear, outer_drawn, z_face, depth_dir, n_orders, step_d, d_end, picfn, mat, weight, n_arch=70,
-                  n_side=14):
+                  n_side=14, seed=0.0):
     """The moulded orders of an arch, run along the clear opening from the ground on one side over the crown to the
-    other. The outer edge follows the outer moulding his view draws. picfn(x, y) -> colour from his view."""
+    other. The outer edge follows the outer moulding his view draws. picfn(x, y) -> colour from his view. Below the
+    capitals the jambs are laid in courses of his passage stone, block by block (his views show the jambs half hidden
+    behind the columns and lit orange by the passage: copied from there they smeared)."""
     P2, N2 = B.pointed_arch(clear["half"], clear["spring"], clear["crown"], n=n_arch, y0=-0.3, n_side=n_side)
     Wd = ray_hit(P2, N2, outer_drawn)
     Wd = np.where(np.isnan(Wd), np.nanmin(Wd), Wd)
@@ -801,12 +871,24 @@ def arch_surround(name, clear, outer_drawn, z_face, depth_dir, n_orders, step_d,
     stf = np.repeat(Pf, Kf, 0) + np.repeat(Nf, Kf, 0) * (nnf + fdf[None, :]).ravel()[:, None]
     wantf = np.repeat(-np.c_[Nf, np.zeros(ns)], Kf, 0) - D[None]
     Ff = B.orient(Vf, Ff, wantf[Ff].mean(1))
-    # relief from his view's light and dark, along the surface normal
+    # (along the arch, across the profile) in metres, and the height: for the jambs' courses
+    yf = np.repeat(Pf[:, 1], Kf)
+    stf = np.c_[stf, np.repeat(sf, Kf), np.tile(wf * Wf.mean(), ns) + 0.0 * yf, yf]
+    sp = clear["spring"]
+    def jamb_w(y):
+        return B.smoothstep(sp + 0.12, sp - 0.12, np.asarray(y, float))
+    # relief: his view's light and dark above the capitals, the courses' joints below
     Nv = L.vertex_normals(Vf, Ff)
     c_, r_ = stf[:, 0], stf[:, 1]
-    Vf = Vf + Nv * picfn(c_, r_, bump=True)[:, None]
+    _, hj = B.grid_paint(PASS_B, stf[:, 3], stf[:, 2], seed=seed, relief=True)
+    wj = jamb_w(yf)
+    Vf = Vf + Nv * (picfn(c_, r_, bump=True) * (1 - wj) + hj * 0.8 * wj)[:, None]
     F = B.orient(V, F, want[F].mean(1))
-    return uv_part(name, Vf, Ff, stf, lambda st_: picfn(st_[:, 0], st_[:, 1]), "house", mat, weight,
+    def paint(st_):
+        st_ = np.asarray(st_, float); w = jamb_w(st_[:, 4])[:, None]
+        Cj = B.grid_paint(PASS_B, st_[:, 3], st_[:, 2], seed=seed) * JAMB_GAIN
+        return picfn(st_[:, 0], st_[:, 1]) * (1 - w) + Cj * w
+    return uv_part(name, Vf, Ff, stf, paint, "house", mat, weight,
                    game=lambda a=V, b=F: (a, b)), (P2, N2, Wd)
 
 
@@ -830,29 +912,31 @@ def rear_pic(x, y, bump=False):
 # further in, so the way in is 3.2 m wide between them (his view: columns 398 to 557 at the foot)
 FRONT_OUTER = outer_arch(2.62, 2.85, 6.3)
 _fa, (FA_P, FA_N, FA_W) = arch_surround("front_arch", FRONT_ARCH, FRONT_OUTER, ZF, (0, 0, -1.0), 3, 0.2, ZF - ZFI,
-                                         front_pic, GA, 1.0)
+                                         front_pic, GA, 1.0, seed=141.0)
 # REAR: plainer, two broad orders (his REAR view: outer moulding 2.52 m each side, crown 5.82 m; the clear opening
 # 3.0 m wide, springing at 2.9 m, crown 4.75 m), narrower than the passage behind it
 REAR_OUTER = outer_arch(2.52, 2.9, 5.82)
 _ra, (RA_P, RA_N, RA_W) = arch_surround("rear_arch", REAR_ARCH, REAR_OUTER, ZR, (0, 0, 1.0), 2, 0.25, ZRI - ZR,
-                                         rear_pic, GA, 1.0)
+                                         rear_pic, GA, 1.0, seed=151.0)
 FA_EDGE = FA_P + FA_N * FA_W[:, None]          # the outer edge of the front orders (the front face's hole)
 RA_EDGE = RA_P + RA_N * RA_W[:, None]
 
 
-def merlon_top(x0, x1, merlons, top, sill):
-    """A parapet's top outline from x1 back to x0: merlons (x from, x to) at `top`, embrasures at `sill`."""
+def merlon_top(x0, x1, merlons, top, sill, seed=0.0):
+    """A parapet's top outline from x1 back to x0: merlons (x from, x to) at about `top` (each a few cm higher or
+    lower, its top a little tilted, as his are), embrasures at `sill`, the corners worn round."""
     pts = [(x1, sill)]
-    for a, b in sorted(merlons, reverse=True):
-        pts += [(b, sill), (b, top), (a, top), (a, sill)]
+    for k, (a, b) in enumerate(sorted(merlons, reverse=True)):
+        tb = top + 0.10 * (h01(k, 71.0 + seed) - 0.5); ta = tb + 0.05 * (h01(k, 73.0 + seed) - 0.5)
+        pts += [(b, sill), (b, tb), (a, ta), (a, sill)]
     pts.append((x0, sill))
-    return np.array(pts, float)
+    return round_corners(np.array(pts, float), r=0.05)
 
 
 FRONT_MERLONS = [(-2.30, -1.66), (-1.36, -0.72), (-0.32, 0.32), (0.72, 1.36), (1.66, 2.30)]
 REAR_MERLONS = [(-2.44, -1.84), (-1.44, -0.84), (-0.44, 0.16), (0.52, 1.06), (1.46, 2.02)]
-F_TOP = merlon_top(BX0, BX1, FRONT_MERLONS, 8.15, 7.6)
-R_TOP = merlon_top(BX0, BX1, REAR_MERLONS, 8.15, 7.6)
+F_TOP = merlon_top(BX0, BX1, FRONT_MERLONS, 8.15, 7.6, 0.0)
+R_TOP = merlon_top(BX0, BX1, REAR_MERLONS, 8.15, 7.6, 5.0)
 
 
 def face_with_arch(edge, top):
@@ -890,7 +974,7 @@ print(f"gate faces {time.time() - t0:.0f} s")
 # ---- the clustered columns at the arch's jambs: a big shaft under the clear soffit and two smaller ones in the
 # orders' corners, each with a base and a bell capital; painted from his view where they stand (FRONT: columns
 # 330 to 398 and 557 to 620; REAR: plainer, two shafts)
-def shaft(name, x, z, r, y0, y1, cap_y, picfn, mat, weight, n_around=None):
+def shaft(name, x, z, r, y0, y1, cap_y, picfn, mat, weight, n_around=None, around=False):
     def rad(t, q):
         y = y0 + (y1 - y0) * t
         base = 0.045 * B.smoothstep(0.42, 0.30, y) + 0.03 * B.smoothstep(0.12, 0.06, y)
@@ -901,13 +985,91 @@ def shaft(name, x, z, r, y0, y1, cap_y, picfn, mat, weight, n_around=None):
     path = np.c_[np.full(n, x), np.linspace(y0, y1, n), np.full(n, z)]
     na = n_around or int(np.clip(2 * np.pi * r / (0.01 * SK), 12, 64))
     V, F = L.tube(path, rad, n_around=na, up=(1.0, 0, 0))
-    st = V[:, [0, 1]].copy()
-    V = V + L.vertex_normals(V, F) * picfn(st[:, 0], st[:, 1], bump=True)[:, None] * 0.6
+    # around=True: painted at (the angle round the shaft, height), for a column swatch, else at (x, y); the angle is
+    # kept as its sine and cosine (so the bake can blend across the back of the shaft without a jump) and taken back
+    # out with atan2 when painting
+    if around:
+        th = np.arctan2(V[:, 0] - x, V[:, 2] - z)
+        st = np.c_[np.sin(th), V[:, 1], np.cos(th)]
+        pf = lambda st_, bump=False: picfn(np.arctan2(st_[:, 0], st_[:, 2]), st_[:, 1], bump=bump, r=r)
+    else:
+        st = V[:, [0, 1]].copy()
+        pf = lambda st_, bump=False: picfn(st_[:, 0], st_[:, 1], bump=bump)
+    V = V + L.vertex_normals(V, F) * pf(st, bump=True)[:, None] * 0.6
     def game():
         k = 9
         Pg = np.c_[np.full(k, x), np.linspace(y0, y1, k), np.full(k, z)]
         return L.tube(Pg, lambda t, q: rad(t, q), n_around=10, up=(1.0, 0, 0))
-    return uv_part(name, V, F, st, lambda st_: picfn(st_[:, 0], st_[:, 1]), "house", mat, weight, game=game)
+    return uv_part(name, V, F, st, lambda st_: pf(st_), "house", mat, weight, game=game)
+
+
+# The columns are painted from his stone columns: the big round shaft at the left of his passage FRONT·ENTRY picture
+# (columns 33 to 60, its middle at 46.5; its moulded capital rows 105-145, its drums rows 145-365, each drum joint as he
+# drew it, its base rows 365-428), wrapped round each shaft (his column's width across the shaft's front and back
+# alike) and fitted to the shaft's height. His FRONT view draws the same columns too small (and lit orange by the
+# passage) to paint from.
+COL_C, COL_HALF = 46.5, 10.0
+# his column is drawn lit from the front (a bright stripe down its middle, dark at its sides): that light is taken
+# out (each picture column of the swatch is evened to the swatch's mean, band by band: capital, drums, base), so the
+# shaft keeps his drums, joints and mottling but no painted light, which would show as stripes once it is round
+_cb_rows = {"cap": (105, 145), "shaft": (145, 365), "base": (365, 428)}
+_colmean = {}
+for _k, (_r0, _r1) in _cb_rows.items():
+    _m = PASS.pic[_r0:_r1, 20:75].mean(0)
+    _m = nd.gaussian_filter1d(_m, 1.5, axis=0)
+    _colmean[_k] = (_m, PASS.pic[_r0:_r1, 34:60].reshape(-1, 3).mean(0))
+COL_GAIN = np.clip(GREY_B.target / np.maximum(_colmean["shaft"][1], 1.0), 0.75, 1.35)
+print("  column gain", np.round(COL_GAIN, 2))
+
+
+def col_even(c, band):
+    m, tgt = _colmean[band]
+    k = np.clip(np.asarray(c, float) - 20.0, 0, m.shape[0] - 1.001)
+    i = np.floor(k).astype(int); f = (k - i)[:, None]
+    mc = m[i] * (1 - f) + m[np.minimum(i + 1, m.shape[0] - 1)] * f
+    return tgt[None] / np.maximum(mc, 8.0)
+
+
+def col_pic(cap_y, base_top=0.42, half=COL_HALF):
+    """pic(angle round the shaft, height, r=its radius): his column swatch walked back and forth round the shaft (an
+    even number of times, so it meets itself at the back), each pass his column's width at about his own scale."""
+    yc = cap_y - 0.30
+    def pic(th, y, bump=False, r=0.12):
+        th = np.asarray(th, float); y = np.asarray(y, float)
+        n_w = 2 * max(1, int(round(2 * np.pi * r * 98.0 / (4 * half))))
+        u = 2 * tri((th + np.pi) / (2 * np.pi) * n_w) - 1
+        r = np.where(y < base_top, 428.0 - np.clip(y, 0, base_top) / base_top * 63.0,
+                     np.where(y > yc, 145.0 - np.clip((y - yc) / 0.30, 0, 1) * 40.0, 365.0 - (y - base_top) / (yc - base_top) * 220.0))
+        c = np.where(y < base_top, 52.0 + 6.0 * u, COL_C + half * u)
+        if bump:
+            return PASS.bump(c, r, 98.0, P_STONE)
+        ev = np.where((y < base_top)[:, None], col_even(c, "base"), np.where((y > yc)[:, None], col_even(c, "cap"), col_even(c, "shaft")))
+        return PASS.colour(c, r) * ev * COL_GAIN
+    return pic
+
+
+def impost(name, x0, x1, z0, z1, ytop, h=0.24, n=None, mat=None):
+    """A moulded stone capital block over a cluster of shafts: an ogee widening upward, a sunk fillet, a square top
+    band, its edges worn round; painted from his columns' moulded capitals (the same picture, rows 105-145)."""
+    U, Fu = B.cube_mesh(n or max(4, int(0.5 / (0.012 * SK))))
+    Ug, Fug = B.cube_mesh(3)
+    cx_, cz_, hx, hz = (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2
+    def plc(Uu):
+        q = Uu / (np.sum(np.abs(Uu) ** 8, 1) ** (1 / 8))[:, None]
+        t = (q[:, 1] + 1) / 2
+        inset = 0.075 * (1 - B.smoothstep(0.0, 0.6, t)) ** 1.4 + 0.018 * np.exp(-((t - 0.70) / 0.05) ** 2)
+        return np.c_[cx_ + q[:, 0] * (hx - inset), ytop - h + t * h, cz_ + q[:, 2] * (hz - inset)], q, t
+    V, q, t = plc(U)
+    u = q[:, 0] * hx + q[:, 2] * hz
+    st = np.c_[u, V[:, 1]]
+    def paint(st_):
+        st_ = np.asarray(st_, float)
+        c = 34.0 + tri(st_[:, 0] * 2.5) * 24.0; r = 145.0 - np.clip((st_[:, 1] - (ytop - h)) / h, 0, 1) * 40.0
+        return PASS.colour(c, r) * col_even(c, "cap") * COL_GAIN
+    Vg, _, _ = plc(Ug)
+    cen = np.array([cx_, ytop - h / 2, cz_])
+    Fu = B.orient(V, Fu, (V - cen)[Fu].mean(1)); Fug = B.orient(Vg, Fug, (Vg - cen)[Fug].mean(1))
+    return uv_part(name, V, Fu, st, paint, "house", GA if mat is None else mat, 1.0, game=lambda a=Vg, b=Fug: (a, b))
 
 
 CAP_F = FRONT_ARCH["spring"]
@@ -915,20 +1077,19 @@ for sgn in (-1, 1):
     tag = "l" if sgn < 0 else "r"
     # (n out from the clear edge, d back from the face, radius)
     for k, (n_, d_, r_) in enumerate([(-0.25, 0.56, 0.16), (0.11, 0.31, 0.09), (0.31, 0.11, 0.09)]):
-        shaft(f"front_col_{tag}{k}", sgn * (PW + n_), ZF - d_, r_, -0.05, CAP_F, CAP_F, front_pic, GA, 1.0)
+        shaft(f"front_col_{tag}{k}", sgn * (PW + n_), ZF - d_, r_, -0.05, CAP_F, CAP_F, col_pic(CAP_F, half=12.0 if r_ > 0.12 else 8.0),
+              GA, 1.0, around=True)
     for k, (n_, d_, r_) in enumerate([(0.58, 0.13, 0.10), (0.08, 0.36, 0.08)]):
         shaft(f"rear_col_{tag}{k}", sgn * (REAR_ARCH["half"] + n_), ZR + d_, r_, -0.05, REAR_ARCH["spring"], REAR_ARCH["spring"],
-              lambda x, y, bump=False: rear_pic(x, y, bump), GA, 1.0)
-
-# the abacus on the front columns: one moulded slab over each cluster, where the arch springs
-for sgn in (-1, 1):
-    U, Fu = B.cube_mesh(max(3, int(0.6 / (0.012 * SK))))
-    x0, x1 = sorted([sgn * (PW - 0.32), sgn * (PW + 0.48)]); z0_, z1_ = ZF - 0.72, ZF + 0.02
-    def plc(Uu, x0=x0, x1=x1, z0_=z0_, z1_=z1_):
-        return np.c_[x0 + (Uu[:, 0] + 1) / 2 * (x1 - x0), CAP_F - 0.10 + (Uu[:, 1] + 1) / 2 * 0.10, z0_ + (Uu[:, 2] + 1) / 2 * (z1_ - z0_)]
-    V = plc(U); Ug, Fg = B.cube_mesh(2); Vg = plc(Ug)
-    uv_part(f"front_abacus_{'l' if sgn < 0 else 'r'}", V, Fu, V[:, [0, 1]], lambda st_: front_pic(st_[:, 0], st_[:, 1]), "house", GA, 1.0,
-            game=lambda a=Vg, b=Fg: (a, b))
+              col_pic(REAR_ARCH["spring"], half=8.0), GA, 1.0, around=True)
+    # a moulded capital block on each shaft where the arch springs (his columns: each shaft has its own, and in a
+    # cluster they meet)
+    for k, (n_, d_, r_) in enumerate([(-0.25, 0.56, 0.16), (0.11, 0.31, 0.09), (0.31, 0.11, 0.09)]):
+        xc, zc, e = sgn * (PW + n_), ZF - d_, r_ + 0.07
+        impost(f"front_capital_{tag}{k}", xc - e, xc + e, zc - e, min(zc + e, ZF + 0.03), CAP_F + 0.09, h=0.22, n=8 if QUICK else None)
+    for k, (n_, d_, r_) in enumerate([(0.58, 0.13, 0.10), (0.08, 0.36, 0.08)]):
+        xc, zc, e = sgn * (REAR_ARCH["half"] + n_), ZR + d_, r_ + 0.06
+        impost(f"rear_capital_{tag}{k}", xc - e, xc + e, max(zc - e, ZR - 0.03), zc + e, REAR_ARCH["spring"] + 0.08, h=0.2, n=8 if QUICK else None)
 
 # ---- the crest: his gold scrollwork with the crescent moon over the plum heart, a raised carved piece on the front
 # face over the arch's crown; its outline is his gold and plum pixels (columns 360-605, rows 270-395), its relief his
@@ -949,7 +1110,8 @@ def crest_paint(P, N):
     return GOLD.colour(c, r) * np.where(N[:, 2] < -0.2, 0.55, 1.0)[:, None]
 proj_part("crest", Vc, Fc, crest_paint, "house", GA, 1.6, budget=2600)
 
-# ---- the gate block's sides (where it stands proud of the towers), the parapets' backs and tops, the walkway
+# ---- the gate block's sides (the short returns between its corners and the towers' round walls), the parapets'
+# backs and tops, the walkway
 SIDE_STEP = 0.02 * SK
 def grey_face(seed, shade=1.0):
     def paint(P2):
@@ -973,15 +1135,16 @@ for zs, top, tag in ((1.0, F_TOP, "front"), (-1.0, R_TOP, "rear")):
          grey_face(31.0 + zs, 0.9), "house", GA, SIDE_STEP, 0.6, game_step=0.5)
     Qs = densify(top, 0.02 * SK, closed=False)
     keep = np.r_[True, np.linalg.norm(np.diff(Qs, axis=0), axis=1) > 1e-7]; Qs = Qs[keep]
-    n2 = -B.outward2d(Qs)
+    n2 = B.outward2d(Qs)                           # outward (up, and out of the merlons' sides)
     na = max(4, int(PAR_T / (0.02 * SK)))
     Po = np.c_[Qs, np.full(len(Qs), zs * ZF)]; Pi = np.c_[Qs, np.full(len(Qs), zb)]
     V, F, s_, tt = B.loft(Po, Pi, na)
     n3 = np.repeat(np.c_[n2, np.zeros(len(n2))], na, 0)
+    V = V + n3 * ((0.025 + 0.012 * B.h01(np.round(np.repeat(Qs[:, 0], na) / 0.4), 9.0 + zs)) * np.sin(np.pi * tt))[:, None]
     F = B.orient(V, F, n3[F].mean(1))
     st = np.c_[np.repeat(Qs[:, 0], na) + np.repeat(Qs[:, 1], na) * 0.0, tt * PAR_T + np.repeat(Qs[:, 1], na)]
     Vg, Fg, _, _ = B.loft(np.c_[top, np.full(len(top), zs * ZF)], np.c_[top, np.full(len(top), zb)], 2)
-    Fg = B.orient(Vg, Fg, np.repeat(np.c_[-B.outward2d(top), np.zeros(len(top))], 2, 0)[Fg].mean(1))
+    Fg = B.orient(Vg, Fg, np.repeat(np.c_[B.outward2d(top), np.zeros(len(top))], 2, 0)[Fg].mean(1))
     uv_part(f"parapet_{tag}_caps", V, F, st, lambda st_, z=zs: grey(st_, 41.0 + z), "house", GA, 0.6, game=lambda a=Vg, b=Fg: (a, b))
 # the walkway: the gate block's flat top between the parapets and the two towers (flagged stone)
 def walk_outline():
@@ -991,27 +1154,17 @@ def walk_outline():
     zz = np.linspace(-zk_j, zk_j, 13); right = np.c_[tk["cx"] - np.sqrt(tk["R"] ** 2 - zz ** 2), zz]
     zz2 = np.linspace(zb_j, -zb_j, 13); left = np.c_[tb["cx"] + np.sqrt(tb["R"] ** 2 - zz2 ** 2), zz2]
     return np.r_[[[BX0, zb], [BX1, zb]], right, [[BX1, zt], [BX0, zt]], left]
-flat("walkway", walk_outline(), [], lambda P: np.c_[P[:, 0], np.full(len(P), WALK_Y), P[:, 1]], [0, 1.0, 0],
-     lambda P2: (B.grid_paint(GREY_B, P2[:, 0] * 0.8, P2[:, 1] * 0.8, seed=51.0) * 0.92, np.zeros(len(P2))), "house", GA,
-     SIDE_STEP, 0.5, game_step=0.8)
+# (the walkway itself is laid after the road, below: it is paved like the road)
 print(f"gate block {time.time() - t0:.0f} s")
 
 
 # ------------------------------------------------------------------ the passage
 # Side walls: his LEFT picture is the -X wall (on your left as you walk in from the front), RIGHT the +X wall. Both
 # are near-flat elevations: 98 pixels a metre (the floor at row 430 / 943; the corbels where the vault springs, 3.0 m
-# up, rows 135 / 648), the stone keeping its own shape. Each window is put where the model's slit window is (1.0 m
-# behind the front end of the vault): LEFT column = 975 + 98 (1.0 - z), RIGHT column = 1327 + 98 (z - 1.0). The ends
-# of his walls (the clustered columns) are not used for the walls; the foxgloves at the foot are modelled.
-_ph, _ps, _pv = hsv(PASS.img)
-_pwall = poly_mask(PASS.fg.shape, [[(850, 140), (1470, 140), (1470, 432), (850, 432)], [(850, 653), (1462, 653), (1462, 945), (850, 945)]])
-_pfox = nd.binary_dilation(leafy(_ph, _ps, _pv) & ~((_ps < 0.5) & (_ph > 35) & (_ph < 75)), iterations=3) & poly_mask(
-    PASS.fg.shape, [[(850, 340), (1470, 340), (1470, 432), (850, 432)], [(850, 853), (1462, 853), (1462, 945), (850, 945)]])
-_pslit = poly_mask(PASS.fg.shape, [[(964, 168), (987, 168), (987, 268), (964, 268)], [(1316, 678), (1339, 678), (1339, 778), (1316, 778)]])
-_pstone = ~nd.binary_dilation(leafy(_ph, _ps, _pv), iterations=2) & (_pv > 0.12)
-PASS_W = fill_copy(PASS, _pwall, _pfox | _pslit, _pstone, period=(52, 36))
-PASS_B = B.BlockStone(PASS, _pwall & ~_pfox & ~nd.binary_dilation(_pslit, iterations=25) & _pstone, 98.0, 0.52, 0.36, cover=0.9)
-P_STONE = [(0.010, 0.08, 0.016), (0.003, 0.015, 0.003)]
+# up, rows 135 / 648), the stone keeping its own shape. Each window is put where the model's slit window is (in the
+# middle of the passage, z -0.05): LEFT column = 975 + 98 (zs - z), RIGHT column = 1327 + 98 (z - zs). His walls are
+# drawn longer (six corbels) than the model's passage, so only their middle stretch is used. The ends of his walls
+# (the clustered columns) are not used for the walls; the foxgloves at the foot are modelled.
 SLIT_PC = {-1: (975.0, 430.0, 1.0), 1: (1327.0, 943.0, -1.0)}       # per wall: window column, floor row, direction of z
 
 
@@ -1065,7 +1218,7 @@ _wall_col = np.median(PASS.pic[_pwall & _pstone & ~_pfox], 0)
 VAULT_GAIN = np.clip(_vault_col / np.maximum(_wall_col, 1), 0.55, 1.1)
 VP, VN = B.pointed_arch(VAULT["half"], VAULT["spring"], VAULT["crown"], n=int(60 / SK * 1.5) + 8)
 VS = np.r_[0, np.cumsum(np.linalg.norm(np.diff(VP, axis=0), axis=1))]
-RIB_Z = np.linspace(ZFI - 0.17, ZRI + 0.17, 8)
+RIB_Z = np.linspace(ZFI - 0.17, ZRI + 0.17, 5)       # the end ribs and three between (his walls have six: the passage is shorter)
 
 
 def vault_paint(st):
@@ -1173,7 +1326,7 @@ Vg = np.concatenate(BGV); Fg = np.concatenate(BGF)
 Fg = B.orient(Vg, Fg, (Vg - np.c_[np.zeros(len(Vg)), np.full(len(Vg), VAULT["crown"] - 0.1), np.repeat(RIB_Z[1:-1], len(Ug))])[Fg].mean(1))
 uv_part("vault_bosses", V, F, np.concatenate(BS), boss_paint, "house", PS, 1.0, game=lambda a=Vg, b=Fg: (a, b))
 
-# corbels under the six middle ribs on each wall (his LEFT picture: a carved bracket under each rib, columns 1020-1060,
+# corbels under the middle ribs on each wall (three: his LEFT picture has six along a longer wall; a carved bracket under each rib, columns 1020-1060,
 # rows 108-140), painted from that corbel
 CORB_BOX = (1022.0, 104.0, 38.0, 38.0)
 def corbel_paint(st):
@@ -1198,27 +1351,26 @@ cen = lambda W: np.c_[np.sign(W[:, 0]) * (PW + 0.2), np.full(len(W), VAULT["spri
 F = B.orient(V, F, (V - cen(V))[F].mean(1)); Fg = B.orient(Vg, Fg, (Vg - cen(Vg))[Fg].mean(1))
 uv_part("pass_corbels", V, F, np.concatenate(CS), corbel_paint, "house", PS, 1.0, game=lambda a=Vg, b=Fg: (a, b))
 
-# clustered columns at the four corners of the passage, carrying the end arches (his LEFT and RIGHT pictures: the
-# columns at each end of the wall, columns 780-845 and 1470-1530), painted from those columns
-def end_col_pic(side, front):
-    # (picture column of the cluster's middle, floor row): the LEFT picture's left end is the front, RIGHT's right end
-    if side < 0:
-        return (812.0, 430.0) if front else (1502.0, 430.0)
-    return (1497.0, 943.0) if front else (812.0, 943.0)
+# clustered columns at the four corners of the passage, carrying the end arches (his LEFT and RIGHT pictures: three
+# shafts at each end of each wall), painted like the arches' columns from his FRONT·ENTRY column with its drums, the
+# painted light taken out (copied straight from the ends of his LEFT and RIGHT walls they came out as orange stripes)
 for side in (-1, 1):
     for front in (True, False):
         zc = ZFI if front else ZRI; sz = 1.0 if front else -1.0
-        c0, r0 = end_col_pic(side, front)
-        def cpic(a, y, bump=False, c0=c0, r0=r0):
-            c = c0 + np.asarray(a, float) * 98.0; r = r0 - 98.0 * np.asarray(y, float)
-            return PASS.bump(c, r, 98.0, P_STONE) if bump else PASS.colour(c, r)
         for k, (dx, dz, r_) in enumerate([(0.14, 0.14, 0.12), (0.08, 0.36, 0.075), (0.36, 0.08, 0.075)]):
             x = side * (PW - dx); z = zc - sz * dz
             shaft(f"pass_col_{'l' if side < 0 else 'r'}{'f' if front else 'b'}{k}", x, z, r_, -0.05, VAULT["spring"], VAULT["spring"],
-                  lambda xx, y, bump=False, x=x, z=z, cp=cpic: cp((xx - x) + (dx if False else 0.0), y, bump), PS, 1.0)
+                  col_pic(VAULT["spring"], half=10.0 if r_ > 0.1 else 7.0), PS, 1.0, around=True)
+            e = r_ + 0.06
+            impost(f"pass_capital_{'l' if side < 0 else 'r'}{'f' if front else 'b'}{k}", x - e, x + e, z - e, z + e,
+                   VAULT["spring"] + 0.06, h=0.2, n=8 if QUICK else None, mat=PS)
 
-# the paving: the empty-interior picture un-perspectived (a warp fitted to the feet of the walls and of the far arch)
-HP = B.homog_fit([(-PW, ZFI), (PW, ZFI), (-REAR_ARCH["half"], ZR), (REAR_ARCH["half"], ZR), (0.0, ZFI), (0.0, ZR)],
+# the paving: the empty-interior picture un-perspectived (a warp fitted to the feet of the walls and of the far arch).
+# The warp is fitted in the picture's own frame (its passage drawn 5.2 m from the near wall ends to the far arch, at
+# z 2.2 and -3.0): the floor is only ever painted from his near floor (floor_fold below), so the model's shorter
+# passage keeps his slabs at their own size
+_HZF, _HZR = 2.2, -3.0
+HP = B.homog_fit([(-PW, _HZF), (PW, _HZF), (-REAR_ARCH["half"], _HZR), (REAR_ARCH["half"], _HZR), (0.0, _HZF), (0.0, _HZR)],
                  [(440, 842), (1236, 842), (702, 686), (972, 686), (838, 842), (837, 686)])
 _eh, _es, _ev = hsv(PASSE.img)
 _pfl = poly_mask(PASSE.fg.shape, [[(260, 941), (1420, 941), (1236, 842), (972, 690), (702, 690), (440, 842)]])
@@ -1507,13 +1659,13 @@ for sname, S in STUBS.items():
     keep = np.r_[True, np.linalg.norm(np.diff(Qs, axis=0), axis=1) > 1e-7]; Qs = Qs[keep]
     na = max(4, int(STUB_T / (0.02 * SK)))
     V, F, s_, tt = B.loft(stub_world(S, Qs, STUB_T / 2), stub_world(S, Qs, -STUB_T / 2), na)
-    n2 = -B.outward2d(Qs)
+    n2 = B.outward2d(Qs)                           # outward: up off the top and steps, out of the end
     n3 = np.repeat(np.c_[n2[:, 0] * d[0], n2[:, 1], n2[:, 0] * d[1]], na, 0)
     V = V + n3 * (0.012 * np.sin(np.pi * tt) * B.h01(np.round(s_ / 0.45), 3.0 + len(sname)))[:, None]
     F = B.orient(V, F, n3[F].mean(1))
     tg = np.r_[[[t1, -0.3]], top[::-1]]
     Vg, Fg, _, _ = B.loft(stub_world(S, tg, STUB_T / 2), stub_world(S, tg, -STUB_T / 2), 2)
-    ng = -B.outward2d(tg)
+    ng = B.outward2d(tg)
     Fg = B.orient(Vg, Fg, np.repeat(np.c_[ng[:, 0] * d[0], ng[:, 1], ng[:, 0] * d[1]], 2, 0)[Fg].mean(1))
     uv_part(f"stub_{sname}_caps", V, F, np.c_[s_, tt * STUB_T], lambda st_, k=len(sname): grey(st_, 120.0 + k, 0.92), "house", TL, 0.5,
             game=lambda a=Vg, b=Fg: (a, b))
@@ -1537,48 +1689,61 @@ print(f"wall stubs {time.time() - t0:.0f} s")
 
 
 # ------------------------------------------------------------------ the portcullis (its own node)
-# His FRONT view (at four times size): eight upright bars 0.475 m apart (columns 390 to 554, 0.14 m wide; his
-# lattice sits 3 pixels left of the arch's middle, so it is read from column 472 as its middle), four cross straps
-# showing (rows 410, 437, 464, 493: 5.10, 4.56, 4.01, 3.44 m up) and a fifth hidden under the arch's crown, a gold
-# rivet at every crossing, and a bronze spike under every bar, tips at row 522 (2.86 m up). It hangs in a slot
-# 0.7 m behind the arch's face (z 2.3), stuck where his picture has it; its top (6.2 m, inside the masonry over the
-# arch) is the node's origin, so a game can slide it up and down. Painted from a copy of his FRONT view that holds
-# only the lattice (no dark gaps, no arch stone), each piece where his picture has it; the backs copy the fronts.
+# His FRONT view (at four times size): eight upright bars 0.475 m apart (columns 390 to 554; his lattice sits 3
+# pixels left of the arch's middle, so it is read from column 472 as its middle), cross straps (his rows 410, 437,
+# 464, 493: 5.10, 4.56, 4.01, 3.44 m up, a fifth hidden under the crown), a gold rivet at every crossing, and a
+# metal spike under every bar, tips at row 522 (2.86 m up). Made as an iron grid: the upright and the cross bars
+# are the same 10 cm square section in one plane, 0.475 m apart both ways, so the holes are square (his straps are
+# drawn a little wider than his bars and 0.55 m apart: the grid is evened out so it reads as a lattice, not as a
+# timber frame), the bottom cross bar where his is (3.44 m). It hangs in a slot in the front arch's soffit, 0.65 m
+# behind the arch's face, stuck where his picture has it; its top (6.2 m, inside the masonry over the arch) is the
+# node's origin, so a game can slide it up and down. The bars are painted from a copy of his FRONT view holding
+# only the lattice's iron (its darker, unlit pixels: no gaps, no rivets, no arch stone), the rivets from a copy
+# holding only his bright gold rivets, the spikes from one holding only his pale spikes.
 PORT_X = (np.arange(8) - 3.5) * 0.475
-PORT_Y = [3.44, 4.01, 4.56, 5.10, 5.66]
+PORT_Y = [3.44 + 0.475 * k for k in range(6)]        # 3.44 ... 5.815 (the top one inside the wall over the arch)
 PORT_TOP, SPIKE_TIP, BAR_FOOT = 6.2, 2.86, 3.26
+PORT_W = 0.10                                         # every bar: 10 cm square
 _clear_px = np.c_[475.0 + 50.0 * FA_C[:, 0], 665.0 - 50.0 * FA_C[:, 1]]
 _clear_px = np.r_[_clear_px, [[575.0, 530.0], [375.0, 530.0]]]
 _port_m = poly_mask(FOUR.fg.shape, [_clear_px.tolist()])
-_port_m = nd.binary_erosion(_port_m, iterations=3) & (_fv > 0.19) & FOUR.fg       # the dark gaps are 0.07 to 0.16
-IRON = B.OnlyFrom(FOUR, _port_m, period=(24, 27), reach=200)
+_port_m = nd.binary_erosion(_port_m, iterations=3) & FOUR.fg
+_rivet_m = _port_m & (_fv > 0.55) & (_fs > 0.30) & (_fh > 18) & (_fh < 55)
+_spike_m = _port_m & poly_mask(FOUR.fg.shape, [[(380, 500), (570, 500), (570, 523), (380, 523)]]) & (_fv > 0.40)
+_iron_m = _port_m & (_fv > 0.19) & (_fv < 0.56) & ~nd.binary_dilation(_rivet_m, iterations=2) & \
+    ~poly_mask(FOUR.fg.shape, [[(380, 498), (570, 498), (570, 530), (380, 530)]])
+IRON = B.OnlyFrom(FOUR, _iron_m, period=(24, 27), reach=200)
+RIVET = B.OnlyFrom(FOUR, _rivet_m, period=(5, 5), reach=200)
+SPIKE = B.OnlyFrom(FOUR, _spike_m, period=(13, 7), reach=120)
+print(f"  portcullis copies: iron {_iron_m.sum()} px, rivets {_rivet_m.sum()} px, spikes {_spike_m.sum()} px")
 
 
 def port_cr(x, y):
     return 472.0 + 50.0 * np.asarray(x, float), 665.0 - 50.0 * np.asarray(y, float)
 
 
-def port_paint(zfront):
+def port_paint(zfront, src=None, back=0.78):
+    src = src or IRON
     def paint(P, N):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        depth = np.clip(zfront - z, 0, 0.3)
-        xe = x - N[:, 0] * depth * 0.8; ye = y - N[:, 1] * depth * 0.8          # sides fold round from the front's edge
-        c, r = port_cr(xe, ye)
-        return IRON.colour(c, r) * np.where(N[:, 2] < -0.3, 0.78, 1.0)[:, None]
+        c, r = port_cr(P[:, 0], P[:, 1])
+        return src.colour(c, r) * np.where(N[:, 2] < -0.3, back, 1.0)[:, None]
     return paint
 
 
 PIVOTS_U4 = {"portcullis": (0.0, PORT_TOP, ZPORT)}
-bar_step = 0.01 * SK
+bar_step = 0.008 * SK
 for i, xb in enumerate(PORT_X):
-    V, F, al, ar, game_b, _ = B.beam([(xb, BAR_FOOT, ZPORT), (xb, PORT_TOP, ZPORT)], 0.14, 0.12, up=(0, 0, 1.0), step=bar_step,
+    V, F, al, ar, game_b, _ = B.beam([(xb, BAR_FOOT, ZPORT), (xb, PORT_TOP, ZPORT)], PORT_W, PORT_W, up=(0, 0, 1.0), step=bar_step,
                                      rough=0.03, seed=200 + i)
-    # the spike under it: a four-sided point with a collar
+    c, r = port_cr(V[:, 0], V[:, 1])
+    V = V + L.vertex_normals(V, F) * IRON.bump(c, r, 50.0, [(0.006, 0.04, 0.003)])[:, None]
+    proj_part(f"portcullis_bar{i}", V, F, port_paint(ZPORT + 0.05), "portcullis", PR, 1.4, game=game_b)
+    # the spike under it: a four-sided point, its foot the bar's own size
     m = 12
     a_ = np.linspace(0, 2 * np.pi, 4, endpoint=False) + np.pi / 4
-    ys_ = np.linspace(BAR_FOOT + 0.02, SPIKE_TIP, m)
-    rr_ = 0.085 * (1 - (BAR_FOOT - ys_) / (BAR_FOOT - SPIKE_TIP)) ** 1.15
-    rr_[0] = 0.095
+    ys_ = np.linspace(BAR_FOOT + 0.03, SPIKE_TIP, m)
+    rr_ = 0.062 * (1 - (BAR_FOOT - ys_) / (BAR_FOOT - SPIKE_TIP)) ** 1.15
+    rr_[0] = 0.062
     ring = lambda r, y: np.c_[xb + r * np.cos(a_), np.full(4, y), ZPORT + r * np.sin(a_)]
     SP = np.concatenate([ring(r, y) for r, y in zip(rr_, ys_)])
     SF = []
@@ -1590,27 +1755,34 @@ for i, xb in enumerate(PORT_X):
     SF = np.array(SF); SP = np.r_[SP, [[xb, SPIKE_TIP - 0.005, ZPORT]]]
     SF = np.r_[SF, [[(m - 1) * 4 + q, len(SP) - 1, (m - 1) * 4 + (q + 1) % 4] for q in range(4)]]
     SF = B.orient(SP, SF, (SP - np.c_[np.full(len(SP), xb), SP[:, 1], np.full(len(SP), ZPORT)])[SF].mean(1) + np.array([0, -0.01, 0]))
-    Vb = np.r_[V, SP]; Fb = np.r_[F, SF + len(V)]
-    c, r = port_cr(Vb[:, 0], Vb[:, 1])
-    Vb = Vb + L.vertex_normals(Vb, Fb) * IRON.bump(c, r, 50.0, [(0.006, 0.04, 0.004)])[:, None]
-    def g_bar(game_b=game_b, SP=SP, SF=SF):
-        a, b = game_b(); return np.r_[a, SP[[0, 1, 2, 3, len(SP) - 1]]], np.r_[b, np.array([[0, 4, 1], [1, 4, 2], [2, 4, 3], [3, 4, 0], [0, 1, 2], [0, 2, 3]])[:, :3] + len(a)]
-    proj_part(f"portcullis_bar{i}", Vb, Fb, port_paint(ZPORT + 0.06), "portcullis", PR, 1.4, game=g_bar)
+    def g_spike(SP=SP):
+        return SP[[0, 1, 2, 3, len(SP) - 1]], np.array([[0, 4, 1], [1, 4, 2], [2, 4, 3], [3, 4, 0], [0, 1, 2], [0, 2, 3]])
+    proj_part(f"portcullis_spike{i}", SP, SF, port_paint(ZPORT + 0.05, SPIKE, 0.85), "portcullis", PR, 0.8, game=g_spike)
 for j, ys in enumerate(PORT_Y):
-    zs = ZPORT + 0.095
-    V, F, al, ar, game_s, _ = B.beam([(PORT_X[0] - 0.28, ys, zs), (PORT_X[-1] + 0.28, ys, zs)], 0.07, 0.19, up=(0, 1.0, 0),
+    V, F, al, ar, game_s, _ = B.beam([(PORT_X[0] - 0.24, ys, ZPORT), (PORT_X[-1] + 0.24, ys, ZPORT)], PORT_W, PORT_W, up=(0, 1.0, 0),
                                      step=bar_step, rough=0.03, seed=300 + j)
-    # a gold rivet on every crossing
-    RV, RF = [V], [F]
-    S, Fs_ = B.sphere_mesh(int(np.clip(10 / SK * 1.5, 6, 12)))
-    S = S[S[:, 2] > -0.2]
+    c, r = port_cr(V[:, 0], V[:, 1])
+    V = V + L.vertex_normals(V, F) * IRON.bump(c, r, 50.0, [(0.006, 0.04, 0.003)])[:, None]
+    proj_part(f"portcullis_cross{j}", V, F, port_paint(ZPORT + 0.05), "portcullis", PR, 1.4, game=game_s)
+# a gold rivet, a low dome, on both faces of every crossing
+RV, RF, RGV, RGF = [], [], [], []
+Sv, Sf = B.sphere_mesh(int(np.clip(10 / SK * 1.5, 6, 12)))
+for ys in PORT_Y:
     for xb in PORT_X:
-        Sv, Sf = B.sphere_mesh(int(np.clip(10 / SK * 1.5, 6, 12)))
-        RF.append(Sf + sum(len(v) for v in RV)); RV.append(np.c_[xb + Sv[:, 0] * 0.04, ys + Sv[:, 1] * 0.04, zs + 0.035 + Sv[:, 2] * 0.03])
-    Vs_ = np.concatenate(RV); Fs2 = np.concatenate(RF)
-    c, r = port_cr(Vs_[:, 0], Vs_[:, 1])
-    Vs_ = Vs_ + L.vertex_normals(Vs_, Fs2) * IRON.bump(c, r, 50.0, [(0.006, 0.04, 0.003)])[:, None]
-    proj_part(f"portcullis_strap{j}", Vs_, Fs2, port_paint(zs + 0.07), "portcullis", PR, 1.4, game=game_s)
+        for fz in (1.0, -1.0):
+            RF.append(Sf + sum(len(v) for v in RV))
+            RV.append(np.c_[xb + Sv[:, 0] * 0.036, ys + Sv[:, 1] * 0.036, ZPORT + fz * (PORT_W / 2 - 0.006) + Sv[:, 2] * 0.024])
+            g4 = np.array([[xb - 0.03, ys, ZPORT + fz * 0.042], [xb, ys + 0.03, ZPORT + fz * 0.042], [xb + 0.03, ys, ZPORT + fz * 0.042],
+                           [xb, ys - 0.03, ZPORT + fz * 0.042], [xb, ys, ZPORT + fz * 0.068]])
+            RGF.append(np.array([[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]]) + sum(len(v) for v in RGV)); RGV.append(g4)
+V = np.concatenate(RV); F = np.concatenate(RF)
+cen_r = np.c_[np.round((V[:, 0] - PORT_X[0]) / 0.475) * 0.475 + PORT_X[0], np.round((V[:, 1] - PORT_Y[0]) / 0.475) * 0.475 + PORT_Y[0], np.full(len(V), ZPORT)]
+F = B.orient(V, F, (V - cen_r)[F].mean(1))
+Vg = np.concatenate(RGV); Fg = np.concatenate(RGF)
+cen_g = np.c_[np.round((Vg[:, 0] - PORT_X[0]) / 0.475) * 0.475 + PORT_X[0], np.round((Vg[:, 1] - PORT_Y[0]) / 0.475) * 0.475 + PORT_Y[0], np.full(len(Vg), ZPORT)]
+Fg = B.orient(Vg, Fg, (Vg - cen_g)[Fg].mean(1))
+proj_part("portcullis_rivets", V, F, lambda P, N: RIVET.colour(*port_cr(P[:, 0], P[:, 1])) * np.where(N[:, 2] < -0.3, 0.85, 1.0)[:, None],
+          "portcullis", PR, 0.9, game=lambda a=Vg, b=Fg: (a, b))
 print(f"portcullis {time.time() - t0:.0f} s")
 
 
@@ -1783,6 +1955,12 @@ def road_paint(P2):
 for nm_, z0_, z1_ in (("road_front", ZF, G_Z1), ("road_rear", G_Z0, ZR)):
     flat(nm_, np.array([(-ROAD_X, z0_), (ROAD_X, z0_), (ROAD_X, z1_), (-ROAD_X, z1_)]), [], lambda P: np.c_[P[:, 0], np.zeros(len(P)), P[:, 1]],
          [0, 1.0, 0], road_paint, "ground", GR, 0.012 * SK, 1.0, game_step=0.6)
+# the gate block's walkway: paved like his road (the same slabs at the same size, a little darker: no warm light up there)
+def walkway_paint(P2):
+    C, h = road_paint(P2 + np.array([0.37, 5.1]))
+    return C * 0.9, h
+flat("walkway", walk_outline(), [], lambda P: np.c_[P[:, 0], np.full(len(P), WALK_Y), P[:, 1]], [0, 1.0, 0], walkway_paint, "house", GA,
+     SIDE_STEP, 0.5, game_step=0.8)
 print(f"ground {time.time() - t0:.0f} s")
 
 # foxgloves: lilac spikes of bells on green stalks with a few leaves at the foot (his main painting and every view:
@@ -1802,15 +1980,17 @@ def foxglove(name, x, z, h, seed, node="ground", y0=0.0):
     top = np.array([x + lean[0] * h, y0 + h, z + lean[1] * h])
     base = np.array([x, y0, z])
     BV, BF, BS = [], [], []
-    nb = int(np.clip(30 / SK * 1.5, 14, 32)) if not QUICK else 14
-    S0, Sf0 = B.sphere_mesh(5 if SK > 2 else 6)
+    # a full spire of bells, as his are: 40 drooping bells round the top two thirds of the stalk, big at the foot
+    # of the spire and small at its tip
+    nb = int(np.clip(54 / SK * 1.5, 18, 40)) if not QUICK else 18
+    S0, Sf0 = B.sphere_mesh(4)
     for k in range(nb):
-        f = 0.38 + 0.62 * k / nb
+        f = 0.34 + 0.66 * k / nb
         ctr = base + (top - base) * f
         ang = k * 2.4 + rng.uniform(-0.3, 0.3)
-        rb = 0.046 * (1.15 - 0.7 * f)
-        off = np.array([np.sin(ang), 0, np.cos(ang)]) * rb * 0.9
-        P = ctr + off + S0 * np.array([rb, rb * 1.25, rb])
+        rb = 0.06 * (1.2 - 0.78 * f)
+        off = np.array([np.sin(ang), 0, np.cos(ang)]) * rb * 1.05
+        P = ctr + off + S0 * np.array([rb, rb * 1.35, rb]) + np.array([0, -0.3 * rb, 0])
         BF.append(Sf0 + sum(len(v) for v in BV)); BV.append(P)
         cpx = FOX_SPIKE[1][0] + (FOX_SPIKE[0][0] - FOX_SPIKE[1][0]) * f + np.sin(ang) * 5 + S0[:, 0] * 3
         rpx = FOX_SPIKE[1][1] + (FOX_SPIKE[0][1] - FOX_SPIKE[1][1]) * f - S0[:, 1] * 3
@@ -1820,7 +2000,7 @@ def foxglove(name, x, z, h, seed, node="ground", y0=0.0):
     F = B.orient(V, F, (V - cen(V))[F].mean(1))
     def g_spike(base=base, top=top):
         k = 6; Pg = base[None] + np.outer(np.linspace(0.0, 1.0, k), top - base)
-        return L.tube(Pg, lambda t, q: 0.012 + 0.075 * B.smoothstep(0.30, 0.42, t) * (1.15 - 0.75 * t), n_around=6)
+        return L.tube(Pg, lambda t, q: 0.012 + 0.11 * B.smoothstep(0.28, 0.40, t) * (1.2 - 0.8 * t), n_around=6)
     uv_part(name, V, F, St, lambda st: FOX.colour(st[:, 0], st[:, 1]), node, GR, 0.9, game=g_spike)
     # the stalk and leaves
     LV, LF, LS = [], [], []
@@ -1854,7 +2034,7 @@ for (x_, z_) in FOX_SPOTS:
         dx, dz = _frng.normal(0, 0.12, 2)
         foxglove(f"foxglove{k}", x_ + dx, z_ + dz, _frng.uniform(0.7, 1.05), 900 + k, y0=float(ground_h(np.array([x_ + dx]), np.array([z_ + dz]))[0]) - 0.02)
         k += 1
-for zp in (-1.2, 0.2, 1.6):                    # along the passage walls' feet, clear of the middle 3.2 m
+for zp in (-0.6, 0.4):                         # along the passage walls' feet, clear of the middle 3.2 m and the corner columns
     for side in (-1, 1):
         foxglove(f"foxglove{k}", side * 1.82, zp + 0.3 * side, _frng.uniform(0.55, 0.8), 900 + k, node="ground")
         k += 1
@@ -1902,9 +2082,10 @@ INFO_EXTRA = dict(
                                           "6.8 m); raised further it would come up through the walkway, so a game lifting it right "
                                           "out of the opening (about +2.8 m) should hide what rises above 6.8 m.")),
     inside=dict(floor_rect_m=dict(x=[-PW, PW], z=[ZR, ZF], y=0.0), through=True, clear_height_m=VAULT["crown"],
-                note="The gate passage: open at both ends, walked in at the front (+Z) and out at the back (-Z). Its "
-                     "vault runs from z 2.2 to -2.3 between the front and rear walls."),
-    glow_points_m=dict(passage_front=[0.0, 3.0, 2.0], passage_rear=[0.0, 3.0, -2.1],
+                note=f"The gate passage: open at both ends, walked in at the front (+Z) and out at the back (-Z), "
+                     f"{ZF - ZR:.1f} m from the front face to the rear face. Its vault runs from z {ZFI} to {ZRI} between "
+                     f"the front and rear walls."),
+    glow_points_m=dict(passage_front=[0.0, 3.0, round(ZFI - 0.2, 2)], passage_rear=[0.0, 3.0, round(ZRI + 0.2, 2)],
                        warm_slit_windows="the warm tower slits glow in the GLB's glow map"),
     node_origins_m={"portcullis": [0.0, PORT_TOP, ZPORT], "banner": [-5.02, POLE_Y, BAN_Z]},
 )
