@@ -89,7 +89,7 @@ HOW HIS PICTURES WERE READ (all in collections/altar-pieces-and-places/art/; the
   wall meets the ceiling, 2.48 m up, since the wall leans out toward the ground as he draws it); the cloth wall and the
   roof are 0.08 m thick; outside the cloth is 6.2 m across at its foot and 5.0 m at the eaves (2.52 m up); the roof
   rises to the gold cap's foot at 3.84 m, the moth's wings to 4.7 m; inside, the crown ring is 3.67 m up. The doorway
-  is 1.97 m wide at the floor, narrowing with the lean to about 1.6 m at its top; a bead rod and the curtain rod cross
+  is 1.96 m wide at the floor, narrowing with the lean to about 1.6 m at its top; a bead rod and the curtain rod cross
   it 2.24 m up; the curtains leave at least 1.04 m clear up to 2.0 m. The stone floor is 0.05 m above the ground. The
   round carpet is 8.0 m across (8.25 m over its fringe), the plain ground round it 17 m (so the walker has ground
   under its feet from its start 7.6 m out).
@@ -103,7 +103,7 @@ HOW HIS PICTURES WERE READ (all in collections/altar-pieces-and-places/art/; the
             plain ground round it).
   Origin    middle of the round floor plan at the ground; +Y up; the door faces +Z. There is no door leaf: the doorway is
             an open curtained gap.
-  Run       python3 n2_fortune_tent.py  (about 15 minutes; QUICK=1 for a coarse test in 2 minutes; SK=1.0 for a finer
+  Run       python3 n2_fortune_tent.py  (about 4 minutes; QUICK=1 for a coarse test in 2 minutes; SK=1.0 for a finer
             sculpt of about 4 million triangles)
 """
 import os, sys, time, json
@@ -551,22 +551,41 @@ def ceil_paint(Q, colour=True):
 # the floor: the empty room's stone floor, through a camera fitted to his floor (the medallion's ring 1.70 m, the
 # wall's foot 3.0 m): column 836 + 1767 x / (4.81 - z), row 283.7 + 1880 / (4.81 - z). Within 1.95 m of the middle the
 # near half is used (the best seen); further out his back half (the side walls' foot is out of his picture).
+# That camera is no longer used for the floor's paint: see floor_cr below.
 _fm = box_mask(EMPTY.img.shape[:2], 178, 532, 1494, 941)
 _fm &= ~(((He > 330) | (He < 20)) & (Se > 0.55) & (Ve > 0.45) & (np.indices(_fm.shape)[1] < 260))      # his curtains
 _fm &= ~(((He > 330) | (He < 20)) & (Se > 0.55) & (Ve > 0.45) & (np.indices(_fm.shape)[1] > 1410))
 FLOORPIC = B.OnlyFrom(EMPTY, _fm, period=(47, 31), reach=300)
 
 
+# (The coordinator's change, Dec 9: his floor is not a true perspective, so one camera smeared it into rings. It is
+# now read ring by ring. Each of his floor's rings is an ellipse in the picture; five were measured: the blue disc,
+# the medallion's edge, the thin ring, the gold border and the wall's foot.)
+_EA = np.array([0, 167, 315, 460, 668, 1100.0])          # each ring's half-width in his picture (pixels)
+_EB = np.array([0, 32, 64, 99, 175, 230.0])              # its half-height
+_EC = np.array([623, 621, 638, 659, 712, 755.0])         # the row of its middle
+_R_MED, _R_BORDER = 0.90, 1.84                           # the medallion's edge and the gold border's outer edge (m)
+
+
+def _tri(a, w):
+    p = np.mod(a, 2 * w); return np.where(p > w, 2 * w - p, p)
+
+
 def floor_cr(X, Z):
-    r = np.hypot(X, Z); th = np.arctan2(X, Z)
-    near = r < 1.95
-    # near: fold the angle into the front half (|th| <= 50 deg); far: into the back (|th| >= 155 deg)
-    a = np.abs(th)
-    fa = np.where(near, np.where(a > np.pi / 2, np.pi - a, a), np.where(a < np.pi / 2, np.pi - a, a))
-    fa = np.where(near, np.minimum(fa, 50 * D2R), np.maximum(fa, 155 * D2R))
-    fx = r * np.sin(fa) * np.sign(np.where(th == 0, 1, th)); fz = r * np.cos(fa)
-    d = 4.81 - fz
-    return 836 + 1767 * fx / d, 283.7 + 1880 / d
+    """Floor point (metres; +Z toward the door) -> column and row in his empty-room picture.
+    The medallion is taken whole. Between it and the gold border the near half is used for both halves (the far
+    half is only a few pixels tall in his picture). Outside the border his picture shows the big flagstones only at
+    the near side, so that wedge (30 degrees either side) is repeated round the room, mirrored, and mirrored again
+    outward to the wall."""
+    r = np.hypot(X, Z); rs = np.maximum(r, 1e-9); th = np.arctan2(X, Z)
+    out = r >= _R_BORDER
+    a_ = np.abs(th); w = 30 * D2R; fa = _tri(a_, w)
+    sgn = np.where(np.mod(np.floor(a_ / w), 2) == 0, 1.0, -1.0) * np.sign(np.where(th == 0, 1, th))
+    rr = np.where(out, _R_BORDER + _tri(r - _R_BORDER, 0.58), r)
+    s = np.where(out, np.sin(fa) * sgn, X / rs)
+    c = np.where(out, np.cos(fa), np.where(r > _R_MED, np.abs(Z), Z) / rs)
+    a = rr / 3.0 * 1100.0
+    return 836 + a * s, np.interp(a, _EA, _EC) + np.interp(a, _EA, _EB) * c
 
 
 def floor_paint(P2):

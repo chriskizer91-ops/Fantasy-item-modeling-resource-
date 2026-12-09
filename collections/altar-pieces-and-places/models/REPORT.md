@@ -591,3 +591,130 @@ the helper's own round of fixes. The script is `tools/ruins_01/n3_herders_round_
 - The door leaf is 1.45 m wide, wider than a house door. That follows his outside front view at the 6.0 m room size;
   it is a proposal like every other size.
 - The 3D view inside the Claude app still cannot be drawn by the check here.
+
+
+# The Fortune Tent (N2): the model
+
+![His pictures beside the model](n2-the-fortune-tent-sheet.jpg)
+
+The second of the four nomad tents, and the fifth building. His pictures: `art/n2-out-the-fortune-tent.png`, `art/n2-in-the-fortune-tent.png` and the pack in `art/refs/n2-the-fortune-tent/`. Made by Opus 5.5 at high effort: a first build, its own sheet check, one round of fixes; then the coordinator re-read the floor (see the check at the end). The script is `tools/ruins_01/n2_fortune_tent.py`.
+
+## What was made
+- A round fortune-teller's tent with a pointed top.
+- One game model: `n2-the-fortune-tent.glb`.
+- It has five parts:
+  - **house:** the cloth wall (both faces), the doorway's sides, the valance with 11 tassels, the gold eaves ring, 11 gold posts outside, 12 brass posts inside, the tied-back curtains and their rod, the stone floor.
+  - **roof:** the cone roof, the starry ceiling, 12 brass ribs, the crown ring with its painted disc, the gold cap and the moth.
+  - **beads:** 11 strings of glass drops and bells in the doorway. You walk through them; a game can sway them.
+  - **props:** 2 crook poles with lanterns, 9 guy ropes with brass pegs, 9 inside lanterns on brackets, 3 herb bundles, the star chart, the tie-back ropes and tassels.
+  - **ground:** his round fringed carpet, and plain ground round it.
+- There is no door leaf: the doorway is open between the curtains.
+- All 11 lanterns glow, and so does the cloth near them. The crown disc glows faintly.
+- It shares a page with the round tent: `tents-viewer.html`. Pick it by name at the top.
+- Sheet: `n2-the-fortune-tent-sheet.jpg`.
+- The smoking brazier by the door is one of the three objects, a separate item. It is not made.
+
+## Numbers
+- Detailed sculpt: 2,046,624 triangles.
+- Game model: 47,459 triangles.
+  - house 20,636 · roof 10,932 · beads 4,850
+  - props 7,415 · ground 3,626
+- File: 14.2 MB. Page: 42.0 MB (both tents).
+- 6 texture sets.
+- Sharpness, in texture pixels per metre:
+  - outside wall 438, roof 710
+  - inside wall 370, ceiling 333
+  - floor 333, carpet 156, curtains 526
+- Size. This is a proposal for you to confirm:
+  - The room is 6.0 m across inside.
+  - The cloth is 0.08 m thick.
+  - The tent is 6.2 m across at its foot.
+  - The wall leans out to the ground, so the room is 4.9 m across at the wall's top, 2.48 m up.
+  - The eaves are 2.52 m up.
+  - The gold cap starts at 3.84 m. The moth's wings reach 4.7 m.
+  - Inside, the crown ring is 3.67 m up.
+  - The doorway is 1.96 m wide and 2.24 m tall.
+  - The curtains leave 1.04 m clear, up to 2.0 m.
+  - The floor is 0.05 m up.
+  - The carpet is 8.0 m across.
+  - 9 guy ropes run to pegs 3.75 m out.
+
+## How each picture was read
+- **Four outside views:** these set the shape.
+  - One ruler for all four: 87.7 pixels a metre.
+  - That ruler makes the room 6.0 m across.
+  - The wall's lean was read row by row.
+  - The roof was read from the eaves to the cap.
+  - Each view paints the quarter facing it.
+  - Posts, ropes, valance, doorway, lanterns and cap were first taken out of a copy, then the copy's light was evened.
+  - Swags, tassels, posts and pegs are painted from his own.
+- **Main painting:**
+  - The two crook lanterns, the glass beads, the bells and the tie-back tassels.
+  - The carpet, un-warped from the ellipse of its edge and of the tent's foot.
+  - The plain ground is his plum background.
+- **Four inside walls:** all four walls.
+  - His brass posts land on the model's posts.
+  - The star band and moon band keep his size.
+  - His lanterns, herbs and star chart are modelled from his.
+- **Empty room:** the stone floor, the starry ceiling (read between his ribs) and the round opening.
+  - The floor is read ring by ring: each of his floor's rings is an ellipse in the picture.
+  - The star medallion is taken whole.
+  - From the medallion to the gold border, the near half is used for both halves.
+  - Outside the border, his picture shows the big flagstones only near the door. That piece is repeated round the room, mirrored.
+- **Furnished room:** the furniture is not part of it. Used only as a check.
+
+## Where his pictures disagree
+- Outside, the top is closed by the cap and moth. Inside, he paints an open sky. Inside, the ring is closed by a disc painted from his opening. It is a painted disc, not a hole.
+- The outside wall leans out; his inside walls are upright. The outside wins; the inside posts follow the lean.
+- The empty room's back wall has 5 panels; the four-walls sheet has 3 bays. The four-walls sheet is used.
+- The inside pictures are drawn bigger than the tent. They are fitted to the 6.0 m room.
+- The beads: the main painting is followed. 11 strings, down to 0.55 m above the floor.
+- His curtains meet too low to walk through. They are opened to leave 1.04 m clear.
+- His crook lanterns stand 0.9 m from the door's middle. They are moved out to 1.42 m, poles at 1.82 m, to keep the path clear.
+- The moth shows open wings to every view. The model's wings face the front.
+
+## What still doesn't match (honest list)
+- The floor's outer flagstones are one piece of his picture repeated round the room, so the same stones come round again.
+- The roof has a jagged zig-zag patch on the gore above the door.
+- Seen from above, one side of the carpet's edge is smeared.
+- The tassels are smooth spindles on the game model, not threads.
+- The herb bundles are small and dark.
+- The crook lanterns are a little smaller than his.
+- The curtains are narrow strips, so the doorway looks squarer than his.
+- The bead glass is pinker and browner than his lilac.
+- The ropes are pale gold.
+- The inside velvet is darker than his.
+- One dark smudge on the inside wall where his lantern was taken out.
+- The fringe is darker than his gold.
+- The game model is 47,459 triangles, a bit over 45,000.
+
+## Walking through it
+- Start: on the plain ground, 4.5 m in front of the doorway.
+- From there, the whole doorway, both lanterns and the valance fit on a phone.
+- Walk across the carpet, between the lanterns, through the beads and into the room.
+- Nothing hangs below 2.0 m in the path. Ropes and pegs are 60° or more from the door.
+- The walk check passed.
+- The round tent and the three ruins still pass theirs.
+
+## Timing
+- Sculpt and bake: about 4 minutes a build (2 full builds).
+- Work spread over two sessions (one context break), with a first sheet check and one round of fixes.
+
+## Coordinator's check (Dec 9, 2026)
+
+- Read the helper's sheet at full size and took my own pictures: the same angle as his painting, straight above,
+  low behind, the doorway from outside and inside, the room from the doorway, the floor, straight up at the ceiling,
+  the valance from below, the star chart. Thin parts are solid and drawn from every side.
+- One fault I would not accept: the stone floor was smeared into rings, with real paving only in a strip down the
+  middle. His floor picture is not a true perspective, so the one camera fitted to it could not flatten it. I
+  changed `floor_cr` in the script to read the floor ring by ring (five of his rings measured as ellipses), rebuilt,
+  and looked again: the medallion, the rings of paving, the gold border and the outer flagstones are all there.
+- Ran the walk check myself on the final files: WALK CHECK PASSED for the Fortune Tent and the Herders' Round Tent.
+  The check's "wall stops you" step turns into the doorway's side here, so I also looked at the room from the middle.
+- The other four buildings' manifest entries are unchanged.
+- What I would still call weak, in order: the bead glass (chunky brown-pink lozenges close up, where his are small
+  lilac drops); the jagged patch on the roof above the door; the tassels; the doorway squarer and more open than
+  his; the velvet darker than his.
+- A change of mine to the shared viewer for this tent, re-checked on all five buildings: a building can name parts
+  the walker passes straight through (`walk.pass_through`), used here for the beads.
+- The 3D view inside the Claude app still cannot be drawn by the check here.

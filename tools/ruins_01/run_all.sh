@@ -1,6 +1,6 @@
 #!/bin/sh
 # Rebuild the buildings (the old stone house, about 40 seconds; the broken watchtower, about 3 minutes; the castle
-# gatehouse, about 5 minutes; the herders' round tent, about 6 minutes; the fortune tent, about 15 minutes), the manifest, each building's proof sheet and
+# gatehouse, about 5 minutes; the herders' round tent, about 6 minutes; the fortune tent, about 4 minutes), the manifest, each building's proof sheet and
 # the phone viewers (ruins and tents), then walk through each building in its viewer at phone size (each walk must end
 # with WALK CHECK PASSED).
 # One building only:  sh run_all.sh u3   (the house)   or   sh run_all.sh u1   (the tower)   or   sh run_all.sh u4

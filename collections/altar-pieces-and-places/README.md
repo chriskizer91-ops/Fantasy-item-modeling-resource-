@@ -1,8 +1,8 @@
 # Altar Pieces and Places
 
-Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House, the Broken Watchtower, the Castle Gatehouse and the Herders' Round Tent.
+Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House, the Broken Watchtower, the Castle Gatehouse, the Herders' Round Tent and the Fortune Tent.
 
-**59 items · 45 pictures · 4 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**59 items · 45 pictures · 5 3D models.** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -26,8 +26,8 @@ Also here: [the picture prompts](prompts.md) and [a phone viewer of the models](
 | not yet | K5 | The Moon-Phase Shelf | Book group (spines: moon symbols, no words) | 45 long cm | not yet |
 | <img src="art/n1-out-the-cutlers-stall.png" width="120" alt="The Cutler's Stall (outside)"> | N1-out | The Cutler's Stall (outside) | Tent, outside |  | not yet |
 | <img src="art/n1-in-the-cutlers-stall.png" width="120" alt="The Cutler's Stall (inside)"> | N1-in | The Cutler's Stall (inside) | Tent, inside |  | not yet |
-| <img src="art/n2-out-the-fortune-tent.png" width="120" alt="The Fortune Tent (outside)"> | N2-out | The Fortune Tent (outside) | Tent, outside |  | not yet |
-| <img src="art/n2-in-the-fortune-tent.png" width="120" alt="The Fortune Tent (inside)"> | N2-in | The Fortune Tent (inside) | Tent, inside |  | not yet |
+| <img src="art/n2-out-the-fortune-tent.png" width="120" alt="The Fortune Tent (outside)"> | N2-out | The Fortune Tent (outside) | Tent, outside | 620 across x 470 tall cm | [GLB](models/n2-the-fortune-tent.glb) |
+| <img src="art/n2-in-the-fortune-tent.png" width="120" alt="The Fortune Tent (inside)"> | N2-in | The Fortune Tent (inside) | Tent, inside | 620 across x 470 tall cm | [GLB](models/n2-the-fortune-tent.glb) |
 | <img src="art/n3-out-the-herders-round-tent.png" width="120" alt="The Herders' Round Tent (outside)"> | N3-out | The Herders' Round Tent (outside) | Tent, outside | 630 across x 470 tall cm | [GLB](models/n3-the-herders-round-tent.glb) |
 | <img src="art/n3-in-the-herders-round-tent.png" width="120" alt="The Herders' Round Tent (inside)"> | N3-in | The Herders' Round Tent (inside) | Tent, inside | 630 across x 470 tall cm | [GLB](models/n3-the-herders-round-tent.glb) |
 | <img src="art/n4-out-the-long-tent-of-the-glass-desert.png" width="120" alt="The Long Tent of the Glass Desert (outside)"> | N4-out | The Long Tent of the Glass Desert (outside) | Tent, outside |  | not yet |

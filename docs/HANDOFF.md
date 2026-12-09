@@ -15,7 +15,7 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
     - **In the Claude app:** an artifact of the same viewer, "Ruins · walk-through" (all three buildings; the name at the top is a picker)
       (`https://claude.ai/artifact/JqmZktBvDtPNZbQ59MFGo1`, private to him), made with `build_artifact.py group:ruins`.
       The tents have their own: "Tents · walk-through" (`https://claude.ai/artifact/QB1di6QGmNa249mcdPj7KZ`, private to
-      him; the Herders' Round Tent so far), made with `build_artifact.py <folder> group:tents`. Add later tents to it
+      him; both tents so far), made with `build_artifact.py <folder> group:tents`. Add later tents to it
       as new versions.
       Slug `907a85ae-8920-40b9-babd-23f0be611078`; live version after the gatehouse went in: `1796834136-ef7d`. Its
       files: index.html, four three.js files, and each model as `.model.js` pieces of 20 MB (an artifact file may not
@@ -76,17 +76,19 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   pegs, a ceiling darker and more purple than his, a 12 m ringed ground disc, smooth horns. His saddle, barrel and
   bundles outside are not made (he did not name them). Script `tools/ruins_01/n3_herders_round_tent.py`; the round
   tools it added (`Rev`, `CropPic`, `even_light`) are at the end of `bld.py` for the next round tent.
-- **The Fortune Tent (N2) is being modeled** (started Dec 9, after the round tent). A helper (Opus 5.5, high effort)
-  has the building brief plus: room 6.0 m across inside (a proposal), nodes `house`/`roof`/`beads`/`props`/`ground`,
-  no `door` node, `walk.pass_through: ["beads"]`, script `tools/ruins_01/n2_fortune_tent.py`, sheet
-  `n2-the-fortune-tent-sheet.jpg`, stage log `/home/claude/work/ruins01/n2/NOTES.md`. If the usage limit stops it,
-  resume the same helper. When it hands back: your own pictures (above, behind, thin parts from every side, phone
-  size), the walk check on `tents-viewer.html` for both tents, its REPORT.md section with your check, catalog rows
-  N2-out and N2-in, `build_index.py`, README counts, and a new version of the "Tents · walk-through" artifact.
+- **The Fortune Tent (N2) is modeled** (Dec 9; one pass by the helper, then the coordinator re-read the floor;
+  section in `models/REPORT.md`). 47,459 triangles, 14.2 MB, parts `house`/`roof`/`beads`/`props`/`ground`, no
+  door leaf, `walk.pass_through: ["beads"]`. On `models/tents-viewer.html` (42 MB, both tents) and in the tents
+  artifact. Sizes are proposals: room 6.0 m across inside, 6.2 m across at the foot, 4.7 m to the moth. Weak points
+  he may raise: chunky bead glass, a jagged patch on the roof above the door, tassels, a squarer doorway than his,
+  darker velvet. The brazier by the door is not made (it is prop N2-p1).
+- **STOP before another model.** On Dec 9 he said: "I think we may be doing a different modeling technique going
+  forward. I'm checking some things." Do not start the Long Tent, the Cutler's Stall or anything else until he says
+  how he wants to go on.
 - **Tents after that.** He wants "some of the tents" next. On December 9 he brought a reference pack for each of the
   four (`art/refs/n1-...` to `n4-...`: outside four views, inside four walls, empty inside, three props; the 12 props
   are catalog rows N1-p1 to N4-p3). He has not said which next. Proposed order and sizes are in `docs/decisions.md`
-  ("December 9, 2026 (night)"): the Herders' Round Tent (done), then the Fortune Tent, the Long Tent, the Cutler's Stall. Do not run a tent helper while the gatehouse helper is
+  ("December 9, 2026 (night)"): the Herders' Round Tent (done), the Fortune Tent (done), then the Long Tent, the Cutler's Stall. Do not run a tent helper while the gatehouse helper is
   running: they would edit the same scripts and `manifest.json`, and two helpers use his allowance twice as fast.
   For tents: cloth doorways with no door leaf work already ("No door"), and hanging things you walk through (bead
   strings, cloth flaps) are their own node named in the manifest's `walk.pass_through` (tested on the round tent).

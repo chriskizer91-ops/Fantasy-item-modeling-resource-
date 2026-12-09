@@ -1022,7 +1022,7 @@
   {
    "id": "altar-pieces-and-places",
    "title": "Altar Pieces and Places",
-   "description": "Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House, the Broken Watchtower, the Castle Gatehouse and the Herders' Round Tent.",
+   "description": "Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for both. Building models so far: the Old Stone House, the Broken Watchtower, the Castle Gatehouse, the Herders' Round Tent and the Fortune Tent.",
    "folder": "collections/altar-pieces-and-places/",
    "items": [
     {
@@ -1207,9 +1207,9 @@
      "kind": "Tent, outside",
      "group": "tents",
      "magic": false,
-     "size_cm_proposal": null,
+     "size_cm_proposal": "620 across x 470 tall",
      "picture": "collections/altar-pieces-and-places/art/n2-out-the-fortune-tent.png",
-     "model": null,
+     "model": "collections/altar-pieces-and-places/models/n2-the-fortune-tent.glb",
      "lore": "The Faire's oldest tent. The woman inside never says what she sees, only what to keep."
     },
     {
@@ -1218,9 +1218,9 @@
      "kind": "Tent, inside",
      "group": "tents",
      "magic": false,
-     "size_cm_proposal": null,
+     "size_cm_proposal": "620 across x 470 tall",
      "picture": "collections/altar-pieces-and-places/art/n2-in-the-fortune-tent.png",
-     "model": null,
+     "model": "collections/altar-pieces-and-places/models/n2-the-fortune-tent.glb",
      "lore": "The Faire's oldest tent. The woman inside never says what she sees, only what to keep."
     },
     {

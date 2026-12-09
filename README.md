@@ -11,7 +11,7 @@ triangles) with colour and surface detail baked from a 1 to 4 million triangle s
 | --- | --- | ---: | ---: |
 | [Fantasy Weapons](collections/fantasy-weapons/) | Knives, daggers, swords, axes, spears and magic weapons; realistic swords, knives, spears, pikes and staffs; Bog Oak Knife variants | 24 of 60 | 2 |
 | [Ritual Items](collections/ritual-items/) | Ritual knives and scythes, bangles, necklaces, a ring, a bell, altar pieces | 17 of 17 | 17 |
-| [Altar Pieces and Places](collections/altar-pieces-and-places/) | Candle arrangements, charms and books for altars; the outsides and insides of nomad tents and ruins, with reference packs and props. Four building models so far: the Old Stone House, the Broken Watchtower, the Castle Gatehouse and the Herders' Round Tent; all can be walked through | 45 of 59 | 4 |
+| [Altar Pieces and Places](collections/altar-pieces-and-places/) | Candle arrangements, charms and books for altars; the outsides and insides of nomad tents and ruins, with reference packs and props. Five building models so far: the Old Stone House, the Broken Watchtower, the Castle Gatehouse, the Herders' Round Tent and the Fortune Tent; all can be walked through | 45 of 59 | 5 |
 
 Each collection folder has the same layout:
 

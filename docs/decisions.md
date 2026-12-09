@@ -22,6 +22,12 @@ What Christopher has decided, newest first, in his words. Anything he hasn't con
   walls on all four sides and the wagon's end coming in at the left. The outside views also put the wagon in
   different places (at the left end in the front view, behind the stall in the side views).
 
+- **A different technique may be coming.** While the Fortune Tent was being finished he said: "How much is left on
+  this one model? I think we may be doing a different modeling technique going forward. I'm checking some things."
+  The Fortune Tent was finished; nothing else is to be started until he says how he wants to go on.
+- **Fortune Tent sizes, proposed after it was modeled** (not confirmed): the room 6.0 m across inside, the tent
+  6.2 m across at its foot, eaves 2.5 m, 4.7 m to the moth; the doorway 1.96 m wide and 2.24 m tall with 1.04 m
+  clear between the curtains; the crook lanterns moved out from the door to keep the way clear; the carpet 8 m across.
 - **Second tent started: the Fortune Tent.** He asked for "some of the tents" and has not named a second; the
   Fortune Tent is next in the order he was shown. Proposals: the round room 6.0 m across inside; the doorway an open
   curtained gap with no door leaf; the bead strings their own part that you walk through; the brazier by the door
