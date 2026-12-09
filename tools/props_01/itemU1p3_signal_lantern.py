@@ -1,4 +1,49 @@
-"""U1-p3 Signal Lantern: sculpt, paint, bake. (Reading written at the end, after the checks.)"""
+"""U1-p3 Signal Lantern: sculpt, paint, bake.
+
+HOW HIS PICTURE WAS READ (proposals until he confirms them)
+- One standing lantern of rusty, mossy bronze with purple glass lit from inside, on a black background, 1254 px square.
+- SIDES: six. One face square-on in the middle, an angled face each side, three more behind. Not a regular hexagon:
+  every corner is 120 degrees but the front and back faces are wider (8.9 cm between the corner posts' outer edges)
+  than the four angled faces (6.9 cm). A regular hexagon misses his corners by 9.6 px; this shape by 1.6 px.
+- VIEW: a perspective picture, not a flat one. His eye is level with the compass roses (so the base is seen from a
+  little above and the cornice and dome from a little below), 2153 px from the lantern, which is turned 3 degrees so
+  its right side comes slightly toward him. He painted the top (dome, collar, cap, strap, ring) with less perspective
+  than the rest and 6 px right of the cage's middle line; the painting camera allows for that, the model stays straight.
+- SIZE: 36 cm from the bottom of the feet to the top of the carrying ring (a proposal). Everything else keeps his
+  proportions: 1 build unit = 1 picture pixel at the lantern's middle = 0.317 mm.
+- FROM THE BOTTOM UP (heights in cm above the floor; widths across the corners):
+  six blocky feet, 1.3 cm tall, 2.8 x 2.1 cm, narrowing upward (two at the front, one under each side corner, two at
+  the back that the picture cannot show) | bottom slab 1.3-1.9 cm, 18.4 cm across | band of little pointed arches
+  1.9-4.3 cm, 17.3 cm across (the arches are painted and pressed in from his light and dark, not cut) | top slab
+  4.3-5.1 cm, 17.9 cm across, its top ledge mossy | the cage's bottom rail 5.1-6.3 cm | the cage to 22.3 cm: six
+  corner posts (an L-shaped angle iron at each corner, 15.8 cm across, 11.9 cm front to back) with bolt heads; on
+  each face a door-shaped frame whose arch is round at the sides and comes to a point under the cornice (springing at
+  18.2 cm, point at 22.3 cm; the front arch is painted 1.6 mm left of the middle), two clover holes above it (painted
+  dark and sunk, not cut through), behind it the glass; in front of the glass four bars run from the arch's feet and
+  the frame's lower corners to the top and bottom of the compass ring, a level bar crosses through the ring, and the
+  rose is a four-pointed star (each point a ridge) inside the ring with four spikes outside it carrying the points on
+  | two hinges on the front face's right post only | riveted cornice 22.3-23.4 cm, wider than the cage | a short ring
+  under the dome (hidden behind the cornice in his picture) | the dome 24.3-28.6 cm: oval (front to back 0.84 of its
+  width), nine ribs, a clover hole in each segment (painted dark and sunk) | collar and small cap to 30.2 cm | a
+  riveted strap loop on the cap and the big carrying ring standing upright through it, 5.0 cm round; both open (you
+  can see through the ring and through the loop where the ring passes).
+- WHERE IT DIFFERS FROM THE FIRST READING: six feet, not four; the bars do not cross in an X through the middle: they
+  meet the compass ring at its top and bottom; the star has four separate spikes outside the ring; the dome has nine
+  ribs; the arches are round-shouldered with a point, not a simple two-arc gothic arch.
+- PAINT: every point the picture shows takes his colour from there (the glass from purple pixels only, the metal never
+  from strongly purple ones, so a pixel of misfit does not smear one into the other; under the bars the glass colour
+  is carried in from round about). Hidden sides: the back face copies the front face turned half round (so the
+  chimney and the brightest light show on the front and back panes; the back pane is a copy); the two back-angled
+  faces copy the angled face on their own side (the purple light he painted down the right side stays on the right);
+  hidden corners copy the front face's corners; the dome's hidden segments copy the front segment; the round collar
+  and cap repeat their front sixth all round; hidden feet copy the front foot on their side; tops he could not see
+  (he looked up at them) borrow from parts he painted well: the cornice's top from the base's top ledge, the
+  collar's and cap's tops from the plain band of the dome below the collar, the ring under the dome from the dome's
+  foot. Relief: raised where he painted light, pressed in where dark (gently: 0.25 to 2.2 build units; the painted
+  clover holes 5 to 7 units deep).
+- GLOW: only the glass glows, by how bright he painted it (strongest at the pink-white light low in the front pane);
+  no metal glows.
+"""
 import os, sys, time, json
 import numpy as np
 from PIL import Image, ImageDraw
@@ -288,23 +333,42 @@ def pane_halfwidth(k):
     return H0.face_len()[k] / 2 - POST_LEG
 
 
-ARCH_OVER, ARCH_H, ARCH_W = 9.0, 124.2, 13.0
+# His pointed arches (measured on the front face, 1 unit = 1.096 px there): round at the sides (outer edge radius 112,
+# inner 97.4, so the moulding is about 15 wide) and straightening into a point 129.6 (outer) and 117.7 (inner) above
+# the spring line, the point just under the cornice. He painted the front arch 5 units left of the face's middle.
+# On the narrower angled faces the arch keeps the same margins to the posts and the same height.
+ARCH = dict(du=-5.0, Ro=112.0, Ho=129.6, Ri=97.4, Hi=117.7)
 
 
 def arch_params(k, inner=False):
-    """Two-centred pointed arch over face k: its outer edge springs 9 units out over the posts on Y_SPRING and
-    rises 124 units; the moulding is 13 units wide."""
-    s = pane_halfwidth(k) + ARCH_OVER; h = ARCH_H
-    R = (h * h + s * s) / (2 * s); c = R - s          # each arc's centre sits c past the middle, on the spring line
-    if inner:
-        R = R - ARCH_W
-    return s, R, c
+    """Middle offset, radius of the round part, height of the point, for face k's arch (outer or inner edge)."""
+    shrink = pane_halfwidth(0) - pane_halfwidth(k)
+    du = ARCH["du"] * pane_halfwidth(k) / pane_halfwidth(0)
+    return (du, ARCH["Ri"] - shrink, ARCH["Hi"]) if inner else (du, ARCH["Ro"] - shrink, ARCH["Ho"])
+
+
+def arch_tangent(R, Hh):
+    """Where the straight top meets the round side (half-width, height above the spring)."""
+    return R * np.sqrt(max(1 - (R / Hh) ** 2, 0.0)), R * R / Hh
 
 
 def arch_y(u, k, inner=False):
-    s, R, c = arch_params(k, inner)
-    uu = np.abs(u)
-    return Y_SPRING + np.sqrt(np.clip(R * R - (uu + c) ** 2, 0, None))
+    du, R, Hh = arch_params(k, inner)
+    x = np.abs(np.asarray(u, float) - du); xt, yt = arch_tangent(R, Hh)
+    yc = np.sqrt(np.clip(R * R - x * x, 0, None))
+    return Y_SPRING + np.where(x < xt, Hh - (Hh - yt) * x / xt, yc)
+
+
+def arch_half(du, R, Hh, n1, n2, side):
+    """One side of an arch edge from the spring to the point: n1 points round, n2 straight (side -1 left, +1 right)."""
+    xt, yt = arch_tangent(R, Hh)
+    a_t = np.arctan2(yt, xt)
+    th = np.linspace(0, a_t, n1)
+    arc = np.c_[R * np.cos(th), R * np.sin(th)]
+    s_ = np.linspace(0, 1, n2 + 1)[1:]
+    line = np.c_[xt * (1 - s_), yt + (Hh - yt) * s_]
+    P = np.r_[arc, line]
+    return np.c_[du + side * P[:, 0], Y_SPRING + P[:, 1]]
 
 
 # ------------------------------------------------------------------ builders for shapes on a face (U along, Y up, W out)
@@ -557,24 +621,25 @@ def post_mesh(k, step, game):
 
 def arch_curves(k, n_v, n_a):
     """Outer and inner edges of face k's door-shaped frame, matched point for point: up the left side (a thin strip
-    along the post), round the pointed arch, down the right side. Also returns how far up the arch each point is
-    (0 on the side strips, 1 on the arch)."""
+    along the post, spreading to the arch's foot), round and up the pointed arch, down the right side. Also returns
+    how far up the arch each point is (0 on the side strips, 1 on the arch)."""
     sp = pane_halfwidth(k)
-    s, Ro, c = arch_params(k); _, Ri, _ = arch_params(k, inner=True)
+    du, Ro, Ho = arch_params(k); _, Ri, Hi = arch_params(k, inner=True)
     ys = np.linspace(Y_SILL1 - 2, Y_SPRING, n_v)
     ramp = np.clip((ys - (Y_SPRING - 24)) / 24, 0, 1)
-    out_l = np.c_[-(sp + ARCH_OVER * ramp), ys]
-    in_l = np.c_[-(sp - 8 + (8 + ARCH_OVER - ARCH_W) * ramp), ys]
-    a_o = np.arccos(np.clip(c / Ro, -1, 1)); a_i = np.arccos(np.clip(c / Ri, -1, 1))
-    outer = [out_l]; inner = [in_l]; arch = [ramp]
-    for R_, a_end, lst in ((Ro, a_o, outer), (Ri, a_i, inner)):
-        th = np.linspace(np.pi, a_end, n_a)                   # left arc, centre at (+c, spring)
-        lst.append(np.c_[c + R_ * np.cos(th), Y_SPRING + R_ * np.sin(th)][1:])
-        th2 = np.linspace(np.pi - a_end, 0, n_a)              # right arc, centre at (-c, spring)
-        lst.append(np.c_[-c + R_ * np.cos(th2), Y_SPRING + R_ * np.sin(th2)][1:])
-    arch += [np.ones(n_a - 1), np.ones(n_a - 1)]
-    outer.append((out_l * [-1, 1])[::-1][1:]); inner.append((in_l * [-1, 1])[::-1][1:]); arch.append(ramp[::-1][1:])
-    return np.concatenate(outer), np.concatenate(inner), np.concatenate(arch)
+    n1 = max(3, int(n_a * 0.6)); n2 = max(2, n_a - n1)
+    curves = {}
+    for side in (-1, 1):
+        o_strip = np.c_[side * sp + (du + side * Ro - side * sp) * ramp, ys]
+        i_strip = np.c_[side * (sp - 8) + (du + side * Ri - side * (sp - 8)) * ramp, ys]
+        o_arc = arch_half(du, Ro, Ho, n1, n2, side)[1:]
+        i_arc = arch_half(du, Ri, Hi, n1, n2, side)[1:]
+        curves[side] = (o_strip, i_strip, o_arc, i_arc)
+    oL, iL, oaL, iaL = curves[-1]; oR, iR, oaR, iaR = curves[1]
+    outer = np.r_[oL, oaL, oaR[::-1][1:], oR[::-1]]
+    inner = np.r_[iL, iaL, iaR[::-1][1:], iR[::-1]]
+    arch = np.r_[ramp, np.ones(len(oaL) + len(oaR) - 1), ramp[::-1]]
+    return outer, inner, arch
 
 
 W_PLATE = -7.0
@@ -714,7 +779,7 @@ def part_specs():
     for k in range(6):
         S[f"post{k}"] = (lambda st, g, k=k: post_mesh(k, st, g), 1.0, "rot", "body")
     for k in range(6):
-        S[f"pane{k}"] = (lambda st, g, k=k: pane_mesh(k, st, g), 1.25, "rot", "glow")
+        S[f"pane{k}"] = (lambda st, g, k=k: pane_mesh(k, st, g), 0.6, "rot", "glow")
         S[f"plate{k}"] = (lambda st, g, k=k: plate_mesh(k, st, g), 0.9, "rot", "body")
         S[f"frame{k}"] = (lambda st, g, k=k: frame_mesh(k, st, g), 0.8, "rot", "body")
         S[f"bars{k}"] = (lambda st, g, k=k: merge(bars_meshes(k, st, g)), 0.7, "rot", "body")
@@ -1083,6 +1148,10 @@ def paint_parts(parts, pic, M, log=print):
         cs = np.concatenate(cs); rs = np.concatenate(rs)
         box = (max(int(rs.min()) - 60, 0), min(int(rs.max()) + 60, H), max(int(cs.min()) - 60, 0), min(int(cs.max()) + 60, W))
         lay = fill_layer(pic, own, box)
+        if g == "glass":                # soften what was carried in under the bars, so it does not gather into blots
+            soft = np.stack([nd.gaussian_filter(lay[..., ch], 6) for ch in range(3)], -1)
+            near = nd.gaussian_filter(own.astype(np.float32), 2.0)[..., None]
+            lay = lay * near + soft * (1 - near)
         layers[g] = lay
         Lm = lum(lay)
         d = nd.gaussian_filter(Lm, 1.0) - nd.gaussian_filter(Lm, 5.0)
@@ -1228,13 +1297,13 @@ TEXEL = {"glass": 2.4, "rose": 2.2, "frame": 1.3, "plate": 1.1, "posts": 1.0, "b
 CAP_SHARE = {"slab_bottom": (0.5, 0.25), "slab_top": (0.5, 0.25), "cornice": (0.6, 0.6)}
 
 
-SCULPT_K = 1.75     # every part's sculpt spacing times this: about 2.5 million triangles in all
+SCULPT_K = 1.95     # every part's sculpt spacing times this (the glass 1.75): about 2.9 million triangles in all
 
 
 def build_parts(log=print):
     S = part_specs(); parts = []
     for nm, (fn, st, kind, node) in S.items():
-        V, F = fn(st * SCULPT_K, False)
+        V, F = fn(st * (1.75 if nm.startswith("pane") else SCULPT_K), False)
         def game(fn=fn, nm=nm):
             v, f = fn(1.0, True)
             return split_sharp(v, f) if nm.startswith(SHARP) else (v, f)

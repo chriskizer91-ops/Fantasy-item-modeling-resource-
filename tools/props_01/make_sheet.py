@@ -59,11 +59,20 @@ def fit(im, size, margin=8):
 
 
 def art_path(i):
-    """His picture for item i, whatever its file type (.png or .jpg); None when the item was built from words."""
+    """His picture for item i, whatever its file type (.png or .jpg); None when the item was built from words.
+    A prop's picture sits in a reference pack (art/refs/...), so it is found through the catalog: the model's
+    catalog_id (in the manifest) gives the row, and the row's art_file gives the picture."""
     for ext in (".png", ".jpg", ".jpeg"):
         if os.path.exists(os.path.join(ART, i + ext)):
             return os.path.join(ART, i + ext)
-    return None
+    try:
+        import csv
+        cid = next(m for m in json.load(open(os.path.join(OUT, "manifest.json"))) if m["id"] == i).get("catalog_id")
+        row = next(r for r in csv.DictReader(open(os.path.join(os.path.dirname(ART), "catalog.csv"))) if r["id"] == cid)
+        f = os.path.join(os.path.dirname(ART), row["art_file"])
+        return f if row["art_file"] and os.path.exists(f) else None
+    except (StopIteration, OSError, KeyError):
+        return None
 
 
 def view_picture(i):
@@ -141,7 +150,7 @@ def main():
             d.text((12, y0 + 292 + 19 * k), ln, font=font(15), fill=INK)
         blocks.append(B)
     head = Image.new("RGB", (W, 110), BG); d = ImageDraw.Draw(head)
-    d.text((12, 14), "Fantasy Weapons  -  3D models", font=font(34, True), fill=INK)
+    d.text((12, 14), "Fantasy Objects  -  3D models", font=font(34, True), fill=INK)
     words = [i for i in ids if art_path(i) is None]
     sub = ("Built from written descriptions, with no picture. See descriptions.md." if len(words) == len(ids) else
            "His picture beside the game model from the same angle, then five more views.")
