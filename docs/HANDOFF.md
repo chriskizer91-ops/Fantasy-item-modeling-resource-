@@ -51,6 +51,14 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   underside). A usage limit stopped the helper twice; a helper stopped that way is resumed with a message once the
   limit resets. To rebuild: `sh tools/ruins_01/run_all.sh u1` (about 4 minutes; needs the scratch folder
   `/home/claude/work/ruins01/`).
+- **Gatehouse state, Dec 9 late:** the helper's second build (commit d869f2b: 50,997 triangles, 21.5 MB, sheet, walk
+  check passed) was checked and NOT accepted. Sent back for a third pass with seven points: the wall stubs are not
+  solid (not drawn from behind or above), the battlements are paper-thin plates, the gate block stands 1 m proud of
+  the towers (the 6 m passage was the coordinator's ask, now dropped: about 4 m long, flush between the towers), the
+  portcullis reads as a timber wall instead of an iron grid, the arch columns are smeared orange with flat brown
+  capitals, the towers' slits show pale panels from behind, plus foxgloves and the walkway paving. Nothing of the
+  gatehouse is in REPORT.md, the catalog or the artifact yet. When it hands back, check each point with your own
+  pictures (from above, from behind each stub, the tower tops, the road view at phone size).
 - **The Castle Gatehouse (U4) is being modeled** (he said "let's do the gatehouse", Dec 9). A helper was started with
   the building brief plus: the gatehouse of his outside pictures with the gate passage as the walk-through inside,
   sized so the passage is about 4 m wide (a proposal), nodes `house`/`portcullis`/`props` (maybe `banner`)/`ground`,
