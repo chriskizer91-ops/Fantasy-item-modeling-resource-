@@ -76,6 +76,13 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   pegs, a ceiling darker and more purple than his, a 12 m ringed ground disc, smooth horns. His saddle, barrel and
   bundles outside are not made (he did not name them). Script `tools/ruins_01/n3_herders_round_tent.py`; the round
   tools it added (`Rev`, `CropPic`, `even_light`) are at the end of `bld.py` for the next round tent.
+- **The Fortune Tent (N2) is being modeled** (started Dec 9, after the round tent). A helper (Opus 5.5, high effort)
+  has the building brief plus: room 6.0 m across inside (a proposal), nodes `house`/`roof`/`beads`/`props`/`ground`,
+  no `door` node, `walk.pass_through: ["beads"]`, script `tools/ruins_01/n2_fortune_tent.py`, sheet
+  `n2-the-fortune-tent-sheet.jpg`, stage log `/home/claude/work/ruins01/n2/NOTES.md`. If the usage limit stops it,
+  resume the same helper. When it hands back: your own pictures (above, behind, thin parts from every side, phone
+  size), the walk check on `tents-viewer.html` for both tents, its REPORT.md section with your check, catalog rows
+  N2-out and N2-in, `build_index.py`, README counts, and a new version of the "Tents · walk-through" artifact.
 - **Tents after that.** He wants "some of the tents" next. On December 9 he brought a reference pack for each of the
   four (`art/refs/n1-...` to `n4-...`: outside four views, inside four walls, empty inside, three props; the 12 props
   are catalog rows N1-p1 to N4-p3). He has not said which next. Proposed order and sizes are in `docs/decisions.md`

@@ -22,6 +22,11 @@ What Christopher has decided, newest first, in his words. Anything he hasn't con
   walls on all four sides and the wagon's end coming in at the left. The outside views also put the wagon in
   different places (at the left end in the front view, behind the stall in the side views).
 
+- **Second tent started: the Fortune Tent.** He asked for "some of the tents" and has not named a second; the
+  Fortune Tent is next in the order he was shown. Proposals: the round room 6.0 m across inside; the doorway an open
+  curtained gap with no door leaf; the bead strings their own part that you walk through; the brazier by the door
+  left out (it is one of the three props). Inside, the round opening in the ceiling is a painted, faintly glowing
+  disc, because the outside draws the top closed.
 - **Herders' Round Tent sizes, proposed after it was modeled** (not confirmed): the room 6.0 m across inside, the
   tent 6.3 m across outside, wall 2.5 m, 4.7 m to the pipe's cap; the door opening 1.47 m wide and 2.15 m tall, the
   door hinged on its left as you face it and swinging into the room; 11 guy ropes, none in front of the door. Where
