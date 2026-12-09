@@ -2,6 +2,16 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 9, 2026 (evening)
+
+- **Next building: the gatehouse.** "Let's do the gatehouse. I think that's the most complicated one." = U4 The Castle
+  Gatehouse. Proposals for it: the model is the gatehouse of his outside pictures (two round towers, the gateway with
+  its half-open portcullis, the wall stubs) with the gate passage as the inside you walk through; sized so the passage
+  is about 4 m wide and a walker passes under the portcullis. The great hall (his U4 inside pictures) is a separate
+  building with no outside pictures; whether and how to model it is still open.
+- **After that: tents.** "Then I want to do some of the tents, nomadic people's buildings next." He has not said which
+  of N1 to N4. They have one outside and one inside picture each and no reference packs yet.
+
 ## December 9, 2026 (later)
 
 - **The Old Stone House stays the size it is.** "I think size wise actually as it is now ... before you change the
