@@ -27,6 +27,7 @@ What is new for buildings:
 | File | What it does |
 | --- | --- |
 | `u3_old_stone_house.py` | The Old Stone House: how each picture was read, its size, every part, the bake. |
+| `u1_broken_watchtower.py` | The Broken Watchtower, the first round building: the four views wrapped round the wall, the breach, the climbable stair, the double door, trees and fallen blocks. Uses the round-wall functions at the end of `bld.py`. `sh run_all.sh u1` rebuilds it (about 4 minutes); `sh run_all.sh u3` the house. |
 | `bld.py` | Building tools: pictures with relief, rulers, flat faces with holes, strips, beams, swatch paint, thatch slabs that taper at their edges, material-only copies of a picture (`OnlyFrom`: every pixel that is not straw, or not rose, replaced by the straw or rose next to it, so a part can only be painted with its own material), corner levelling, the texel bake, the GLB writer with nodes and two materials. |
 | `lib17.py`, `kit.py` | The item tools, copied from `fantasy_weapons_01` (paths changed in `kit.py`). |
 | `cutout.py` | Cuts his pictures out of their plain backgrounds (small copies go in `models/cutouts/`). |

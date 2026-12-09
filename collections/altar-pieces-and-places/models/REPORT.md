@@ -133,25 +133,26 @@ I rendered the second pass myself from the four corners, both ends and above at 
 
 ---
 
-# The Broken Watchtower (U1): the model (first pass)
+# The Broken Watchtower (U1): the model
 
 ![His pictures beside the model](u1-the-broken-watchtower-sheet.jpg)
 
-The second building and the first round one. This is a **first pass**: it reads as his tower and can be walked, but
-the coordinator's check below lists what a second pass should fix.
+The second building and the first round one. It took two passes: the first read as his tower and could be walked,
+and the coordinator's check sent it back for the eight points listed under "Second pass" below.
 
 ## What was made
 
 A game model of his broken tower, made by Opus 5.5 at extra-high effort.
 
-- It started as a detailed sculpt of 2.3 million triangles (stone blocks, carved bands, door planks and ironwork, stair
-  treads, fallen blocks, tree trunks and blossom).
-- That sculpt was baked onto a 32,000-triangle game model, painted from his pictures.
+- It started as a detailed sculpt of 2.31 million triangles (stone blocks, carved bands, door planks and ironwork,
+  stair treads, fallen blocks, tree trunks and blossom).
+- That sculpt was baked onto a 41,598-triangle game model, painted from his pictures.
 - You can walk it: up the path, through the double door (push it open), round the round room, and up the stair to
   where it breaks off 9.1 m up.
 - Proof sheet: `u1-the-broken-watchtower-sheet.jpg`. His pictures sit beside the model: the main painting and the four
-  outside views; the four inside walls and the empty room; then four corners, from above, up the shaft, in through the
-  breach, and down from the stair's broken end.
+  outside views; the four inside walls and the empty room; then four corners, from above, up the shaft, the breach
+  from his angle and from the left, down from the stair's broken end, walking up to the door, and the room from the
+  doorway.
 
 ## Numbers (every size is a proposal for him to confirm)
 
@@ -163,10 +164,10 @@ A game model of his broken tower, made by Opus 5.5 at extra-high effort.
 | Door | opening 1.2 m wide, 2.56 m high; two leaves, both open inward |
 | Floor | 0.6 m up, three steps |
 | Stair | 46 steps of 0.185 m; 1.1 m wide at the foot, 1.0 m at the top; breaks off 9.1 m up |
-| Sculpt | 2,323,496 triangles |
-| Game model | 32,149 triangles (tower 12,577 · trees, blocks and slab 17,530 · mound and steps 1,666 · door leaves 140 each · fallen beams 96) |
-| File | 16.3 MB GLB; six texture sets (three 4096 px, three 2048 px), glow for the slit windows and the violet flame |
-| Detail | 250 to 325 texture pixels a metre where you walk (door, floor, stair, walls up to 5 m) |
+| Sculpt | 2,310,267 triangles |
+| Game model | 41,598 triangles (tower 13,192 · trees, blocks and slab 26,364 · mound and steps 1,666 · door leaves 140 each · fallen beams 96) |
+| File | 20.3 MB GLB; six texture sets (four 4096 px, two 2048 px), glow for the slit windows, the violet flame, the blossom and a little on the stair's underside |
+| Detail | 250 to 320 texture pixels a metre where you walk (door, floor, stair treads, walls up to 5 m); less higher up |
 
 Parts: `house` (the tower: walls, stair, floor, shelves), `roof` (the two fallen beams), `door` and `door_2` (the two
 leaves, each with its origin on its hinge), `props` (trees, blocks, the leaning slab), `ground`.
@@ -203,19 +204,53 @@ leaves, each with its origin on its hinge), `props` (trees, blocks, the leaning 
   model's stair climbs gently round the wall and breaks off 9.1 m up, just inside the breach.
 - The recess is moved round a little so it doesn't cut through a slit window.
 
-## What still doesn't match (the helper's honest list)
+## What still doesn't match (honest list, after the second pass)
 
-- From his painting's angle the breach looks narrower and darker, and less of the stair shows through it.
-- The blossom crowns are darker and chunkier than his airy, bright sprays. The top tree's trunk is less twisted.
-- Behind the tree crowns and around some windows, the filled-in wall stone shows straight-edged patches and a few
-  oversized dark joints.
-- There are fewer and smaller fallen blocks than his heap, and some look paler. None sit right in front of the steps,
-  so the path stays walkable. The ground is mostly maroon ivy.
-- Ivy is painted on the walls with raised relief. None hangs free off the breach edges.
-- Inside: the carved band is faded out on the left wall where the stair passes. The stair's underside looks dark from
-  below. The upper inside walls are less sharp than the lower ones. The beams lean less than in his picture.
-- The windows glow warm on both sides. The night sky seen through some inside windows in his pictures is not modelled
-  (a model has no sky). The pillars framing each inside picture are the picture's frame, not part of the room.
+- **The stair through the breach.** In his painting the inner stair climbs steeply and shows all the way up the
+  breach. Here the stair is made to be walked (0.185 m steps, 1 m wide treads), so it climbs much more slowly. From his
+  painting's angle only its lowest turn shows through the bottom of the breach. From the left side the treads show
+  clearly across the far inside wall.
+- **The breach's far edge.** It steps down block by block, but against the sky it still reads as a fairly straight
+  upright edge, from the front and from behind. His is more broken, with blocks sticking out.
+- **The inside wall seen through the breach.** It is painted from his warm inner-wall paint, block by block. Some
+  neighbouring blocks are noticeably lighter or darker than others, so it looks a little patchy beside his smooth
+  warm glow.
+- **The blossom trees.** They have twisted trunks, curving branches and round, bright crowns, and the top tree grows
+  out of the broken wall top on the left as in his pictures. Up close the blossom is made of small chunky clusters,
+  not the fine, lacy sprays he painted.
+- **The stair's underside.** It is painted as stone with a slight glow so it never goes black. From the doorway it
+  still reads darker than in his inside picture, where it catches warm light.
+- **The height.** The tower is 16.1 m tall at its highest point (the front-right stubs), with the room 5.0 m across
+  inside. His inside pictures show the wall ending in sky much lower than this; the outside pictures decided the shape.
+- **The door.** It is person-sized (1.2 m wide, arch springing at 2.56 m), so it is smaller against the tower than in
+  his painting. The stone round it is painted from his wall stone.
+- **Sky and landscape.** The night sky, the moon and the far landscape seen through the windows and over the broken
+  top in his inside pictures are not part of the model. Window openings glow warm or stay dark. The pillars framing
+  each inside picture are the picture's frame, not part of the room.
+- **Uncovered faces.** Surfaces none of his pictures show are painted by copying his stone of the same kind, block by
+  block: the tops of the broken wall, the broken faces, the underside of the stair, the tread tops and the tops of the
+  rubble. They are his colours, but their pattern is made up.
+- **The walk's starting spot** is 1.8 m out from the foot of the steps, not 1.8 m from the wall, so the whole door and
+  its arch are in view when the walk begins.
+
+## Second pass (after the coordinator's first check)
+
+The first pass (32,149 triangles, 16.3 MB) was sent back for eight points:
+
+1. **The breach: mostly done.** It is now a real ragged hole about a quarter of the way round the tower, from about
+   4.4 m to 11 m up, stepping block by block, with the broken wall thickness painted as stone and the inner wall
+   painted from his warm inner-wall paint with an amber glow round each slit.
+2. **The stair's underside and open side: done.** Painted from his stone, no longer black.
+3. **The doorway's sides: done.** Stone blocks; the smeared ivy paint is gone. The walk now starts far enough back to
+   see the arch, the columns and the door together.
+4. **The slit windows: done.** All 13 heights were read again from the four views; the front's middle pair are two
+   separate slits.
+5. **The trees: partly done.** Brighter, rounder crowns on twisted trunks; the top one grows out of the broken wall.
+   Up close the blossom is still chunky.
+6. **The mound: done.** A heap of stone and moss against the wall foot, 1.4 m high under the breach, with 26 big
+   fallen blocks, 22 small ones and the leaning slab; the path stays clear.
+7. **The broken top: done.** Block-by-block stubs of different heights, highest at the front right.
+8. **The inside wall's relief: done.** Squared blocks in level courses.
 
 ## Walking through it
 
@@ -231,21 +266,18 @@ A full rebuild takes about 3 minutes. Rebuild, sheet, viewer and walk check toge
 
 ## Coordinator's check (Dec 9, 2026)
 
-I read the proof sheet at full size and ran the walk check on both buildings myself (both passed; the house's
-manifest entry is unchanged).
+I read both passes' proof sheets at full size and ran the walk check on both buildings myself after each pass, in the
+repo's viewer and in the artifact's files (all passed; the house's manifest entry is unchanged).
 
-- **It reads as his tower** from the front, the right, the rear and the front-right corner: the three carved bands,
-  the niche with its violet flame, the arched door, the glowing slits and the ivy are all his.
-- **What I would fix in a second pass**, most important first:
-  1. **The breach** is the heart of his painting and the model's weakest part. His is a wide, ragged cave with the
-     lit stair and warm inner wall showing; the model's is a tall, straight-edged slot with a dark inner wall, and
-     from the left the stair's underside shows as a black wedge.
-  2. **The stair's underside** is black and unpainted from below, inside the room too.
-  3. **The doorway's sides** (the passage through the thick wall) carry smeared dark ivy paint instead of stone.
-  4. **The front's two middle slit windows** run together into one long slit; his are two with wall between.
-  5. **The trees** have flat, dark, plate-like crowns on straight trunks; his are airy pink-lilac sprays on twisted
-     trunks.
-  6. **The mound**: his tower stands in a heap of big tumbled blocks; the model has a flat patch with scattered
-     blocks and a carpet of maroon leaves.
-  7. **The broken top** is stepped in squares; his is more jagged.
-  8. **The inside wall's relief** reads as a quilted petal pattern close up rather than squared blocks.
+- **It reads as his tower** from his painting's angle and from every corner: the three carved bands, the niche with
+  its violet flame, the arched door between its columns, the glowing slits, the ivy, the pink trees, the heap of
+  fallen blocks, and now the broken-open side with warm light and the stair inside.
+- **The second pass fixed what I sent it back for** (the list is under "Second pass" above). The walk start now
+  frames the whole door.
+- **What I would add to the helper's list**, comparing with his pictures:
+  - His breach is wider and shows more of the stair; the model's is narrower, because a stair that can be climbed
+    sits lower than the one he painted.
+  - His stone is greyer and more varied; the model's walls are a warmer, more even brown-plum.
+  - From the doorway the stair's underside still crosses the view as a dark band.
+- **In the artifact check** the same limit as before applies: the 3D view inside the Claude app cannot be drawn by
+  the check here, so it was confirmed by the artifact's files passing the walk check on this machine.

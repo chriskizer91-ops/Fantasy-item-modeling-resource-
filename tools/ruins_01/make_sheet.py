@@ -72,7 +72,7 @@ TOWER = {
     "u1-the-broken-watchtower": dict(
         pairs=[
             ("main", "u1-out-the-broken-watchtower.png", None, "His painting", "Model, about the same angle",
-             dict(az=-22, el=20, center=[0, 7.6, 0], half=9.0)),
+             dict(az=-15, el=20, center=[0, 7.6, 0], half=9.0)),
             ("front", TR + "exterior-four-views.png", (0, 0, 768, 1000), "FRONT", "Model, front",
              dict(az=0, el=0, center=[0, 7.8, 0], half=8.9)),
             ("rear", TR + "exterior-four-views.png", (768, 0, 1536, 1000), "REAR", "Model, rear",
@@ -97,7 +97,14 @@ TOWER = {
         extra=[("top", dict(az=0, el=90, center=[0, 8, 0], half=8.0), "From above"),
                ("up", dict(persp=True, pos=[0.3, 1.5, 0.2], look=[0.0, 16, -0.6], fov=90), "Up the shaft from the floor"),
                ("down", None, "Down from the stair's broken end"),
-               ("breach", dict(persp=True, pos=[-6.5, 6.5, 8.5], look=[-0.6, 6.0, 0.4], fov=55), "In through the breach")],
+               ("breach", dict(persp=True, pos=[-6.5, 6.5, 8.5], look=[-0.6, 6.0, 0.4], fov=55), "In through the breach"),
+               ("breach_main", dict(persp=True, pos=[-4.6, 9.0, 11.0], look=[-0.5, 6.5, 0], fov=55),
+                "The breach from his painting's side"),
+               ("breach_left", dict(persp=True, pos=[-11.0, 8.0, 1.5], look=[0, 7.0, 0], fov=55), "The breach from the left"),
+               ("approach", dict(persp=True, pos=[0, 1.6, 6.8], look=[0, 2.3, 3.2], fov=62),
+                "Walking up to the door (the walk's start)"),
+               ("room_up", dict(persp=True, pos=[0, 2.2, 2.0], look=[0, 3.6, -1.5], fov=75, door=-90),
+                "From the doorway, up at the stair")],
     )}
 
 
@@ -135,6 +142,9 @@ def main_tower(out, bid, man):
     ex = {v: (lab, fit(R[v], TILE, TILE, BG if v == "top" else None)) for v, _, lab in T["extra"]}
     rows.append((ex["top"][0], ex["up"][0], ex["top"][1], ex["up"][1]))
     rows.append((ex["breach"][0], ex["down"][0], ex["breach"][1], ex["down"][1]))
+    if "breach_main" in ex:
+        rows.append((ex["breach_main"][0], ex["breach_left"][0], ex["breach_main"][1], ex["breach_left"][1]))
+        rows.append((ex["approach"][0], ex["room_up"][0], ex["approach"][1], ex["room_up"][1]))
 
     nt = man["nodes"]; wm = man["walls_m"]; dr = man["door"]; ins = man["inside"]
     op = dr["opening_m"]

@@ -74,6 +74,16 @@ The first building is the Old Stone House (Dec 8, 2026). The scripts are in `too
   highlights and stretched paint. The first pass needed a second for exactly that. So check a building from its four
   corners and both ends, not only from his pictures' sides, and paint each material only from a copy of the picture
   that holds that material alone (straw from straw, roses from roses).
+- **Round buildings** (the Broken Watchtower, Dec 9, 2026; `tools/ruins_01/u1_broken_watchtower.py` and the
+  round-wall functions at the end of `bld.py`). Each of the four straight-on views paints the quarter of the wall
+  facing it, blended where two quarters meet; the carved bands pin the heights so the stone courses run level all the
+  way round. A stair that can be climbed (steps about 0.185 m, treads 1 m wide) rises far more slowly than a painted
+  one, so less of it shows through a broken wall than in the picture; say so in the report.
+- **Rooms roomier than drawn.** His pictures draw rooms small against the door. From Dec 9 a building keeps the shape
+  of his outside pictures but is sized so the room has space for furniture, and the door is made person-sized instead
+  of taking the building's size from the door. The size stays a proposal until he confirms it.
+- **What the tower's first pass taught.** Check the feature the painting is about first (there, the broken-open
+  side), the underside of anything a walker passes under (the stair went black), and the sides of the doorway.
 - **Choosing a size by walking it.** A building's size is easier to judge on foot than from a number. The viewer takes
   `?size=1.2` (the building 1.2 times bigger against the same walker) and `?try=1,1.2,1.4` (a row of size buttons);
   `RUINS_TRY_SIZES=1,1.2,1.4 python3 build_artifact.py <folder>` puts those buttons in the artifact. They only scale

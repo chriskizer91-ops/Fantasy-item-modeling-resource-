@@ -42,17 +42,15 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   Bog Oak Knife's shape. One modeling script could make all four.
 
 ### Waiting on Christopher
-- **The Broken Watchtower (U1): first pass saved, second pass under way** (he said "let's do the tower next", Dec 9).
-  The first pass (2.3 million triangle sculpt, 32,149 triangle game model, 16.3 MB, walk check passed, stair climbable
-  to 9.1 m) is in `models/` with its sheet `u1-the-broken-watchtower-sheet.jpg`, its section in `REPORT.md`, the
-  catalog rows and the artifact. Proposals for him to confirm: room 5.0 m across inside (his roomier-rooms wish), tower
-  6.4 m across and 16.1 m tall, a person-sized double door. A helper was sent back for a second pass on the eight
-  points in the report's "Coordinator's check" (the breach first). A usage limit stopped the helper twice during the
-  first pass; if it stops again, resume it with a message once the limit resets. When it hands back: check the sheet,
-  the breach and the doorway yourself, run the walk check for both buildings, replace the report's "what still
-  doesn't match" list and add a second-pass note, update the catalog numbers, `build_index.py` (then
-  `git checkout` the fantasy-weapons README and contact sheet), rebuild the viewer and republish the artifact
-  (`build_artifact.py <folder>` with no id packs both buildings).
+- **The Broken Watchtower (U1) is modeled** (he said "let's do the tower next", Dec 9; two passes). A 2.31 million
+  triangle sculpt baked onto a 41,598 triangle game model, 20.3 MB, walk check passed, stair climbable to 9.1 m. It is
+  in `models/` with its sheet `u1-the-broken-watchtower-sheet.jpg`, its section in `REPORT.md`, the catalog rows, the
+  viewer (the name at the top picks the building) and the artifact. Proposals for him to confirm: room 5.0 m across
+  inside (his roomier-rooms wish), tower 6.4 m across and 16.1 m tall, a person-sized double door, the walk starting
+  1.8 m from the foot of the steps. Weak spots are in the report (breach narrower than his, chunky blossom, dark stair
+  underside). A usage limit stopped the helper twice; a helper stopped that way is resumed with a message once the
+  limit resets. To rebuild: `sh tools/ruins_01/run_all.sh u1` (about 4 minutes; needs the scratch folder
+  `/home/claude/work/ruins01/`).
 - **The Old Stone House's size is settled: it stays as it is** (walls 5.8 x 3.25 m, 1.9 m door). He tried the size
   buttons and kept size A; the buttons are out of the artifact again. He wants ROOMS drawn bigger in future pictures
   instead; the paragraph for the image session is in the collection's `prompts.md` ("Roomier rooms"). If he brings
@@ -61,8 +59,9 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   floor 0.3 m up with a step, the part names, the building budget (about 17,000 triangles, 2048 px textures), and how
   walking is steered (a ring under the left thumb walks, a drag looks round, 1.6 m eye height). Also whether the 3D
   view shows in the artifact on his phone (the artifact check here cannot draw 3D).
-- **Which building or prop next.** The other four ruins are harder shapes (round hut, tower with a broken-open stair,
-  chapel with a tree through the roof, gatehouse with two towers). The props (U1-p1 to U5-p3) are item-sized.
+- **Which building or prop next.** Three ruins are left: the chapel with a tree through the roof (a box like the
+  house), the round thatched hut and the gatehouse with two towers (both can reuse the tower's round-wall tools in
+  `bld.py`). The props (U1-p1 to U5-p3) are item-sized.
 - **Which pictures to model next.** He names them; don't start one he hasn't named. Pictures without models so far:
   01, 04, 13, 14, 18, M7, P1 to P5, R2 to R10, R17, R19 (see the `picture` and `model` columns of `catalog.csv`).
 - **More pictures.** He makes them in ChatGPT from `prompts.md` and sends them in batches.

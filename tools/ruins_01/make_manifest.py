@@ -52,7 +52,11 @@ EXTRA = {
                   "big as it would come out at this scale: an opening 1.2 m wide and 2.56 m to the top of its "
                   "arch, two leaves 2.15 m tall at the hinges. The stair: treads 1.1 m wide at the foot and 1.0 m "
                   "at its broken end (the wall leans in as it rises), 0.185 m risers, 46 treads up to a broken end "
-                  "9.1 m above the ground. The whole model (with the mound and the trees) is size_m."),
+                  "9.1 m above the ground. The whole model (with the mound and the trees) is size_m.",
+        # the outside starting spot stands back on the path (5 m from the door wall, not 1.8 m) so the door's arch
+        # and columns frame the door in the walking view; it looks a little up at the door
+        walk=dict(start_outside=dict(position_m=[0.0, 0.0, 6.8], look_at_m=[0.0, 2.3, 3.2])),
+    ),
 }
 
 
