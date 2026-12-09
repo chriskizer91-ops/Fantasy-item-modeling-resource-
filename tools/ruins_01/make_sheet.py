@@ -4,6 +4,8 @@ four corners (the angles a player sees it from: two front corners, two back corn
 left, right, the empty room inside; then the model from above (the open roof) and the numbers.
 
 Run:  python3 -I make_sheet.py out.jpg [id]      (id as in manifest.json; default the old stone house)
+For the round tower (u1-the-broken-watchtower) the page also has his four inside walls beside the model's,
+the look up the shaft, the look down from the stair's broken end and the look in through the breach.
 Draws with render.py (one headless Chrome).
 """
 import json, os, sys
@@ -62,9 +64,119 @@ def fit(im, w, h, bg=None, margin=10):
     return out
 
 
+# ---- the round tower (U1): his main painting, the four outside views, the four inside walls and the empty
+# room, each beside the model from the same side; then the corners, from above, up the shaft and down from the
+# stair's broken end, and the numbers
+TR = "refs/u1-the-broken-watchtower/"
+TOWER = {
+    "u1-the-broken-watchtower": dict(
+        pairs=[
+            ("main", "u1-out-the-broken-watchtower.png", None, "His painting", "Model, about the same angle",
+             dict(az=-22, el=20, center=[0, 7.6, 0], half=9.0)),
+            ("front", TR + "exterior-four-views.png", (0, 0, 768, 1000), "FRONT", "Model, front",
+             dict(az=0, el=0, center=[0, 7.8, 0], half=8.9)),
+            ("rear", TR + "exterior-four-views.png", (768, 0, 1536, 1000), "REAR", "Model, rear",
+             dict(az=180, el=0, center=[0, 7.8, 0], half=8.9)),
+            ("left", TR + "side-views-left-and-right.png", (0, 0, 768, 1024), "LEFT SIDE", "Model, left side",
+             dict(az=-90, el=0, center=[0, 7.8, 0], half=8.9)),
+            ("right", TR + "side-views-left-and-right.png", (768, 0, 1536, 1024), "RIGHT SIDE", "Model, right side",
+             dict(az=90, el=0, center=[0, 7.8, 0], half=8.9)),
+            ("in_front", TR + "interior-four-walls.png", (0, 0, 768, 512), "Inside: FRONT (entry)", "Model, door wall",
+             dict(persp=True, pos=[0, 2.2, -1.9], look=[0, 2.3, 2.5], fov=72)),
+            ("in_left", TR + "interior-four-walls.png", (768, 0, 1536, 512), "Inside: LEFT", "Model, left wall",
+             dict(persp=True, pos=[1.9, 2.2, 0.0], look=[-2.5, 2.3, 0.0], fov=72)),
+            ("in_back", TR + "interior-four-walls.png", (0, 512, 768, 1024), "Inside: BACK", "Model, back wall",
+             dict(persp=True, pos=[0, 2.2, 1.9], look=[0, 2.3, -2.5], fov=72)),
+            ("in_right", TR + "interior-four-walls.png", (768, 512, 1536, 1024), "Inside: RIGHT", "Model, right wall",
+             dict(persp=True, pos=[-1.25, 2.2, 0.0], look=[2.5, 2.3, 0.0], fov=72)),
+            ("room", TR + "empty-interior.png", None, "The empty room", "Model, from the doorway",
+             dict(persp=True, pos=[0, 2.2, 2.0], look=[0, 2.6, -2.5], fov=62, door=-90)),
+        ],
+        corners=[("fr", 40, 20, "Model, front-right corner"), ("fl", -40, 20, "Model, front-left corner"),
+                 ("br", 140, 25, "Model, back-right corner"), ("bl", -140, 25, "Model, back-left corner")],
+        extra=[("top", dict(az=0, el=90, center=[0, 8, 0], half=8.0), "From above"),
+               ("up", dict(persp=True, pos=[0.3, 1.5, 0.2], look=[0.0, 16, -0.6], fov=90), "Up the shaft from the floor"),
+               ("down", None, "Down from the stair's broken end"),
+               ("breach", dict(persp=True, pos=[-6.5, 6.5, 8.5], look=[-0.6, 6.0, 0.4], fov=55), "In through the breach")],
+    )}
+
+
+def main_tower(out, bid, man):
+    T = TOWER[bid]; glb = os.path.join(OUT, man["file"])
+    os.makedirs(TMP, exist_ok=True)
+    st = man["stair"]; tp = st["top_tread_m"]
+    specs = []
+    for v, pic, box, la, lb, sp in T["pairs"]:
+        s = dict(name=v, **sp)
+        s.update(w=1280, h=853) if v.startswith("in_") or v == "room" else s.update(w=1000, h=1400)
+        specs.append(s)
+    for v, az, el, _ in T["corners"]:
+        specs.append(dict(name=v, az=az, el=el, w=1000, h=1200, center=[0, 7.4, 0], half=9.4))
+    for v, sp, _ in T["extra"]:
+        if v == "down":       # standing at the stair's broken end, looking down into the room
+            sp = dict(persp=True, pos=[tp[0] * 0.92, tp[1] + 1.6, tp[2] * 0.92], look=[0.2, 0.6, -0.4], fov=80)
+        specs.append(dict(name=v, **sp, w=1000, h=1000))
+    files, names = render(os.path.join(TMP, bid), glb, specs)
+    R = {os.path.basename(f)[len(bid) + 1:-4]: Image.open(f).convert("RGB") for f in files}
+    print("nodes in the GLB:", names)
+
+    rows = []; f_lab = font(30, True); f_sm = font(26)
+    for v, pic, box, la, lb, sp in T["pairs"]:
+        P = Image.open(os.path.join(ART, pic)).convert("RGB")
+        if box:
+            P = P.crop(box)
+        inside = v.startswith("in_") or v == "room"
+        pbg = tuple(int(x) for x in np.median(np.asarray(P)[:6].reshape(-1, 3), 0))
+        h = 470 if inside else 900
+        rows.append((la, lb, fit(P, TILE, h, None if inside else pbg), fit(R[v], TILE, h, None if inside else BG)))
+        if v == "main":                   # right after his painting: the model as a player sees it
+            for (va, *_, la2), (vb, *_, lb2) in zip(T["corners"][0::2], T["corners"][1::2]):
+                rows.append((la2, lb2, fit(R[va], TILE, 820, BG), fit(R[vb], TILE, 820, BG)))
+    ex = {v: (lab, fit(R[v], TILE, TILE, BG if v == "top" else None)) for v, _, lab in T["extra"]}
+    rows.append((ex["top"][0], ex["up"][0], ex["top"][1], ex["up"][1]))
+    rows.append((ex["breach"][0], ex["down"][0], ex["breach"][1], ex["down"][1]))
+
+    nt = man["nodes"]; wm = man["walls_m"]; dr = man["door"]; ins = man["inside"]
+    op = dr["opening_m"]
+    lines = [
+        (f"Sculpt {man['sculpt_triangles']:,} triangles", INK),
+        (f"Game model {man['triangles']:,} triangles", INK),
+        ("  " + " · ".join(f"{k} {v['triangles']:,}" for k, v in list(nt.items())[:3]), SOFT),
+        ("  " + " · ".join(f"{k} {v['triangles']:,}" for k, v in list(nt.items())[3:]), SOFT),
+        (f"GLB {man['kb'] / 1024:.1f} MB · {len(man['textures'])} texture sets", INK),
+        ("SIZE (a proposal for you to confirm)", GOLD),
+        (f"Room inside {wm['inside_diameter']} m across", INK),
+        (f"Tower {wm['outside_diameter']} m across at the door,", INK),
+        (f"  {wm['outside_diameter_at_foot']} m at the foot, {wm['height']} m tall", SOFT),
+        (f"Wall {wm['thickness']} m thick at the door", INK),
+        (f"Door opening {op['x'][1] - op['x'][0]:.1f} m wide, {op['top'] - op['bottom']:.2f} m high", INK),
+        (f"Floor {wm['floor']} m up: three steps", INK),
+        (f"Stair treads {st['tread_width_m']} m wide, {st['riser_m']} m steps", INK),
+        (f"  {st['treads']} treads, breaks off {st['top_tread_height_m']} m up", SOFT),
+        ("Two door leaves; both open inward", SOFT),
+    ]
+    head_h = 170; lab_h = 46
+    H = head_h + sum(lab_h + r[2].height + GAP for r in rows) + lab_h + 46 * len(lines) + 60
+    S = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(S)
+    d.text((W // 2, 50), man["name"], fill=INK, font=font(56, True), anchor="mm")
+    d.text((W // 2, 115), "his pictures (left) beside the game model (right)", fill=SOFT, font=font(30), anchor="mm")
+    y = head_h; x0, x1 = (W - 2 * TILE - GAP) // 2, (W + GAP) // 2
+    for la, lb, a, b in rows:
+        d.text((x0 + 6, y + 8), la, fill=GOLD, font=f_lab); d.text((x1 + 6, y + 8), lb, fill=GOLD, font=f_lab)
+        y += lab_h
+        S.paste(a, (x0, y)); S.paste(b, (x1, y)); y += a.height + GAP
+    d.text((x0 + 6, y + 8), "Numbers", fill=GOLD, font=f_lab); y += lab_h
+    for t, c in lines:
+        d.text((x0 + 10, y), t, fill=c, font=f_sm); y += 46
+    S.save(out, quality=86)
+    print(out, S.size, round(os.path.getsize(out) / 1e6, 2), "MB")
+
+
 def main():
     out = sys.argv[1]; bid = sys.argv[2] if len(sys.argv) > 2 else "u3-the-old-stone-house"
     man = {m["id"]: m for m in json.load(open(os.path.join(OUT, "manifest.json")))}[bid]
+    if bid in TOWER:
+        return main_tower(out, bid, man)
     glb = os.path.join(OUT, man["file"])
     os.makedirs(TMP, exist_ok=True)
     specs = []

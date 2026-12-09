@@ -1273,9 +1273,9 @@
      "kind": "Ruin, outside",
      "group": "ruins",
      "magic": false,
-     "size_cm_proposal": null,
+     "size_cm_proposal": "640 across x 1614 tall",
      "picture": "collections/altar-pieces-and-places/art/u1-out-the-broken-watchtower.png",
-     "model": null,
+     "model": "collections/altar-pieces-and-places/models/u1-the-broken-watchtower.glb",
      "lore": "The sky-watchers kept a lamp in its top for a hundred years. The top is gone; the lamp's niche is still there."
     },
     {
@@ -1284,9 +1284,9 @@
      "kind": "Ruin, inside",
      "group": "ruins",
      "magic": false,
-     "size_cm_proposal": null,
+     "size_cm_proposal": "640 across x 1614 tall",
      "picture": "collections/altar-pieces-and-places/art/u1-in-the-broken-watchtower.png",
-     "model": null,
+     "model": "collections/altar-pieces-and-places/models/u1-the-broken-watchtower.glb",
      "lore": "The sky-watchers kept a lamp in its top for a hundred years. The top is gone; the lamp's niche is still there."
     },
     {

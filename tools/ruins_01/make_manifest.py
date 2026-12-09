@@ -38,6 +38,21 @@ EXTRA = {
                   "eaves 2.43 m; ridge 3.88 m at the ends sagging to 3.76 m; chimney top 4.3 m; the floor inside "
                   "0.30 m above the outside ground. The whole model (with the garden wall and the ground patch) is "
                   "size_m."),
+    "u1-the-broken-watchtower": dict(
+        catalog_ids=["U1-out", "U1-in"], kind="ruin (tower)", group="ruins",
+        origin="middle of the round floor plan at outside ground level in front of the door (0,0,0); +Y up; the "
+               "door faces +Z; the breach (the fallen part of the wall) is toward -X/+Z, to the left of the door "
+               "when you face it",
+        size_note="Set by the room, not the door (Christopher, Dec 9 2026: rooms should feel bigger from now on). "
+                  "The tower keeps the shape and proportions of his outside pictures and is scaled so the round "
+                  "ground-floor room is 5.0 m across inside, with the wall 0.7 m thick at door height: 6.4 m across "
+                  "outside there, 6.9 m at the foot, 5.6 m at the top, and 16.1 m to the highest stub of the broken "
+                  "top (the pictures give 16 m at this width, not the 21 to 23 m first guessed). The floor inside is "
+                  "0.6 m above the outside ground, up three steps. The door is made person-sized rather than as "
+                  "big as it would come out at this scale: an opening 1.2 m wide and 2.56 m to the top of its "
+                  "arch, two leaves 2.15 m tall at the hinges. The stair: treads 1.1 m wide at the foot and 1.0 m "
+                  "at its broken end (the wall leans in as it rises), 0.185 m risers, 46 treads up to a broken end "
+                  "9.1 m above the ground. The whole model (with the mound and the trees) is size_m."),
 }
 
 
@@ -72,6 +87,8 @@ def main():
         d["size_m"] = [round(float(b - a), 3) for a, b in zip(*d["bounds_m"])]
         d["nodes"] = {k: dict(triangles=d.get("node_triangles", {}).get(k)) for k in nodes}
         d["nodes"]["door"]["origin_m"] = d["door"]["hinge_point_m"]
+        if "door_2" in d["nodes"] and "second_leaf" in d["door"]:          # a double door: the second leaf's hinge
+            d["nodes"]["door_2"]["origin_m"] = d["door"]["second_leaf"]["hinge_point_m"]
         d.pop("node_triangles", None)
         d["walk"] = walk_block(d, EXTRA.get(d["id"], {}).get("walk"))     # so the building can be walked through
         items.append(d)

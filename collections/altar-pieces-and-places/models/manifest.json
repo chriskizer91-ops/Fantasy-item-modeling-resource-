@@ -1,5 +1,740 @@
 [
  {
+  "id": "u1-the-broken-watchtower",
+  "name": "The Broken Watchtower",
+  "file": "u1-the-broken-watchtower.glb",
+  "sculpt_triangles": 2323496,
+  "triangles": 32149,
+  "kb": 16658,
+  "size_m": [
+   15.2,
+   16.631,
+   15.366
+  ],
+  "bounds_m": [
+   [
+    -7.35,
+    -0.3,
+    -7.683
+   ],
+   [
+    7.85,
+    16.331,
+    7.683
+   ]
+  ],
+  "size_label": "6.4 m across \u00b7 16 m tall",
+  "walls_m": {
+   "shape": "round",
+   "length": 6.4,
+   "depth": 6.4,
+   "outside_diameter": 6.4,
+   "outside_diameter_at_foot": 6.94,
+   "outside_diameter_at_top": 5.57,
+   "inside_diameter": 5.0,
+   "thickness": 0.71,
+   "thickness_at_top": 0.43,
+   "height": 16.14,
+   "floor": 0.6,
+   "bands_m": [
+    [
+     2.33,
+     3.04
+    ],
+    [
+     8.16,
+     8.72
+    ],
+    [
+     11.06,
+     11.66
+    ]
+   ],
+   "breach": {
+    "from_degrees": -112,
+    "to_degrees": -30,
+    "bottom_m": [
+     4.3,
+     5.2
+    ],
+    "note": "angles from the door (+Z) toward +X; the breach is on the -X side, front-left"
+   },
+   "niche": {
+    "degrees": 31.2,
+    "bottom": 11.8,
+    "crown": 13.38,
+    "depth": 0.3
+   },
+   "slit_windows": [
+    {
+     "degrees": 27,
+     "bottom": 8.9,
+     "top": 10.6
+    },
+    {
+     "degrees": 15,
+     "bottom": 5.65,
+     "top": 7.35
+    },
+    {
+     "degrees": 15,
+     "bottom": 3.6,
+     "top": 5.6
+    },
+    {
+     "degrees": 165,
+     "bottom": 12.1,
+     "top": 13.5
+    },
+    {
+     "degrees": 178,
+     "bottom": 8.8,
+     "top": 10.4
+    },
+    {
+     "degrees": -171,
+     "bottom": 5.6,
+     "top": 7.4
+    },
+    {
+     "degrees": -178,
+     "bottom": 3.3,
+     "top": 5.0
+    },
+    {
+     "degrees": 99,
+     "bottom": 11.95,
+     "top": 13.4
+    },
+    {
+     "degrees": 99,
+     "bottom": 9.0,
+     "top": 10.45
+    },
+    {
+     "degrees": 105,
+     "bottom": 5.8,
+     "top": 7.4
+    },
+    {
+     "degrees": 84,
+     "bottom": 3.3,
+     "top": 4.8
+    },
+    {
+     "degrees": -48,
+     "bottom": 3.15,
+     "top": 3.85
+    }
+   ]
+  },
+  "door": {
+   "hinge_point_m": [
+    0.56,
+    0.6,
+    2.46
+   ],
+   "swing_axis": [
+    0,
+    1,
+    0
+   ],
+   "open_degrees": -90,
+   "opens": "inward: turn the door node by 0 to -90 degrees about its own +Y axis (it is the leaf hinged on the +X side)",
+   "opening_m": {
+    "x": [
+     -0.603,
+     0.603
+    ],
+    "bottom": 0.6,
+    "top": 3.16,
+    "arch_springs_at": 2.56
+   },
+   "leaf_m": {
+    "width": 0.554,
+    "thickness": 0.08,
+    "height_at_hinge": 2.15,
+    "height_in_middle": 2.53
+   },
+   "second_leaf": {
+    "node": "door_2",
+    "hinge_point_m": [
+     -0.56,
+     0.6,
+     2.46
+    ],
+    "swing_axis": [
+     0,
+     1,
+     0
+    ],
+    "open_degrees": 90,
+    "opens": "inward: 0 to +90 degrees about its own +Y axis (the leaf hinged on the -X side)"
+   }
+  },
+  "inside": {
+   "floor_rect_m": {
+    "x": [
+     -1.768,
+     1.768
+    ],
+    "z": [
+     -1.768,
+     1.768
+    ],
+    "y": 0.6
+   },
+   "floor_circle_m": {
+    "x": 0.0,
+    "z": 0.0,
+    "r": 2.5,
+    "y": 0.6
+   },
+   "clear_height_m": 15.54,
+   "clear_height_note": "open to the sky: the shaft is hollow up to the broken top; two fallen beams lie across it about 11.5 to 13 m up"
+  },
+  "stair": {
+   "start_m": [
+    -1.61,
+    0.6,
+    1.187
+   ],
+   "start_degrees": -50.0,
+   "climbs": "round the wall with the angle falling (from the left wall to the back, the right, and over the door)",
+   "treads": 46,
+   "tread_width_m": 1.01,
+   "tread_width_note": "from the open edge (1.4 m from the middle) to the wall: 1.10 m at the foot, 1.01 m at the broken end (the wall leans in as it rises)",
+   "riser_m": 0.185,
+   "going_on_walking_line_m": 0.251,
+   "walking_line_radius_m": 2.0,
+   "top_tread_m": [
+    -0.65,
+    9.11,
+    2.049
+   ],
+   "top_tread_height_m": 9.11,
+   "top_degrees": -377.6,
+   "note": "the top tread is broken off on a slant (whole at the wall, a third of it at the open edge); beyond it is a drop"
+  },
+  "glow_points_m": {
+   "niche_flame": [
+    1.367,
+    12.45,
+    2.253
+   ],
+   "slit_windows": [
+    [
+     1.28,
+     9.75,
+     2.52
+    ],
+    [
+     0.75,
+     6.5,
+     2.79
+    ],
+    [
+     0.76,
+     4.6,
+     2.82
+    ],
+    [
+     0.72,
+     12.8,
+     -2.71
+    ],
+    [
+     0.1,
+     9.6,
+     -2.83
+    ],
+    [
+     -0.45,
+     6.5,
+     -2.85
+    ],
+    [
+     -0.1,
+     4.15,
+     -2.93
+    ],
+    [
+     2.77,
+     12.68,
+     -0.44
+    ],
+    [
+     2.79,
+     9.72,
+     -0.44
+    ],
+    [
+     2.78,
+     6.6,
+     -0.75
+    ],
+    [
+     2.92,
+     4.05,
+     0.31
+    ],
+    [
+     -2.22,
+     3.5,
+     2.0
+    ]
+   ]
+  },
+  "textures": {
+   "outside_low": "4096 px colour JPEG q85, 2048 px normal map JPEG q80, glow map",
+   "outside_high": "4096 px colour JPEG q85, 2048 px normal map JPEG q80, glow map",
+   "inside_low": "4096 px colour JPEG q85, 2048 px normal map JPEG q80",
+   "inside_high": "2048 px colour JPEG q85, 2048 px normal map JPEG q80",
+   "props": "2048 px colour JPEG q85, 2048 px normal map JPEG q80",
+   "ground": "2048 px colour JPEG q85, 2048 px normal map JPEG q80"
+  },
+  "texels_per_metre": {
+   "beam_a": 160,
+   "beam_b": 160,
+   "block1": 96,
+   "block10": 96,
+   "block11": 96,
+   "block12": 96,
+   "block13": 96,
+   "block14": 96,
+   "block15": 96,
+   "block16": 96,
+   "block2": 96,
+   "block3": 96,
+   "block4": 96,
+   "block6": 96,
+   "block7": 96,
+   "block8": 96,
+   "block9": 96,
+   "caps": 278,
+   "chunk0": 96,
+   "chunk1": 97,
+   "chunk10": 96,
+   "chunk11": 96,
+   "chunk12": 96,
+   "chunk13": 97,
+   "chunk14": 96,
+   "chunk15": 96,
+   "chunk16": 96,
+   "chunk17": 96,
+   "chunk18": 97,
+   "chunk19": 96,
+   "chunk2": 97,
+   "chunk20": 97,
+   "chunk21": 97,
+   "chunk3": 96,
+   "chunk4": 97,
+   "chunk5": 97,
+   "chunk6": 97,
+   "chunk7": 97,
+   "chunk8": 96,
+   "chunk9": 97,
+   "door_2_edge": 114,
+   "door_2_in": 254,
+   "door_2_out": 282,
+   "door_edge": 114,
+   "door_in": 254,
+   "door_out": 282,
+   "door_reveal": 282,
+   "floor": 324,
+   "ground": 133,
+   "niche_back": 369,
+   "niche_bowl": 278,
+   "niche_flame": 372,
+   "niche_sides": 370,
+   "recess_back": 291,
+   "recess_sides": 260,
+   "shelf_high": 260,
+   "shelf_low": 260,
+   "slab": 96,
+   "slit0": 231,
+   "slit0_glass": 139,
+   "slit0_glass_in": 139,
+   "slit1": 231,
+   "slit10": 226,
+   "slit10_glass": 86,
+   "slit10_glass_in": 86,
+   "slit11": 226,
+   "slit11_glass": 86,
+   "slit11_glass_in": 86,
+   "slit1_glass": 139,
+   "slit1_glass_in": 139,
+   "slit2": 231,
+   "slit2_glass": 139,
+   "slit2_glass_in": 139,
+   "slit3": 231,
+   "slit3_glass": 139,
+   "slit3_glass_in": 139,
+   "slit4": 231,
+   "slit4_glass": 140,
+   "slit4_glass_in": 140,
+   "slit5": 231,
+   "slit5_glass": 139,
+   "slit5_glass_in": 139,
+   "slit6": 226,
+   "slit6_glass": 86,
+   "slit6_glass_in": 86,
+   "slit7": 231,
+   "slit7_glass": 139,
+   "slit7_glass_in": 139,
+   "slit8": 232,
+   "slit8_glass": 139,
+   "slit8_glass_in": 139,
+   "slit9": 231,
+   "slit9_glass": 140,
+   "slit9_glass_in": 140,
+   "stair_end": 195,
+   "stair_risers": 326,
+   "stair_side": 259,
+   "stair_treads": 325,
+   "stair_under": 162,
+   "step0_front": 282,
+   "step0_left": 170,
+   "step0_right": 170,
+   "step0_top": 282,
+   "step1_front": 282,
+   "step1_left": 171,
+   "step1_right": 171,
+   "step1_top": 281,
+   "step2_front": 282,
+   "step2_left": 170,
+   "step2_right": 170,
+   "step2_top": 281,
+   "table_leg_a": 260,
+   "table_leg_b": 260,
+   "table_top": 260,
+   "tree_front_right_bloom0_0": 86,
+   "tree_front_right_bloom0_1": 86,
+   "tree_front_right_bloom0_10": 87,
+   "tree_front_right_bloom0_11": 87,
+   "tree_front_right_bloom0_2": 87,
+   "tree_front_right_bloom0_3": 87,
+   "tree_front_right_bloom0_4": 87,
+   "tree_front_right_bloom0_5": 87,
+   "tree_front_right_bloom0_6": 87,
+   "tree_front_right_bloom0_7": 86,
+   "tree_front_right_bloom0_8": 87,
+   "tree_front_right_bloom0_9": 87,
+   "tree_front_right_bloom1_0": 86,
+   "tree_front_right_bloom1_1": 87,
+   "tree_front_right_bloom1_10": 87,
+   "tree_front_right_bloom1_11": 87,
+   "tree_front_right_bloom1_2": 87,
+   "tree_front_right_bloom1_3": 87,
+   "tree_front_right_bloom1_4": 87,
+   "tree_front_right_bloom1_5": 87,
+   "tree_front_right_bloom1_6": 87,
+   "tree_front_right_bloom1_7": 87,
+   "tree_front_right_bloom1_8": 87,
+   "tree_front_right_bloom1_9": 87,
+   "tree_front_right_bloom2_0": 87,
+   "tree_front_right_bloom2_1": 87,
+   "tree_front_right_bloom2_10": 87,
+   "tree_front_right_bloom2_11": 87,
+   "tree_front_right_bloom2_2": 87,
+   "tree_front_right_bloom2_3": 87,
+   "tree_front_right_bloom2_4": 87,
+   "tree_front_right_bloom2_5": 87,
+   "tree_front_right_bloom2_6": 87,
+   "tree_front_right_bloom2_7": 87,
+   "tree_front_right_bloom2_8": 87,
+   "tree_front_right_bloom2_9": 87,
+   "tree_front_right_bloom3_0": 87,
+   "tree_front_right_bloom3_1": 87,
+   "tree_front_right_bloom3_10": 87,
+   "tree_front_right_bloom3_11": 87,
+   "tree_front_right_bloom3_2": 87,
+   "tree_front_right_bloom3_3": 87,
+   "tree_front_right_bloom3_4": 87,
+   "tree_front_right_bloom3_5": 87,
+   "tree_front_right_bloom3_6": 87,
+   "tree_front_right_bloom3_7": 87,
+   "tree_front_right_bloom3_8": 87,
+   "tree_front_right_bloom3_9": 87,
+   "tree_front_right_bloom4_0": 87,
+   "tree_front_right_bloom4_1": 87,
+   "tree_front_right_bloom4_10": 87,
+   "tree_front_right_bloom4_11": 87,
+   "tree_front_right_bloom4_2": 87,
+   "tree_front_right_bloom4_3": 87,
+   "tree_front_right_bloom4_4": 87,
+   "tree_front_right_bloom4_5": 87,
+   "tree_front_right_bloom4_6": 87,
+   "tree_front_right_bloom4_7": 87,
+   "tree_front_right_bloom4_8": 86,
+   "tree_front_right_bloom4_9": 87,
+   "tree_front_right_bloom5_0": 87,
+   "tree_front_right_bloom5_1": 86,
+   "tree_front_right_bloom5_10": 87,
+   "tree_front_right_bloom5_11": 87,
+   "tree_front_right_bloom5_2": 87,
+   "tree_front_right_bloom5_3": 87,
+   "tree_front_right_bloom5_4": 87,
+   "tree_front_right_bloom5_5": 86,
+   "tree_front_right_bloom5_6": 87,
+   "tree_front_right_bloom5_7": 86,
+   "tree_front_right_bloom5_8": 87,
+   "tree_front_right_bloom5_9": 86,
+   "tree_front_right_bloom6_0": 87,
+   "tree_front_right_bloom6_1": 87,
+   "tree_front_right_bloom6_10": 86,
+   "tree_front_right_bloom6_11": 87,
+   "tree_front_right_bloom6_2": 87,
+   "tree_front_right_bloom6_3": 87,
+   "tree_front_right_bloom6_4": 87,
+   "tree_front_right_bloom6_5": 87,
+   "tree_front_right_bloom6_6": 87,
+   "tree_front_right_bloom6_7": 87,
+   "tree_front_right_bloom6_8": 87,
+   "tree_front_right_bloom6_9": 86,
+   "tree_front_right_branch0": 97,
+   "tree_front_right_branch1": 97,
+   "tree_front_right_branch2": 97,
+   "tree_front_right_branch3": 97,
+   "tree_front_right_branch4": 96,
+   "tree_front_right_branch5": 96,
+   "tree_front_right_branch6": 96,
+   "tree_front_right_trunk": 96,
+   "tree_rear_bloom0_0": 87,
+   "tree_rear_bloom0_1": 87,
+   "tree_rear_bloom0_10": 87,
+   "tree_rear_bloom0_11": 87,
+   "tree_rear_bloom0_2": 87,
+   "tree_rear_bloom0_3": 87,
+   "tree_rear_bloom0_4": 87,
+   "tree_rear_bloom0_5": 87,
+   "tree_rear_bloom0_6": 87,
+   "tree_rear_bloom0_7": 87,
+   "tree_rear_bloom0_8": 87,
+   "tree_rear_bloom0_9": 87,
+   "tree_rear_bloom1_0": 87,
+   "tree_rear_bloom1_1": 87,
+   "tree_rear_bloom1_10": 87,
+   "tree_rear_bloom1_11": 87,
+   "tree_rear_bloom1_2": 87,
+   "tree_rear_bloom1_3": 87,
+   "tree_rear_bloom1_4": 86,
+   "tree_rear_bloom1_5": 87,
+   "tree_rear_bloom1_6": 87,
+   "tree_rear_bloom1_7": 87,
+   "tree_rear_bloom1_8": 87,
+   "tree_rear_bloom1_9": 86,
+   "tree_rear_bloom2_0": 87,
+   "tree_rear_bloom2_1": 87,
+   "tree_rear_bloom2_10": 87,
+   "tree_rear_bloom2_11": 87,
+   "tree_rear_bloom2_2": 87,
+   "tree_rear_bloom2_3": 87,
+   "tree_rear_bloom2_4": 87,
+   "tree_rear_bloom2_5": 87,
+   "tree_rear_bloom2_6": 87,
+   "tree_rear_bloom2_7": 87,
+   "tree_rear_bloom2_8": 87,
+   "tree_rear_bloom2_9": 87,
+   "tree_rear_bloom3_0": 86,
+   "tree_rear_bloom3_1": 86,
+   "tree_rear_bloom3_10": 87,
+   "tree_rear_bloom3_11": 87,
+   "tree_rear_bloom3_2": 87,
+   "tree_rear_bloom3_3": 87,
+   "tree_rear_bloom3_4": 87,
+   "tree_rear_bloom3_5": 87,
+   "tree_rear_bloom3_6": 87,
+   "tree_rear_bloom3_7": 87,
+   "tree_rear_bloom3_8": 87,
+   "tree_rear_bloom3_9": 87,
+   "tree_rear_bloom4_0": 87,
+   "tree_rear_bloom4_1": 87,
+   "tree_rear_bloom4_10": 87,
+   "tree_rear_bloom4_11": 87,
+   "tree_rear_bloom4_2": 87,
+   "tree_rear_bloom4_3": 87,
+   "tree_rear_bloom4_4": 87,
+   "tree_rear_bloom4_5": 87,
+   "tree_rear_bloom4_6": 87,
+   "tree_rear_bloom4_7": 87,
+   "tree_rear_bloom4_8": 87,
+   "tree_rear_bloom4_9": 87,
+   "tree_rear_bloom5_0": 87,
+   "tree_rear_bloom5_1": 87,
+   "tree_rear_bloom5_10": 87,
+   "tree_rear_bloom5_11": 87,
+   "tree_rear_bloom5_2": 87,
+   "tree_rear_bloom5_3": 87,
+   "tree_rear_bloom5_4": 87,
+   "tree_rear_bloom5_5": 87,
+   "tree_rear_bloom5_6": 87,
+   "tree_rear_bloom5_7": 86,
+   "tree_rear_bloom5_8": 87,
+   "tree_rear_bloom5_9": 87,
+   "tree_rear_branch0": 96,
+   "tree_rear_branch1": 96,
+   "tree_rear_branch2": 96,
+   "tree_rear_branch3": 100,
+   "tree_rear_branch4": 96,
+   "tree_rear_branch5": 97,
+   "tree_rear_trunk": 96,
+   "tree_top_bloom0_0": 87,
+   "tree_top_bloom0_1": 87,
+   "tree_top_bloom0_2": 86,
+   "tree_top_bloom0_3": 86,
+   "tree_top_bloom0_4": 87,
+   "tree_top_bloom0_5": 87,
+   "tree_top_bloom0_6": 87,
+   "tree_top_bloom0_7": 87,
+   "tree_top_bloom0_8": 87,
+   "tree_top_bloom0_9": 87,
+   "tree_top_bloom1_0": 87,
+   "tree_top_bloom1_1": 87,
+   "tree_top_bloom1_2": 87,
+   "tree_top_bloom1_3": 87,
+   "tree_top_bloom1_4": 87,
+   "tree_top_bloom1_5": 87,
+   "tree_top_bloom1_6": 86,
+   "tree_top_bloom1_7": 86,
+   "tree_top_bloom1_8": 87,
+   "tree_top_bloom1_9": 87,
+   "tree_top_bloom2_0": 87,
+   "tree_top_bloom2_1": 87,
+   "tree_top_bloom2_2": 87,
+   "tree_top_bloom2_3": 86,
+   "tree_top_bloom2_4": 87,
+   "tree_top_bloom2_5": 87,
+   "tree_top_bloom2_6": 87,
+   "tree_top_bloom2_7": 87,
+   "tree_top_bloom2_8": 87,
+   "tree_top_bloom2_9": 87,
+   "tree_top_bloom3_0": 87,
+   "tree_top_bloom3_1": 87,
+   "tree_top_bloom3_2": 86,
+   "tree_top_bloom3_3": 87,
+   "tree_top_bloom3_4": 87,
+   "tree_top_bloom3_5": 87,
+   "tree_top_bloom3_6": 87,
+   "tree_top_bloom3_7": 87,
+   "tree_top_bloom3_8": 87,
+   "tree_top_bloom3_9": 87,
+   "tree_top_bloom4_0": 87,
+   "tree_top_bloom4_1": 87,
+   "tree_top_bloom4_2": 87,
+   "tree_top_bloom4_3": 87,
+   "tree_top_bloom4_4": 87,
+   "tree_top_bloom4_5": 87,
+   "tree_top_bloom4_6": 87,
+   "tree_top_bloom4_7": 87,
+   "tree_top_bloom4_8": 87,
+   "tree_top_bloom4_9": 87,
+   "tree_top_bloom5_0": 87,
+   "tree_top_bloom5_1": 87,
+   "tree_top_bloom5_2": 87,
+   "tree_top_bloom5_3": 87,
+   "tree_top_bloom5_4": 87,
+   "tree_top_bloom5_5": 87,
+   "tree_top_bloom5_6": 87,
+   "tree_top_bloom5_7": 87,
+   "tree_top_bloom5_8": 87,
+   "tree_top_bloom5_9": 87,
+   "tree_top_bloom6_0": 87,
+   "tree_top_bloom6_1": 87,
+   "tree_top_bloom6_2": 87,
+   "tree_top_bloom6_3": 86,
+   "tree_top_bloom6_4": 87,
+   "tree_top_bloom6_5": 87,
+   "tree_top_bloom6_6": 87,
+   "tree_top_bloom6_7": 87,
+   "tree_top_bloom6_8": 87,
+   "tree_top_bloom6_9": 87,
+   "tree_top_branch0": 97,
+   "tree_top_branch1": 97,
+   "tree_top_branch2": 96,
+   "tree_top_branch3": 97,
+   "tree_top_branch4": 97,
+   "tree_top_branch5": 96,
+   "tree_top_branch6": 96,
+   "tree_top_trunk": 96,
+   "wall_in_high": 160,
+   "wall_in_low": 324,
+   "wall_out_high": 254,
+   "wall_out_low": 281
+  },
+  "seconds": 167,
+  "catalog_ids": [
+   "U1-out",
+   "U1-in"
+  ],
+  "kind": "ruin (tower)",
+  "group": "ruins",
+  "origin": "middle of the round floor plan at outside ground level in front of the door (0,0,0); +Y up; the door faces +Z; the breach (the fallen part of the wall) is toward -X/+Z, to the left of the door when you face it",
+  "size_note": "Set by the room, not the door (Christopher, Dec 9 2026: rooms should feel bigger from now on). The tower keeps the shape and proportions of his outside pictures and is scaled so the round ground-floor room is 5.0 m across inside, with the wall 0.7 m thick at door height: 6.4 m across outside there, 6.9 m at the foot, 5.6 m at the top, and 16.1 m to the highest stub of the broken top (the pictures give 16 m at this width, not the 21 to 23 m first guessed). The floor inside is 0.6 m above the outside ground, up three steps. The door is made person-sized rather than as big as it would come out at this scale: an opening 1.2 m wide and 2.56 m to the top of its arch, two leaves 2.15 m tall at the hinges. The stair: treads 1.1 m wide at the foot and 1.0 m at its broken end (the wall leans in as it rises), 0.185 m risers, 46 treads up to a broken end 9.1 m above the ground. The whole model (with the mound and the trees) is size_m.",
+  "proposal": true,
+  "nodes": {
+   "house": {
+    "triangles": 12577
+   },
+   "roof": {
+    "triangles": 96
+   },
+   "door": {
+    "triangles": 140,
+    "origin_m": [
+     0.56,
+     0.6,
+     2.46
+    ]
+   },
+   "door_2": {
+    "triangles": 140,
+    "origin_m": [
+     -0.56,
+     0.6,
+     2.46
+    ]
+   },
+   "props": {
+    "triangles": 17530
+   },
+   "ground": {
+    "triangles": 1666
+   }
+  },
+  "walk": {
+   "eye_height_m": 1.6,
+   "body_radius_m": 0.25,
+   "step_up_m": 0.45,
+   "speed_m_s": 1.4,
+   "start_outside": {
+    "position_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "look_at_m": [
+     0.0,
+     1.3,
+     3.2
+    ]
+   },
+   "start_inside": {
+    "position_m": [
+     -0.3,
+     0.6,
+     0.0
+    ],
+    "look_at_m": [
+     1.768,
+     1.6,
+     0.0
+    ]
+   },
+   "note": "Feet positions and look-at points in the model's metres. The walker collides with the model's own triangles (the door in its own turning frame); walking into the shut door pushes it open."
+  }
+ },
+ {
   "id": "u3-the-old-stone-house",
   "name": "The Old Stone House",
   "file": "u3-the-old-stone-house.glb",

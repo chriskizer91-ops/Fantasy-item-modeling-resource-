@@ -2,7 +2,7 @@
 
 Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with reference packs and props for the ruins. The first building model is the Old Stone House.
 
-**47 items · 33 pictures · 1 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**47 items · 33 pictures · 2 3D models.** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
@@ -32,8 +32,8 @@ Also here: [the picture prompts](prompts.md) and [a phone viewer of the models](
 | <img src="art/n3-in-the-herders-round-tent.png" width="120" alt="The Herders' Round Tent (inside)"> | N3-in | The Herders' Round Tent (inside) | Tent, inside |  | not yet |
 | <img src="art/n4-out-the-long-tent-of-the-glass-desert.png" width="120" alt="The Long Tent of the Glass Desert (outside)"> | N4-out | The Long Tent of the Glass Desert (outside) | Tent, outside |  | not yet |
 | <img src="art/n4-in-the-long-tent-of-the-glass-desert.png" width="120" alt="The Long Tent of the Glass Desert (inside)"> | N4-in | The Long Tent of the Glass Desert (inside) | Tent, inside |  | not yet |
-| <img src="art/u1-out-the-broken-watchtower.png" width="120" alt="The Broken Watchtower (outside)"> | U1-out | The Broken Watchtower (outside) | Ruin, outside |  | not yet |
-| <img src="art/u1-in-the-broken-watchtower.png" width="120" alt="The Broken Watchtower (inside)"> | U1-in | The Broken Watchtower (inside) | Ruin, inside |  | not yet |
+| <img src="art/u1-out-the-broken-watchtower.png" width="120" alt="The Broken Watchtower (outside)"> | U1-out | The Broken Watchtower (outside) | Ruin, outside | 640 across x 1614 tall cm | [GLB](models/u1-the-broken-watchtower.glb) |
+| <img src="art/u1-in-the-broken-watchtower.png" width="120" alt="The Broken Watchtower (inside)"> | U1-in | The Broken Watchtower (inside) | Ruin, inside | 640 across x 1614 tall cm | [GLB](models/u1-the-broken-watchtower.glb) |
 | <img src="art/u2-out-the-bell-chapel.png" width="120" alt="The Bell Chapel (outside)"> | U2-out | The Bell Chapel (outside) | Ruin, outside |  | not yet |
 | <img src="art/u2-in-the-bell-chapel.png" width="120" alt="The Bell Chapel (inside)"> | U2-in | The Bell Chapel (inside) | Ruin, inside |  | not yet |
 | <img src="art/u3-out-the-old-stone-house.png" width="120" alt="The Old Stone House (outside)"> | U3-out | The Old Stone House (outside) | Ruin, outside | 580 x 325 cm | [GLB](models/u3-the-old-stone-house.glb) |

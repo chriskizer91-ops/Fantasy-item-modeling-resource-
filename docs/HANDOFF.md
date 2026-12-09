@@ -12,7 +12,7 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
       `props`, `ground`.
     - **Walking is built in** (his rule, Dec 8): `models/ruins-viewer.html` has an outside view and a walk view, made
       by `tools/ruins_01/` for any building (`walk.py`, `viewer_template.html`, `shoot_viewer.py`).
-    - **In the Claude app:** an artifact of the same viewer, "The Old Stone House · walk-through"
+    - **In the Claude app:** an artifact of the same viewer, "Ruins · walk-through" (both buildings; the name at the top is a picker)
       (`https://claude.ai/artifact/JqmZktBvDtPNZbQ59MFGo1`, private to him), made with `build_artifact.py`.
 - **Ritual Items** (`collections/ritual-items/`): 17 pictures, 17 models, phone viewer. Finished.
 - **Fantasy Weapons** (`collections/fantasy-weapons/`): 60 designs in `catalog.csv` and `prompts.md`, 24 of them with
@@ -42,14 +42,17 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   Bog Oak Knife's shape. One modeling script could make all four.
 
 ### Waiting on Christopher
-- **The Broken Watchtower (U1) is being modeled** (he said "let's do the tower next", Dec 9). A helper was started
-  with the building brief plus: the tower keeps the shape of his outside pictures but is sized so the round room is
-  about 5 m across inside with a person-sized double door (his roomier-rooms wish; a proposal), the stair can be
-  climbed, nodes `house`/`door`/`door_2`/`props`/`ground`, its own sheet `u1-the-broken-watchtower-sheet.jpg`. When
-  it hands back: check the sheet and the corners yourself, run the walk check with the tower's id, add its section
-  to `REPORT.md`, set the two U1 catalog rows, run `build_index.py`, update the README counts, rebuild the viewer and
-  the artifact with both buildings (`build_artifact.py <folder>` with no id; the artifact's title then wants
-  changing to cover both).
+- **The Broken Watchtower (U1): first pass saved, second pass under way** (he said "let's do the tower next", Dec 9).
+  The first pass (2.3 million triangle sculpt, 32,149 triangle game model, 16.3 MB, walk check passed, stair climbable
+  to 9.1 m) is in `models/` with its sheet `u1-the-broken-watchtower-sheet.jpg`, its section in `REPORT.md`, the
+  catalog rows and the artifact. Proposals for him to confirm: room 5.0 m across inside (his roomier-rooms wish), tower
+  6.4 m across and 16.1 m tall, a person-sized double door. A helper was sent back for a second pass on the eight
+  points in the report's "Coordinator's check" (the breach first). A usage limit stopped the helper twice during the
+  first pass; if it stops again, resume it with a message once the limit resets. When it hands back: check the sheet,
+  the breach and the doorway yourself, run the walk check for both buildings, replace the report's "what still
+  doesn't match" list and add a second-pass note, update the catalog numbers, `build_index.py` (then
+  `git checkout` the fantasy-weapons README and contact sheet), rebuild the viewer and republish the artifact
+  (`build_artifact.py <folder>` with no id packs both buildings).
 - **The Old Stone House's size is settled: it stays as it is** (walls 5.8 x 3.25 m, 1.9 m door). He tried the size
   buttons and kept size A; the buttons are out of the artifact again. He wants ROOMS drawn bigger in future pictures
   instead; the paragraph for the image session is in the collection's `prompts.md` ("Roomier rooms"). If he brings

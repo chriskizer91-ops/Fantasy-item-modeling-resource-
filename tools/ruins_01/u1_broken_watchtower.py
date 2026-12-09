@@ -33,6 +33,23 @@ HOW HIS PICTURES WERE READ (all in collections/altar-pieces-and-places/art/; the
                             stair's treads and risers.
   u1-in-the-broken-watchtower.png   the furnished room: not modelled (the furniture is not part of this job).
 
+  Windows   the slit windows are where the four views draw them: front at 15 (two, one above the other) and 27
+            degrees; rear at 165, 178, -171, -178; right side at 84, 99 (two), 105; left side at -48 (a short one
+            below the breach). They go right through the wall, wider inside (0.5 m) than outside (0.21 m), with
+            a warm glowing pane painted from the front view's lowest slit.
+  Niche     above the door and to the right (18 to 44 degrees, 11.8 to 13.4 m), from the FRONT view; the bowl's
+            violet flame glows.
+  Recess    the big arched recess with two stone shelves and a stone table is on the right inside (96 to 136
+            degrees), from the inside RIGHT picture, moved round so it misses the slit window at 84 degrees.
+  Stair     starts on the floor at -50 degrees (left of the door, inside) and climbs round the wall with the angle
+            falling: the left wall, the back, the right, over the door, and breaks off 9.1 m up at -378 degrees,
+            just past the breach's right-hand edge, so it is seen through the breach. His FRONT view draws it
+            much steeper (5.5 to 8.5 m on the back-left wall, too steep to climb) and his inside LEFT picture
+            ends it about 3.5 m up; the outside decides, at a pitch a person can climb.
+  Trees     the FRONT, RIGHT and REAR views give the trunk lines and crown boxes (see the props section);
+            the top tree grows out of the wall top on the left (-125 degrees), as the FRONT view and the main
+            painting draw it.
+
   Where the outside and inside pictures disagree, the OUTSIDE decides the shape and the inside is painted to fit:
   the inside pictures draw the wall ending in sky about 4.9 m up and the windows lower down; the outside makes
   the tower 16.1 m tall with its slit windows where the outside views put them. The breach is where the FRONT
@@ -44,8 +61,8 @@ HOW HIS PICTURES WERE READ (all in collections/altar-pieces-and-places/art/; the
   times as tall as it is wide). The door is person-sized instead of as big as it would come out: his door is
   shrunk about its bottom middle to 1.21 m wide, 1.96 m to where the arch starts and 2.56 m to its crown, with its
   columns and arch shrunk with it; the wall round it is his wall stone. The floor inside is 0.6 m above the ground
-  at the foot of the steps (three steps of 0.2 m). The stair: treads 1.0 m wide, 0.185 m risers, 0.25 m going on
-  the walking line.
+  at the foot of the steps (three steps of 0.2 m). The stair: treads 1.1 m wide at the foot and 1.0 m at the
+  broken end (the wall leans in as it rises), 0.185 m risers, 0.25 m going on the walking line.
 
   Nodes     house (the tower, floor, stair, recess, niche), roof (the two fallen beams across the top),
             door and door_2 (the two door leaves, each turning on its own hinge), props (trees, fallen blocks,
@@ -64,7 +81,7 @@ from cutout import save_cutout
 
 NAME, TITLE = "u1-the-broken-watchtower", "The Broken Watchtower"
 QUICK = os.environ.get("QUICK") == "1"
-SK = 2.6 if QUICK else 1.0              # sculpt spacing multiplier (1.0: about 2 million triangles)
+SK = 2.6 if QUICK else float(os.environ.get("SK", "1.5"))   # sculpt spacing multiplier (1.5: about 2.5 million triangles)
 TEX_BIG = int(os.environ.get("TEX", "1024" if QUICK else "4096"))
 TEX_SMALL = TEX_BIG // 2
 WORK = "/home/claude/work/ruins01"
@@ -114,7 +131,7 @@ def door_pic(x, y):
     return DOOR_PIC[0] + np.asarray(x) * PPM / DK, DOOR_PIC[1] - (np.asarray(y) - FLOOR) * PPM / DK
 
 # the stair: starts on the floor at the left (-50 degrees), climbs round the wall to the right (the angle falling)
-STAIR = dict(t0=-50.0, dt=7.2, rise=0.185, n=46, r0=1.5, r1=2.5, soffit=0.42)
+STAIR = dict(t0=-50.0, dt=7.2, rise=0.185, n=46, r0=1.4, r1=2.5, soffit=0.42)
 def stair_h(t):
     """Top of the tread at angle t (degrees, unwrapped downward from -50)."""
     i = np.floor((STAIR["t0"] - np.asarray(t, float)) / STAIR["dt"])
@@ -336,11 +353,11 @@ NICHE_PIC = np.array([(456, 274), (557, 274), (557, 198), (549, 174), (532, 156)
                       (496, 116), (496, 150), (480, 157), (464, 174), (456, 198)], float)
 
 TREES_PIC = {
-    "front": [[(490, 495), (680, 495), (680, 625), (615, 625), (615, 905), (535, 905), (535, 625), (490, 625)],
+    "front": [[(490, 495), (680, 495), (680, 625), (632, 625), (632, 905), (528, 905), (528, 625), (490, 625)],
               [(180, 15), (420, 15), (420, 140), (340, 140), (330, 215), (280, 215), (270, 140), (180, 140)]],
-    "rear": [[(880, 505), (1080, 505), (1080, 635), (1015, 635), (1015, 905), (925, 905), (925, 635), (880, 635)],
+    "rear": [[(880, 505), (1100, 505), (1100, 630), (1045, 630), (1045, 905), (928, 905), (928, 630), (880, 630)],
              [(1110, 15), (1330, 15), (1330, 160), (1240, 160), (1230, 215), (1170, 215), (1160, 160), (1110, 160)]],
-    "right": [[(905, 505), (1085, 505), (1085, 635), (1015, 635), (1015, 905), (935, 905), (935, 635), (905, 635)],
+    "right": [[(905, 505), (1150, 505), (1150, 630), (1078, 630), (1078, 905), (955, 905), (955, 630), (905, 630)],
               [(1085, 25), (1295, 25), (1295, 165), (1215, 165), (1210, 195), (1170, 195), (1165, 165), (1085, 165)]],
     "left": [[(105, 15), (345, 15), (345, 160), (270, 160), (265, 215), (220, 215), (215, 160), (105, 160)],
              [(180, 135), (378, 135), (378, 705), (180, 705)]]}          # the left view's breach
@@ -783,7 +800,7 @@ def xy_to_q(xy, R):
 
 def slit_sy(w, y0, y1, peak, n_side=6):
     """A slit window's outline (across in metres, height): bottom, right side, pointed top, left side."""
-    bot = np.c_[[-w / 2, 0.0], [y0, y0]].T
+    bot = np.c_[[-w / 2, 0.0], [y0, y0]]
     ys = np.linspace(y0, y1 - peak, n_side + 1)
     right = np.c_[np.full(n_side, w / 2), ys[:-1]]
     top = np.c_[[w / 2, w / 4, 0.0, -w / 4], [y1 - peak, y1 - peak * 0.35, y1, y1 - peak * 0.35]]
@@ -845,3 +862,882 @@ WALL_OUT, GAME_OUT = wall("wall_out", RING_OUT, OUTLINE_OUT, HOLES_OUT, outer_pa
 WALL_IN, GAME_IN = wall("wall_in", RING_IN, OUTLINE_IN, HOLES_IN, inner_paint, inner_macro, 0.025 * SK,
                         GSTEP_IN, [IN_BAND[0], IN_BAND[0] + 0.05, IN_BAND[1] - 0.05, IN_BAND[1], SPLIT_Y], (IL, IH), (1.0, 0.6))
 print(f"walls {time.time() - t0:.0f} s")
+
+
+# ---- caps: the broken top of the wall and the broken edges of the breach, joining the outside face to the inside
+def outward2d(Q, closed=False):
+    """The outward normal (into the open) of an outline going counter-clockwise, at each point."""
+    d = np.gradient(Q, axis=0) if not closed else (np.roll(Q, -1, 0) - np.roll(Q, 1, 0))
+    n = np.c_[d[:, 1], -d[:, 0]]
+    return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+
+
+def to3d_dir(Q, n2):
+    """A direction in face coordinates (along the wall, up) -> a world direction."""
+    t = Q[:, 0] / R0
+    return L.normalize(np.c_[np.cos(t), np.zeros(len(t)), -np.sin(t)] * n2[:, :1] + np.c_[0 * t, np.ones(len(t)), 0 * t] * n2[:, 1:2])
+
+
+def stone_fold(Q, n_in, t, depth):
+    """Where a hidden face (a broken wall top, a reveal) is painted from: the outside face just beside its
+    edge, folded over: stone from stone (the copy of the views with the door, niche and windows filled)."""
+    return Q + n_in * (t * depth)[:, None]
+
+
+def outer_stone(st):
+    return outer_paint(np.asarray(st, float)[:, :2], overlays=False)[0]
+
+
+CAP_Q = OUTLINE_OUT[2:]
+assert np.allclose(CAP_Q, OUTLINE_IN[2:]), "the inside and outside outlines must share their top"
+def caps():
+    Qg = CAP_Q
+    Pg_out = RING_OUT.to3d(Qg, outer_macro(Qg)); Pg_in = RING_IN.to3d(Qg, inner_macro(Qg))
+    Vg, Fg, _, _ = B.loft(Pg_out, Pg_in, 2)
+    ng = outward2d(Qg)
+    Fg = B.orient(Vg, Fg, np.repeat(to3d_dir(Qg, ng), 2, 0)[Fg].mean(1))
+    Qs = densify(Qg, 0.02 * SK, closed=False)
+    ns = outward2d(Qs)
+    _, hs_o = outer_paint(Qs, colour=False); _, hs_i = inner_paint(Qs, colour=False)
+    Ps_out = RING_OUT.to3d(Qs, hs_o); Ps_in = RING_IN.to3d(Qs, hs_i)
+    na = max(4, int(np.ceil(0.7 / (0.02 * SK))))
+    V, F, s, tt = B.loft(Ps_out, Ps_in, na)
+    Qrep = np.repeat(Qs, na, 0); nrep = np.repeat(ns, na, 0)
+    st = stone_fold(Qrep, -nrep, tt, 0.55)
+    _, hb = outer_paint(st, overlays=False, colour=False)
+    n3 = np.repeat(to3d_dir(Qs, ns), na, 0)
+    V = V + n3 * (0.6 * (hb - band_bump(st[:, 1])) * np.sin(np.pi * np.clip(tt, 0, 1)) ** 0.3)[:, None]
+    F = B.orient(V, F, n3[F].mean(1))
+    return uv_part("caps", V, F, st, outer_stone, "house", OH, 0.6, game=lambda: (Vg, Fg))
+caps()
+
+
+# ---- reveals: the sides of the door, the slit windows and the niche, through the wall
+def reveal(name, Qo, Qi, ring_o, ring_i, macro_o, macro_i, hole_xy, to_q, mat, weight, depth_fold=0.4, game_n=2):
+    """A strip from the hole's edge on one face to the same edge on the other face, facing into the hole,
+    painted with the wall stone folded in from round the hole."""
+    Pgo = ring_o.to3d(Qo, macro_o(Qo)); Pgi = ring_i.to3d(Qi, macro_i(Qi))
+    Vg, Fg, _, _ = B.loft(Pgo, Pgi, game_n, closed=True)
+    cen_g = np.repeat((Pgo + Pgi) / 2, game_n, 0)
+    axis_c = (Pgo.mean(0) + Pgi.mean(0)) / 2
+    def want(V, F):
+        c = V[F].mean(1)
+        return axis_c - c
+    Fg = B.orient(Vg, Fg, want(Vg, Fg))
+    k = max(1, int(np.ceil(np.max(np.linalg.norm(np.diff(np.r_[hole_xy, hole_xy[:1]], axis=0), axis=1)) / (0.012 * SK))))
+    def fine(P):
+        P = np.asarray(P, float); out = []
+        for a, b in zip(P, np.r_[P[1:], P[:1]]):
+            out += [a + (b - a) * j / k for j in range(k)]
+        return np.array(out)
+    xy_f = fine(hole_xy); Qo_f = fine(Qo); Qi_f = fine(Qi)
+    na = max(4, int(np.ceil(np.linalg.norm(Pgo - Pgi, axis=1).max() / (0.015 * SK))))
+    V, F, s, tt = B.loft(ring_o.to3d(Qo_f, macro_o(Qo_f)), ring_i.to3d(Qi_f, macro_i(Qi_f)), na, closed=True)
+    F = B.orient(V, F, want(V, F))
+    n_out = outward2d(xy_f, closed=True)                            # away from the hole, into the wall
+    st_xy = np.repeat(xy_f, na, 0) + np.repeat(n_out, na, 0) * (tt * depth_fold)[:, None]
+    st = to_q(st_xy)
+    return uv_part(name, V, F, st, outer_stone, "house", mat, weight, game=lambda: (Vg, Fg))
+
+
+ident = lambda Q: np.zeros(len(Q))
+reveal("door_reveal", DOOR_Q_OUT, DOOR_Q_IN, RING_OUT, RING_IN, outer_macro, inner_macro, DOOR_XY,
+       lambda xy: xy_to_q(xy, R_out), OL, 1.0)
+GLOW_PIC = (469.0, 727.0, 100.0)            # the front view's lowest slit: its middle column, bottom row, height
+def glow_paint_fn(y0, y1):
+    def paint(P2):
+        c = GLOW_PIC[0] + P2[:, 0] * PPM * 0.85
+        r = GLOW_PIC[1] - (P2[:, 1] - y0) / (y1 - y0 + 0.12) * GLOW_PIC[2]
+        C = FOUR.colour(c, r)
+        C = np.maximum(C, np.array([150.0, 80, 20]))           # the slit's glass glows warm all over
+        return C, np.zeros(len(P2))
+    return paint
+for k, (tc, y0, y1, Qo, Qi) in enumerate(SLIT_Q):
+    so = slit_sy(SLIT_W, y0, y1, 0.22); si = slit_sy(SLIT_WIN, y0 - 0.10, y1 + 0.12, 0.32)
+    mat = OL if y1 < SPLIT_Y + 0.6 else OH
+    reveal(f"slit{k}", Qo, Qi, RING_OUT, RING_IN, outer_macro, inner_macro, so,
+           (lambda xy, tc=tc: sy_to_q(xy, tc, R_out)), mat, 0.8 if mat == OL else 0.5, depth_fold=0.3)
+    # the warm glass: a thin glowing pane a quarter of the way in, lit on both sides
+    card = so * 0.75 + si * 0.25
+    R_c = float(R_out((y0 + y1) / 2)) * 0.75 + float(R_in((y0 + y1) / 2)) * 0.25
+    e_t = np.array([np.cos(tc * D2R), 0, -np.sin(tc * D2R)]); n_r = np.array([np.sin(tc * D2R), 0, np.cos(tc * D2R)])
+    for side, off in ((1, 0.005), (-1, -0.005)):
+        to3d = (lambda P2, R_c=R_c, e_t=e_t, n_r=n_r, off=off: n_r * (R_c + off) + P2[:, :1] * e_t + np.c_[0 * P2[:, 0], P2[:, 1], 0 * P2[:, 0]])
+        flat(f"slit{k}_glass{'_in' if side < 0 else ''}", card, [], to3d, n_r * side, glow_paint_fn(y0, y1), "house", mat,
+             0.02 * SK, 0.3, game_step=0.5).emissive = True
+
+# ---- the niche over the door: a recess 0.3 m deep with a bowl holding a violet flame
+RING_NB = B.Ring(lambda y: R_out(y) - NICHE["depth"], R0, SEAM * D2R)
+reveal("niche_sides", NICHE_Q, NICHE_Q, RING_OUT, RING_NB, outer_macro, ident, NICHE_SY,
+       lambda xy: sy_to_q(xy, _nc, R_out), OH, 0.8, depth_fold=0.3)
+def front_proj(P, N=None):
+    """Paint by looking at the point straight from the front view (the niche, its bowl and flame)."""
+    t = np.arctan2(P[:, 0], P[:, 2]) / D2R
+    v = VIEWS["front"]
+    return FOUR.colour(view_col(v, t, R_out(P[:, 1])), view_row(v, P[:, 1]))
+_Pn, _Fn = B.face2d(NICHE_Q, [], 0.012 * SK)
+_Vn = RING_NB.to3d(_Pn)
+_pn = add("niche_back", _Vn, B.orient(_Vn, _Fn, RING_NB.frame(_Pn[_Fn].mean(1))[2]), front_proj(_Vn), "house", OH, 0.8,
+          game=lambda: (lambda P, F: (RING_NB.to3d(P), B.orient(RING_NB.to3d(P), F, RING_NB.frame(P[F].mean(1))[2])))(*B.face2d(NICHE_Q, [], 0.3)))
+_pn.paint3d = front_proj
+_nb = np.array([np.sin(_nc * D2R), 0, np.cos(_nc * D2R)]) * (float(R_out(12.0)) - 0.17)
+Vb, Fb = L.lathe(np.array([0, 0.05, 0.04, 0.05, 0.16, 0.19, 0.17, 0.0]), np.array([0, 0, 0.10, 0.14, 0.22, 0.30, 0.31, 0.25]),
+                 None, [_nb[0], NICHE["y0"], _nb[2]], n_theta=int(64 / SK))
+_pb = add("niche_bowl", Vb, Fb, front_proj(Vb), "house", OH, 0.6, budget=120)
+_pb.paint3d = front_proj
+_fy = np.linspace(0, 1, 24)
+Vf, Ff = L.lathe(np.r_[0, 0.11 * np.sin(np.pi * _fy[1:-1] ** 0.7) * (1 - _fy[1:-1]) ** 0.5, 0], NICHE["y0"] + 0.30 + _fy * 0.75,
+                 None, [_nb[0], 0, _nb[2]], n_theta=int(48 / SK), rmod=lambda I, T: 0.012 * np.sin(3 * T + I * 0.5))
+_pf = add("niche_flame", Vf, Ff, front_proj(Vf), "house", OH, 0.8, budget=100, emis=True)
+_pf.paint3d = lambda P, N: np.maximum(front_proj(P), [120.0, 60, 160])
+print(f"caps, reveals, slits, niche {time.time() - t0:.0f} s")
+
+
+# ---- the steps up to the door (three steps of 0.2 m), painted from the steps under his door
+STEPS = [(1.40, 0.40, 0.597, 3.72, 880.0, 895.0), (1.65, 0.20, 0.40, 4.07, 895.0, 912.0), (1.90, -0.10, 0.20, 4.42, 912.0, 930.0)]
+def step_paint(face, y0, y1, zf, r0, r1):
+    def paint(P2):
+        if face == "front":            # P2 = (x, y)
+            c = 429 + P2[:, 0] * 50.0; r = r1 - (P2[:, 1] - y0) / (y1 - y0) * (r1 - r0)
+        elif face == "top":            # P2 = (x, z): the riser's own stone, laid back over the tread
+            c = 429 + P2[:, 0] * 50.0; r = r0 + 2 + np.clip(zf - P2[:, 1], 0, 0.4) / 0.4 * (r1 - r0 - 4)
+        else:                          # the ends: P2 = (z, y)
+            c = 429 + (2.2 + (zf - P2[:, 0])) * 50.0 * (1 if face == "right" else -1)
+            r = r1 - (P2[:, 1] - y0) / (y1 - y0) * (r1 - r0)
+        return W_FOUR.colour(c, r), W_FOUR.bump(c, r, 50.0, STONE)
+    return paint
+for k, (w, y0, y1, zf, r0, r1) in enumerate(STEPS):
+    zb = 3.0
+    flat(f"step{k}_front", [[-w, y0], [w, y0], [w, y1], [-w, y1]], [], lambda P, zf=zf: np.c_[P[:, 0], P[:, 1], np.full(len(P), zf)],
+         [0, 0, 1.0], step_paint("front", y0, y1, zf, r0, r1), "ground", OL, 0.012 * SK, 1.0, game_step=0.5)
+    flat(f"step{k}_top", [[-w, zb], [w, zb], [w, zf], [-w, zf]], [], lambda P, y1=y1: np.c_[P[:, 0], np.full(len(P), y1), P[:, 1]],
+         [0, 1.0, 0], step_paint("top", y0, y1, zf, r0, r1), "ground", OL, 0.012 * SK, 1.0, game_step=0.5)
+    for sgn, nm in ((1, "right"), (-1, "left")):
+        flat(f"step{k}_{nm}", [[zb, y0], [zf, y0], [zf, y1], [zb, y1]], [],
+             lambda P, w=w, sgn=sgn: np.c_[np.full(len(P), sgn * w), P[:, 1], P[:, 0]], [sgn, 0, 0],
+             step_paint(nm, y0, y1, zf, r0, r1), "ground", OL, 0.015 * SK, 0.6, game_step=0.5)
+
+
+# ---- the floor: the empty-interior picture un-perspectived (a warp fitted to the chalk moon circle, taken as
+# 2.4 m across, and to the foot of the back wall)
+def homog_fit(src, dst):
+    A = []
+    for (x, y), (u, v) in zip(src, dst):
+        A.append([x, y, 1, 0, 0, 0, -u * x, -u * y, -u]); A.append([0, 0, 0, x, y, 1, -v * x, -v * y, -v])
+    return np.linalg.svd(np.array(A, float))[2][-1].reshape(3, 3)
+HF = homog_fit([(-1.2, 0), (1.2, 0), (0, 1.2), (0, -1.2), (0, -2.45), (-1.7, -1.7), (1.7, -1.7)],
+               [(655, 815), (1050, 815), (852, 860), (852, 770), (850, 690), (560, 720), (1150, 720)])
+_fl = poly_mask(EMPTY.fg.shape, [[(500, 695), (1480, 695), (1540, 820), (1530, 941), (250, 941), (300, 880), (480, 860), (490, 760)]])
+_h, _s, _v = hsv(EMPTY.pic)
+_moon = poly_mask(EMPTY.fg.shape, [[(640, 760), (1065, 760), (1065, 872), (640, 872)]])
+_light = (_v > 0.62) & (_s < 0.32) & ~_moon                   # the pools of moonlight on the floor: not paint
+FLOOR_W = B.OnlyFrom(EMPTY, _fl & ~nd.binary_dilation(_light, iterations=4), period=(40, 25))
+def floor_paint(P2):
+    X, Z = P2[:, 0], P2[:, 1]
+    q = np.c_[X, Z, np.ones(len(X))] @ HF.T
+    c, r = q[:, 0] / q[:, 2], q[:, 1] / q[:, 2]
+    r = np.where(r > 936, 936 - (r - 936), r)
+    return FLOOR_W.colour(c, r), FLOOR_W.bump(c, r, 60.0, [(0.01, 0.08, 0.012), (0.004, 0.02, 0.003)])
+_circ = np.c_[np.sin(np.linspace(0, 2 * np.pi, 96, endpoint=False)), np.cos(np.linspace(0, 2 * np.pi, 96, endpoint=False))] * 2.53
+flat("floor", _circ, [], lambda P: np.c_[P[:, 0], np.full(len(P), FLOOR), P[:, 1]], [0, 1.0, 0], floor_paint, "house", IL,
+     0.012 * SK, 1.0, game_step=0.35)
+
+
+# ---- the stair: 46 treads, 1.0 m wide, climbing round the wall from -50 degrees, breaking off over the door
+S_ = STAIR; NS = S_["n"]
+TREAD_SW = (200.0, 470.0, 758.0, 778.0)       # empty-interior: a tread's top (columns: wall end .. open end; rows)
+RISER_SW = (200.0, 470.0, 780.0, 812.0)
+def tri(x):
+    return 1 - np.abs(np.mod(x, 2) - 1)
+def tread_uv(st):            # st = (r, arc along the walking line, tread number)
+    c = TREAD_SW[1] - (st[:, 0] - S_["r0"]) / (S_["r1"] - S_["r0"]) * (TREAD_SW[1] - TREAD_SW[0])
+    r = TREAD_SW[2] + tri(st[:, 1] / 0.25) * (TREAD_SW[3] - TREAD_SW[2]) + 0 * st[:, 2]
+    return EMPTY.colour(c + 37 * np.mod(st[:, 2], 3), r)
+def riser_uv(st):            # st = (r, height up the riser 0..1, tread number)
+    c = RISER_SW[1] - (st[:, 0] - S_["r0"]) / (S_["r1"] - S_["r0"]) * (RISER_SW[1] - RISER_SW[0])
+    r = RISER_SW[3] - st[:, 1] * (RISER_SW[3] - RISER_SW[2])
+    return EMPTY.colour(c + 37 * np.mod(st[:, 2], 3), r)
+def in_stone(st):            # st = (along, up) in metres: the inside wall's stone (LEFT picture), mirrored back and forth
+    c = 1010 + tri(st[:, 0] * 71.7 / 260) * 260; r = 430 - tri(st[:, 1] * 71.7 / 220) * 220
+    return IN_W.colour(c, r)
+def phi_end(r):              # the last tread is broken off on a slant: whole at the wall, a third at the open edge
+    return S_["t0"] - (NS - 1) * S_["dt"] - S_["dt"] * (0.35 + 0.65 * (r - S_["r0"]) / (S_["r1"] - S_["r0"]))
+def r_wall(y):
+    return R_in(y) + 0.04
+def polar(r, ph, y):
+    return np.c_[r * np.sin(ph * D2R), y, r * np.cos(ph * D2R)]
+g_ = 0.02 * SK
+TV, TF, TS, RV, RF, RS = [], [], [], [], [], []
+TG, RG = [], []
+for i in range(NS):
+    pa = S_["t0"] - i * S_["dt"]; pb = pa - S_["dt"]; h = FLOOR + (i + 1) * S_["rise"]; hb = h - S_["rise"]
+    rw = float(r_wall(h))
+    nr = max(3, int(np.ceil((rw - S_["r0"]) / g_)) + 1); nphi = max(3, int(np.ceil(S_["dt"] * D2R * 2.0 / g_)) + 1)
+    rr_ = np.linspace(S_["r0"], rw, nr); uu = np.linspace(0, 1, nphi)
+    R2, U2 = np.meshgrid(rr_, uu, indexing="ij")
+    pend = phi_end(R2) if i == NS - 1 else pb
+    PH = pa + (pend - pa) * U2
+    V = polar(R2.ravel(), PH.ravel(), np.full(R2.size, h))
+    ids = np.arange(R2.size).reshape(nr, nphi)
+    F = np.r_[np.c_[ids[:-1, :-1].ravel(), ids[1:, :-1].ravel(), ids[:-1, 1:].ravel()],
+              np.c_[ids[1:, :-1].ravel(), ids[1:, 1:].ravel(), ids[:-1, 1:].ravel()]]
+    o = sum(len(v) for v in TV); TV.append(V); TF.append(F + o)
+    TS.append(np.c_[R2.ravel(), (pa - PH.ravel()) * D2R * 2.0, np.full(R2.size, i)])
+    # game: two pieces along, one across
+    Rg, Ug = np.meshgrid([S_["r0"], rw], [0, 0.5, 1], indexing="ij")
+    PHg = pa + ((phi_end(Rg) if i == NS - 1 else pb) - pa) * Ug
+    TG.append(polar(Rg.ravel(), PHg.ravel(), np.full(Rg.size, h)))
+    # riser at the front of the tread
+    ny = max(2, int(np.ceil(S_["rise"] / g_)) + 1)
+    R3, Y3 = np.meshgrid(rr_, np.linspace(hb, h, ny), indexing="ij")
+    V = polar(R3.ravel(), np.full(R3.size, pa), Y3.ravel())
+    ids = np.arange(R3.size).reshape(nr, ny)
+    F = np.r_[np.c_[ids[:-1, :-1].ravel(), ids[1:, :-1].ravel(), ids[:-1, 1:].ravel()],
+              np.c_[ids[1:, :-1].ravel(), ids[1:, 1:].ravel(), ids[:-1, 1:].ravel()]]
+    o = sum(len(v) for v in RV); RV.append(V); RF.append(F + o)
+    RS.append(np.c_[R3.ravel(), (Y3.ravel() - hb) / S_["rise"], np.full(R3.size, i)])
+    RG.append(polar(np.array([S_["r0"], rw, S_["r0"], rw]), np.full(4, pa), np.array([hb, hb, h, h])))
+def grid_faces(k, a, b):
+    ids = np.arange(a * b).reshape(a, b) + k
+    return np.r_[np.c_[ids[:-1, :-1].ravel(), ids[1:, :-1].ravel(), ids[:-1, 1:].ravel()],
+                 np.c_[ids[1:, :-1].ravel(), ids[1:, 1:].ravel(), ids[:-1, 1:].ravel()]]
+V = np.concatenate(TV); F = np.concatenate(TF)
+F = B.orient(V, F, [0, 1.0, 0])
+TGV = np.concatenate(TG); TGF = np.concatenate([grid_faces(6 * k, 2, 3) for k in range(NS)])
+uv_part("stair_treads", V, F, np.concatenate(TS), tread_uv, "house", IL, 1.0,
+        game=lambda: (TGV, B.orient(TGV, TGF, [0, 1.0, 0])))
+V = np.concatenate(RV); F = np.concatenate(RF)
+def riser_want(V, F):
+    c = V[F].mean(1); ph = np.arctan2(c[:, 0], c[:, 2])
+    return np.c_[np.cos(ph), np.zeros(len(ph)), -np.sin(ph)]          # facing the way you come up (angle rising)
+F = B.orient(V, F, riser_want(V, F))
+RGV = np.concatenate(RG); RGF = np.concatenate([np.array([[0, 1, 2], [1, 3, 2]]) + 4 * k for k in range(NS)])
+uv_part("stair_risers", V, F, np.concatenate(RS), riser_uv, "house", IL, 1.0,
+        game=lambda: (RGV, B.orient(RGV, RGF, riser_want(RGV, RGF))))
+# the stair's open side (radius 1.5 m) and its underside: a smooth spiral 0.42 m under the line of the steps
+def pitch(ph):
+    return FLOOR + (S_["t0"] - ph) / S_["dt"] * S_["rise"]
+ph_floor = S_["t0"] - (S_["soffit"] / S_["rise"]) * S_["dt"]
+ph_last = float(phi_end(S_["r0"]))
+pts = [(S_["t0"], FLOOR), (S_["t0"], FLOOR + S_["rise"])]
+for i in range(NS):
+    pa = S_["t0"] - i * S_["dt"]; pb = max(pa - S_["dt"], ph_last) if i == NS - 1 else pa - S_["dt"]
+    h = FLOOR + (i + 1) * S_["rise"]
+    if i > 0:
+        pts.append((pa, h))
+    pts.append((pb, h))
+nsoff = max(8, int((ph_last - ph_floor) / -2.0))
+for ph in np.linspace(ph_last, ph_floor, nsoff):
+    pts.append((ph, max(pitch(ph) - S_["soffit"], FLOOR)))
+SIDE_POLY = np.array([(-ph * D2R * S_["r0"], y) for ph, y in pts])
+SIDE_POLY = SIDE_POLY[np.r_[True, np.linalg.norm(np.diff(SIDE_POLY, axis=0), axis=1) > 1e-6]]
+def side3d(P2):
+    return polar(np.full(len(P2), S_["r0"]), -P2[:, 0] / (D2R * S_["r0"]), P2[:, 1])
+def side_want(V):
+    return -L.normalize(np.c_[V[:, 0], 0 * V[:, 0], V[:, 2]])
+Ps, Fs = B.face2d(SIDE_POLY, [], g_)
+Vs = side3d(Ps); Fs = B.orient(Vs, Fs, side_want(Vs[Fs].mean(1)))
+def side_game():
+    Pg, Fg = B.face2d(densify(SIDE_POLY, 0.3), [], 0.3); Vg = side3d(Pg)
+    return Vg, B.orient(Vg, Fg, side_want(Vg[Fg].mean(1)))
+uv_part("stair_side", Vs, Fs, Ps, in_stone, "house", IL, 0.8, game=side_game)
+# underside
+nph = int(abs(ph_last - ph_floor) * D2R * 2.0 / g_) + 2; nr = int(1.0 / g_) + 2
+PHs, Rs_ = np.meshgrid(np.linspace(ph_floor, ph_last, nph), np.linspace(S_["r0"], 2.55, nr), indexing="ij")
+Ys = pitch(PHs) - S_["soffit"]
+Vu = polar(Rs_.ravel(), PHs.ravel(), Ys.ravel()); Fu = grid_faces(0, nph, nr)
+Fu = B.orient(Vu, Fu, [0, -1.0, 0])
+PHg, Rg_ = np.meshgrid(np.linspace(ph_floor, ph_last, int(abs(ph_last - ph_floor) / 7.2) + 2), [S_["r0"], 2.55], indexing="ij")
+Vug = polar(Rg_.ravel(), PHg.ravel(), (pitch(PHg) - S_["soffit"]).ravel()); Fug = grid_faces(0, PHg.shape[0], 2)
+uv_part("stair_under", Vu, Fu, np.c_[-PHs.ravel() * D2R * 2.0, Rs_.ravel()], in_stone, "house", IL, 0.5,
+        game=lambda: (Vug, B.orient(Vug, Fug, [0, -1.0, 0])))
+# the broken end: a rough slanted face from the underside up to the last tread
+rr_ = np.linspace(S_["r0"], 2.5, 12); pe = phi_end(rr_)
+ytop = FLOOR + NS * S_["rise"]; ybot = pitch(pe) - S_["soffit"]
+ne = max(4, int(0.8 / g_))
+E_R, E_T = np.meshgrid(np.linspace(S_["r0"], 2.5, int(1.0 / g_) + 2), np.linspace(0, 1, ne), indexing="ij")
+E_P = phi_end(E_R) - 1.5 * np.sin(E_R * 17) * np.sin(E_T * 9)          # ragged
+E_Y = pitch(phi_end(E_R)) - S_["soffit"] + E_T * (ytop - (pitch(phi_end(E_R)) - S_["soffit"]))
+Ve = polar(E_R.ravel(), E_P.ravel(), E_Y.ravel()); Fe = grid_faces(0, *E_R.shape)
+end_dir = -np.array([np.cos(ph_last * D2R), 0, -np.sin(ph_last * D2R)])
+Fe = B.orient(Ve, Fe, end_dir)
+E_Rg, E_Tg = np.meshgrid([S_["r0"], 2.0, 2.5], [0, 1], indexing="ij")
+Veg = polar(E_Rg.ravel(), phi_end(E_Rg).ravel(), (pitch(phi_end(E_Rg)) - S_["soffit"] + E_Tg * (ytop - pitch(phi_end(E_Rg)) + S_["soffit"])).ravel())
+uv_part("stair_end", Ve, Fe, np.c_[E_R.ravel() * 2, E_Y.ravel()], in_stone, "house", IL, 0.6,
+        game=lambda: (Veg, B.orient(Veg, grid_faces(0, 3, 2), end_dir)))
+print(f"steps, floor, stair {time.time() - t0:.0f} s")
+
+
+# ---- the arched recess on the right inside, with two stone shelves and a stone table (RIGHT picture)
+RING_RB = B.Ring(lambda y: R_in(y) + 0.32, R0, SEAM * D2R, inward=True)
+REC_PIC = (1145.0, 953.0, 84.0)               # the recess in the RIGHT picture: middle column, floor row, px a metre
+def rec_proj(P, N=None):
+    t = np.arctan2(P[:, 0], P[:, 2]) / D2R
+    s = wrap180(t - _rc) * D2R * 2.6
+    return IN_W.colour(REC_PIC[0] - s * REC_PIC[2], REC_PIC[1] - (P[:, 1] - FLOOR) * REC_PIC[2])
+def rec_stone(st):
+    return rec_proj(RING_IN.to3d(np.asarray(st)[:, :2]))
+reveal("recess_sides", RECESS_Q, RECESS_Q, RING_IN, RING_RB, inner_macro, ident, RECESS_SY,
+       lambda xy: sy_to_q(xy, _rc, R_in), IL, 0.8, depth_fold=0.3).uvpaint = rec_stone
+PARTS[-1].C = rec_stone(PARTS[-1].st)
+_Pr, _Fr = B.face2d(RECESS_Q, [], 0.015 * SK)
+_Vr = RING_RB.to3d(_Pr)
+_pr = add("recess_back", _Vr, B.orient(_Vr, _Fr, RING_RB.frame(_Pr[_Fr].mean(1))[2]), rec_proj(_Vr), "house", IL, 0.9,
+          game=lambda: (lambda P, F: (RING_RB.to3d(P), B.orient(RING_RB.to3d(P), F, RING_RB.frame(P[F].mean(1))[2])))(*B.face2d(RECESS_Q, [], 0.35)))
+_pr.paint3d = rec_proj
+def sector_box(name, t0_, t1_, r0_, r1_, y0_, y1_, paint, mat=IL, n=24):
+    """A curved stone slab (a shelf, the table top, a leg): an annular piece between two angles and radii."""
+    ts = np.linspace(t0_, t1_, n); out_V, out_F = [], []
+    def ring_pts(r, y):
+        return polar(np.full(n, r), ts, np.full(n, y))
+    loops = [ring_pts(r0_, y0_), ring_pts(r1_, y0_), ring_pts(r1_, y1_), ring_pts(r0_, y1_)]
+    V = np.concatenate(loops); F = []
+    for k in range(4):
+        a = np.arange(n) + k * n; b = np.arange(n) + ((k + 1) % 4) * n
+        F += [np.c_[a[:-1], b[:-1], a[1:]], np.c_[b[:-1], b[1:], a[1:]]]
+    for e in (0, n - 1):
+        F.append(np.array([[e, n + e, 2 * n + e], [e, 2 * n + e, 3 * n + e]]))
+    F = np.concatenate(F)
+    c = np.array([np.mean(V[:, 0]), (y0_ + y1_) / 2, np.mean(V[:, 2])])
+    mid = polar(np.array([(r0_ + r1_) / 2]), np.array([(t0_ + t1_) / 2]), np.array([(y0_ + y1_) / 2]))[0]
+    cen = V[F].mean(1)
+    ph = np.arctan2(cen[:, 0], cen[:, 2]); rr = np.hypot(cen[:, 0], cen[:, 2])
+    want = cen - polar(np.full(len(cen), (r0_ + r1_) / 2), ph / D2R, np.full(len(cen), (y0_ + y1_) / 2))
+    F = B.orient(V, F, want)
+    Vs_, Fs_ = V, F
+    for _ in range(3 if not QUICK else 2):                                  # subdivide for the sculpt
+        e = np.r_[Fs_[:, [0, 1]], Fs_[:, [1, 2]], Fs_[:, [2, 0]]]; e.sort(1)
+        ue, inv = np.unique(e, axis=0, return_inverse=True)
+        mids = (Vs_[ue[:, 0]] + Vs_[ue[:, 1]]) / 2
+        m = inv.reshape(3, -1).T + len(Vs_)
+        Vs_ = np.r_[Vs_, mids]
+        Fs_ = np.r_[np.c_[Fs_[:, 0], m[:, 0], m[:, 2]], np.c_[m[:, 0], Fs_[:, 1], m[:, 1]], np.c_[m[:, 2], m[:, 1], Fs_[:, 2]], m]
+    p = add(name, Vs_, Fs_, paint(Vs_), "house", mat, 0.8, game=lambda: (V, F))
+    p.paint3d = paint
+    return p
+_rt0, _rt1 = RECESS["t0"] + 1.0, RECESS["t1"] - 1.0
+def slab_paint(seed):
+    """The shelves and the table top are stone slabs: painted from the inside wall's stone (a copy of the LEFT
+    picture holding only wall stone), so their tops, fronts and ends all show real painted stone."""
+    def f(P, N=None):
+        s = wrap180(np.arctan2(P[:, 0], P[:, 2]) / D2R - _rc) * D2R * 2.6
+        return in_stone(np.c_[s + seed, (np.hypot(P[:, 0], P[:, 2]) + P[:, 1]) * 0.7])
+    return f
+sector_box("shelf_low", _rt0, _rt1, 2.50, 2.83, FLOOR + 1.76, FLOOR + 1.84, slab_paint(0.0))
+sector_box("shelf_high", _rt0 + 2, _rt1 - 2, 2.50, 2.83, FLOOR + 2.56, FLOOR + 2.64, slab_paint(1.3))
+sector_box("table_top", _rt0 + 2.5, _rt1 - 2.5, 2.28, 2.80, FLOOR + 0.84, FLOOR + 0.96, slab_paint(2.1))
+def leg_paint(c0):
+    def f(P, N=None):
+        return INS.colour(c0 + 10 * np.sin(np.arctan2(P[:, 0], P[:, 2]) * 40), 945 - (P[:, 1] - FLOOR) * 84 * 0.95)
+    return f
+sector_box("table_leg_a", _rt0 + 4.0, _rt0 + 9.0, 2.38, 2.72, FLOOR, FLOOR + 0.84, leg_paint(1012.0))
+sector_box("table_leg_b", _rt1 - 9.0, _rt1 - 4.0, 2.38, 2.72, FLOOR, FLOOR + 0.84, leg_paint(1275.0))
+
+
+# ---- the two door leaves, each its own node turning on its own hinge; both swing inward
+ZD_IN, ZD_OUT = 2.46, 2.54                       # the leaves' inside and outside faces
+_Rr = (DOOR["x"] ** 2 + (DOOR["crown"] - DOOR["spring"]) ** 2) / (2 * (DOOR["crown"] - DOOR["spring"]))
+_cy = DOOR["crown"] - _Rr
+def arch_y(x):
+    return _cy + np.sqrt(np.maximum(_Rr ** 2 - np.asarray(x) ** 2, 0))
+def leaf(name, sgn):
+    xs = np.linspace(0.56, 0.006, 14) * sgn
+    out = np.r_[[[0.006 * sgn, FLOOR + 0.008], [0.56 * sgn, FLOOR + 0.008]], np.c_[xs, arch_y(xs) - 0.03]]
+    if sgn < 0:
+        out = out[::-1]
+    def front(P2):
+        c, r = door_pic(P2[:, 0], P2[:, 1])
+        return FOUR.colour(c, r), FOUR.bump(c, r, PPM / DK, [(0.004, 0.04, 0.012), (0.0015, 0.008, 0.002)])
+    def back(P2):
+        c, r = in_door_pic(P2[:, 0], P2[:, 1])
+        return INS.colour(c, r), INS.bump(c, r, 80.0, [(0.004, 0.04, 0.010), (0.0015, 0.008, 0.002)])
+    pf = flat(f"{name}_out", out, [], lambda P: np.c_[P[:, 0], P[:, 1], np.full(len(P), ZD_OUT)], [0, 0, 1.0], front,
+              name, OL, 0.008 * SK, 1.0, game_step=0.3)
+    pb = flat(f"{name}_in", out, [], lambda P: np.c_[P[:, 0], P[:, 1], np.full(len(P), ZD_IN)], [0, 0, -1.0], back,
+              name, OL, 0.008 * SK, 0.9, game_step=0.3)
+    ring_o = np.c_[out, np.full(len(out), ZD_OUT)]; ring_i = np.c_[out, np.full(len(out), ZD_IN)]
+    od = densify(out, 0.3)
+    Vg, Fg, _, _ = B.loft(np.c_[od, np.full(len(od), ZD_OUT)], np.c_[od, np.full(len(od), ZD_IN)], 2, closed=True)
+    cen = np.array([0.28 * sgn, FLOOR + 1.2, 2.5])
+    Fg = B.orient(Vg, Fg, Vg[Fg].mean(1) - cen)
+    of = densify(out, 0.01 * SK)
+    V, F, s, tt = B.loft(np.c_[of, np.full(len(of), ZD_OUT)], np.c_[of, np.full(len(of), ZD_IN)], 6, closed=True)
+    F = B.orient(V, F, V[F].mean(1) - cen)
+    pe = add(f"{name}_edge", V, F, FOUR.colour(*door_pic(V[:, 0] * 0.9, V[:, 1])), name, OL, 0.4, game=lambda: (Vg, Fg))
+    pe.paint3d = lambda P, N: FOUR.colour(*door_pic(P[:, 0] * 0.9, P[:, 1]))
+leaf("door", 1); leaf("door_2", -1)
+HINGE = (0.56, FLOOR, ZD_IN); HINGE_2 = (-0.56, FLOOR, ZD_IN)
+print(f"recess, door {time.time() - t0:.0f} s")
+
+
+# ---- the ground: a low mound of rubble and moss round the foot, flat on the path to the steps
+# Painted from a copy of the main painting's foot that holds only what lies on the ground between the blocks:
+# the maroon and green ivy, the moss, the small flowers and the dark earth (the blocks' pale stone tops are
+# replaced by the ivy and moss next to them; the blocks themselves are modelled).
+_hG, _sG, _vG = hsv(MAIN.img)
+_gfoot = poly_mask(MAIN.fg.shape, [[(100, 1180), (950, 1180), (950, 1500), (100, 1500)]])
+GROUND_PIC = B.OnlyFrom(MAIN, MAIN.fg & _gfoot & (leafy(MAIN.img) | ((_vG < 0.30) & (_vG > 0.08)))
+                        & ~((_sG < 0.30) & (_vG > 0.30)), period=(19, 15))
+GROUND_SW = (520.0, 1290.0, 180.0, 150.0)        # the ivy and moss patch at the main painting's foot (col, row, w, h)
+def ground_h(X, Z):
+    r = np.hypot(X, Z)
+    path = B.smoothstep(1.9, 1.3, np.abs(X)) * B.smoothstep(2.4, 3.2, Z)
+    mound = 0.38 * B.smoothstep(7.4, 3.6, r) * (1 - path)
+    return mound + 0.03 * np.sin(X * 2.3) * np.sin(Z * 1.9) * (1 - path) - 0.12 * B.smoothstep(7.0, 7.6, r)
+def ground_paint(P2):
+    X, Z = P2[:, 0], P2[:, 1]
+    wx = X + 0.35 * np.sin(Z * 0.9 + 1.0); wz = Z + 0.35 * np.sin(X * 0.8 + 2.0)       # a gentle warp: no straight repeats
+    c = GROUND_SW[0] + tri(wx * 60 / GROUND_SW[2]) * GROUND_SW[2]
+    r = GROUND_SW[1] + tri(wz * 60 / GROUND_SW[3]) * GROUND_SW[3]
+    return GROUND_PIC.colour(c, r), GROUND_PIC.bump(c, r, 60.0, [(0.01, 0.08, 0.02)]) + ground_h(X, Z)
+_go = np.c_[np.sin(np.linspace(0, 2 * np.pi, 120, endpoint=False)), np.cos(np.linspace(0, 2 * np.pi, 120, endpoint=False))]
+_go = _go * (7.6 + 0.25 * np.sin(np.linspace(0, 2 * np.pi, 120, endpoint=False) * 5))[:, None]
+_gh = np.c_[np.sin(np.linspace(0, 2 * np.pi, 64, endpoint=False)), np.cos(np.linspace(0, 2 * np.pi, 64, endpoint=False))] * 3.28
+gp = flat("ground", _go, [_gh], lambda P: np.c_[P[:, 0], np.zeros(len(P)), P[:, 1]], [0, 1.0, 0], ground_paint, "ground", GR,
+          0.03 * SK, 0.5, game_step=0.45)
+def ground_game():
+    Pg, Fg = B.face2d(_go, [_gh], 0.45)
+    Vg = np.c_[Pg[:, 0], ground_h(Pg[:, 0], Pg[:, 1]), Pg[:, 1]]
+    return Vg, B.orient(Vg, Fg, [0, 1, 0])
+gp.game = ground_game
+print(f"ground {time.time() - t0:.0f} s")
+
+# ------------------------------------------------------------------ props: trees, fallen blocks, the slab, the beams
+# Each is painted from a copy of one of his pictures that holds that one material alone (never his file):
+#   blossom  the main painting's two tree crowns, their pink-lilac flowers only: the plum background and the
+#            twigs between the flowers are replaced by flowers next to them, so a crown is flowers all over
+#   bark     the main painting's twisted trunks (the right-hand tree, columns 690-790, rows 900-1190, and the
+#            top tree), brown bark pixels only
+#   rubble   the big fallen blocks at the main painting's foot (the leaning slab, the blocks in front), their
+#            stone and moss only (no flowers, ivy leaves or dark gaps)
+#   wood     the big fallen beam across the top of the empty-interior picture (right of the moon)
+# Where they stand: the FRONT, REAR and LEFT views give each tree's trunk line and crown box (in metres with
+# the same rulers as the wall); the main painting gives the blocks and the slab, round the foot.
+hM, sM, vM = hsv(MAIN.img)
+_crowns = poly_mask(MAIN.fg.shape, [[(630, 730), (925, 730), (925, 915), (630, 915)],
+                                    [(155, 30), (480, 30), (480, 215), (155, 215)]])
+_blos = MAIN.fg & _crowns & (hM > 255) & (hM < 335) & (sM > 0.2) & (vM > 0.40)
+BLOS = B.OnlyFrom(MAIN, _blos, period=(23, 17))
+# where his crown shows a gap between flowers, the copy's flower is put in shadow (darker blossom, not plum)
+_gapw = nd.gaussian_filter((~nd.binary_dilation(_blos, iterations=1)).astype(np.float32), 1.2)
+BLOS.pic = BLOS.pic * (1 - 0.25 * _gapw)[..., None]
+BLOS.lum = (BLOS.pic @ np.array([0.3, 0.55, 0.15], np.float32)) / 255; BLOS._rel = {}
+_trunks = poly_mask(MAIN.fg.shape, [[(690, 900), (790, 900), (790, 1190), (690, 1190)],
+                                    [(300, 190), (370, 190), (370, 330), (300, 330)]])
+BARK = B.OnlyFrom(MAIN, MAIN.fg & _trunks & ((hM < 40) | (hM > 340)) & (sM > 0.25) & (vM > 0.10) & (vM < 0.65),
+                  period=(9, 13))
+_rub_boxes = [(352, 1300, 195, 92), (178, 1222, 118, 74), (688, 1262, 124, 70), (203, 1366, 138, 86),
+              (687, 1374, 125, 62), (100, 1095, 130, 185)]
+_rub = poly_mask(MAIN.fg.shape, [[(c, r), (c + w, r), (c + w, r + h), (c, r + h)] for c, r, w, h in _rub_boxes])
+_flower = ((hM > 270) & (hM <= 320) & (sM > 0.35) & (vM > 0.45)) | (((hM > 320) | (hM < 14)) & (sM > 0.55))
+RUB = B.OnlyFrom(MAIN, MAIN.fg & _rub & ~_flower & (vM > 0.16), period=(31, 23))
+_hE, _sE, _vE = hsv(EMPTY.img)
+_beam = poly_mask(EMPTY.img.shape, [[(1018, 0), (1078, 0), (1142, 148), (1102, 170), (1030, 30)]])
+WOOD = B.OnlyFrom(EMPTY, _beam & ((_hE < 45) | (_hE > 320)) & (_vE > 0.08) & (_sE > 0.12), period=(11, 9))
+WOOD_SW = (WOOD, (1043, 18), (1112, 142), 22, 100.0)          # the beam's centre line, half width (px), px a metre
+BARK_SW = ((737, 1150), (760, 930), 13)                        # the right-hand trunk's centre line, half width (px)
+M_PPM = 59.0                                                    # the main painting: pixels a metre at the foot
+
+
+def save_material_checks():
+    """Write each material copy beside his picture (scratch, for checking that only that material is there)."""
+    for nm_, pic in (("blossom", BLOS), ("bark", BARK), ("rubble", RUB), ("wood", WOOD)):
+        Image.fromarray(np.clip(pic.pic, 0, 255).astype(np.uint8)).save(os.path.join(WORK, "u1", f"mat_{nm_}.jpg"), quality=85)
+
+
+def noise3(P, seed, f=1.0, k=3):
+    """Smooth 3D noise about -1..1: a few sine waves in random directions, octave by octave."""
+    rng = np.random.default_rng(seed); out = np.zeros(len(P)); a = 1.0; tot = 0.0
+    for o in range(k):
+        for _ in range(3):
+            d = L.normalize(rng.normal(size=3)[None])[0]
+            out += a * np.sin(P @ d * f * (2.1 ** o) * 2 * np.pi + rng.random() * 6.283); tot += a
+        a *= 0.5
+    return out / tot * 2.2
+
+
+def triplanar(pic, box, ppm, P, N, off=(0.0, 0.0, 0.0), relief=None, k=4):
+    """Paint from one box of a material-only copy, projected along the three axes and blended by the normal
+    (so tops, sides and ends of a block or a blossom clump all get real painted stone or flowers)."""
+    c0, r0, w, h = box
+    Wt = np.abs(N) ** k; Wt /= Wt.sum(1, keepdims=True)
+    P = P + np.asarray(off, float)
+    col = np.zeros((len(P), 3)); hgt = np.zeros(len(P))
+    for ax, (i, j) in enumerate(((2, 1), (0, 2), (0, 1))):
+        c = c0 + tri(P[:, i] * ppm / w) * w; r = r0 + tri(-P[:, j] * ppm / h) * h
+        col += Wt[:, ax:ax + 1] * pic.colour(c, r)
+        if relief is not None:
+            hgt += Wt[:, ax] * pic.bump(c, r, ppm, relief)
+    return col, hgt
+
+
+def cube_mesh(n):
+    """A welded cube [-1,1]^3, each face an n x n grid, faces turned outward."""
+    g = np.linspace(-1, 1, n); A, Bq = [m.ravel() for m in np.meshgrid(g, g, indexing="ij")]
+    ids = np.arange(n * n).reshape(n, n)
+    q = np.c_[ids[:-1, :-1].ravel(), ids[1:, :-1].ravel(), ids[:-1, 1:].ravel(), ids[1:, 1:].ravel()]
+    Fq = np.r_[q[:, [0, 1, 2]], q[:, [1, 3, 2]]]
+    Vs, Fs, off = [], [], 0
+    for ax in range(3):
+        for s in (-1.0, 1.0):
+            P = np.zeros((n * n, 3)); P[:, ax] = s; P[:, (ax + 1) % 3] = A; P[:, (ax + 2) % 3] = Bq
+            Vs.append(P); Fs.append(Fq + off); off += n * n
+    V = np.concatenate(Vs); F = np.concatenate(Fs)
+    _, idx, inv = np.unique(np.round(V * 1e5).astype(np.int64), axis=0, return_index=True, return_inverse=True)
+    V = V[idx]; F = inv.ravel()[F]
+    F = F[(F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 0] != F[:, 2])]
+    return V, B.orient(V, F, V[F].mean(1))
+
+
+def rot_y(a_deg):
+    a = a_deg * D2R
+    return np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+
+
+def rot_x(a_deg):
+    a = a_deg * D2R
+    return np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
+
+
+def block_tri(pic, box, dims, P, N, seed, relief=None, k=4):
+    """Paint a block from one box of the rubble copy along the block's own three axes, each face fitted inside the
+    box (squeezed if the face is bigger than the box at his scale), placed at a random spot in it: no mirrored
+    repeats on a face."""
+    c0, r0, w, h = box
+    rng = np.random.default_rng(seed)
+    Wt = np.abs(N) ** k; Wt /= Wt.sum(1, keepdims=True)
+    col = np.zeros((len(P), 3)); hgt = np.zeros(len(P))
+    for ax, (i, j) in enumerate(((2, 1), (0, 2), (0, 1))):
+        pu = min(M_PPM, 0.94 * w / dims[i]); pv = min(M_PPM, 0.94 * h / dims[j])
+        su = (w - dims[i] * pu) * rng.random(); sv = (h - dims[j] * pv) * rng.random()
+        c = np.clip(c0 + su + (P[:, i] + dims[i] / 2) * pu, c0, c0 + w)
+        r = np.clip(r0 + sv + (dims[j] / 2 - P[:, j]) * pv, r0, r0 + h)
+        col += Wt[:, ax:ax + 1] * pic.colour(c, r)
+        if relief is not None:
+            hgt += Wt[:, ax] * pic.bump(c, r, M_PPM, relief)
+    return col, hgt
+
+
+def stone_block(name, centre, Rm, dims, seed, box, node="props", mat=PR, weight=0.5, budget=120):
+    """A fallen block: a box with softly rounded edges, two to four corners knocked off, a little uneven,
+    then the stone's own light and dark raised as relief; painted from the rubble copy along the block's own
+    axes. Rm turns the block's axes into the world's (columns = the block's x, y, z)."""
+    rng = np.random.default_rng(seed)
+    dims = np.asarray(dims, float); e = dims / 2
+    n = int(np.clip(max(dims) / (0.045 * SK), 8, 60))
+    U, F = cube_mesh(n)
+    q = U / (np.sum(np.abs(U) ** 6, 1) ** (1 / 6))[:, None] * e
+    for _ in range(rng.integers(2, 5)):
+        nc = L.normalize((rng.choice([-1.0, 1.0], 3) + rng.normal(0, 0.35, 3))[None])[0]
+        d = np.abs(nc) @ e - rng.uniform(0.12, 0.30) * min(dims)
+        ex = q @ nc - d; m = ex > 0; q[m] -= ex[m, None] * nc
+    q += L.normalize(U) * (0.018 * min(dims) * noise3(q, seed, f=0.8))[:, None]
+    Nl = L.vertex_normals(q, F)
+    _, hgt = block_tri(RUB, box, dims, q, Nl, seed, relief=[(0.012, 0.08, 0.025), (0.004, 0.02, 0.005)])
+    q = q + Nl * hgt[:, None]
+    V = q @ Rm.T + np.asarray(centre, float)
+    p = add(name, V, F, np.zeros((len(V), 3)), node, mat, weight, budget=budget)
+    c_ = np.asarray(centre, float)
+    p.paint3d = lambda P, N, c_=c_, Rm=Rm: block_tri(RUB, box, dims, (P - c_) @ Rm, N @ Rm, seed)[0]
+    p.C = p.paint3d(V, L.vertex_normals(V, F))
+    return p
+
+
+def pt3(r, t_deg, y):
+    return np.array([r * np.sin(t_deg * D2R), y, r * np.cos(t_deg * D2R)])
+
+
+# ---- the fallen blocks round the foot (main painting: big ones at the foot of the breach and to the right, the
+# rest scattered); the path to the steps is kept clear: nothing within 1 m of the door's middle line in front of it
+BIG_BLOCKS = [(-36, 5.25, 2.2, 1.0, 1.2), (-62, 4.65, 1.6, 1.25, 1.3), (-84, 5.4, 1.9, 0.9, 1.1), (-101, 4.55, 1.2, 1.0, 1.0),
+              (-22, 6.4, 1.2, 0.6, 0.9), (32, 5.1, 1.7, 1.0, 1.2), (52, 6.2, 1.1, 0.7, 0.9), (78, 4.65, 1.4, 0.9, 1.0),
+              (98, 5.7, 1.0, 0.6, 0.8), (122, 4.75, 1.5, 0.9, 1.1), (160, 4.85, 1.3, 0.8, 1.0), (192, 5.5, 1.6, 0.8, 1.1),
+              (215, 4.65, 1.1, 0.9, 0.9), (-150, 4.95, 1.4, 0.8, 1.0), (-172, 6.0, 1.0, 0.6, 0.8), (-78, 6.7, 1.0, 0.5, 0.7),
+              (17, 6.7, 0.9, 0.5, 0.7)]
+BLOCKS = []                                     # (centre, footprint radius) for the clearance checks
+
+
+def clear_of_path(c, rho):
+    x, z = c[0], c[2]
+    in_front = z + rho > 2.4 and abs(x) - rho < 1.0
+    on_steps = z - rho < 4.5 and z + rho > 2.8 and abs(x) - rho < 1.95
+    return not (in_front or on_steps) and np.hypot(x, z) - rho > 3.55
+
+
+_rng = np.random.default_rng(11)
+for k, (t_, r_, lx, ly, lz) in enumerate(BIG_BLOCKS):
+    yaw = t_ + _rng.uniform(-35, 35); tilt = _rng.uniform(-9, 9)
+    Rm = rot_y(yaw) @ rot_x(tilt)
+    c = pt3(r_, t_, 0.0); rho = 0.55 * max(lx, lz) * 1.05
+    if not clear_of_path(c, rho):
+        continue
+    c[1] = float(ground_h(c[0:1], c[2:3])[0]) + 0.30 * ly
+    stone_block(f"block{k}", c, Rm, (lx, ly, lz), 100 + k, _rub_boxes[k % 5], budget=260)
+    BLOCKS.append((c, rho))
+n_small = 0
+while n_small < 22:
+    t_ = _rng.uniform(-180, 180); r_ = _rng.uniform(3.8, 7.2); s_ = _rng.uniform(0.25, 0.6)
+    dims = (s_ * _rng.uniform(0.9, 1.6), s_ * _rng.uniform(0.5, 0.9), s_ * _rng.uniform(0.8, 1.3))
+    c = pt3(r_, t_, 0.0); rho = 0.55 * max(dims[0], dims[2])
+    if not clear_of_path(c, rho) or any(np.hypot(*(c - b)[[0, 2]]) < rho + 0.8 * br for b, br in BLOCKS):
+        continue
+    c[1] = float(ground_h(c[0:1], c[2:3])[0]) + 0.25 * dims[1]
+    stone_block(f"chunk{n_small}", c, rot_y(_rng.uniform(0, 360)) @ rot_x(_rng.uniform(-15, 15)), dims, 300 + n_small,
+                _rub_boxes[n_small % 5], budget=60)
+    BLOCKS.append((c, rho)); n_small += 1
+
+# ---- the leaning slab: a long fallen stone at the foot of the breach's far side, its top against the wall
+_sb = pt3(5.75, -118, float(ground_h(np.array([pt3(5.75, -118, 0)[0]]), np.array([pt3(5.75, -118, 0)[2]]))[0]) + 0.1)
+_st = pt3(float(R_out(3.2)) + 0.30, -118, 3.2)
+_ax = L.normalize((_st - _sb)[None])[0]; _tan = np.array([np.cos(-118 * D2R), 0, -np.sin(-118 * D2R)])
+_th = np.cross(_ax, _tan)
+SLAB_RM = np.c_[_tan, _th, _ax]                    # the slab's x = across, y = thickness, z = along
+stone_block("slab", (_sb + _st) / 2, SLAB_RM, (1.25, 0.42, np.linalg.norm(_st - _sb) + 0.35), 77, _rub_boxes[5], budget=300)
+print(f"blocks {time.time() - t0:.0f} s")
+
+
+# ---- the trees: twisted trunks painted from his bark, crowns of blossom clumps painted from his blossom
+def limb(name, path, r0, r1, seed, strands=0.0, node="props", mat=PR, weight=0.5):
+    """A trunk or branch along a smooth curve through `path`, tapering r0 -> r1, twisted strands for trunks."""
+    from scipy.interpolate import CubicSpline
+    P = np.asarray(path, float)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; Ln = s[-1]
+    cs = CubicSpline(s, P, bc_type="natural")
+    step = 0.025 * SK
+    n = max(4, int(Ln / step) + 1); ss = np.linspace(0, Ln, n)
+    n_ar = int(np.clip(2 * np.pi * r0 / (0.6 * step), 8, 48))
+    ph = np.random.default_rng(seed).random(3) * 6.283
+
+    def rad(t, q, fine=True):
+        r = r0 + (r1 - r0) * t
+        if fine:
+            r = r * (1 + strands * np.sin(3 * q + t * Ln * 2.2 + ph[0]) + 0.05 * np.sin(7 * q - t * Ln * 9 + ph[1]))
+        else:
+            r = r * (1 + 0.5 * strands)
+        return r
+    V, F = L.tube(cs(ss), rad, n_around=n_ar)
+    i = np.r_[np.repeat(np.arange(n), n_ar), 0, n - 1]; j = np.r_[np.tile(np.arange(n_ar), n), 0, 0]
+    ang = 2 * np.pi * j / n_ar
+    st = np.c_[ss[i], np.cos(ang), np.sin(ang)]
+    nq = 2 * max(1, int(round(2 * np.pi * r0 * M_PPM / (2 * BARK_SW[2] * 0.85) / 2)))     # swatch widths round it (even)
+
+    def cr(st_):
+        a = np.mod(np.arctan2(st_[:, 2], st_[:, 1]) / (2 * np.pi), 1.0)
+        return B.swatch_paint(BARK, BARK_SW[0], BARK_SW[1], BARK_SW[2], st_[:, 0], a, Ln,
+                              nq * 2 * BARK_SW[2] * 0.85 / M_PPM, M_PPM, offset=ph[2])
+    c_, r_ = cr(st)
+    Nv = L.vertex_normals(V, F)
+    V = V + Nv * BARK.bump(c_, r_, M_PPM, [(0.008, 0.05, 0.012)])[:, None]
+
+    def game():
+        k = max(2, int(Ln / 0.45) + 1)
+        return L.tube(cs(np.linspace(0, Ln, k)), lambda t, q: rad(t, q, False), n_around=8 if r0 > 0.07 else 5)
+    return uv_part(name, V, F, st, lambda st_: BARK.colour(*cr(st_)), node, mat, weight, game=game)
+
+
+def sphere_mesh(n):
+    lat = np.linspace(0, np.pi, n + 1)[1:-1]; lon = np.linspace(0, 2 * np.pi, 2 * n, endpoint=False)
+    La, Lo = np.meshgrid(lat, lon, indexing="ij")
+    V = np.c_[(np.sin(La) * np.sin(Lo)).ravel(), np.cos(La).ravel(), (np.sin(La) * np.cos(Lo)).ravel()]
+    V = np.r_[V, [[0, 1, 0], [0, -1, 0]]]
+    ids = np.arange(len(lat) * len(lon)).reshape(len(lat), len(lon))
+    a = ids[:-1]; b = np.roll(a, -1, 1); c = ids[1:]; d = np.roll(c, -1, 1)
+    F = np.r_[np.c_[a.ravel(), c.ravel(), b.ravel()], np.c_[b.ravel(), c.ravel(), d.ravel()],
+              np.c_[np.full(len(lon), len(V) - 2), ids[0], np.roll(ids[0], -1)],
+              np.c_[np.full(len(lon), len(V) - 1), np.roll(ids[-1], -1), ids[-1]]]
+    return V, B.orient(V, F, V[F].mean(1))
+
+
+BLOS_BOX = (655.0, 745.0, 250.0, 150.0)        # the right-hand crown in the main painting
+
+
+def blossom_clump(name, centre, radii, yaw, seed, budget=48):
+    """One clump of blossom: a lumpy, flattened ball, its flowers raised from the blossom copy's light and dark."""
+    n = int(np.clip(max(radii) * 2 * np.pi / (0.025 * SK) / 2, 6, 40))
+    U, F = sphere_mesh(n)
+    rr = 1 + 0.20 * noise3(U * 1.0, seed, f=0.9) + 0.07 * noise3(U * 3.0, seed + 1, f=1.0)
+    q = U * rr[:, None] * np.asarray(radii, float)
+    Rm = rot_y(yaw); V = q @ Rm.T + np.asarray(centre, float)
+    Nv = L.vertex_normals(V, F)
+    off = np.random.default_rng(seed).uniform(0, 4, 3)
+    _, hgt = triplanar(BLOS, BLOS_BOX, M_PPM, V, Nv, off, relief=[(0.01, 0.06, 0.03)])
+    V = V + Nv * hgt[:, None]
+    p = add(name, V, F, np.zeros((len(V), 3)), "props", PR, 0.45, budget=budget)
+    p.paint3d = lambda P, N, off=off: triplanar(BLOS, BLOS_BOX, M_PPM, P, N, off)[0]
+    p.C = p.paint3d(V, L.vertex_normals(V, F))
+    return p
+
+
+def tree(tag, trunk, clusters, r0, r1, seed, blobs=12):
+    """A trunk up the given points, a branch from its upper part to each cluster, a few clumps per cluster."""
+    rng = np.random.default_rng(seed)
+    T = np.array([pt3(r, t, y) for t, r, y in trunk])
+    limb(f"{tag}_trunk", T, r0, r1, seed, strands=0.22)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(T, axis=0), axis=1))]
+    for k, (t, r, y) in enumerate(clusters):
+        end = pt3(r, t, y)
+        a = rng.uniform(0.72, 0.98) * s[-1]
+        start = np.array([np.interp(a, s, T[:, i]) for i in range(3)])
+        mid = (start + end) / 2 + np.array([rng.normal(0, 0.15), 0.25, rng.normal(0, 0.15)])
+        limb(f"{tag}_branch{k}", [start, mid, end - (end - mid) * 0.15], r1 * 0.85, 0.022, seed * 10 + k, strands=0.08)
+        for b in range(blobs):                       # small rosettes in a loose, layered spray, as his crowns are
+            a_ = rng.uniform(0, 2 * np.pi); d_ = 0.75 * np.sqrt(rng.uniform(0, 1))
+            o = np.array([d_ * np.cos(a_), rng.normal(0, 0.10) - 0.12 * d_, d_ * np.sin(a_)]) if b else np.zeros(3)
+            rad = np.array([rng.uniform(0.17, 0.30), rng.uniform(0.11, 0.17), rng.uniform(0.17, 0.30)])
+            c = end + o + [0, 0.12, 0]
+            rc = np.hypot(c[0], c[2]); tc = np.degrees(np.arctan2(c[0], c[2]))
+            need = float(R_out(c[1])) + 0.07 + max(rad[0], rad[2]) - 0.15     # pressed against the wall at most,
+            if rc < need and wall_here(tc, c[1] - rad[1]):                      # never through it into the shaft
+                c[[0, 2]] *= need / rc
+            blossom_clump(f"{tag}_bloom{k}_{b}", c, rad, rng.uniform(0, 360), seed * 100 + k * 10 + b)
+
+
+# FRONT-RIGHT tree (FRONT view: the trunk climbs from column 560 at the foot to 590 at row 610 = 2.3 to 2.8 m right of
+# the middle; RIGHT view: from column 1000 to 1055 = 2.3 to 1.3 m toward the front; so it climbs the wall from 46 to
+# about 62 degrees, up to 5.3 m. Crown: FRONT columns 545-670, rows 505-620 = 2.0 to 4.3 m right, 5.5 to 7.5 m up;
+# RIGHT columns 965-1145 = 2.9 m toward the front to 0.3 m behind the middle: it wraps the tower's right side)
+G_FR = float(ground_h(np.array([pt3(3.78, 46, 0)[0]]), np.array([pt3(3.78, 46, 0)[2]]))[0])
+tree("tree_front_right",
+     [(46, 3.78, G_FR - 0.15), (49, 3.56, 1.0), (52, 3.44, 2.2), (56, 3.36, 3.4), (60, 3.32, 4.4), (62, 3.46, 5.3), (60, 3.7, 5.9)],
+     [(52, 3.8, 7.2), (62, 4.1, 7.4), (74, 3.9, 7.0), (48, 4.4, 6.4), (66, 4.6, 6.1), (84, 3.7, 6.5), (40, 3.9, 6.0)],
+     0.16, 0.07, 21)
+# REAR tree (REAR view: the trunk climbs from column 965 at the foot to 1030 at row 600 = 2.1 to 1.0 m toward +X, so from
+# about 141 to 163 degrees, up to 5.2 m; crown columns 950-1100, rows 525-610 = 2.4 m toward +X to 0.3 m past the middle,
+# 5.6 to 7.2 m up; it stops short of the slit window beside it)
+G_RR = float(ground_h(np.array([pt3(3.8, 141, 0)[0]]), np.array([pt3(3.8, 141, 0)[2]]))[0])
+tree("tree_rear",
+     [(141, 3.8, G_RR - 0.15), (144, 3.56, 1.2), (149, 3.44, 2.5), (154, 3.36, 3.6), (159, 3.33, 4.5), (163, 3.5, 5.2), (162, 3.75, 5.8)],
+     [(160, 3.9, 7.0), (172, 3.8, 6.9), (147, 3.85, 6.6), (166, 4.5, 6.2), (140, 4.1, 6.0), (153, 4.6, 7.1)],
+     0.15, 0.065, 22)
+# TOP tree (FRONT view: trunk 1.6 to 2.8 m left of the middle, rows 140-215 = 12.7 to 14 m; crown 0.2 to 4.4 m left,
+# 14 to 16.2 m up; LEFT view: crown 1.4 to 5.6 m toward the back): it grows out of the wall top at -125 degrees
+Y_TT = float(wall_top_at(-125.0))
+tree("tree_top",
+     [(-125, 2.6, Y_TT - 0.35), (-124, 2.8, Y_TT + 0.35), (-131, 2.95, Y_TT + 0.85), (-133, 3.35, Y_TT + 1.25),
+      (-140, 3.45, Y_TT + 1.7), (-143, 3.8, Y_TT + 2.0)],
+     [(-150, 4.3, 15.5), (-138, 4.0, 15.8), (-160, 3.7, 15.2), (-142, 4.9, 14.9), (-128, 3.6, 15.3), (-165, 4.6, 14.6),
+      (-150, 3.4, 16.0)],
+     0.13, 0.06, 23, blobs=10)
+print(f"trees {time.time() - t0:.0f} s (top tree grows from the wall top at {Y_TT:.2f} m)")
+
+
+# ---- the two fallen beams across the top of the shaft (empty-interior picture: two heavy beams leaning across
+# where the wall ends). The outside decides the height, so they lie across the shaft 11.5 to 12.9 m up, each end
+# resting in the inside of the wall, below the broken top there. Node "roof": the only roof-like thing left.
+def beam_end(t_deg, y):
+    return pt3(float(R_in(y)) + 0.22, t_deg, y)
+
+
+BEAMS = [("beam_a", (150.0, 12.9), (-10.0, 12.45)), ("beam_b", (112.0, 11.5), (205.0, 12.2))]
+for k, (nm_, (ta, ya), (tb, yb)) in enumerate(BEAMS):
+    assert wall_top_at(ta) > ya + 0.4 and wall_top_at(tb) > yb + 0.4, nm_
+    a, b = beam_end(ta, ya), beam_end(tb, yb)
+    mid = (a + b) / 2 - [0, 0.06, 0]
+    pic, p0, p1, hw, ppm = WOOD_SW
+    V, F, along, around, game, length = B.beam([a, mid, b], 0.32, 0.30, up=(0, 1, 0), step=0.02 * SK, rough=0.10, seed=40 + k)
+    perim = 2 * max(1, round(2 * (0.32 + 0.30) * ppm / (2 * hw * 0.85) / 2)) * 2 * hw * 0.85 / ppm   # no seam round it
+    c_, r_ = B.swatch_paint(pic, p0, p1, hw, along, around, length, perim, ppm, offset=1.3 * k)
+    V = V + L.vertex_normals(V, F) * pic.bump(c_, r_, ppm, [(0.004, 0.03, 0.008), (0.002, 0.01, 0.002)])[:, None]
+    st = np.c_[along, np.cos(2 * np.pi * around), np.sin(2 * np.pi * around)]
+    def _wp(st_, k=k, length=length, perim=perim):
+        a_ = np.mod(np.arctan2(st_[:, 2], st_[:, 1]) / (2 * np.pi), 1.0)
+        return pic.colour(*B.swatch_paint(pic, p0, p1, hw, st_[:, 0], a_, length, perim, ppm, offset=1.3 * k))
+    uv_part(nm_, V, F, st, _wp, "roof", IH, 0.6, game=game)
+_sa = [beam_end(150.0, 12.9), beam_end(-10.0, 12.45)]; _sb_ = [beam_end(112.0, 11.5), beam_end(205.0, 12.2)]
+_u = np.linspace(0, 1, 200)
+_gap = np.min(np.linalg.norm((_sa[0] + (_sa[1] - _sa[0]) * _u[:, None])[:, None] - (_sb_[0] + (_sb_[1] - _sb_[0]) * _u[:, None])[None], axis=2))
+print(f"beams: {_gap:.2f} m between their middle lines where they cross (they must not touch: > 0.35)")
+if os.environ.get("MATCHECK") == "1":
+    save_material_checks()
+
+# ==== PROPS GO ABOVE THIS LINE ====
+
+
+# ------------------------------------------------------------------ bake and save
+tot = sum(p.ntri for p in PARTS)
+print(f"SCULPT {tot:,} triangles in {len(PARTS)} parts ({time.time() - t0:.0f} s)")
+os.makedirs(os.path.join(WORK, "u1"), exist_ok=True)
+json.dump({p.name: [p.V.min(0).round(2).tolist(), p.V.max(0).round(2).tolist(), p.node, MATS[p.mat], int(p.ntri)] for p in PARTS},
+          open(os.path.join(WORK, "u1", "parts.json"), "w"), indent=0)
+for p in PARTS:
+    p.N = L.vertex_normals(p.V, p.F)
+SIZES = {OL: TEX_BIG, OH: TEX_BIG, IL: TEX_BIG, IH: TEX_SMALL, PR: TEX_SMALL, GR: TEX_SMALL}
+mats = []; dens = {}
+for mi, mname in enumerate(MATS):
+    ps = [p for p in PARTS if p.mat == mi]
+    if not ps:
+        continue
+    tb = time.time()
+    g = B.bake_building2(ps, SIZES[mi], log=lambda *a: None)
+    dens.update(B.texel_density(g, g["GL"], None, ps))
+    print(f"  baked '{mname}' {SIZES[mi]} px: {len(ps)} parts, {sum(p.ntri for p in ps):,} sculpt triangles, "
+          f"{len(g['F']):,} game, texture used {g['coverage'] * 100:.0f}% ({time.time() - tb:.0f} s)")
+    if g["normal"].shape[0] > 2048:
+        g["normal"] = np.asarray(Image.fromarray(g["normal"]).resize((2048, 2048), Image.LANCZOS))
+    mats.append(dict(name=mname, g=g, parts=ps, rough=0.9))
+NODES = {nm: {p.name for p in PARTS if p.node == nm} for nm in ("house", "roof", "door", "door_2", "props", "ground")}
+os.makedirs(kit.OUTROOT, exist_ok=True)
+glb = os.path.join(kit.OUTROOT, NAME + ".glb")
+extras = dict(proposal=True, origin="middle of the round floor plan at the ground at the foot of the steps; +Y up; "
+                                    "the door faces +Z; the breach is toward -X/+Z")
+size_b, node_tris = B.write_glb_building(glb, TITLE, mats, NODES, pivots={"door": HINGE, "door_2": HINGE_2}, extras=extras)
+allV = np.concatenate([m["g"]["V"] for m in mats])
+bb0, bb1 = allV.min(0), allV.max(0)
+D_OUT = 2 * float(R_out(1.85))
+fr = float(R_in(FLOOR)) / np.sqrt(2)
+last_ph = S_["t0"] - (NS - 1) * S_["dt"] - S_["dt"] * 0.5
+info = dict(
+    id=NAME, name=TITLE, file=NAME + ".glb", sculpt_triangles=int(tot),
+    triangles=int(sum(len(m["g"]["F"]) for m in mats)), node_triangles=node_tris, kb=round(size_b / 1024),
+    size_m=[round(float(x), 3) for x in bb1 - bb0], bounds_m=[[round(float(x), 3) for x in bb0], [round(float(x), 3) for x in bb1]],
+    size_label=f"{D_OUT:.1f} m across · {TOP:.0f} m tall",
+    walls_m=dict(shape="round", length=round(D_OUT, 2), depth=round(D_OUT, 2), outside_diameter=round(D_OUT, 2),
+                 outside_diameter_at_foot=round(2 * float(R_out(0.0)), 2), outside_diameter_at_top=round(2 * float(R_out(TOP)), 2),
+                 inside_diameter=round(2 * float(R_in(FLOOR)), 2), thickness=round(float(R_out(1.85) - R_in(1.85)), 2),
+                 thickness_at_top=round(float(R_out(13.5) - R_in(13.5)), 2), height=round(TOP, 2),
+                 floor=FLOOR, bands_m=[[round(a, 2), round(b, 2)] for a, b in BANDS],
+                 breach=dict(from_degrees=-112, to_degrees=-30, bottom_m=[4.3, 5.2],
+                             note="angles from the door (+Z) toward +X; the breach is on the -X side, front-left"),
+                 niche=dict(degrees=round(_nc, 1), bottom=NICHE["y0"], crown=NICHE["crown"], depth=NICHE["depth"]),
+                 slit_windows=[dict(degrees=t, bottom=a, top=b) for t, a, b in SLITS]),
+    door=dict(hinge_point_m=[round(float(x), 3) for x in HINGE], swing_axis=[0, 1, 0], open_degrees=-90,
+              opens="inward: turn the door node by 0 to -90 degrees about its own +Y axis (it is the leaf hinged on the +X side)",
+              opening_m=dict(x=[-DOOR["x"], DOOR["x"]], bottom=FLOOR, top=round(DOOR["crown"], 3),
+                             arch_springs_at=round(DOOR["spring"], 3)),
+              leaf_m=dict(width=0.554, thickness=round(ZD_OUT - ZD_IN, 3), height_at_hinge=round(float(arch_y(0.56)) - 0.03 - FLOOR, 2),
+                          height_in_middle=round(float(arch_y(0.0)) - 0.03 - FLOOR, 2)),
+              second_leaf=dict(node="door_2", hinge_point_m=[round(float(x), 3) for x in HINGE_2], swing_axis=[0, 1, 0],
+                               open_degrees=90, opens="inward: 0 to +90 degrees about its own +Y axis (the leaf hinged on the -X side)")),
+    inside=dict(floor_rect_m=dict(x=[round(-fr, 3), round(fr, 3)], z=[round(-fr, 3), round(fr, 3)], y=FLOOR),
+                floor_circle_m=dict(x=0.0, z=0.0, r=round(float(R_in(FLOOR)), 3), y=FLOOR),
+                clear_height_m=round(TOP - FLOOR, 2),
+                clear_height_note="open to the sky: the shaft is hollow up to the broken top; two fallen beams lie across "
+                                  "it about 11.5 to 13 m up"),
+    stair=dict(start_m=[round(float(x), 3) for x in polar(np.array([2.0]), np.array([S_["t0"] - S_["dt"] / 2]), np.array([FLOOR]))[0]],
+               start_degrees=S_["t0"], climbs="round the wall with the angle falling (from the left wall to the back, the "
+                                               "right, and over the door)", treads=NS,
+               tread_width_m=round(float(R_in(FLOOR + NS * S_["rise"])) - S_["r0"], 2),
+               tread_width_note=f"from the open edge ({S_['r0']} m from the middle) to the wall: "
+                                f"{float(R_in(FLOOR)) - S_['r0']:.2f} m at the foot, "
+                                f"{float(R_in(FLOOR + NS * S_['rise'])) - S_['r0']:.2f} m at the broken end (the wall "
+                                "leans in as it rises)",
+               riser_m=S_["rise"], going_on_walking_line_m=round(S_["dt"] * D2R * 2.0, 3), walking_line_radius_m=2.0,
+               top_tread_m=[round(float(x), 3) for x in polar(np.array([2.15]), np.array([last_ph]), np.array([FLOOR + NS * S_["rise"]]))[0]],
+               top_tread_height_m=round(FLOOR + NS * S_["rise"], 3), top_degrees=round(last_ph, 1),
+               note="the top tread is broken off on a slant (whole at the wall, a third of it at the open edge); "
+                    "beyond it is a drop"),
+    glow_points_m=dict(niche_flame=[round(float(_nb[0]), 3), round(NICHE["y0"] + 0.65, 3), round(float(_nb[2]), 3)],
+                       slit_windows=[[round(float(np.sin(t * D2R) * R_out((a + b) / 2)), 2), round((a + b) / 2, 2),
+                                      round(float(np.cos(t * D2R) * R_out((a + b) / 2)), 2)] for t, a, b in SLITS]),
+    textures={m["name"]: f"{m['g']['color'].shape[0]} px colour JPEG q85, {m['g']['normal'].shape[0]} px normal map JPEG q80"
+              + (", glow map" if m["g"].get("emissive") is not None else "") for m in mats},
+    texels_per_metre={k: round(v) for k, v in sorted(dens.items())},
+    seconds=round(time.time() - t0))
+os.makedirs(kit.STATS, exist_ok=True)
+json.dump(info, open(os.path.join(kit.STATS, NAME + ".json"), "w"), indent=1)
+for m in mats:
+    Image.fromarray(m["g"]["color"]).save(os.path.join(WORK, "u1", f"tex_{m['name']}.jpg"), quality=88)
+    if m["g"].get("emissive") is not None:
+        Image.fromarray(m["g"]["emissive"]).save(os.path.join(WORK, "u1", f"tex_{m['name']}_glow.jpg"), quality=88)
+print(json.dumps({k: v for k, v in info.items() if k not in ("walls_m", "glow_points_m", "texels_per_metre")}, indent=1))
+print("texels per metre:", {k: round(v) for k, v in sorted(dens.items()) if not k.startswith("slit")})

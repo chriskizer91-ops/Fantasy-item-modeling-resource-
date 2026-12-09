@@ -4,7 +4,8 @@ Run:  python3 -I render.py out_prefix model.glb [view ...]
 Views: front, rear, left, right, top, three (three-quarter from the front-right), inside (standing
 just inside the front wall, looking at the back wall, the fireplace on the right), or name=az,el (an orthographic view turned az degrees from
 the front toward +X and el degrees from above).
-Options: --door=<deg> opens the door that far (it swings inward); --size=<px> the long side; --raking
+Options: --door=<deg> opens the door that far (it swings inward; a second leaf "door_2", if there is one,
+turns the other way unless --door2=<deg> is given); --size=<px> the long side; --raking
 lights the relief from the side; --unlit shows the bare colours.
 Writes out_prefix_<view>.png.
 
@@ -41,11 +42,14 @@ window.go = async (url, specs, opt) => {
   const names = []; g.traverse(o => { if (o.name) names.push(o.name); });
   const door = g.getObjectByName('door');
   const base = door ? door.quaternion.clone() : null;
+  const door2 = g.getObjectByName('door_2');                     // a second leaf (double doors), if the model has one
+  const base2 = door2 ? door2.quaternion.clone() : null;
   const box = new THREE.Box3().setFromObject(g);
   const out = {names};
   for (const s of specs) {
     r.setSize(s.w, s.h, false);
     if (door) { door.quaternion.copy(base); door.rotateY((s.door ?? opt.door ?? 0) * Math.PI / 180); }
+    if (door2) { door2.quaternion.copy(base2); door2.rotateY((s.door2 ?? opt.door2 ?? -(s.door ?? opt.door ?? 0)) * Math.PI / 180); }
     g.traverse(o => { if (o.name && s.hide && s.hide.includes(o.name)) o.visible = false; else if (o.name) o.visible = true; });
     let cam, dir;
     if (s.persp) {
