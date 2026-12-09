@@ -65,6 +65,15 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   separate building with no outside pictures and is NOT modeled: he was asked how he wants it, no answer yet.
   Lesson for every building: the helper's sheet did not show the wall stubs from behind or above, where they were
   missing faces. Take your own pictures from above and from behind every free-standing wall before accepting.
+- **The Herders' Round Tent (N3) is being modeled** (started Dec 9 after the gatehouse; he had been told it would go
+  first unless he named another, and named none). A helper (Opus 5.5, high effort) has the building brief plus: the
+  room 6.0 m across inside (a proposal), nodes `house`/`roof`/`door`/`props`/`ground`, the door swinging into the
+  room, `group: "tents"` in the manifest, its own page `models/tents-viewer.html` (`group:tents`), sheet
+  `n3-the-herders-round-tent-sheet.jpg`, script `tools/ruins_01/n3_herders_round_tent.py`, stage log in
+  `/home/claude/work/ruins01/n3/NOTES.md`. If the usage limit stops it, resume the same helper. When it hands back:
+  take your own pictures (above, behind, door both sides, crown from inside, phone size), run the walk check, save its
+  REPORT.md section with your check, set the N3-out and N3-in catalog rows, `build_index.py`, the README counts, and
+  publish a new "Tents · walk-through" artifact (`build_artifact.py <folder> group:tents`).
 - **Tents after that.** He wants "some of the tents" next. On December 9 he brought a reference pack for each of the
   four (`art/refs/n1-...` to `n4-...`: outside four views, inside four walls, empty inside, three props; the 12 props
   are catalog rows N1-p1 to N4-p3). He has not said which first. Proposed order and sizes are in `docs/decisions.md`

@@ -22,6 +22,9 @@ What Christopher has decided, newest first, in his words. Anything he hasn't con
   walls on all four sides and the wagon's end coming in at the left. The outside views also put the wagon in
   different places (at the left end in the front view, behind the stall in the side views).
 
+- **First tent started: the Herders' Round Tent.** He was told it would go first "unless you name another" and named
+  none; his "Try again" after the usage limit restarted the work. Proposal for its size: the round room 6.0 m across
+  inside (his wish for roomier rooms), which makes his door opening about 2.1 m tall.
 - **Gatehouse sizes, proposed after it was modeled** (not confirmed): the passage 4.0 m wide, 3.8 m long and 5.9 m to
   the vault; towers about 4 m across and 10.3 m tall; the whole front 18 m wide with the wall stubs; portcullis
   spikes 2.9 m above the paving; the towers cannot be entered; the portcullis and the banner are their own parts.
