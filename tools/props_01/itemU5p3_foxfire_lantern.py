@@ -40,9 +40,10 @@ How his picture was read (picture pixels; 1 px is about 0.32 mm at the proposed 
                 the glass sits behind; a little ball stud sits above each arch.
     glow        the six glass panes: everything he painted behind the glass (the wavy green fire, the yellow-white
                 glow at the foot of the middle pane) is painted on the pane. The glow map follows his brightness.
-                The three panes the picture shows keep their own paint (the two side panes are painted softer and
-                paler by him, and are seen at half width, so they are softer still on the model); the three hidden
-                ones copy the front pane turned round the axis, so its bright fire repeats on every hidden pane.
+                All six panes carry the front pane's glass and fire, turned round the axis: the three hidden ones and
+                also the two side panes (he painted those softer and paler, at half width, and turned to face the
+                viewer they were muddy). From his angle the side panes show the front fire squeezed to half width.
+                The frames, plates and posts of the side panes keep their own paint.
     base        the wide lower band (radius 252 px, rows 909-958) with six studs; a bowl with raised flat leaves and
                 pointed hollows between them (cut 6 px deep where his picture shows them: about 56 and 15 degrees
                 left of the front pane, 12 and 53 degrees right; round the back they follow the paint's turn, two
@@ -100,6 +101,7 @@ ARCH_L = [(520, 893), (520, 645), (524, 640), (531, 637), (528, 630), (527, 620)
           (600, 549.5), (619.4, 547.5)]
 NICHES = (-56.0, -14.5, 12.5, 53.0)                # the bowl's hollows his picture shows (degrees round from the
 NICHE_HW, NICHE_D = 21.0, 6.0                      # front pane), their half width (px of arc) and depth (px)
+COPY_FRONT = {"glass"}                             # pane parts painted from the front pane on all five other panes
 CORNER_R = 20.0                                    # the glass's rounded bottom corners
 FRAME_W = 13.0                                     # width of the cusped frame round the arch
 POST_RO, POST_HW, POST_HD = 236.0, 13.0, 9.0       # posts: outer face radius, half width, half depth
@@ -507,8 +509,11 @@ def build(P, log=print):
             gv, gf = gm[not hidden][kind]
             p = L.Part(f"{nm}{k}", Vw, Fs, fill="map", budget=budget, relief=[(det, 0.4 if kind == "glass" else 1.2)],
                        game=lambda gv=gv, gf=gf, psi=psi: (face_to_world(gv, psi, A_GLASS), gf))
-            p.kind = kind; p.rot = np.radians(rot)
-            p.mapfn = (lambda Q, a=p.rot: rotY(Q, a)); p.squeeze = (lambda Q, a=p.rot: rotY(Q, a)) if hidden else None
+            # the glass of every pane (the two side panes too: he painted them soft and pale, at half width) is
+            # painted from the front pane, turned round the axis; frames and plates keep their own sector's paint
+            r_ = -psi if (kind in COPY_FRONT and psi != 0) else rot
+            p.kind = kind; p.rot = np.radians(r_); p.hidden = hidden
+            p.mapfn = (lambda Q, a=p.rot: rotY(Q, a)); p.squeeze = (lambda Q, a=p.rot: rotY(Q, a)) if r_ else None
             parts.append(p)
         # the little stud above the arch, on the plate
         n, t = face_frame(psi)
@@ -704,7 +709,7 @@ def finish(parts, P, scale, origin, extra, t0, sm):
     GW = GV.copy()
     for li, p in enumerate(parts):
         sel = np.unique(GF[GL == li])
-        f = TEXEL.get(p.kind, 1.0) * (0.72 if getattr(p, "rot", 0.0) else 1.0)
+        f = TEXEL.get(p.kind, 1.0) * (0.72 if getattr(p, "hidden", bool(getattr(p, "rot", 0.0))) else 1.0)
         c = GV[sel].mean(0); GW[sel] = c + (GV[sel] - c) * f
     layout = L.uv_layout(GW, GF, 1024)
     g = L.bake(parts, GV, GF, GL, 1024, layout=layout)

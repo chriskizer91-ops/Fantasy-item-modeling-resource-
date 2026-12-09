@@ -702,7 +702,7 @@ def part_specs():
     back); 'dome' turn by whole dome segments onto the front segment; 'strap' and 'ring' mirror to their front side."""
     S = {}
     for i, (X, Z, r) in enumerate(FEET):
-        S[f"foot{i}"] = (lambda st, g, X=X, Z=Z, r=r: foot_mesh(X, Z, r, st, g), 0.9, "rot", "body")
+        S[f"foot{i}"] = (lambda st, g, X=X, Z=Z, r=r: foot_mesh(X, Z, r, st, g), 0.9, "foot", "body")
     S["slab_bottom"] = (lambda st, g: hexband(HB_BS, [(-40, Y_BS0), (-3, Y_BS0), (0, Y_BS0 + 3), (0, Y_BS1 - 3),
                                                       (-3, Y_BS1), (-30, Y_BS1)], 6.0, st, game=g, game_nf=3), 1.0, "rot", "body")
     S["arcade"] = (lambda st, g: hexband(HB_AB, [(-12, Y_AB0), (0, Y_AB0 + 1), (0, Y_AB1 - 1), (-12, Y_AB1)], 4.0, st,
@@ -825,7 +825,7 @@ FACE_MIN, TOL, DEEP = 0.12, 3.0, 60.0
 # how squarely a point must face the viewer to take its colour straight from the picture: glass down to a grazing
 # 0.12 (the angled panes are seen slantwise), metal 0.2, the round parts and the dome more, so the purple and cream
 # light he painted along their outlines is not stretched over their sides
-FACE_KIND = {"rot": 0.3, "round": 0.45, "dome": 0.35, "domefoot": 0.35, "ring": 0.2, "strap": 0.2, "near": 0.2}
+FACE_KIND = {"rot": 0.3, "foot": 0.4, "round": 0.45, "dome": 0.35, "domefoot": 0.35, "ring": 0.2, "strap": 0.2, "near": 0.2}
 ROUND_WIN = np.radians(60.0)     # round parts: the front 60 degrees are painted from the picture, then repeated round
 
 
@@ -989,6 +989,24 @@ def side_mirror(hx):
     return f
 
 
+def foot_to_front(i):
+    """A foot's hidden side -> the front face of the front foot on the same side (his best-seen feet), at the same
+    height and the same place along the face (a short end stretched to the long front)."""
+    X, Z, r = FEET[i]; r = np.radians(r)
+    X1, Z1, _ = FEET[0] if X < 0 else FEET[1]
+    def f(V, N):
+        c, s_ = np.cos(r), np.sin(r)
+        lx = (V[:, 0] - X) * c - (V[:, 2] - Z) * s_; lz = (V[:, 0] - X) * s_ + (V[:, 2] - Z) * c
+        nx = N[:, 0] * c - N[:, 2] * s_; nz = N[:, 0] * s_ + N[:, 2] * c
+        side = np.round(np.arctan2(nx, nz) / (np.pi / 2)).astype(int) % 4      # 0 front, 1 right, 2 back, 3 left
+        u = np.select([side == 0, side == 1, side == 2], [lx, -lz * 44 / 33, -lx], lz * 44 / 33)
+        w = np.select([side == 0, side == 1, side == 2], [lz, lx * 33 / 44, -lz], -lx * 33 / 44)
+        q = np.c_[X1 + u, V[:, 1], Z1 + w]
+        nq = np.c_[np.zeros(len(V)), N[:, 1], np.hypot(nx, nz)]
+        return q, nq
+    return f
+
+
 def hex_to_front(hx):
     """A point on face j -> the point on the front face at the same height, the same depth and the same distance
     from the nearer corner (a corner post stays a corner post)."""
@@ -1091,6 +1109,8 @@ def paint_parts(parts, pic, M, log=print):
         src = np.c_[c, r]
         hid = ~direct
         mfs = [make_mapfn(p.kind)]
+        if p.kind == "foot":
+            mfs = [foot_to_front(int(p.name[4:]))]
         if p.kind == "rot":
             mfs = [side_mirror(hex_of(p.name))]
             if hex_of(p.name) is not None:
@@ -1199,9 +1219,13 @@ RELIEF = {"base": 2.2, "posts": 1.4, "sill": 1.6, "cornice": 1.4, "dome": 2.0, "
           "frame": 1.0, "rose": 0.6, "glass": 0.25, "collar": 1.2, "cap": 1.4, "strap": 1.0, "ring": 0.9,
           "hinges": 0.8, "bolts": 0.5}
 SINK = {"dome": 7.0, "plate": 5.0}
-TEXEL = {"glass": 1.0, "rose": 1.5, "frame": 1.25, "plate": 1.1, "posts": 1.0, "base": 0.85, "sill": 0.9,
-         "cornice": 1.0, "dome": 1.1, "dome_ring": 1.0, "collar": 1.15, "cap": 1.25, "strap": 1.5, "ring": 1.5,
-         "hinges": 1.4, "bolts": 1.5}
+# share of the texture per part (by area): the glass and the compass roses get the most, being what he painted best
+TEXEL = {"glass": 2.4, "rose": 2.2, "frame": 1.3, "plate": 1.1, "posts": 1.0, "base": 0.8, "sill": 0.9,
+         "cornice": 0.9, "dome": 1.1, "collar": 1.0, "cap": 1.0, "strap": 1.4, "ring": 1.4,
+         "hinges": 1.4, "bolts": 1.3}
+# the flat tops and bottoms of the base slabs and the cornice are mostly hidden (under the cage, the dome, or on the
+# floor): their share is cut to these fractions (by length; tops, bottoms)
+CAP_SHARE = {"slab_bottom": (0.5, 0.25), "slab_top": (0.5, 0.25), "cornice": (0.6, 0.6)}
 
 
 SCULPT_K = 1.75     # every part's sculpt spacing times this: about 2.5 million triangles in all
@@ -1262,6 +1286,16 @@ def main():
     for li, p in enumerate(parts):
         sel = np.unique(GF[GL == li])
         c = GV[sel].mean(0); GW[sel] = c + (GV[sel] - c) * np.sqrt(TEXEL.get(group_of(p.name), 1.0))
+    fnY = L.normalize(np.cross(GV[GF[:, 1]] - GV[GF[:, 0]], GV[GF[:, 2]] - GV[GF[:, 0]]))[:, 1]
+    for li, p in enumerate(parts):
+        if p.name not in CAP_SHARE:
+            continue
+        tri = GL == li
+        for sgn, fac in zip((1, -1), CAP_SHARE[p.name]):
+            m = tri & (fnY * sgn > 0.95)
+            vs = np.setdiff1d(np.unique(GF[m]), np.unique(GF[tri & ~m]))     # (corners split, so caps stand alone)
+            if len(vs):
+                c = GW[vs].mean(0); GW[vs] = c + (GW[vs] - c) * fac
     layout = L.uv_layout(GW, GF, 1024)
     g = L.bake(parts, GV, GF, GL, 1024, layout=layout)
     print(f"  game {len(GF):,} triangles, texture covered {g['coverage'] * 100:.0f}%")

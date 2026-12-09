@@ -101,9 +101,9 @@
   "name": "Signal Lantern",
   "group": "props",
   "file": "u1-p3-signal-lantern.glb",
-  "sculpt_triangles": 2492988,
-  "triangles": 12190,
-  "kb": 1022,
+  "sculpt_triangles": 2553810,
+  "triangles": 12238,
+  "kb": 1029,
   "size_m": [
    0.1829,
    0.3598,
@@ -131,11 +131,11 @@
   ],
   "glow_center": [
    0.0,
-   0.1236,
+   0.1237,
    0.0
   ],
   "glow_radius_m": 0.0791,
-  "glow_color": "#d474e5",
+  "glow_color": "#d575e5",
   "glow_note": "the six purple glass panes glow (brightest where he painted the pink-white light low in the front pane); none of the metal glows",
   "sides": 6,
   "view_elevation_deg": 0.0,
@@ -158,7 +158,7 @@
   ],
   "nodes": {
    "body": {
-    "triangles": 11614
+    "triangles": 11662
    },
    "glow": {
     "triangles": 576
@@ -177,7 +177,7 @@
   "file": "u5-p3-foxfire-lantern.glb",
   "sculpt_triangles": 2664766,
   "triangles": 14756,
-  "kb": 1075,
+  "kb": 1086,
   "size_m": [
    0.2039,
    0.3821,
