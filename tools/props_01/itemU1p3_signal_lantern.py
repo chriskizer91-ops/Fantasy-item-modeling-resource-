@@ -1,0 +1,1148 @@
+"""U1-p3 Signal Lantern: sculpt, paint, bake. (Reading written at the end, after the checks.)"""
+import os, sys, time, json
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage as nd
+from scipy.spatial import cKDTree
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from cutout import load, make_mask, bleed, save_cutout
+import lib17 as L
+import kit
+
+NAME, TITLE, CATALOG_ID = "u1-p3-signal-lantern", "Signal Lantern", "U1-p3"
+ART_REL = "refs/u1-the-broken-watchtower/objects/signal-lantern.png"
+SCR = "/home/claude/work/props01/u1-p3-signal-lantern"
+HEIGHT_M = 0.36                     # proposal: bottom of the feet to the top of the carrying ring
+
+# ------------------------------------------------------------------ the camera his picture was painted from
+# A perspective view, eye level at the compass rings (row 715), looking straight ahead (the posts stay upright in
+# the picture), the lantern turned 3 degrees so its right side comes a little toward the viewer. Fitted to 22
+# measured corners of the cornice, posts, base slab and feet (1.6 px average error).
+D, C0, R0 = 2153.0, 619.6, 715.2
+YAW = np.radians(-3.01)
+CY, SY = np.cos(YAW), np.sin(YAW)
+# He painted the dome's top, the collar, cap, strap and ring with less perspective than the rest (their front edges
+# hardly bulge): above WARP_Y0 the painting camera's eye rises with the part, keeping only PERSP_TOP of the bulge.
+WARP_Y0, WARP_Y1, PERSP_TOP = 340.0, 480.0, 0.35
+# ... and he painted the dome, collar, cap, strap and ring 6 px right of the cage's middle line: the painting camera
+# moves them there (the model itself stays straight).
+DX_TOP = 6.0
+
+
+def dx_top(Y):
+    return DX_TOP * np.clip((Y - 300.0) / 100.0, 0, 1)
+
+
+def persp_frac(Y):
+    return np.interp(Y, [WARP_Y0, WARP_Y1], [1.0, PERSP_TOP])
+
+
+def to_cam(V):
+    V = np.asarray(V, float)
+    return np.c_[V[:, 0] * CY + V[:, 2] * SY, V[:, 1], -V[:, 0] * SY + V[:, 2] * CY]
+
+
+def proj(V):
+    """Lantern point (build units, Y = 0 at his eye level) -> picture column, row, and nearness (bigger = nearer)."""
+    C = to_cam(V)
+    k = D / (D - C[:, 2])
+    f = persp_frac(C[:, 1])
+    col = C0 + C[:, 0] * k + dx_top(C[:, 1])
+    row = R0 - C[:, 1] * (1 - f) - C[:, 1] * f * k
+    return col, row, C[:, 2]
+
+
+def view_dirs(V):
+    """Unit vectors from each point toward the eye (lantern frame), for the facing test."""
+    C = to_cam(V)
+    f = persp_frac(C[:, 1])
+    eye = np.c_[np.zeros(len(C)), C[:, 1] * (1 - f), np.full(len(C), D)]
+    d = L.normalize(eye - C)
+    return np.c_[d[:, 0] * CY - d[:, 2] * SY, d[:, 1], d[:, 0] * SY + d[:, 2] * CY]
+
+
+# ------------------------------------------------------------------ the six-sided plan
+class Hexa:
+    """A six-sided plan, symmetric left-right and front-back: front corners (+-a, df), side corners (+-xs, 0).
+    Faces: 0 front, 1 front-right, 2 back-right, 3 back, 4 back-left, 5 front-left. Corner k joins face k and k+1."""
+    def __init__(self, a, df, xs):
+        self.a, self.df, self.xs = a, df, xs
+        P = np.array([[a, df], [xs, 0], [a, -df], [-a, -df], [-xs, 0], [-a, df]])   # corner k
+        self.P0 = P
+        n = []
+        for k in range(6):
+            p0, p1 = P[(k - 1) % 6], P[k]
+            e = L.normalize(p1 - p0)
+            n.append([-e[1], e[0]])            # outward
+        self.n = np.array(n)
+        self.d = np.array([self.n[k] @ P[k] for k in range(6)])
+        self.t = np.c_[self.n[:, 1], -self.n[:, 0]]     # along each face, from corner k-1 to corner k
+
+    def corners(self, off=0.0):
+        d = self.d + off; out = []
+        for k in range(6):
+            A = np.array([self.n[k], self.n[(k + 1) % 6]])
+            out.append(np.linalg.solve(A, [d[k], d[(k + 1) % 6]]))
+        return np.array(out)
+
+    def offset(self, off):
+        c = self.corners(off)
+        return Hexa(c[0, 0], c[0, 1], c[1, 0])
+
+    def face_len(self, off=0.0):
+        c = self.corners(off)
+        return np.array([np.linalg.norm(c[k] - c[k - 1]) for k in range(6)])
+
+    def face_mid(self, k, off=0.0):
+        c = self.corners(off)
+        return (c[k] + c[k - 1]) / 2
+
+    def ring(self, off, rho, nf, na):
+        """Points round the plan pushed out by `off`, corners rounded with radius rho: nf[k] points along each
+        straight face, na points round each corner. The same counts at every offset, so rings line up."""
+        cs = self.corners(off - rho); pts = []; nrm = []
+        for k in range(6):
+            a0 = cs[k - 1] + rho * self.n[k]; a1 = cs[k] + rho * self.n[k]
+            for s in (np.arange(nf[k]) + 0.5) / nf[k]:
+                pts.append(a0 + (a1 - a0) * s); nrm.append(self.n[k])
+            th0 = np.arctan2(self.n[k][0], self.n[k][1]); th1 = np.arctan2(self.n[(k + 1) % 6][0], self.n[(k + 1) % 6][1])
+            dth = (th1 - th0 + np.pi) % (2 * np.pi) - np.pi
+            for s in np.linspace(0, 1, na):
+                th = th0 + dth * s; v = np.array([np.sin(th), np.cos(th)])
+                pts.append(cs[k] + rho * v); nrm.append(v)
+        return np.array(pts), np.array(nrm)
+
+
+H0 = Hexa(141.0, 188.0, 249.5)        # the cage: outer faces of the corner posts (equal 120-degree corners)
+
+
+def grid_faces(nr, nc, closed=True):
+    ids = np.arange(nr * nc).reshape(nr, nc)
+    if closed:
+        a = ids[:-1]; b = np.roll(ids[:-1], -1, 1); c = ids[1:]; d = np.roll(ids[1:], -1, 1)
+    else:
+        a = ids[:-1, :-1]; b = ids[:-1, 1:]; c = ids[1:, :-1]; d = ids[1:, 1:]
+    return np.r_[np.c_[a.ravel(), c.ravel(), b.ravel()], np.c_[b.ravel(), c.ravel(), d.ravel()]]
+
+
+def orient_out(V, F, centre):
+    cen = V[F].mean(1); fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    if (np.einsum("ij,ij->i", fn, cen - centre) < 0).mean() > 0.5:
+        F = F[:, [0, 2, 1]]
+    return F
+
+
+def resample_profile(prof, step):
+    prof = np.asarray(prof, float); out = [prof[0]]; keep = [0]
+    for i in range(1, len(prof)):
+        l = np.linalg.norm(prof[i] - prof[i - 1]); n = max(1, int(np.ceil(l / step)))
+        for s in np.arange(1, n + 1) / n:
+            out.append(prof[i - 1] + (prof[i] - prof[i - 1]) * s)
+        keep.append(len(out) - 1)
+    return np.array(out), keep
+
+
+def hexband(hx, prof, rho, step, caps=(True, True), game=False, game_nf=2, axis_c=(0.0, 0.0)):
+    """A band round the six-sided plan: prof = [(offset, Y), ...] up its outside, bottom to top. Closed at the ends
+    by rings of points shrinking to the middle (no long fan triangles)."""
+    if game:
+        nf = [game_nf] * 6; na = 2 if rho > 0.5 else 1
+        pr = np.asarray(prof, float)
+    else:
+        L_ = hx.face_len()
+        nf = [max(2, int(l / step)) for l in L_]; na = max(3, int(rho * np.pi / 3 / step) + 2)
+        pr, _ = resample_profile(prof, step)
+    rings = []
+    for off, Y in pr:
+        p, _ = hx.ring(off, min(rho, max(off + 150, 0.5)), nf, na)
+        rings.append(np.c_[p[:, 0], np.full(len(p), Y), p[:, 1]])
+    nc = len(rings[0])
+    V = np.concatenate(rings); F = grid_faces(len(rings), nc)
+    for end, on in ((0, caps[0]), (-1, caps[1])):
+        if not on:
+            continue
+        r0 = rings[end]; Y = r0[0, 1]
+        rad = np.linalg.norm(r0[:, [0, 2]], axis=1).max()
+        ns = 2 if game else max(3, int(rad / (step * 1.6)))
+        base = len(V); lay = []
+        for s in np.linspace(1, 0, ns + 1)[1:-1]:
+            q = r0.copy(); q[:, 0] = axis_c[0] + (q[:, 0] - axis_c[0]) * s; q[:, 2] = axis_c[1] + (q[:, 2] - axis_c[1]) * s
+            lay.append(q)
+        ctr = np.array([[axis_c[0], Y, axis_c[1]]])
+        Vc = np.concatenate(lay + [ctr]) if lay else ctr
+        ids_prev = np.arange(nc) + (0 if end == 0 else (len(rings) - 1) * nc)
+        Fc = []
+        for li in range(len(lay)):
+            ids = base + li * nc + np.arange(nc)
+            a = ids_prev; b = np.roll(ids_prev, -1); c = ids; d = np.roll(ids, -1)
+            Fc.append(np.c_[a, c, b]); Fc.append(np.c_[b, c, d]); ids_prev = ids
+        cid = base + len(lay) * nc
+        Fc.append(np.c_[ids_prev, np.full(nc, cid), np.roll(ids_prev, -1)])
+        Fc = np.concatenate(Fc)
+        if end == 0:
+            Fc = Fc[:, [0, 2, 1]]
+        V = np.r_[V, Vc]; F = np.r_[F, Fc]
+    # outward: rings run clockwise seen from above; check with the side faces
+    return V, orient_hexband(V, F)
+
+
+def orient_hexband(V, F):
+    cen = V[F].mean(1); fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    rad = np.c_[cen[:, 0], np.zeros(len(cen)), cen[:, 2]]
+    side = np.abs(L.normalize(fn)[:, 1]) < 0.5
+    if (np.einsum("ij,ij->i", fn[side], rad[side]) < 0).mean() > 0.5:
+        F = F[:, [0, 2, 1]]
+    return F
+
+
+def round_poly(P, rho, step, na=None):
+    """Closed 2D polygon with every corner rounded (radius rho), resampled about every `step`. Returns points."""
+    P = np.asarray(P, float); n = len(P); segs = []
+    for i in range(n):
+        p_prev, p, p_next = P[i - 1], P[i], P[(i + 1) % n]
+        e1 = L.normalize(p - p_prev); e2 = L.normalize(p_next - p)
+        turn = np.arctan2(e1[0] * e2[1] - e1[1] * e2[0], e1 @ e2)
+        dd = rho * np.tan(abs(turn) / 2)
+        t1 = p - e1 * dd; t2 = p + e2 * dd
+        left = np.array([-e1[1], e1[0]]) * np.sign(turn)
+        c = t1 + left * rho
+        m = na or max(2, int(abs(turn) * rho / step) + 2)
+        a0 = np.arctan2(*(t1 - c)[::-1]); arc = []
+        for s in np.linspace(0, 1, m):
+            a = a0 + turn * s; arc.append(c + rho * np.array([np.cos(a), np.sin(a)]))
+        segs.append(np.array(arc))
+    out = []
+    for i in range(n):
+        out.append(segs[i])
+        a, b = segs[i][-1], segs[(i + 1) % n][0]
+        l = np.linalg.norm(b - a); m = max(0, int(l / step) - 1)
+        for s in np.arange(1, m + 1) / (m + 1):
+            out.append((a + (b - a) * s)[None])
+    return np.concatenate(out)
+
+
+def extrude(sec_fn, ys, caps=(True, True)):
+    """Rings sec_fn(Y) -> (n,2) plan points (same n for every Y) stacked up; ends closed by shrinking rings."""
+    rings = [np.c_[sec_fn(y)[:, 0], np.full(len(sec_fn(y)), y), sec_fn(y)[:, 1]] for y in ys]
+    nc = len(rings[0]); V = np.concatenate(rings); F = grid_faces(len(rings), nc)
+    ctr_all = V.mean(0)
+    for end, on in ((0, caps[0]), (-1, caps[1])):
+        if not on:
+            continue
+        r0 = rings[end]; c = r0.mean(0)
+        ids_prev = np.arange(nc) + (0 if end == 0 else (len(rings) - 1) * nc)
+        base = len(V); lay = []; Fc = []
+        for s in (0.66, 0.33):
+            lay.append(c + (r0 - c) * s)
+        for li in range(len(lay)):
+            ids = base + li * nc + np.arange(nc)
+            a = ids_prev; b = np.roll(ids_prev, -1); cc = ids; d = np.roll(ids, -1)
+            Fc.append(np.c_[a, cc, b]); Fc.append(np.c_[b, cc, d]); ids_prev = ids
+        cid = base + len(lay) * nc
+        Fc.append(np.c_[ids_prev, np.full(nc, cid), np.roll(ids_prev, -1)])
+        V = np.r_[V, np.concatenate(lay), c[None]]; F = np.r_[F, np.concatenate(Fc)]
+    return V, orient_out(V, F, ctr_all)
+
+
+# ------------------------------------------------------------------ measured levels (build units, Y up from eye level)
+Y_FOOT0, Y_FOOT1 = -429.0, -389.0
+Y_BS0, Y_BS1 = -389.0, -369.0          # bottom slab
+Y_AB0, Y_AB1 = -369.0, -295.0          # band of little arches
+Y_TS0, Y_TS1 = -295.0, -269.0          # top slab
+Y_SILL0, Y_SILL1 = -269.0, -229.0      # the cage's bottom rail (moss on top)
+Y_SPRING = 146.0                        # where the pointed arches start
+Y_CORN0, Y_CORN1 = 274.4, 310.2         # riveted cornice
+Y_DR0, Y_DR1 = 310.2, 337.0             # the dome's base ring
+Y_DOME1 = 472.0                         # the dome meets the collar
+Y_COL0, Y_COL1 = 472.0, 490.0
+Y_CAP1 = 524.0
+
+HB_TS = Hexa(171.0, 216.0, 282.5)       # top slab (front face as wide as painted, sticking out 28 past the posts)
+HB_AB = Hexa(163.0, 205.0, 273.0)       # band of arches
+HB_BS = Hexa(178.0, 222.0, 290.0)       # bottom slab
+H_CORN = H0.offset(16.0)
+H_SILL = H0.offset(-6.0)
+POST_LEG, POST_DEPTH = 31.0, 30.0
+W_GLASS = -16.0
+DOME_A0, DOME_RATIO = 233.0, 0.843      # the dome's plan is an oval inside the six-sided cornice
+DOME_PROF = np.array([[337, 220], [345, 218.5], [355, 213.6], [365, 210.7], [375, 207.4], [385, 201.9], [395, 197.5],
+                      [405, 190.7], [415, 183.1], [425, 175.3], [435, 166.2], [445, 154.1], [455, 140.8], [465, 122.0],
+                      [472, 112]], float)      # fitted so the dome's outline matches his, row by row
+DOME_RIBS, DOME_RIB0 = 9, np.radians(10.5)
+
+
+def face_point(hx, k, U, Y, W, off=0.0):
+    """Point on face k: U along the face from its middle, Y up, W out from the face plane."""
+    m = hx.face_mid(k, off)
+    X = m[0] + U * hx.t[k][0] + W * hx.n[k][0]
+    Z = m[1] + U * hx.t[k][1] + W * hx.n[k][1]
+    return np.c_[X, Y, Z]
+
+
+def pane_halfwidth(k):
+    return H0.face_len()[k] / 2 - POST_LEG
+
+
+ARCH_OVER, ARCH_H, ARCH_W = 9.0, 124.2, 13.0
+
+
+def arch_params(k, inner=False):
+    """Two-centred pointed arch over face k: its outer edge springs 9 units out over the posts on Y_SPRING and
+    rises 124 units; the moulding is 13 units wide."""
+    s = pane_halfwidth(k) + ARCH_OVER; h = ARCH_H
+    R = (h * h + s * s) / (2 * s); c = R - s          # each arc's centre sits c past the middle, on the spring line
+    if inner:
+        R = R - ARCH_W
+    return s, R, c
+
+
+def arch_y(u, k, inner=False):
+    s, R, c = arch_params(k, inner)
+    uu = np.abs(u)
+    return Y_SPRING + np.sqrt(np.clip(R * R - (uu + c) ** 2, 0, None))
+
+
+# ------------------------------------------------------------------ builders for shapes on a face (U along, Y up, W out)
+def sheet(k, u_fn, y_lo_fn, y_hi_fn, w_fn, nu, nv, hx=H0, u_range=(-1, 1)):
+    """A sheet on face k from a grid: U = u_fn(a), Y from y_lo(U) to y_hi(U), W = w_fn(a, b) (a, b in 0..1)."""
+    a = np.linspace(0, 1, nu); b = np.linspace(0, 1, nv)
+    A, B = np.meshgrid(a, b, indexing="ij")
+    U = u_fn(A); Y = y_lo_fn(U) + (y_hi_fn(U) - y_lo_fn(U)) * B; W = w_fn(A, B)
+    V = face_point(hx, k, U.ravel(), Y.ravel(), W.ravel())
+    F = grid_faces(nu, nv, closed=False)
+    m = hx.face_mid(k); n = hx.n[k]
+    return V, orient_dir(V, F, np.array([n[0], 0, n[1]]))
+
+
+def orient_dir(V, F, d):
+    fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    if (fn @ d < 0).mean() > 0.5:
+        F = F[:, [0, 2, 1]]
+    return F
+
+
+def superell(a, b, sharp=4.0):
+    return lambda t, q: (np.abs(np.cos(q) / a) ** sharp + np.abs(np.sin(q) / b) ** sharp) ** (-1 / sharp)
+
+
+def bar(k, p0, p1, half_w, half_d, w_mid, step, game, hx=H0):
+    """A straight bar on face k from (U,Y) p0 to p1, flat side to the viewer."""
+    n = 2 if game else max(4, int(np.hypot(*(np.subtract(p1, p0))) / step))
+    s = np.linspace(0, 1, n)
+    U = p0[0] + (p1[0] - p0[0]) * s; Y = p0[1] + (p1[1] - p0[1]) * s
+    path = face_point(hx, k, U, Y, np.full(n, w_mid))
+    up = np.array([hx.n[k][0], 0, hx.n[k][1]])
+    return L.tube(path, superell(half_d, half_w), n_around=8 if game else max(24, int(4 * (half_w + half_d) / step)),
+                  up=up)
+
+
+def ring_on_face(k, cu, cy, rad, half_w, half_d, w_mid, step, game, hx=H0):
+    rx, ry = (rad, rad) if np.isscalar(rad) else rad
+    n = 24 if game else max(64, int(2 * np.pi * max(rx, ry) / step))
+    th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    path = face_point(hx, k, cu + rx * np.cos(th), cy + ry * np.sin(th), np.full(n, w_mid))
+    up = np.array([hx.n[k][0], 0, hx.n[k][1]])
+    return L.tube(path, superell(half_d, half_w), n_around=6 if game else max(24, int(4 * (half_w + half_d) / step)),
+                  closed=True, up=up)
+
+
+def subdiv_tris(V, F, n):
+    """Split every triangle into n*n smaller ones (flat; points on shared edges are made once per triangle)."""
+    outV, outF = [], []; base = 0
+    ii, jj = np.meshgrid(np.arange(n + 1), np.arange(n + 1), indexing="ij"); keep = ii + jj <= n
+    I = ii[keep]; J = jj[keep]
+    idx = -np.ones((n + 1, n + 1), int); idx[I, J] = np.arange(len(I))
+    tris = []
+    for i in range(n):
+        for j in range(n - i):
+            tris.append([idx[i, j], idx[i + 1, j], idx[i, j + 1]])
+            if i + j < n - 1:
+                tris.append([idx[i + 1, j], idx[i + 1, j + 1], idx[i, j + 1]])
+    tris = np.array(tris)
+    for a, b, c in F:
+        P = V[a] + (V[b] - V[a]) * (I[:, None] / n) + (V[c] - V[a]) * (J[:, None] / n)
+        outV.append(P); outF.append(tris + base); base += len(P)
+    return np.concatenate(outV), np.concatenate(outF)
+
+
+def weld(V, F, tol=1e-6):
+    q = np.round(V / tol).astype(np.int64)
+    _, first, inv = np.unique(q, axis=0, return_index=True, return_inverse=True)
+    return V[first], inv.ravel()[F]
+
+
+STAR = dict(cy=1.0, up=82.0, side=66.0, short=17.0, wl=10.5, ws=5.5, w0=-7.0, w1=4.0)
+ROSE_U = -2.5      # he painted the compass rose 2.5 units left of the face's middle
+
+
+def star(k, step, game, hx=H0):
+    """The four-pointed star of the compass rose: a fan from a raised middle, so every point is a real ridge."""
+    out = []
+    for i in range(8):
+        ang = np.pi / 2 - i * np.pi / 4                 # up, then clockwise
+        ln = (STAR["up"] if i % 4 == 0 else STAR["side"]) if i % 2 == 0 else STAR["short"]
+        out.append((ln * np.cos(ang), ln * np.sin(ang)))
+        a2 = ang - np.pi / 8
+        rv = (STAR["wl"] if i % 2 == 0 else STAR["ws"]) * 1.0
+        out.append((rv * np.cos(a2), rv * np.sin(a2)))
+    out = np.array(out)
+    P2 = np.r_[[[0.0, 0.0]], out]
+    Wv = np.r_[STAR["w1"], np.full(len(out), STAR["w0"])]
+    V = face_point(hx, k, rose_u(k) + P2[:, 0], STAR["cy"] + P2[:, 1], Wv)
+    nO = len(out)
+    F = np.array([[0, 1 + i, 1 + (i + 1) % nO] for i in range(nO)])
+    F = orient_dir(V, F, np.array([hx.n[k][0], 0, hx.n[k][1]]))
+    if game:
+        return V, F
+    Vs, Fs = subdiv_tris(V, F, max(8, int(STAR["up"] / step)))
+    return weld(Vs, Fs, 1e-4)
+
+
+def dome_bump(center, normal, rad, height, step, game):
+    """A rivet or bolt head: a low dome standing on a surface."""
+    nth = 8 if game else max(24, int(2 * np.pi * rad / step))
+    nr = 3 if game else max(5, int(rad / step))
+    th = np.linspace(0, np.pi / 2, nr + 1)
+    rt = np.r_[rad * 1.04, rad * np.cos(th)]; yt = np.r_[-1.0, height * np.sin(th)]
+    rt[-1] = 0.0
+    V, F = L.lathe(rt, yt, len(rt), [0, 0, 0], n_theta=nth)
+    n = L.normalize(np.asarray(normal, float))
+    ref = np.array([0, 1.0, 0]) if abs(n[1]) < 0.9 else np.array([1.0, 0, 0])
+    e1 = L.normalize(np.cross(ref, n)); e2 = np.cross(n, e1)
+    V = np.asarray(center, float) + V[:, 0:1] * e1 + V[:, 1:2] * n + V[:, 2:3] * e2
+    return V, F
+
+
+def oval_lathe(prof, ratio_fn, n_theta, rmod=None):
+    """Turn a profile [(r, Y), ...] round the Y axis on an oval plan (Z squeezed by ratio_fn(Y))."""
+    prof = np.asarray(prof, float)
+    V, F = L.lathe(prof[:, 0], prof[:, 1], len(prof), [0, 0, 0], ref=(0, 0, 1), n_theta=n_theta, rmod=rmod)
+    V[:, 2] *= ratio_fn(V[:, 1])
+    return V, F
+
+
+def dome_ratio(Y):
+    return np.interp(Y, [Y_DR1, Y_DOME1], [DOME_RATIO, 1.0])
+
+
+def dome_r(Y):
+    return np.interp(Y, DOME_PROF[:, 0], DOME_PROF[:, 1])
+
+
+def dome_point(phi, Y, out=0.0):
+    """Point on the dome at its turning angle phi (0 = front) and height Y, pushed `out` along the surface normal."""
+    A = dome_r(Y); rt = dome_ratio(Y)
+    P = np.c_[A * np.sin(phi), Y, A * rt * np.cos(phi)]
+    if np.any(out):
+        dY = 0.5
+        P1 = np.c_[dome_r(Y + dY) * np.sin(phi), Y + dY, dome_r(Y + dY) * dome_ratio(Y + dY) * np.cos(phi)]
+        P2 = np.c_[A * np.sin(phi + 0.01), Y, A * rt * np.cos(phi + 0.01)]
+        n = L.normalize(np.cross(P2 - P, P1 - P))
+        n = np.where((np.einsum("ij,ij->i", n, np.c_[P[:, 0], np.zeros(len(P)), P[:, 2]]) < 0)[:, None], -n, n)
+        P = P + n * np.asarray(out, float).reshape(-1, 1)
+    return P
+
+
+# ------------------------------------------------------------------ the strap loop and the carrying ring
+STRAP = dict(x=6.0, z=0.0, az=np.radians(-35.0), gap=45.0, width=60.0, thick=9.0, y0=Y_CAP1 - 2, ybend=552.5)
+RING = dict(x=6.0, y=628.0, z=0.0, R=69.0, r=10.0, az=np.radians(0.0), lean=np.radians(0.0))
+
+
+def strap_frame():
+    az = STRAP["az"]
+    zl = np.array([np.sin(az), 0, np.cos(az)])          # from the back leg toward the front leg
+    xl = np.array([np.cos(az), 0, -np.sin(az)])         # across the strap (the hole's axis)
+    return xl, zl
+
+
+def strap_mesh(step, game):
+    g, y0, yb = STRAP["gap"], STRAP["y0"], STRAP["ybend"]
+    xl, zl = strap_frame(); o = np.array([STRAP["x"], 0, STRAP["z"]])
+    n_leg = 2 if game else max(6, int((yb - y0) / step))
+    n_arc = 8 if game else max(24, int(np.pi * g / step))
+    pts = []
+    for y in np.linspace(y0, yb, n_leg)[:-1]:
+        pts.append((g, y))
+    for a in np.linspace(0, np.pi, n_arc):
+        pts.append((g * np.cos(a), yb + g * np.sin(a)))
+    for y in np.linspace(yb, y0, n_leg)[1:]:
+        pts.append((-g, y))
+    pts = np.array(pts)
+    path = o + pts[:, 0:1] * zl + pts[:, 1:2] * np.array([0, 1.0, 0])
+    rf = superell(STRAP["width"] / 2, STRAP["thick"] / 2, 5.0)
+    V, F = L.tube(path, rf, n_around=10 if game else max(48, int(2 * STRAP["width"] / step)), up=xl)
+    return V, F
+
+
+def ring_frame():
+    az, lean = RING["az"], RING["lean"]
+    nrm = np.array([np.sin(az), 0, np.cos(az)])              # the ring faces this way
+    e1 = np.array([np.cos(az), 0, -np.sin(az)])              # across
+    e2 = np.array([0, 1.0, 0])
+    R = L.rot_axis(nrm, lean)
+    return R @ e1, R @ e2, nrm
+
+
+def ring_mesh(step, game):
+    e1, e2, nrm = ring_frame(); c = np.array([RING["x"], RING["y"], RING["z"]])
+    n = 28 if game else max(200, int(2 * np.pi * RING["R"] / step))
+    th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    path = c + RING["R"] * (np.cos(th)[:, None] * e1 + np.sin(th)[:, None] * e2)
+    return L.tube(path, RING["r"], n_around=10 if game else max(48, int(2 * np.pi * RING["r"] / step)),
+                  closed=True, up=nrm)
+
+
+# ------------------------------------------------------------------ all parts
+FEET = [(-140.0, 165.0, 0.0), (140.0, 165.0, 0.0), (-255.0, 0.0, 90.0), (255.0, 0.0, 90.0),
+        (-143.5, -165.0, 0.0), (143.5, -165.0, 0.0)]
+
+
+def foot_mesh(X, Z, rot, step, game):
+    rot = np.radians(rot)
+    c, s = np.cos(rot), np.sin(rot)
+    def sec(y):
+        f = (y - Y_FOOT0) / (Y_FOOT1 - Y_FOOT0)
+        hx, hz = 44 - 9 * f, 33 - 6 * f
+        P = round_poly([(-hx, -hz), (hx, -hz), (hx, hz), (-hx, hz)], 5.0, 99 if game else step, na=2 if game else None)
+        return np.c_[X + P[:, 0] * c + P[:, 1] * s, Z - P[:, 0] * s + P[:, 1] * c]
+    ys = np.linspace(Y_FOOT0, Y_FOOT1 + 1, 2 if game else max(8, int(40 / step)))
+    return extrude(sec, ys)
+
+
+def post_section(k, off_out=0.0, depth=POST_DEPTH, leg=POST_LEG):
+    C = H0.corners(off_out)[k]; Ci = H0.corners(off_out - depth)[k]
+    tk, tk1 = H0.t[k], H0.t[(k + 1) % 6]; nk, nk1 = H0.n[k], H0.n[(k + 1) % 6]
+    P1 = C - leg * tk; P2 = C + leg * tk1
+    return np.array([P1, C, P2, P2 - depth * nk1, Ci, P1 - depth * nk])
+
+
+def post_mesh(k, step, game):
+    P = post_section(k)
+    if game:
+        R = round_poly(P[::-1], 1.5, 999, na=2)
+    else:
+        R = round_poly(P[::-1], 2.5, step)
+    ys = np.linspace(Y_TS1 - 2, Y_CORN0 + 2, 2 if game else max(10, int((Y_CORN0 - Y_TS1) / step)))
+    return extrude(lambda y: R, ys, caps=(False, False))
+
+
+def arch_curves(k, n_v, n_a):
+    """Outer and inner edges of face k's door-shaped frame, matched point for point: up the left side (a thin strip
+    along the post), round the pointed arch, down the right side. Also returns how far up the arch each point is
+    (0 on the side strips, 1 on the arch)."""
+    sp = pane_halfwidth(k)
+    s, Ro, c = arch_params(k); _, Ri, _ = arch_params(k, inner=True)
+    ys = np.linspace(Y_SILL1 - 2, Y_SPRING, n_v)
+    ramp = np.clip((ys - (Y_SPRING - 24)) / 24, 0, 1)
+    out_l = np.c_[-(sp + ARCH_OVER * ramp), ys]
+    in_l = np.c_[-(sp - 8 + (8 + ARCH_OVER - ARCH_W) * ramp), ys]
+    a_o = np.arccos(np.clip(c / Ro, -1, 1)); a_i = np.arccos(np.clip(c / Ri, -1, 1))
+    outer = [out_l]; inner = [in_l]; arch = [ramp]
+    for R_, a_end, lst in ((Ro, a_o, outer), (Ri, a_i, inner)):
+        th = np.linspace(np.pi, a_end, n_a)                   # left arc, centre at (+c, spring)
+        lst.append(np.c_[c + R_ * np.cos(th), Y_SPRING + R_ * np.sin(th)][1:])
+        th2 = np.linspace(np.pi - a_end, 0, n_a)              # right arc, centre at (-c, spring)
+        lst.append(np.c_[-c + R_ * np.cos(th2), Y_SPRING + R_ * np.sin(th2)][1:])
+    arch += [np.ones(n_a - 1), np.ones(n_a - 1)]
+    outer.append((out_l * [-1, 1])[::-1][1:]); inner.append((in_l * [-1, 1])[::-1][1:]); arch.append(ramp[::-1][1:])
+    return np.concatenate(outer), np.concatenate(inner), np.concatenate(arch)
+
+
+W_PLATE = -7.0
+W_ARCH_F, W_STRIP_F, W_FRAME_B = 1.5, -6.0, -12.0      # the arch moulding stands on the posts; the strips below are lower
+
+
+def frame_mesh(k, step, game):
+    n_v = 3 if game else max(10, int((Y_SPRING - Y_SILL1) / step))
+    n_a = 7 if game else max(20, int(150 / step))
+    o, i, ar = arch_curves(k, n_v, n_a)
+    na = 3 if game else max(8, int(14 / step))
+    b = np.linspace(0, 1, na)
+    shape = np.sqrt(np.clip(np.sin(np.pi * np.clip(b * 1.08 - 0.04, 0, 1)), 0, 1))
+    wf = W_STRIP_F + (W_ARCH_F - W_STRIP_F) * ar
+    Wg = W_FRAME_B + (wf[:, None] - W_FRAME_B) * shape[None, :]
+    P = o[:, None, :] + (i - o)[:, None, :] * b[None, :, None]
+    V = face_point(H0, k, P[..., 0].ravel(), P[..., 1].ravel(), Wg.ravel())
+    F = grid_faces(len(o), na, closed=False)
+    return V, orient_dir(V, F, np.array([H0.n[k][0], 0, H0.n[k][1]]))
+
+
+def pane_mesh(k, step, game):
+    s = pane_halfwidth(k) + 4
+    nu = 9 if game else max(20, int(2 * s / step)); nv = 7 if game else max(20, int(400 / step))
+    return sheet(k, lambda a: -s + 2 * s * a, lambda u: np.full_like(u, Y_SILL1 - 2),
+                 lambda u: np.minimum(arch_y(u, k) + 3, Y_CORN0), lambda a, b: np.full_like(a, W_GLASS), nu, nv)
+
+
+def plate_mesh(k, step, game):
+    s = pane_halfwidth(k) + 3
+    nu = 9 if game else max(20, int(2 * s / step)); nv = 3 if game else max(6, int(60 / step))
+    return sheet(k, lambda a: -s + 2 * s * a, lambda u: arch_y(u, k) - 4,
+                 lambda u: np.full_like(u, Y_CORN0 + 1), lambda a, b: np.full_like(a, W_PLATE), nu, nv)
+
+
+SPOKES = dict(top_meet=51.0, low_out=-172.5, low_meet=-36.0)   # the bars meet at the ring's top and bottom
+H_BAR_Y = 1.5
+ROSE_RING = dict(rx=39.5, ry=44.5, cy=1.0)            # the compass ring is painted taller than wide
+
+
+def rose_u(k):
+    return ROSE_U * pane_halfwidth(k) / pane_halfwidth(0)
+
+
+def bars_meshes(k, step, game):
+    s = pane_halfwidth(k) + 4; u0 = rose_u(k); w = W_GLASS + 4
+    return [bar(k, (-s, Y_SPRING), (u0, SPOKES["top_meet"]), 6.0, 4.0, w, step, game),
+            bar(k, (s, Y_SPRING), (u0, SPOKES["top_meet"]), 6.0, 4.0, w, step, game),
+            bar(k, (-s, SPOKES["low_out"]), (u0, SPOKES["low_meet"]), 6.0, 4.0, w, step, game),
+            bar(k, (s, SPOKES["low_out"]), (u0, SPOKES["low_meet"]), 6.0, 4.0, w, step, game),
+            bar(k, (-s, H_BAR_Y), (s, H_BAR_Y), 7.5, 4.0, w, step, game)]
+
+
+def compass_ring_mesh(k, step, game):
+    return ring_on_face(k, rose_u(k), ROSE_RING["cy"], (ROSE_RING["rx"], ROSE_RING["ry"]), 4.5, 5.0, W_GLASS + 5.5,
+                        step, game)
+
+
+def hinge_meshes(step, game):
+    out = []
+    s = pane_halfwidth(0)
+    for yc in (146.0, -194.0):
+        V, F = sheet(0, lambda a: (s - 6) + (H0.a - (s - 6)) * a, lambda u: np.full_like(u, yc - 22),
+                     lambda u: np.full_like(u, yc + 22), lambda a, b: 3.5 - 3.0 * (np.abs(2 * b - 1) > 0.94),
+                     3 if game else 30, 3 if game else 50)
+        out.append(("hinge_leaf", V, F))
+        C = H0.corners(0)[0]; bis = L.normalize(H0.n[0] + H0.n[1])
+        cx, cz = C + bis * 2.0
+        ys = np.linspace(yc - 23, yc + 23, 3 if game else 60)
+        rr = (lambda y: np.full_like(y, 7.0)) if game else (lambda y: 7.0 - 1.4 * (np.abs(((y - yc) / 46 * 3 + 1.5) % 1 - 0.5) > 0.45))
+        def sec(y, rr=rr, cx=cx, cz=cz):
+            th = np.linspace(0, 2 * np.pi, 8 if game else 48, endpoint=False)
+            r = rr(np.array([y]))[0]
+            return np.c_[cx + r * np.sin(th), cz + r * np.cos(th)]
+        V, F = extrude(sec, ys)
+        out.append(("hinge_pin", V, F))
+    return out
+
+
+def post_bolts(step, game):
+    out = []
+    s_all = [pane_halfwidth(k) for k in range(6)]
+    for k in range(6):                      # corner k: legs on face k (before) and face k+1 (after)
+        for j, sign in ((k, +1), ((k + 1) % 6, -1)):
+            Lf = H0.face_len()[j] / 2
+            u = sign * (Lf - 15.0)
+            for y in (-250.0, -180.0):
+                if y == -180.0 and k not in (5, 2):
+                    continue                 # painted only on the front-left post (and its twin half a turn round)
+                P = face_point(H0, j, np.array([u]), np.array([y]), np.array([0.0]))[0]
+                out.append(L.normalize(np.array([H0.n[j][0], 0, H0.n[j][1]])) * 0 + P)
+    bolts = []
+    for P in out:
+        # which face does it sit on: the nearest face plane
+        j = int(np.argmax([H0.n[q] @ P[[0, 2]] - H0.d[q] for q in range(6)]))
+        bolts.append(dome_bump(P, [H0.n[j][0], 0, H0.n[j][1]], 7.5, 6.0, step, game))
+    for k in range(6):
+        if k == 1:
+            continue                         # beside the upper hinge
+        P = face_point(H0, k, np.array([-(s_all[k] + 15.5)]), np.array([Y_SPRING]), np.array([0.0]))[0]
+        bolts.append(dome_bump(P, [H0.n[k][0], 0, H0.n[k][1]], 9.5, 7.0, step, game))
+    return bolts
+
+
+def cornice_rivets(step, game):
+    out = []
+    Lf = H_CORN.face_len()
+    for k in range(6):
+        for u in ((-100.0, -7.5, 90.0) if k in (0, 3) else (-0.36 * Lf[k], 0.0, 0.36 * Lf[k])):
+            P = face_point(H_CORN, k, np.array([u]), np.array([(Y_CORN0 + Y_CORN1) / 2]), np.array([0.0]))[0]
+            out.append(dome_bump(P, [H_CORN.n[k][0], 0, H_CORN.n[k][1]], 8.0, 6.0, step, game))
+    return out
+
+
+def merge(meshes):
+    Vs, Fs, off = [], [], 0
+    for V, F in meshes:
+        Vs.append(V); Fs.append(F + off); off += len(V)
+    return np.concatenate(Vs), np.concatenate(Fs)
+
+
+def part_specs():
+    """Every part: name -> (builder(step, game) -> (V, F), sculpt step, how hidden points are painted, node).
+    Hidden points: 'rot' copy the point half a turn round the upright axis (the six-sided body is the same front and
+    back); 'dome' turn by whole dome segments onto the front segment; 'strap' and 'ring' mirror to their front side."""
+    S = {}
+    for i, (X, Z, r) in enumerate(FEET):
+        S[f"foot{i}"] = (lambda st, g, X=X, Z=Z, r=r: foot_mesh(X, Z, r, st, g), 0.9, "rot", "body")
+    S["slab_bottom"] = (lambda st, g: hexband(HB_BS, [(-40, Y_BS0), (-3, Y_BS0), (0, Y_BS0 + 3), (0, Y_BS1 - 3),
+                                                      (-3, Y_BS1), (-30, Y_BS1)], 6.0, st, game=g, game_nf=3), 1.0, "rot", "body")
+    S["arcade"] = (lambda st, g: hexband(HB_AB, [(-12, Y_AB0), (0, Y_AB0 + 1), (0, Y_AB1 - 1), (-12, Y_AB1)], 4.0, st,
+                                         caps=(False, False), game=g, game_nf=4), 0.9, "rot", "body")
+    S["slab_top"] = (lambda st, g: hexband(HB_TS, [(-40, Y_TS0), (-2, Y_TS0), (0, Y_TS0 + 2), (0, Y_TS1 - 4),
+                                                   (-4, Y_TS1), (-50, Y_TS1)], 6.0, st, game=g, game_nf=3), 0.9, "rot", "body")
+    S["sill"] = (lambda st, g: hexband(H_SILL, [(-24, Y_SILL0), (0, Y_SILL0), (0, Y_SILL1 - 3), (-3, Y_SILL1),
+                                                (-24, Y_SILL1)], 3.0, st, caps=(False, False), game=g, game_nf=2), 0.9, "rot", "body")
+    for k in range(6):
+        S[f"post{k}"] = (lambda st, g, k=k: post_mesh(k, st, g), 1.0, "rot", "body")
+    for k in range(6):
+        S[f"pane{k}"] = (lambda st, g, k=k: pane_mesh(k, st, g), 1.25, "rot", "glow")
+        S[f"plate{k}"] = (lambda st, g, k=k: plate_mesh(k, st, g), 0.9, "rot", "body")
+        S[f"frame{k}"] = (lambda st, g, k=k: frame_mesh(k, st, g), 0.8, "rot", "body")
+        S[f"bars{k}"] = (lambda st, g, k=k: merge(bars_meshes(k, st, g)), 0.7, "rot", "body")
+        S[f"cring{k}"] = (lambda st, g, k=k: compass_ring_mesh(k, st, g), 0.6, "rot", "body")
+        S[f"star{k}"] = (lambda st, g, k=k: star(k, st, g), 0.6, "rot", "body")
+    S["hinges"] = (lambda st, g: merge([(V, F) for _, V, F in hinge_meshes(st, g)]), 0.6, "near", "body")
+    S["bolts"] = (lambda st, g: merge(post_bolts(st, g)), 0.6, "rot", "body")
+    S["cornice"] = (lambda st, g: hexband(H_CORN, [(-24, Y_CORN0), (-2, Y_CORN0), (0, Y_CORN0 + 2), (0, Y_CORN1 - 3),
+                                                   (-3, Y_CORN1), (-36, Y_CORN1)], 4.0, st, caps=(False, True), game=g,
+                                          game_nf=3), 0.9, "rot", "body")
+    S["rivets"] = (lambda st, g: merge(cornice_rivets(st, g)), 0.6, "rot", "body")
+    def dome_ring(st, g):
+        prof = [(DOME_A0 - 30, Y_DR0), (DOME_A0, Y_DR0), (DOME_A0, Y_DR1 - 3), (DOME_A0 - 3, Y_DR1), (DOME_A0 - 14, Y_DR1)]
+        pr = np.asarray(prof, float) if g else resample_profile(prof, st)[0]
+        return oval_lathe(pr, lambda Y: np.full_like(Y, DOME_RATIO), 40 if g else int(2 * np.pi * DOME_A0 / st))
+    S["dome_ring"] = (dome_ring, 1.0, "round", "body")
+    def dome(st, g):
+        ys = DOME_PROF[:, 0] if g else np.arange(DOME_PROF[0, 0], DOME_PROF[-1, 0] + 0.01, st)
+        if g:
+            ys = np.r_[337, 350, 370, 395, 420, 440, 455, 465, 472.0]
+        prof = np.c_[dome_r(ys), ys]
+        prof = np.r_[prof, [[prof[-1, 0] - 20, ys[-1]]]]
+        return oval_lathe(prof, dome_ratio, 54 if g else int(2 * np.pi * DOME_A0 / st))
+    S["dome"] = (dome, 1.0, "dome", "body")
+    def ribs(st, g):
+        out = []
+        for i in range(DOME_RIBS):
+            phi = DOME_RIB0 + i * 2 * np.pi / DOME_RIBS
+            ys = np.linspace(Y_DR1 - 1, Y_DOME1 + 1, 6 if g else int(160 / st))
+            path = dome_point(np.full(len(ys), phi), ys, out=2.5)
+            nrm = L.normalize(path[0] - np.array([0, path[0, 1], 0]))
+            out.append(L.tube(path, superell(3.5, 6.5), n_around=6 if g else 40, up=nrm))
+        return merge(out)
+    S["ribs"] = (ribs, 0.6, "dome", "body")
+    def collar(st, g):
+        prof = [(96, Y_COL0), (108, Y_COL0), (111, Y_COL0 + 4), (111, Y_COL1 - 4), (108, Y_COL1), (96, Y_COL1)]
+        pr = np.asarray(prof, float) if g else resample_profile(prof, st)[0]
+        return oval_lathe(pr, lambda Y: np.ones_like(Y), 32 if g else int(2 * np.pi * 111 / st))
+    S["collar"] = (collar, 0.7, "round", "body")
+    def cap(st, g):
+        prof = [(100, Y_COL1 - 1), (97, 500), (88, 510), (74, 518), (62, 523), (0, Y_CAP1)]
+        pr = np.asarray(prof, float) if g else resample_profile(prof, st)[0]
+        return oval_lathe(pr, lambda Y: np.ones_like(Y), 28 if g else int(2 * np.pi * 100 / st))
+    S["cap"] = (cap, 0.7, "round", "body")
+    S["strap"] = (strap_mesh, 0.6, "strap", "body")
+    def strap_rivet(st, g):
+        xl, zl = strap_frame()
+        P = np.array([STRAP["x"], 549.0, STRAP["z"]]) + zl * (STRAP["gap"] + STRAP["thick"] / 2)
+        return dome_bump(P, zl, 9.0, 6.0, st, g)
+    S["strap_rivet"] = (strap_rivet, 0.5, "strap", "body")
+    S["ring"] = (ring_mesh, 0.6, "ring", "body")
+    return S
+
+
+# ------------------------------------------------------------------ checking the shapes against his picture
+def raster_ids(meshes, shape):
+    """Depth-buffered drawing of meshes (list of (id, V, F)) with the picture's projection -> id image (-1 = none)."""
+    H, W = shape
+    ids = np.full(shape, -1, np.int64); zb = np.full(shape, -np.inf)
+    for pid, V, F in meshes:
+        c, r, z = proj(V)
+        for f in F:
+            x = c[f]; y = r[f]; zz = z[f]
+            x0, x1 = int(max(np.floor(x.min()), 0)), int(min(np.ceil(x.max()), W - 1))
+            y0, y1 = int(max(np.floor(y.min()), 0)), int(min(np.ceil(y.max()), H - 1))
+            if x1 < x0 or y1 < y0:
+                continue
+            gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.0, np.arange(y0, y1 + 1) + 0.0)
+            den = (y[1] - y[2]) * (x[0] - x[2]) + (x[2] - x[1]) * (y[0] - y[2])
+            if abs(den) < 1e-9:
+                continue
+            w0 = ((y[1] - y[2]) * (gx - x[2]) + (x[2] - x[1]) * (gy - y[2])) / den
+            w1 = ((y[2] - y[0]) * (gx - x[2]) + (x[0] - x[2]) * (gy - y[2])) / den
+            w2 = 1 - w0 - w1
+            m = (w0 >= -1e-6) & (w1 >= -1e-6) & (w2 >= -1e-6)
+            if not m.any():
+                continue
+            zp = w0 * zz[0] + w1 * zz[1] + w2 * zz[2]
+            sub = zb[y0:y1 + 1, x0:x1 + 1]; sid = ids[y0:y1 + 1, x0:x1 + 1]
+            upd = m & (zp > sub)
+            sub[upd] = zp[upd]; sid[upd] = pid
+    return ids
+
+
+def design_overlay():
+    os.makedirs(SCR, exist_ok=True)
+    img = load(ART_REL)
+    S = part_specs(); names = list(S)
+    meshes = []
+    for i, nm in enumerate(names):
+        V, F = S[nm][0](1.0, True)
+        meshes.append((i, V, F))
+    ids = raster_ids(meshes, img.shape[:2])
+    edge = (ids != np.roll(ids, 1, 0)) | (ids != np.roll(ids, 1, 1))
+    o = img.copy().astype(np.float32) * 0.85
+    o[edge] = [0, 255, 0]
+    Image.fromarray(o.astype(np.uint8)).save(f"{SCR}/design_overlay.png")
+    for nm, box, z in (("top", (380, 0, 880, 420), 2), ("mid", (330, 380, 930, 760), 2), ("low", (320, 740, 940, 1200), 2),
+                       ("face", (470, 400, 750, 760), 3), ("ring", (530, 0, 730, 250), 4)):
+        c = Image.fromarray(o.astype(np.uint8)).crop(box)
+        c = c.resize((c.width * z, c.height * z), Image.LANCZOS); c.save(f"{SCR}/design_{nm}.png")
+    tot = sum(len(m[2]) for m in meshes)
+    print("game triangles (rough):", tot, {nm: len(meshes[i][2]) for i, nm in enumerate(names)})
+
+
+# ------------------------------------------------------------------ painting from his picture
+FACE_MIN, TOL = 0.12, 3.0
+
+
+def group_of(nm):
+    """Parts painted from the same stretch of his picture share a group (and its colour layer)."""
+    if nm.startswith("pane"):
+        return "glass"
+    if nm.startswith(("bars", "cring", "star")):
+        return "rose"
+    for pre, g in (("frame", "frame"), ("plate", "plate"), ("post", "posts"), ("foot", "base")):
+        if nm.startswith(pre):
+            return g
+    if nm in ("slab_bottom", "arcade", "slab_top"):
+        return "base"
+    if nm in ("cornice", "rivets"):
+        return "cornice"
+    if nm in ("dome", "ribs"):
+        return "dome"
+    if nm in ("strap", "strap_rivet"):
+        return "strap"
+    return nm
+
+
+def splat_buffer(parts, shape):
+    """For every picture pixel, the nearest sculpt surface and which group it belongs to."""
+    H, W = shape
+    pix_l, dep_l, grp_l = [], [], []
+    gid = {}
+    for p in parts:
+        g = gid.setdefault(group_of(p.name), len(gid))
+        pts = np.r_[p.V, p.V[p.F].mean(1)]
+        c, r, z = proj(pts)
+        for dc in (0, 1):
+            for dr in (0, 1):
+                ci = np.floor(c).astype(np.int64) + dc; ri = np.floor(r).astype(np.int64) + dr
+                ok = (ci >= 0) & (ci < W) & (ri >= 0) & (ri < H)
+                pix_l.append(ri[ok] * W + ci[ok]); dep_l.append(z[ok].astype(np.float32))
+                grp_l.append(np.full(int(ok.sum()), g, np.int16))
+    pix = np.concatenate(pix_l); dep = np.concatenate(dep_l); grp = np.concatenate(grp_l)
+    del pix_l, dep_l, grp_l
+    order = np.lexsort((-dep, pix)); ps = pix[order]
+    sel = order[np.r_[True, ps[1:] != ps[:-1]]]
+    zb = np.full(H * W, -np.inf, np.float32); ids = np.full(H * W, -1, np.int16)
+    zb[pix[sel]] = dep[sel]; ids[pix[sel]] = grp[sel]
+    return zb.reshape(H, W), ids.reshape(H, W), gid
+
+
+def fill_layer(pic, m, box):
+    """His colours where m, carried smoothly into the rest of the box (blurs of growing size, normalised): what a
+    part looks like where something else stands in front of it in the picture."""
+    r0, r1, c0, c1 = box
+    P = pic[r0:r1, c0:c1].astype(np.float32); mm = m[r0:r1, c0:c1]
+    out = np.zeros_like(P); done = mm.copy(); out[mm] = P[mm]
+    mf = mm.astype(np.float32)
+    for sg in (1.5, 3, 6, 12, 24, 48):
+        den = nd.gaussian_filter(mf, sg)
+        take = ~done & (den > 0.03)
+        if take.any():
+            for ch in range(3):
+                num = nd.gaussian_filter(P[..., ch] * mf, sg)
+                out[..., ch][take] = num[take] / den[take]
+            done |= take
+    if (~done).any():
+        out[~done] = P[mm].mean(0) if mm.any() else 0
+    full = np.zeros(pic.shape, np.float32); full[r0:r1, c0:c1] = out
+    return full
+
+
+def lum(img):
+    return img.astype(np.float32) @ np.array([0.3, 0.55, 0.15], np.float32) / 255
+
+
+def rib_warp_table():
+    """The dome's ribs are equally spaced in the model; his three front ribs are not quite. The dome is painted from
+    a turning angle nudged so each model rib takes his rib's colour (cols 503, 655, 785 at the dome's foot)."""
+    want = {8: 503.0, 0: 655.0, 1: 785.0}
+    model, painted = [], []
+    for i, col in want.items():
+        phi_m = DOME_RIB0 + (i if i < 5 else i - 9) * 2 * np.pi / DOME_RIBS
+        ph = np.linspace(phi_m - 0.4, phi_m + 0.4, 801)
+        c, r, z = proj(dome_point(ph, np.full(len(ph), 341.0), out=2.5))
+        model.append(phi_m); painted.append(ph[np.argmin(np.abs(c - col))])
+    model = np.array(model); painted = np.array(painted); o = np.argsort(model)
+    model, painted = model[o], painted[o]
+    seg = 2 * np.pi / DOME_RIBS
+    xm = np.r_[model[0] - seg, model, model[-1] + seg]; xp = np.r_[painted[0] - seg, painted, painted[-1] + seg]
+    return xm, xp
+
+
+def dome_param(V):
+    A = dome_r(V[:, 1]); rt = dome_ratio(V[:, 1])
+    phi = np.arctan2(V[:, 0] / A, V[:, 2] / (A * rt))
+    rho = np.hypot(V[:, 0] / A, V[:, 2] / (A * rt))
+    return phi, rho, A, rt
+
+
+def dome_set_phi(V, phi, rho, A, rt):
+    return np.c_[rho * A * np.sin(phi), V[:, 1], rho * A * rt * np.cos(phi)]
+
+
+def make_mapfn(kind):
+    """Where a point the picture does not show takes its paint: the matching point on the side he painted."""
+    seg = 2 * np.pi / DOME_RIBS
+    ref = DOME_RIB0 - seg / 2                       # middle of the front dome segment (between his ribs at 503 and 655)
+    if kind == "rot":
+        return lambda V, N: (V * [-1, 1, -1], N * [-1, 1, -1])
+    if kind == "round":
+        return lambda V, N: (V * [1, 1, -1], N * [1, 1, -1])
+    if kind == "dome":
+        def f(V, N):
+            phi, rho, A, rt = dome_param(V)
+            k = np.round((phi - ref) / seg)
+            q = dome_set_phi(V, phi - k * seg, rho, A, rt)
+            ang = -k * seg
+            c, s_ = np.cos(ang), np.sin(ang)
+            n2 = np.c_[N[:, 0] * c + N[:, 2] * s_, N[:, 1], -N[:, 0] * s_ + N[:, 2] * c]
+            return q, n2
+        return f
+    if kind == "strap":
+        xl, zl = strap_frame(); o = np.array([STRAP["x"], 0, STRAP["z"]])
+        def f(V, N):
+            dz = (V - o) @ zl
+            return V - 2 * dz[:, None] * zl, N - 2 * (N @ zl)[:, None] * zl
+        return f
+    if kind == "ring":
+        e1, e2, nrm = ring_frame(); o = np.array([RING["x"], RING["y"], RING["z"]])
+        def f(V, N):
+            dz = (V - o) @ nrm
+            return V - 2 * dz[:, None] * nrm, N - 2 * (N @ nrm)[:, None] * nrm
+        return f
+    return None
+
+
+def paint_parts(parts, pic, M, log=print):
+    H, W = M.shape
+    zb, ids, gid = splat_buffer(parts, M.shape)
+    log(f"  depth buffer done ({len(gid)} paint groups)")
+    xm, xp = rib_warp_table()
+    log(f"  dome ribs nudged by {np.round(np.degrees(xp - xm)[1:-1], 1).tolist()} degrees to meet his painted ribs")
+
+    def paint_loc(p, V):
+        if group_of(p.name) == "dome":
+            phi, rho, A, rt = dome_param(V)
+            seg = 2 * np.pi / DOME_RIBS
+            base = np.floor((phi - xm[1]) / (len(xm) - 2) / seg * 0)       # (no wrap needed: front ribs only)
+            ph2 = np.interp(phi, xm, xp, left=np.nan, right=np.nan)
+            ph2 = np.where(np.isnan(ph2), phi + np.where(phi < xm[0], xp[0] - xm[0], xp[-1] - xm[-1]), ph2)
+            V = dome_set_phi(V, ph2, rho, A, rt)
+        c, r, _ = proj(V)
+        return c, r
+
+    def seen(V, N, g):
+        c, r, z = proj(V)
+        ci = np.clip(np.round(c).astype(int), 0, W - 1); ri = np.clip(np.round(r).astype(int), 0, H - 1)
+        facing = np.einsum("ij,ij->i", L.normalize(N), view_dirs(V)) > FACE_MIN
+        inside = (c >= 0) & (c < W) & (r >= 0) & (r < H)
+        selfocc = (z < zb[ri, ci] - TOL) & (ids[ri, ci] == gid[g])
+        return facing & inside & ~selfocc
+
+    layers, details, darks = {}, {}, {}
+    others_all = ids >= 0
+    for g, gi in gid.items():
+        own = (ids == gi) & M
+        other = others_all & (ids != gi)
+        own = own & ~nd.binary_dilation(other, iterations=3 if g == "glass" else 2)
+        cs, rs = [], []
+        for p in parts:
+            if group_of(p.name) == g:
+                c, r, _ = proj(p.V[::7]); cs.append(c); rs.append(r)
+        cs = np.concatenate(cs); rs = np.concatenate(rs)
+        box = (max(int(rs.min()) - 60, 0), min(int(rs.max()) + 60, H), max(int(cs.min()) - 60, 0), min(int(cs.max()) + 60, W))
+        lay = fill_layer(pic, own, box)
+        layers[g] = lay
+        Lm = lum(lay)
+        d = nd.gaussian_filter(Lm, 1.0) - nd.gaussian_filter(Lm, 5.0)
+        sc = np.percentile(np.abs(d[own]), 98) + 1e-6 if own.any() else 1.0
+        details[g] = np.clip(d / sc, -1.5, 1.5)
+        darks[g] = np.clip((0.2 - nd.gaussian_filter(Lm, 0.7)) / 0.14, 0, 1)
+    log("  colour layers done")
+
+    for p in parts:
+        g = group_of(p.name)
+        N = L.vertex_normals(p.V, p.F); p.N = N
+        direct = seen(p.V, N, g)
+        c, r = paint_loc(p, p.V)
+        src = np.c_[c, r]
+        hid = ~direct
+        mf = make_mapfn(p.kind)
+        if hid.any() and mf is not None:
+            q, qn = mf(p.V[hid], N[hid])
+            ok = seen(q, qn, g)
+            c2, r2 = paint_loc(p, q)
+            idx = np.nonzero(hid)[0]
+            src[idx[ok]] = np.c_[c2, r2][ok]
+            hid = np.zeros(len(p.V), bool); hid[idx[~ok]] = True
+        if hid.any() and direct.any():
+            j = cKDTree(p.V[direct]).query(p.V[hid])[1]
+            src[hid] = src[direct][j]
+        p.src = src; p.vis = direct
+        p.C = L.bilinear(layers[g], src[:, 0], src[:, 1])
+        disp = p.relief_amp * L.bilinear(details[g], src[:, 0], src[:, 1])
+        if p.sink:
+            disp -= p.sink * L.bilinear(darks[g], src[:, 0], src[:, 1])
+        p.smoother = L.seam_smoother(p) if p.kind != "near" else None
+        if p.smoother is not None:
+            p.C = p.smoother(p.C, 8); disp = p.smoother(disp, 6)
+        p.V = p.V + N * disp[:, None]
+        p.N = L.vertex_normals(p.V, p.F)
+        if p.name.startswith("pane"):
+            e = np.clip((lum(p.C[None])[0] - 0.12) / 0.6, 0, 1) ** 1.1
+            p.emissive = e
+        log(f"    {p.name}: {direct.mean() * 100:.0f}% painted straight from the picture")
+    return layers, ids, gid
+
+
+def split_sharp(V, F, deg=35.0):
+    """Give each face corner its own point where the surface turns more than `deg`, so flat faces stay flat in
+    the game model (from the faceted weapons' scripts)."""
+    import scipy.sparse as sp
+    fn = L.normalize(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]))
+    nf = len(F)
+    E = np.r_[np.c_[F[:, 0], F[:, 1]], np.c_[F[:, 1], F[:, 2]], np.c_[F[:, 2], F[:, 0]]]
+    fid = np.tile(np.arange(nf), 3)
+    key = np.sort(E, 1)
+    order = np.lexsort((key[:, 1], key[:, 0])); ks = key[order]
+    same = np.all(ks[1:] == ks[:-1], 1)
+    i1, i2 = order[:-1][same], order[1:][same]
+    f1, f2 = fid[i1], fid[i2]
+    smooth = np.einsum("ij,ij->i", fn[f1], fn[f2]) > np.cos(np.radians(deg))
+    rows, cols = [], []
+    for v_of in (0, 1):
+        va = E[i1[smooth], v_of]
+        c1 = f1[smooth] * 3 + np.argmax(F[f1[smooth]] == va[:, None], 1)
+        c2 = f2[smooth] * 3 + np.argmax(F[f2[smooth]] == va[:, None], 1)
+        rows.append(c1); cols.append(c2)
+    rows = np.concatenate(rows); cols = np.concatenate(cols)
+    G = sp.coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(3 * nf, 3 * nf))
+    _, lab = sp.csgraph.connected_components(G, directed=False)
+    Vn = np.zeros((lab.max() + 1, 3)); Vn[lab] = V[F.ravel()]
+    return Vn, lab.reshape(nf, 3)
+
+
+SHARP = ("slab_bottom", "arcade", "slab_top", "sill", "cornice", "post", "foot", "hinges")
+RELIEF = {"base": 2.2, "posts": 1.4, "sill": 1.6, "cornice": 1.4, "dome": 2.0, "dome_ring": 1.5, "plate": 1.4,
+          "frame": 1.0, "rose": 0.6, "glass": 0.25, "collar": 1.2, "cap": 1.4, "strap": 1.0, "ring": 0.9,
+          "hinges": 0.8, "bolts": 0.5}
+SINK = {"dome": 7.0, "plate": 5.0}
+TEXEL = {"glass": 1.0, "rose": 1.5, "frame": 1.25, "plate": 1.1, "posts": 1.0, "base": 0.85, "sill": 0.9,
+         "cornice": 1.0, "dome": 1.1, "dome_ring": 1.0, "collar": 1.15, "cap": 1.25, "strap": 1.5, "ring": 1.5,
+         "hinges": 1.4, "bolts": 1.5}
+
+
+def build_parts(log=print):
+    S = part_specs(); parts = []
+    for nm, (fn, st, kind, node) in S.items():
+        V, F = fn(st, False)
+        def game(fn=fn, nm=nm):
+            v, f = fn(1.0, True)
+            return split_sharp(v, f) if nm.startswith(SHARP) else (v, f)
+        p = L.Part(nm, V, F, fill="map", budget=0, game=game)
+        p.kind, p.node = kind, node
+        g = group_of(nm); p.relief_amp = RELIEF.get(g, 1.0); p.sink = SINK.get(g, 0.0)
+        parts.append(p)
+    tot = sum(p.ntri for p in parts)
+    log(f"  sculpt {tot:,} triangles in {len(parts)} parts")
+    return parts
+
+
+def main():
+    t0 = time.time()
+    os.makedirs(SCR, exist_ok=True)
+    img = load(ART_REL); M = make_mask(img, thr=10)
+    save_cutout(NAME, img, M)
+    Image.fromarray(img).save(os.path.join(SCR, "sheet-picture.png"))      # his picture as it is (black background)
+    pic = bleed(img, M, 2)
+    parts = build_parts()
+    tot = sum(p.ntri for p in parts)
+    layers, ids, gid = paint_parts(parts, pic, M)
+    if "--debug" in sys.argv:
+        o = img.astype(np.float32) * 0.5
+        rng = np.random.default_rng(3); cols_ = rng.integers(60, 255, (len(gid), 3))
+        for g, gi in gid.items():
+            o[ids == gi] += cols_[gi] * 0.5
+        Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).save(f"{SCR}/dbg_groups.png")
+        Image.fromarray(np.clip(layers["glass"], 0, 255).astype(np.uint8)).save(f"{SCR}/dbg_glass_layer.png")
+    GV, GF, GL = L.build_game(parts, log=lambda *a: None)
+    GW = GV.copy()
+    for li, p in enumerate(parts):
+        sel = np.unique(GF[GL == li])
+        c = GV[sel].mean(0); GW[sel] = c + (GV[sel] - c) * np.sqrt(TEXEL.get(group_of(p.name), 1.0))
+    layout = L.uv_layout(GW, GF, 1024)
+    g = L.bake(parts, GV, GF, GL, 1024, layout=layout)
+    print(f"  game {len(GF):,} triangles, texture covered {g['coverage'] * 100:.0f}%")
+    Y_top = RING["y"] + RING["R"] + RING["r"]
+    scale = HEIGHT_M / (Y_top - Y_FOOT0)
+    origin = np.array([0.0, Y_FOOT0, 0.0])
+    Mx = np.eye(3) * scale
+    g2 = L.transform_game(g, Mx, -(Mx @ origin))
+    names = [p.name for p in parts]
+    groups = {"body": [i for i, n in enumerate(names) if parts[i].node == "body"],
+              "glow": [i for i, n in enumerate(names) if parts[i].node == "glow"]}
+    path = os.path.join(kit.OUTROOT, NAME + ".glb")
+    os.makedirs(kit.OUTROOT, exist_ok=True)
+    w = lambda P: [round(float(x), 4) for x in kit.to_world(np.asarray(P, float), origin, scale)]
+    # the light: middle of the panes' glow, weighted by how bright he painted them
+    Pg = np.concatenate([p.V for p in parts if p.node == "glow"]); Eg = np.concatenate([p.emissive for p in parts if p.node == "glow"])
+    Cg = np.concatenate([p.C for p in parts if p.node == "glow"])
+    yc = float((Pg[:, 1] * Eg ** 2).sum() / (Eg ** 2).sum())
+    bright = Eg > np.percentile(Eg, 90)
+    gc = np.clip(Cg[bright].mean(0), 0, 255).astype(int)
+    e1, e2, nrm = ring_frame()
+    hang = np.array([RING["x"], RING["y"], RING["z"]]) + (RING["R"] - RING["r"]) * e2
+    top = np.array([RING["x"], RING["y"], RING["z"]]) + (RING["R"] + RING["r"]) * e2
+    size_cm = HEIGHT_M * 100
+    extra = dict(
+        catalog_id=CATALOG_ID, kind="lantern", group_label="Props",
+        origin="The middle of the base at floor level (y = 0 at the bottom of the feet); up is +Y; his painted front face "
+               "(the one with the hinges) faces +Z.",
+        size_note=(f"{size_cm:.0f} cm from the bottom of the feet to the top of the carrying ring (proposal), keeping his "
+                   f"proportions: the six-sided body {2 * H0.xs * scale * 100:.1f} cm across its corners and "
+                   f"{2 * H0.df * scale * 100:.1f} cm front to back, the base {2 * HB_BS.xs * scale * 100:.1f} cm across, "
+                   f"the carrying ring {2 * (RING['R'] + RING['r']) * scale * 100:.1f} cm round."),
+        base_point=[0.0, 0.0, 0.0], top_point=w(top), hang_point=w(hang),
+        glow_center=w([0.0, yc, 0.0]), glow_radius_m=round(float(H0.xs * scale), 4),
+        glow_color="#%02x%02x%02x" % tuple(gc),
+        glow_note="the six purple glass panes glow (brightest where he painted the pink-white light low in the front "
+                  "pane); none of the metal glows",
+        sides=6, view_elevation_deg=0.0,
+        view_note="his picture is a perspective view from eye level at the compass roses: the base is seen a little "
+                  "from above, the cornice and dome a little from below",
+        pic_view=dict(tilt=4.0))
+    kb = L.write_glb_nodes(path, g2, GL, TITLE, groups, normal_px=1024) / 1024
+    bb = g2["V"].max(0) - g2["V"].min(0)
+    node_tris = {k: int(np.isin(GL, v).sum()) for k, v in groups.items()}
+    info = dict(id=NAME, name=TITLE, group="props", file=NAME + ".glb", sculpt_triangles=int(tot),
+                triangles=int(len(GF)), node_triangles=node_tris, kb=round(kb),
+                size_m=[round(float(x), 4) for x in bb], seconds=round(time.time() - t0))
+    info.update(extra)
+    json.dump(info, open(os.path.join(kit.STATS, NAME + ".json"), "w"), indent=1)
+    Image.fromarray(g["color"]).save(os.path.join(SCR, "atlas_color.jpg"), quality=90)
+    Image.fromarray(g["normal"]).save(os.path.join(SCR, "atlas_normal.jpg"), quality=90)
+    if g.get("emissive") is not None:
+        Image.fromarray(g["emissive"]).save(os.path.join(SCR, "atlas_glow.jpg"), quality=90)
+    per = {p.name: [int(p.ntri), int(p.game_tris)] for p in parts}
+    json.dump(dict(info=info, parts=per), open(os.path.join(SCR, "build.json"), "w"), indent=1)
+    print({k: info[k] for k in ("sculpt_triangles", "triangles", "node_triangles", "kb", "size_m", "seconds")})
+    print({k: extra[k] for k in ("top_point", "hang_point", "glow_center", "glow_radius_m", "glow_color")})
+
+
+if __name__ == "__main__":
+    if "--design" in sys.argv:
+        design_overlay()
+    else:
+        main()
