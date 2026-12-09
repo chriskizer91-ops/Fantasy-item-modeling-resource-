@@ -193,7 +193,7 @@ GATE = {
     "u4-the-castle-gatehouse": dict(
         pairs=[
             ("main", "u4-out-the-castle-gatehouse.png", None, "His painting", "Model, about the same angle",
-             dict(persp=True, pos=[-13.5, 8.5, 17.0], look=[0.3, 3.6, 0.0], fov=40), "out"),
+             dict(persp=True, pos=[-11.0, 13.5, 22.0], look=[0.2, 3.6, 0.0], fov=39), "out"),
             ("front", GR_ + "exterior-four-views.png", (60, 100, 900, 700), "FRONT", "Model, front",
              dict(az=0, el=0, center=[0.1, 5.3, 0], half=6.0), "out"),
             ("rear", GR_ + "exterior-four-views.png", (880, 100, 1774, 700), "REAR", "Model, rear",
@@ -218,8 +218,8 @@ GATE = {
         extra=[("top", dict(az=0, el=90, center=[-0.5, 0, 1.5], half=12.5), "From above"),
                ("walk", dict(persp=True, pos=[0.0, 1.6, 9.0], look=[0.0, 3.4, 3.0], fov=62),
                 "The walk's start: eye 1.6 m on the road"),
-               ("under", dict(persp=True, pos=[0.0, 1.6, 1.6], look=[0.0, 5.6, 2.45], fov=80),
-                "Under the portcullis, looking up"),
+               ("under", dict(persp=True, pos=[0.0, 1.6, 3.4], look=[0.0, 5.0, 1.0], fov=80),
+                "Under the arch, looking up"),
                ("vault", dict(persp=True, pos=[0.0, 1.6, 0.0], look=[0.0, 6.0, -0.4], fov=85), "The vault from below"),
                ("mid_rear", dict(persp=True, pos=[0.0, 1.6, 0.3], look=[0.0, 1.9, -6.0], fov=70),
                 "Middle of the passage, looking out the back"),

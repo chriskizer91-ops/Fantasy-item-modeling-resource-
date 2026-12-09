@@ -1,6 +1,6 @@
 #!/bin/sh
 # Rebuild the buildings (the old stone house, about 40 seconds; the broken watchtower, about 3 minutes; the castle
-# gatehouse, about 20 minutes), the manifest, each building's proof sheet and the phone viewer, then walk through
+# gatehouse, about 5 minutes), the manifest, each building's proof sheet and the phone viewer, then walk through
 # each building in the viewer at phone size (each walk must end with WALK CHECK PASSED).
 # One building only:  sh run_all.sh u3   (the house)   or   sh run_all.sh u1   (the tower)   or   sh run_all.sh u4
 # (the gatehouse)

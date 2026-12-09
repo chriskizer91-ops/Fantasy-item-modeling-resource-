@@ -54,14 +54,14 @@ HOW HIS PICTURES WERE READ (all in collections/altar-pieces-and-places/art/; the
   4.0 m wide between its walls (a castle gate a cart could use) and that sets the scale of the FRONT and REAR views
   (50 pixels a metre). The towers keep his drawn size at that scale: the banner tower is 4.1 m across (4.7 m over
   its top ring), the broken one 3.7 m (4.3 m); the banner tower's merlons are 10.2 m up, the broken tower's highest
-  stub 10.45 m. The built front (towers and wall stubs) is about 18 m wide. The passage is 6.0 m long from the front
+  stub 10.3 m. The built front (towers and wall stubs) is about 18 m wide. The passage is 6.0 m long from the front
   face to the rear face (his side views draw the gate block no deeper than the towers, about 4 m; it is made 6.0 m
   as asked, so the gate block stands 1 m proud of the towers in front and behind).
 
   The front arch is 4.0 m wide above its capitals (2.85 m up; 3.2 m between the clustered columns at the foot) and
   5.62 m to its crown; the rear arch 3.0 m wide, 4.75 m to its crown; the portcullis's spike tips 2.86 m up.
 
-  Run       python3 u4_castle_gatehouse.py  (about 20 minutes; SK=2.0, about 2.8 million sculpt triangles). QUICK=1
+  Run       python3 u4_castle_gatehouse.py  (about 5 minutes; SK=2.0, about 2.7 million sculpt triangles). QUICK=1
             for a fast low-detail try, U4_PREVIEW=1 to write it to /home/claude/work/ruins01/u4/preview/ instead.
   Nodes     house (towers, gate block, arches, passage, vault, wall stubs, crest, rear brackets), portcullis (its own
             node, origin at the top middle of the lattice, so a game can slide it up and down on Y), banner (the
@@ -69,6 +69,11 @@ HOW HIS PICTURES WERE READ (all in collections/altar-pieces-and-places/art/; the
             (the grassy base, the paved road, rubble, foxgloves outside).
   Origin    the middle of the gate passage's floor plan at ground level; +Y up; the front (crest and banner) faces
             +Z; the banner tower is toward -X (on your left as you face the front from outside).
+  Textures  six sets: passage (its walls, floor, vault, ribs, corbels, columns; 4096 px), gate (the gate block's
+            faces, the arches and their columns, the crest, the parapets; 4096), towers_low (towers and wall stubs up
+            to 4.5 m; 4096), towers_high (above that, seen from 5 m and more below; 2048), props (portcullis, banner,
+            pole, blocks; 2048), ground (grass, road, foxgloves, rubble; 4096). Colour JPEG q85, normal maps at most
+            2048 px q80; glow maps where his pictures glow (the warm slit windows, the passage walls' warm light).
 """
 import os, sys, time, json
 import numpy as np
@@ -1219,6 +1224,15 @@ _eh, _es, _ev = hsv(PASSE.img)
 _pfl = poly_mask(PASSE.fg.shape, [[(260, 941), (1420, 941), (1236, 842), (972, 690), (702, 690), (440, 842)]])
 _pfl &= ~nd.binary_dilation(leafy(_eh, _es, _ev), iterations=3) & (_ev > 0.10)
 FLOOR_W = B.OnlyFrom(PASSE, _pfl, period=(41, 23))
+# his warm light pool on the floor is evened out most of the way (the paving is repeated, and a repeated pool would
+# show); the walls' glow map keeps the warmth near the two ends
+_fl = nd.gaussian_filter(np.where(_pfl, FLOOR_W.lum, 0).astype(np.float32), 45) / np.maximum(nd.gaussian_filter(_pfl.astype(np.float32), 45), 1e-3)
+_fgain = np.clip(np.median(FLOOR_W.lum[_pfl]) / np.maximum(_fl, 0.05), 0.55, 1.6)
+FLOOR_W.pic = np.clip(FLOOR_W.pic * _fgain[..., None] ** 0.8, 0, 255).astype(np.float32)
+FLOOR_W.lum = (FLOOR_W.pic @ np.array([0.3, 0.55, 0.15], np.float32)) / 255; FLOOR_W._rel = {}
+# only the near part of his floor is used (the passage's front stretch, z 1.0 to 3.2 m), where his perspective
+# still gives 40 to 120 pixels a metre along it (further back his slabs are a few pixels deep and would smear)
+FL_Z0, FL_Z1, FL_X = 1.0, 3.2, 1.8
 
 
 def floor_cr(X, Z):
@@ -1228,12 +1242,17 @@ def floor_cr(X, Z):
     return c, r
 
 
+def floor_fold(X, Z, shift=0.0):
+    """Any point of a paved floor -> a point of his near floor: walked back and forth over it, each pass along the
+    passage shifted sideways so the repeats do not line up."""
+    k = np.floor((Z - FL_Z0 + shift) / (FL_Z1 - FL_Z0))
+    Zw = FL_Z0 + tri((Z - FL_Z0 + shift) / (FL_Z1 - FL_Z0)) * (FL_Z1 - FL_Z0)
+    Xw = -FL_X + tri((X + FL_X + 1.37 * k) / (2 * FL_X)) * 2 * FL_X
+    return floor_cr(Xw, Zw)
+
+
 def floor_paint(P2):
-    X, Z = P2[:, 0], P2[:, 1]
-    # outside the passage the warp would run off the picture: walk back and forth over the paving it shows
-    Zw = ZR + tri((Z - ZR) / (ZF + 0.3 - ZR)) * (ZF + 0.3 - ZR)
-    Xw = -PW + tri((X + PW) / (2 * PW)) * 2 * PW
-    c, r = floor_cr(Xw, Zw)
+    c, r = floor_fold(P2[:, 0], P2[:, 1])
     return FLOOR_W.colour(c, r), np.clip(FLOOR_W.bump(c, r, 60.0, [(0.01, 0.08, 0.010), (0.004, 0.02, 0.002)]), -0.008, 0.008)
 flat("pass_floor", np.array([(-PW, ZR), (PW, ZR), (PW, ZF), (-PW, ZF)]), [], lambda P: np.c_[P[:, 0], np.zeros(len(P)), P[:, 1]],
      [0, 1.0, 0], floor_paint, "house", PS, 0.012 * SK, 1.0, game_step=0.5)
@@ -1531,7 +1550,7 @@ PORT_TOP, SPIKE_TIP, BAR_FOOT = 6.2, 2.86, 3.26
 _clear_px = np.c_[475.0 + 50.0 * FA_C[:, 0], 665.0 - 50.0 * FA_C[:, 1]]
 _clear_px = np.r_[_clear_px, [[575.0, 530.0], [375.0, 530.0]]]
 _port_m = poly_mask(FOUR.fg.shape, [_clear_px.tolist()])
-_port_m = nd.binary_erosion(_port_m, iterations=3) & (_fv > 0.24) & FOUR.fg
+_port_m = nd.binary_erosion(_port_m, iterations=3) & (_fv > 0.19) & FOUR.fg       # the dark gaps are 0.07 to 0.16
 IRON = B.OnlyFrom(FOUR, _port_m, period=(24, 27), reach=200)
 
 
@@ -1643,17 +1662,46 @@ print(f"banner {time.time() - t0:.0f} s")
 
 
 # ------------------------------------------------------------------ the ground: grass, the road, foxgloves, blocks
-# The grassy base reaches 10 m in front of the gate and 7 m behind it and round the towers and the stubs; it is
-# painted from a copy of the main painting's grass at the foot (green grass and moss only; his fallen petals,
-# blocks and flowers replaced by grass next to them), its relief from the grass's own light and dark, a few low
-# humps away from the road and moss mounds at the towers' feet. The road (4.4 m wide) runs through the gate,
-# paved with the passage's paving (his empty-interior picture, un-perspectived), level with the passage floor.
-_gfoot = poly_mask(MAIN.fg.shape, [[(20, 780), (1360, 780), (1360, 990), (20, 990)]])
-_grass = MAIN.fg & _gfoot & (_hM >= 40) & (_hM < 120) & (_sM > 0.30) & (_vM > 0.14)
-GRASS = B.OnlyFrom(MAIN, nd.binary_opening(_grass, iterations=1), period=(23, 17))
-GRASS_SW = (40.0, 860.0, 520.0, 110.0)          # the grass along the main painting's foot (col, row, w, h)
+# The grassy base reaches 10 m in front of the gate and 7 m behind it and round the towers and the stubs, with
+# rounded corners and a slightly wandering edge (his base is an island of turf, not a sheet). It is painted from a
+# copy of the main painting's ground at the foot of the left tower and the left stub: his grass, moss, the dark
+# soil between and the fallen petals (his loose blocks, paving and foxgloves taken out and replaced by the ground
+# next to them). One band of it, 640 by 50 pixels running along the slope of his ground's edge (11 m along, about
+# 1.9 m deep at this scale), is laid over the whole base in a seamless blend: four copies of the band, each faded
+# out at its own edges and each row of bands slid along by a different amount, so no copy's edge, mirror or
+# repeat line shows (the first build folded one box of grass back and forth and showed big mirrored X marks).
+# The band's light is evened out first. The relief is the grass's own light and dark, a few low humps away from
+# the road and moss mounds at the towers' feet. The road (4.4 m wide) runs through the gate, paved with the
+# passage's paving (his empty-interior picture, un-perspectived), level with the passage floor.
+_ri, _ci = np.indices(MAIN.fg.shape)
+_gfoot = (_ri > 800) & (_ri < 985) & (_ci > 20) & (_ci < 760)
+_olive = (_hM >= 38) & (_hM < 130) & (_sM > 0.28) & (_vM > 0.12)
+_flw = (_hM > 245) & (_hM <= 310) & (_sM > 0.20) & (_vM > 0.38)                  # foxgloves and fallen wisteria
+_stn = nd.binary_dilation(nd.binary_opening((_vM > 0.30) & ((_hM >= 300) | (_hM < 20)) & ~_olive, iterations=2), iterations=3)
+_grass = MAIN.fg & nd.binary_erosion(MAIN.fg, iterations=4) & _gfoot & ~_stn & ~nd.binary_dilation(_flw, iterations=1)
+GRASS = B.OnlyFrom(MAIN, _grass, period=(23, 17), reach=300)
+_gl = nd.gaussian_filter(np.where(_grass, GRASS.lum, 0).astype(np.float32), 40) / np.maximum(nd.gaussian_filter(_grass.astype(np.float32), 40), 1e-3)
+_ggain = np.clip(np.median(GRASS.lum[_grass]) / np.maximum(_gl, 0.03), 0.6, 1.7)
+GRASS.pic = np.clip(GRASS.pic * _ggain[..., None] ** 0.8, 0, 255).astype(np.float32)
+GRASS.lum = (GRASS.pic @ np.array([0.3, 0.55, 0.15], np.float32)) / 255; GRASS._rel = {}
+GB_C0, GB_R0, GB_W, GB_H, GB_SLOPE = 60.0, 820.0, 640.0, 50.0, 0.14       # the band: from (60, 820) along the slope
+_gbc = np.arange(int(GB_C0), int(GB_C0 + GB_W))
+GRASS_MEAN = np.stack([GRASS.pic[(GB_R0 + GB_SLOPE * (_gbc - GB_C0) + dv).astype(int), _gbc] for dv in range(int(GB_H))]).reshape(-1, 3).mean(0)
 ROAD_X = 2.2
-G_X0, G_X1, G_Z0, G_Z1 = -13.0, 12.5, -10.0, 13.0
+G_X0, G_X1, G_Z0, G_Z1, G_RC = -13.0, 12.5, -10.0, 13.0, 4.0                # the base's extent and its corners' radius
+
+
+def grass_blend(fn, u, v):
+    """Four copies of the band at band coordinates (u along it, v down it, in pixels): weights and samples."""
+    wu = 1 - np.abs(2 * np.mod(u, GB_W) / GB_W - 1); wv = 1 - np.abs(2 * np.mod(v, GB_H) / GB_H - 1)
+    ka, kb = np.floor(v / GB_H), np.floor((v + GB_H / 2) / GB_H)
+    sa, sb = np.mod(ka * 0.618, 1.0) * GB_W, np.mod(kb * 0.618 + 0.31, 1.0) * GB_W
+    ra, rb = np.mod(v, GB_H), np.mod(v + GB_H / 2, GB_H)
+    out = []
+    for uu, sh, rv in ((u, sa, ra), (u + GB_W / 2, sa, ra), (u, sb, rb), (u + GB_W / 2, sb, rb)):
+        c = GB_C0 + np.mod(uu + sh, GB_W)
+        out.append(fn(c, GB_R0 + GB_SLOPE * (c - GB_C0) + rv))
+    return [wu * wv, (1 - wu) * wv, wu * (1 - wv), (1 - wu) * (1 - wv)], out
 
 
 def ground_h(X, Z):
@@ -1669,19 +1717,43 @@ def ground_h(X, Z):
 
 def ground_paint(P2):
     X, Z = P2[:, 0], P2[:, 1]
-    wx = X + 0.35 * np.sin(Z * 0.9 + 1.0); wz = Z + 0.35 * np.sin(X * 0.8 + 2.0)
-    c = GRASS_SW[0] + tri(wx * M_PPM / GRASS_SW[2]) * GRASS_SW[2]
-    r = GRASS_SW[1] + tri(wz * M_PPM / GRASS_SW[3]) * GRASS_SW[3]
-    return GRASS.colour(c, r), GRASS.bump(c, r, M_PPM, [(0.01, 0.08, 0.02), (0.003, 0.02, 0.006)]) + ground_h(X, Z)
+    wx = X + 0.6 * np.sin(Z * 0.37 + 1.0) + 0.25 * np.sin(Z * 1.3)
+    wz = Z + 0.6 * np.sin(X * 0.31 + 2.0) + 0.25 * np.sin(X * 1.1 + 0.4)
+    u, v = wx * M_PPM, wz * M_PPM * 0.45                 # his ground recedes, so the band's rows are about 2.2 times deeper
+    ws, cs = grass_blend(GRASS.colour, u, v)
+    norm = np.sqrt(sum(w * w for w in ws))               # keeps the blend as contrasty as his grass
+    col = GRASS_MEAN + sum(w[:, None] * (c - GRASS_MEAN) for w, c in zip(ws, cs)) / norm[:, None]
+    _, bs = grass_blend(lambda c, r: GRASS.bump(c, r, M_PPM, [(0.01, 0.08, 0.02), (0.003, 0.02, 0.006)]), u, v)
+    bump = sum(w * b for w, b in zip(ws, bs)) / norm
+    return np.clip(col, 0, 255), bump + ground_h(X, Z)
+
+
+def base_outline(sgn):
+    """One half of the grassy base, beside the road: the road's edge, then round the outside (rounded corners, a
+    wandering edge that settles to straight next to the road)."""
+    xo = G_X0 if sgn < 0 else G_X1
+    xi = sgn * ROAD_X
+    pts = [(xi, z) for z in np.linspace(G_Z0, G_Z1, 46)]
+    cx = xo - sgn * G_RC
+    pts += [(x, G_Z1) for x in np.linspace(xi, cx, 24)[1:]]
+    pts += [(cx + sgn * G_RC * np.sin(a), G_Z1 - G_RC + G_RC * np.cos(a)) for a in np.linspace(0, np.pi / 2, 14)[1:]]
+    pts += [(xo, z) for z in np.linspace(G_Z1 - G_RC, G_Z0 + G_RC, 40)[1:]]
+    pts += [(cx + sgn * G_RC * np.cos(a), G_Z0 + G_RC - G_RC * np.sin(a)) for a in np.linspace(0, np.pi / 2, 14)[1:]]
+    pts += [(x, G_Z0) for x in np.linspace(cx, xi, 24)[1:-1]]
+    P = np.array(pts, float)
+    out = np.r_[P[1:] - P[:-1], [P[0] - P[-1]]]
+    nrm = np.c_[out[:, 1], -out[:, 0]]; nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
+    ctr = np.array([(xi + xo) / 2, (G_Z0 + G_Z1) / 2])
+    nrm *= np.sign(np.sum(nrm * (P - ctr), axis=1, keepdims=True) + 1e-9)          # pointing out of the base
+    s_ = np.r_[0, np.cumsum(np.linalg.norm(out[:-1], axis=1))]
+    wob = (0.17 * np.sin(s_ * 0.55 + 1.3 * sgn) + 0.09 * np.sin(s_ * 1.7 + 0.4)) * B.smoothstep(ROAD_X + 0.2, ROAD_X + 1.6, np.abs(P[:, 0]))
+    wob[:46] = 0.0                                                                 # the road's edge stays straight
+    return P + nrm * wob[:, None]
 
 
 GROUND_PARTS = []
-for sgn, x_out, tw in ((-1.0, G_X0, TOWERS["banner"]), (1.0, G_X1, TOWERS["broken"])):
-    zz = np.linspace(G_Z0, G_Z1, 46)
-    xo = x_out + sgn * 0.3 * np.sin(zz * 1.7)
-    xs = np.linspace(sgn * ROAD_X, x_out, 26)[1:-1]
-    poly = np.r_[np.c_[np.full(46, sgn * ROAD_X), zz], np.c_[xs, G_Z1 + 0.25 * np.sin(xs * 2.1)], np.c_[xo, zz][::-1],
-                 np.c_[xs[::-1], G_Z0 + 0.25 * np.sin(xs[::-1] * 1.9)]]
+for sgn, tw in ((-1.0, TOWERS["banner"]), (1.0, TOWERS["broken"])):
+    poly = base_outline(sgn)
     thh = np.linspace(0, 2 * np.pi, 64, endpoint=False)
     hole = np.c_[tw["cx"] + (tw["R"] - 0.05) * np.sin(thh), (tw["R"] - 0.05) * np.cos(thh)]
     tag = "l" if sgn < 0 else "r"
@@ -1697,24 +1769,20 @@ for sgn, x_out, tw in ((-1.0, G_X0, TOWERS["banner"]), (1.0, G_X1, TOWERS["broke
 
 ROAD_W = B.OnlyFrom(PASSE, _pfl, period=(41, 23))
 _rl = nd.gaussian_filter(np.where(_pfl, ROAD_W.lum, 0).astype(np.float32), 45) / np.maximum(nd.gaussian_filter(_pfl.astype(np.float32), 45), 1e-3)
-_rl = nd.gaussian_filter(ROAD_W.lum, 45) if False else _rl
 _gain = np.clip(np.median(ROAD_W.lum[_pfl]) / np.maximum(_rl, 0.05), 0.55, 1.6)
 ROAD_W.pic = np.clip(ROAD_W.pic * _gain[..., None] ** 0.85, 0, 255).astype(np.float32)
-_rm = ROAD_W.pic[_pfl].mean(0); _rs = np.array([0.94, 0.92, 1.0])                 # a little cooler than under the vault
+_rs = np.array([0.94, 0.92, 1.0])                 # a little cooler than under the vault
 ROAD_W.pic = np.clip(ROAD_W.pic * _rs, 0, 255).astype(np.float32)
 ROAD_W.lum = (ROAD_W.pic @ np.array([0.3, 0.55, 0.15], np.float32)) / 255; ROAD_W._rel = {}
 
 
 def road_paint(P2):
-    X, Z = P2[:, 0], P2[:, 1]
-    Zq = Z + 1.7
-    Zw = ZR + tri((Zq - ZR) / (ZF + 0.3 - ZR)) * (ZF + 0.3 - ZR)
-    Xw = -PW + tri((X * 0.98 + PW) / (2 * PW)) * 2 * PW
-    c, r = floor_cr(Xw, Zw)
+    c, r = floor_fold(P2[:, 0] * 0.98, P2[:, 1], shift=0.9)
     return ROAD_W.colour(c, r), np.clip(ROAD_W.bump(c, r, 60.0, [(0.01, 0.08, 0.010), (0.004, 0.02, 0.002)]), -0.008, 0.008)
-for nm_, z0_, z1_ in (("road_front", ZF, G_Z1 + 0.3), ("road_rear", G_Z0 - 0.3, ZR)):
+# the road sits in the ground's texture set (4096 px), so the passage's set keeps its room for the passage
+for nm_, z0_, z1_ in (("road_front", ZF, G_Z1), ("road_rear", G_Z0, ZR)):
     flat(nm_, np.array([(-ROAD_X, z0_), (ROAD_X, z0_), (ROAD_X, z1_), (-ROAD_X, z1_)]), [], lambda P: np.c_[P[:, 0], np.zeros(len(P)), P[:, 1]],
-         [0, 1.0, 0], road_paint, "ground", PS, 0.012 * SK, 0.9, game_step=0.6)
+         [0, 1.0, 0], road_paint, "ground", GR, 0.012 * SK, 1.0, game_step=0.6)
 print(f"ground {time.time() - t0:.0f} s")
 
 # foxgloves: lilac spikes of bells on green stalks with a few leaves at the foot (his main painting and every view:
@@ -1753,7 +1821,7 @@ def foxglove(name, x, z, h, seed, node="ground", y0=0.0):
     def g_spike(base=base, top=top):
         k = 6; Pg = base[None] + np.outer(np.linspace(0.0, 1.0, k), top - base)
         return L.tube(Pg, lambda t, q: 0.012 + 0.075 * B.smoothstep(0.30, 0.42, t) * (1.15 - 0.75 * t), n_around=6)
-    uv_part(name, V, F, St, lambda st: FOX.colour(st[:, 0], st[:, 1]), node, GR, 0.9, game=g_spike, emis=0.06)
+    uv_part(name, V, F, St, lambda st: FOX.colour(st[:, 0], st[:, 1]), node, GR, 0.9, game=g_spike)
     # the stalk and leaves
     LV, LF, LS = [], [], []
     Vt, Ft = L.tube(base[None] + np.outer(np.linspace(0, 0.98, 12), top - base), 0.008, n_around=8)
@@ -1814,7 +1882,7 @@ INFO_EXTRA = dict(
                                 diameter_over_top_ring=round(2 * (TOWERS["banner"]["R"] + OVER), 2), merlon_tops=TOWERS["banner"]["top"],
                                 roof=TOWERS["banner"]["floor"]),
                     broken=dict(centre_x=TOWERS["broken"]["cx"], diameter=round(2 * TOWERS["broken"]["R"], 2),
-                                diameter_over_top_ring=round(2 * (TOWERS["broken"]["R"] + OVER), 2), highest_stub=TOWERS["broken"]["top"],
+                                diameter_over_top_ring=round(2 * (TOWERS["broken"]["R"] + OVER), 2), highest_stub=max(y for _, _, y in CROWN_BROKEN),
                                 rubble_floor=TOWERS["broken"]["floor"])),
         gate_block=dict(x=[BX0, BX1], z=[ZR, ZF], parapet_merlon_tops=8.15, walkway=WALK_Y),
         passage=dict(width=2 * PW, length=round(ZF - ZR, 2), vaulted_length=round(ZFI - ZRI, 2), height_to_vault_crown=VAULT["crown"],
@@ -1828,9 +1896,11 @@ INFO_EXTRA = dict(
                    "columns at the foot, 4.0 m above their capitals (2.85 m up), 5.62 m to the crown.",
               portcullis=dict(node="portcullis", origin_m=[0.0, PORT_TOP, ZPORT], lowest_point_m=SPIKE_TIP,
                               travel_note="Modelled where his picture has it, stuck part-way down: its spike tips 2.86 m above "
-                                          "the paving. Its origin is the top middle of the lattice (6.2 m up, inside the masonry "
+                                          "the paving. Its origin is the top middle of the lattice (6.2 m up, inside the front wall "
                                           "over the arch), so a game slides it on Y: about -2.9 m brings the tips to the ground "
-                                          "(shut), +2.0 m hides them in the slot (fully up).")),
+                                          "(shut). Raised, its top stays hidden inside the wall up to +0.6 m (the walkway floor, "
+                                          "6.8 m); raised further it would come up through the walkway, so a game lifting it right "
+                                          "out of the opening (about +2.8 m) should hide what rises above 6.8 m.")),
     inside=dict(floor_rect_m=dict(x=[-PW, PW], z=[ZR, ZF], y=0.0), through=True, clear_height_m=VAULT["crown"],
                 note="The gate passage: open at both ends, walked in at the front (+Z) and out at the back (-Z). Its "
                      "vault runs from z 2.2 to -2.3 between the front and rear walls."),
@@ -1856,7 +1926,9 @@ json.dump({p.name: [p.V.min(0).round(2).tolist(), p.V.max(0).round(2).tolist(), 
           open(os.path.join(U4, "parts.json"), "w"), indent=0)
 for p in PARTS:
     p.N = L.vertex_normals(p.V, p.F)
-SIZES = {PS: TEX_BIG, GA: TEX_BIG, TL: TEX_BIG, TH: TEX_BIG, PR: TEX_SMALL, GR: TEX_SMALL}
+# the towers' upper halves (above the string course, seen from 5 m and more below) take the smaller size; the
+# ground set (grass, road, foxgloves) the bigger, since a walker looks down at it all the way
+SIZES = {PS: TEX_BIG, GA: TEX_BIG, TL: TEX_BIG, TH: TEX_SMALL, PR: TEX_SMALL, GR: TEX_BIG}
 SIZES.update({k: int(v) for k, v in json.loads(os.environ.get("U4_SIZES", "{}")).items()})
 mats = []; dens = {}
 for mi, mname in enumerate(MATS):
