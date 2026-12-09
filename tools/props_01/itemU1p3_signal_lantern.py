@@ -23,28 +23,30 @@ HOW HIS PICTURE WAS READ (proposals until he confirms them)
   the frame's lower corners to the top and bottom of the compass ring, a level bar crosses through the ring, and the
   rose is a four-pointed star (each point a ridge) inside the ring with four spikes outside it carrying the points on
   | two hinges on the front face's right post only | riveted cornice 22.3-23.4 cm, wider than the cage | a short ring
-  under the dome (hidden behind the cornice in his picture) | the dome 24.3-28.6 cm: oval (front to back 0.84 of its
+  under the dome (the plain band he painted between the cornice and the dome's holes) | the dome 24.3-28.6 cm: oval (front to back 0.84 of its
   width), nine ribs, a clover hole in each segment (painted dark and sunk) | collar and small cap to 30.2 cm | a
   riveted strap loop on the cap and the big carrying ring standing upright through it, 5.0 cm round; both open (you
   can see through the ring and through the loop where the ring passes).
 - WHERE IT DIFFERS FROM THE FIRST READING: six feet, not four; the bars do not cross in an X through the middle: they
   meet the compass ring at its top and bottom; the star has four separate spikes outside the ring; the dome has nine
   ribs; the arches are round-shouldered with a point, not a simple two-arc gothic arch.
-- PAINT: every point the picture shows takes his colour from there (the glass from purple pixels only, the metal never
-  from strongly purple ones, so a pixel of misfit does not smear one into the other; under the bars the glass colour
-  is carried in from round about). Hidden sides: the back face copies the front face turned half round (so the
+- PAINT: every point the picture shows takes his colour from there (the glass never from bright bronze pixels, the
+  metal never from strongly purple ones, so a pixel of misfit does not smear one into the other; under the bars the
+  glass colour is carried in from round about; his left pane is warm, reflecting the warm light, and stays so). The
+  bake reads his picture again at every texture pixel, so the texture is as sharp as his picture (about 1.3 texture
+  pixels to each of his pixels on everything he shows). Hidden sides: the back face copies the front face turned half round (so the
   chimney and the brightest light show on the front and back panes; the back pane is a copy); the two back-angled
   faces copy the angled face on their own side (the purple light he painted down the right side stays on the right);
   hidden corners copy the front face's corners; the dome's hidden segments copy the front segment; the round collar
   and cap repeat their front sixth all round; hidden feet copy the front foot on their side; tops he could not see
   (he looked up at them) borrow from parts he painted well: the cornice's top from the base's top ledge, the
-  collar's and cap's tops from the plain band of the dome below the collar, the ring under the dome from the dome's
-  foot. Relief: raised where he painted light, pressed in where dark (gently: 0.25 to 2.2 build units; the painted
+  collar's and cap's tops from the plain band of the dome below the collar. The short ring under the dome is the plain
+  band he painted right above the cornice. Relief: raised where he painted light, pressed in where dark (gently: 0.25 to 2.2 build units; the painted
   clover holes 5 to 7 units deep).
 - GLOW: only the glass glows, by how bright he painted it (strongest at the pink-white light low in the front pane);
   no metal glows.
 """
-import os, sys, time, json
+import io, os, sys, time, json
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
@@ -208,8 +210,8 @@ def hexband(hx, prof, rho, step, caps=(True, True), game=False, game_nf=2, axis_
             continue
         r0 = rings[end]; Y = r0[0, 1]
         rad = np.linalg.norm(r0[:, [0, 2]], axis=1).max()
-        if game:
-            svals = np.linspace(1, 0, 3)[1:-1]
+        if game:                                # a ring near the edge: the edge shows, the middle is hidden
+            svals = [1 - 40.0 / rad, 0.5] if rad > 120 else [0.5]
         else:                                   # rings close at the edge (where the cap shows), wider toward the middle
             svals, s, d = [], 1.0, step * 1.5 / rad
             while s - d > 0.04:
@@ -290,7 +292,10 @@ def extrude(sec_fn, ys, caps=(True, True)):
             Fc.append(np.c_[a, cc, b]); Fc.append(np.c_[b, cc, d]); ids_prev = ids
         cid = base + len(lay) * nc
         Fc.append(np.c_[ids_prev, np.full(nc, cid), np.roll(ids_prev, -1)])
-        V = np.r_[V, np.concatenate(lay), c[None]]; F = np.r_[F, np.concatenate(Fc)]
+        Fc = np.concatenate(Fc)
+        if end == 0:                    # the two ends face opposite ways
+            Fc = Fc[:, [0, 2, 1]]
+        V = np.r_[V, np.concatenate(lay), c[None]]; F = np.r_[F, Fc]
     return V, orient_out(V, F, ctr_all)
 
 
@@ -502,7 +507,7 @@ def dome_bump(center, normal, rad, height, step, game):
     ref = np.array([0, 1.0, 0]) if abs(n[1]) < 0.9 else np.array([1.0, 0, 0])
     e1 = L.normalize(np.cross(ref, n)); e2 = np.cross(n, e1)
     V = np.asarray(center, float) + V[:, 0:1] * e1 + V[:, 1:2] * n + V[:, 2:3] * e2
-    return V, F
+    return V, orient_out(V, F, np.asarray(center, float))    # (that frame is mirrored: it turned them inside out)
 
 
 def oval_lathe(prof, ratio_fn, n_theta, rmod=None):
@@ -761,6 +766,13 @@ def merge(meshes):
     return np.concatenate(Vs), np.concatenate(Fs)
 
 
+MIRRORED = {2: 1, 4: 5}          # back-right face = front-right face mirrored front to back; back-left = front-left
+
+
+def mirror_z(V, F):
+    return V * [1.0, 1.0, -1.0], F[:, [0, 2, 1]]
+
+
 def part_specs():
     """Every part: name -> (builder(step, game) -> (V, F), sculpt step, how hidden points are painted, node).
     Hidden points: 'rot' copy the point half a turn round the upright axis (the six-sided body is the same front and
@@ -778,13 +790,17 @@ def part_specs():
                                                 (-24, Y_SILL1)], 3.0, st, caps=(False, False), game=g, game_nf=2), 0.9, "rot", "body")
     for k in range(6):
         S[f"post{k}"] = (lambda st, g, k=k: post_mesh(k, st, g), 1.0, "rot", "body")
+    # the two back-angled faces are built as front-to-back mirrors of the angled faces on their side (their paint is
+    # that mirror, so the arch and rose painted a little left of the middle land on the shapes)
+    face_fns = dict(pane=(pane_mesh, 0.6, "glow"), plate=(plate_mesh, 0.9, "body"), frame=(frame_mesh, 0.8, "body"),
+                    bars=(lambda k, st, g: merge(bars_meshes(k, st, g)), 0.7, "body"),
+                    cring=(compass_ring_mesh, 0.6, "body"), star=(star, 0.6, "body"))
     for k in range(6):
-        S[f"pane{k}"] = (lambda st, g, k=k: pane_mesh(k, st, g), 0.6, "rot", "glow")
-        S[f"plate{k}"] = (lambda st, g, k=k: plate_mesh(k, st, g), 0.9, "rot", "body")
-        S[f"frame{k}"] = (lambda st, g, k=k: frame_mesh(k, st, g), 0.8, "rot", "body")
-        S[f"bars{k}"] = (lambda st, g, k=k: merge(bars_meshes(k, st, g)), 0.7, "rot", "body")
-        S[f"cring{k}"] = (lambda st, g, k=k: compass_ring_mesh(k, st, g), 0.6, "rot", "body")
-        S[f"star{k}"] = (lambda st, g, k=k: star(k, st, g), 0.6, "rot", "body")
+        for nm, (fn, st0, node) in face_fns.items():
+            if k in MIRRORED:
+                S[f"{nm}{k}"] = (lambda st, g, fn=fn, k=k: mirror_z(*fn(MIRRORED[k], st, g)), st0, "rot", node)
+            else:
+                S[f"{nm}{k}"] = (lambda st, g, fn=fn, k=k: fn(k, st, g), st0, "rot", node)
     S["hinges"] = (lambda st, g: merge([(V, F) for _, V, F in hinge_meshes(st, g)]), 0.6, "near", "body")
     S["bolts"] = (lambda st, g: merge(post_bolts(st, g)), 0.6, "rot", "body")
     S["cornice"] = (lambda st, g: hexband(H_CORN, [(-24, Y_CORN0), (-2, Y_CORN0), (0, Y_CORN0 + 2), (0, Y_CORN1 - 3),
@@ -794,7 +810,8 @@ def part_specs():
     def dome_ring(st, g):
         prof = [(DOME_A0 - 30, Y_DR0), (DOME_A0, Y_DR0), (DOME_A0, Y_DR1 - 3), (DOME_A0 - 3, Y_DR1), (DOME_A0 - 14, Y_DR1)]
         pr = np.asarray(prof, float) if g else resample_profile(prof, st)[0]
-        return oval_lathe(pr, lambda Y: np.full_like(Y, DOME_RATIO), 40 if g else int(2 * np.pi * DOME_A0 / st))
+        V, F = oval_lathe(pr, lambda Y: np.full_like(Y, DOME_RATIO), 40 if g else int(2 * np.pi * DOME_A0 / st))
+        return V, orient_hexband(V, F)          # (the lathe turned it inside out: it showed as a dark gap)
     S["dome_ring"] = (dome_ring, 1.0, "domefoot", "body")
     def dome(st, g):
         ys = DOME_PROF[:, 0] if g else np.arange(DOME_PROF[0, 0], DOME_PROF[-1, 0] + 0.01, st)
@@ -891,6 +908,7 @@ FACE_MIN, TOL, DEEP = 0.12, 3.0, 60.0
 # 0.12 (the angled panes are seen slantwise), metal 0.2, the round parts and the dome more, so the purple and cream
 # light he painted along their outlines is not stretched over their sides
 FACE_KIND = {"rot": 0.3, "foot": 0.4, "round": 0.45, "dome": 0.35, "domefoot": 0.35, "ring": 0.2, "strap": 0.2, "near": 0.2}
+LEDGE_FACING = 0.08               # the base's and the rail's tops: seen at a grazing angle, painted all the same
 ROUND_WIN = np.radians(60.0)     # round parts: the front 60 degrees are painted from the picture, then repeated round
 
 
@@ -1106,7 +1124,7 @@ def paint_parts(parts, pic, M, log=print):
         return c, r
 
     def paint_loc(p, V):
-        if group_of(p.name) == "dome":
+        if group_of(p.name) == "dome" and p.name != "dome_ring":     # (the ring under the dome has no ribs)
             phi, rho, A, rt = dome_param(V)
             seg = 2 * np.pi / DOME_RIBS
             base = np.floor((phi - xm[1]) / (len(xm) - 2) / seg * 0)       # (no wrap needed: front ribs only)
@@ -1132,15 +1150,18 @@ def paint_parts(parts, pic, M, log=print):
     # his glass is purple (more blue than green), his metal bronze (less blue than green): where the shapes and the
     # picture disagree by a pixel or two, the glass takes no bronze and the metal no strong purple
     bg = pic[..., 2].astype(np.float32) - pic[..., 1]
+    Lp = lum(pic)
+    # bright bronze (a bar's lit edge a pixel off): never glass. His glass can be warm (the left pane) or nearly black
+    bronze = ((pic[..., 0].astype(np.float32) - pic[..., 2]) > 45) & (Lp > 0.3)
     for g, gi in gid.items():
-        own = (ids == gi) & M & ((bg > 12) if g == "glass" else (bg < 45))
+        own = (ids == gi) & M & (~bronze if g == "glass" else (bg < 45))
         other = others_all & (ids != gi)
-        own = own & ~nd.binary_dilation(other, iterations=5 if g == "glass" else 2)
-        if g == "glass":                # leave out the bars' dark shadows on the glass: much darker than the glass round them
-            Lp = lum(pic); mf_ = own.astype(np.float32)
+        own = own & ~nd.binary_dilation(other, iterations=4 if g == "glass" else 2)
+        if g == "glass":                # leave out the bars' dark shadows on the glass (much darker than the glass round
+            mf_ = own.astype(np.float32)  # them, close to a bar); the chimney's own dark lines stay
             local = nd.gaussian_filter(Lp * mf_, 8) / np.maximum(nd.gaussian_filter(mf_, 8), 1e-3)
-            own &= Lp > 0.72 * local
-            own &= nd.binary_erosion(own, iterations=2)     # and the bright edges of the bars' sides
+            own &= (Lp > 0.72 * local) | ~nd.binary_dilation(other, iterations=10)
+            own &= nd.binary_erosion(own, iterations=1)     # and the bright edges of the bars' sides
         cs, rs = [], []
         for p in parts:
             if group_of(p.name) == g:
@@ -1165,12 +1186,10 @@ def paint_parts(parts, pic, M, log=print):
         N = L.vertex_normals(p.V, p.F); p.N = N
         fmin = FACE_MIN if g == "glass" else FACE_KIND.get(p.kind, 0.2)
         P0, N0 = p.V, N
-        if p.kind == "domefoot":
-            # the ring under the dome hides behind the cornice in his picture: it takes the dome's foot colours
-            phi = np.arctan2(p.V[:, 0], p.V[:, 2] / DOME_RATIO)
-            P0 = dome_point(phi, 343.0 + (p.V[:, 1] - Y_DR0) * 0.5, out=0.0)
-            N0 = L.normalize(np.c_[np.sin(phi), np.full(len(phi), 0.25), np.cos(phi) / DOME_RATIO])
-        direct = seen(P0, N0, g, fmin)
+        fmin_v = fmin
+        if g in ("base", "sill"):       # the ledges he shows from just above (the moss on them): painted from the picture
+            fmin_v = np.where(N0[:, 1] > 0.6, LEDGE_FACING, fmin)
+        direct = seen(P0, N0, g, fmin_v)
         if p.kind == "round":           # only the front window straight from the picture; the rest is turned into it
             th = np.arctan2(p.V[:, 0], p.V[:, 2]) - np.radians(YAW)
             direct &= np.abs(th) <= ROUND_WIN / 2
@@ -1202,6 +1221,13 @@ def paint_parts(parts, pic, M, log=print):
             q = p.V[m_] * [HB_TS.xs / H_CORN.xs, 0, HB_TS.df / H_CORN.df]
             q[:, 1] = Y_TS1; q[:, 2] = np.abs(q[:, 2])
             c2, r2, _ = proj(q); alt.append((m_, "base", np.c_[c2, r2]))
+        if p.name == "dome_ring":       # its top (under the dome's edge, seen only from above): like its front
+            m_ = (N[:, 1] > 0.5) & ~direct
+            V_ = p.V[m_]; phi = np.arctan2(V_[:, 0], V_[:, 2] / DOME_RATIO)
+            q = np.c_[DOME_A0 * np.sin(phi), np.full(len(phi), 0.5 * (Y_DR0 + Y_DR1)), DOME_A0 * DOME_RATIO * np.cos(phi)]
+            q, _ = make_mapfn("domefoot")(q, q * [1, 0, 1])
+            c2, r2, _ = proj(q); alt.append((m_, "dome", np.c_[c2, r2]))
+            hid &= ~m_
         if p.name in ("collar", "cap"):
             m_ = hid & (N[:, 1] > 0.2)
             V_ = p.V[m_]; th = np.arctan2(V_[:, 0], V_[:, 2]); rho = np.hypot(V_[:, 0], V_[:, 2])
@@ -1212,6 +1238,10 @@ def paint_parts(parts, pic, M, log=print):
         if hid.any() and direct.any():
             j = cKDTree(p.V[direct]).query(p.V[hid])[1]
             src[hid] = src[direct][j]
+        # kept for the bake, which reads his picture again at every texture pixel: where each point was painted from
+        p.src_t = src.copy(); p.lay = np.full(len(src), gid[g], np.int16)
+        for m_, g2, s2 in alt:
+            p.src_t[m_] = s2; p.lay[m_] = gid[g2]
         for m_, g2, s2 in alt:          # far-off picture spots, so the seam blending finds and softens their edge
             src[m_] = s2 + 5000.0
         p.src = src; p.vis = direct
@@ -1223,6 +1253,7 @@ def paint_parts(parts, pic, M, log=print):
             p.C[m_] = L.bilinear(layers[g2], s2[:, 0], s2[:, 1])
             disp[m_] = p.relief_amp * L.bilinear(details[g2], s2[:, 0], s2[:, 1])
             p.vis = p.vis & ~m_
+        p.Craw = p.C.copy(); p.V0 = p.V.copy()
         p.smoother = L.seam_smoother(p) if p.kind != "near" else None
         if p.smoother is not None:
             p.C = p.smoother(p.C, 8); disp = p.smoother(disp, 6)
@@ -1288,13 +1319,6 @@ RELIEF = {"base": 2.2, "posts": 1.4, "sill": 1.6, "cornice": 1.4, "dome": 2.0, "
           "frame": 1.0, "rose": 0.6, "glass": 0.25, "collar": 1.2, "cap": 1.4, "strap": 1.0, "ring": 0.9,
           "hinges": 0.8, "bolts": 0.5}
 SINK = {"dome": 7.0, "plate": 5.0}
-# share of the texture per part (by area): the glass and the compass roses get the most, being what he painted best
-TEXEL = {"glass": 2.4, "rose": 2.2, "frame": 1.3, "plate": 1.1, "posts": 1.0, "base": 0.8, "sill": 0.9,
-         "cornice": 0.9, "dome": 1.1, "collar": 1.0, "cap": 1.0, "strap": 1.4, "ring": 1.4,
-         "hinges": 1.4, "bolts": 1.3}
-# the flat tops and bottoms of the base slabs and the cornice are mostly hidden (under the cage, the dome, or on the
-# floor): their share is cut to these fractions (by length; tops, bottoms)
-CAP_SHARE = {"slab_bottom": (0.5, 0.25), "slab_top": (0.5, 0.25), "cornice": (0.6, 0.6)}
 
 
 SCULPT_K = 1.95     # every part's sculpt spacing times this (the glass 1.75): about 2.9 million triangles in all
@@ -1310,12 +1334,468 @@ def build_parts(log=print):
         p = L.Part(nm, V, F, fill="map", budget=0, game=game)
         p.kind, p.node = kind, node
         g = group_of(nm); p.relief_amp = RELIEF.get(g, 1.0); p.sink = SINK.get(g, 0.0)
-        if nm == "dome_ring":           # painted from the dome's plain foot: no pierced holes to sink
+        if nm == "dome_ring":           # a plain band: no pierced holes to sink
             p.relief_amp, p.sink = 1.2, 0.0
         parts.append(p)
     tot = sum(p.ntri for p in parts)
     log(f"  sculpt {tot:,} triangles in {len(parts)} parts")
     return parts
+
+
+# ------------------------------------------------------------------ the texture: copies share, own layout, sharp bake
+TEX = 2048            # colour and glow maps, px (the normal map is written at 1024)
+# share of the texture per part, by area (the glass and the roses a little more: what he painted best)
+TEXEL = {"glass": 1.3, "rose": 1.3, "frame": 1.1, "plate": 1.1, "hinges": 1.2, "bolts": 1.2, "strap": 1.1, "ring": 1.1}
+HID_SHARE = 0.35      # a face his picture does not show and that is no copy (the back feet, the collar's back ...)
+UNSEEN_SHARE = 0.03   # a face nobody can see from outside (inside the cage, under the base, the bars' glass side)
+SHOWN = 0.35          # a game face counts as shown in his picture where this much of it was painted straight from it
+COPY_PX = 3.0         # a hidden face is a copy of a shown one where both were painted from the same spot (to 3 px)
+
+
+def view_basis(az, el):
+    a, e = np.radians(az), np.radians(el)
+    d = np.array([np.sin(a) * np.cos(e), np.sin(e), np.cos(a) * np.cos(e)])
+    up = np.array([0.0, 1.0, 0.0]) if abs(el) < 89 else np.array([0.0, 0.0, -1.0])
+    e1 = L.normalize(np.cross(up, d)); e2 = np.cross(d, e1)
+    return d, e1, e2
+
+
+def seen_from_outside(V, F, res=420, tol=1.5):
+    """Which game faces can be seen at all from outside: drawn with depth from 12 sides at 4 heights (one a little
+    from below) and from straight above. Faces turned to the floor at the very bottom count as unseen."""
+    fn = L.normalize(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]))
+    cen = V[F].mean(1)
+    s = res / np.ptp(V, 0).max()
+    seen = np.zeros(len(F), bool)
+    for az, el in [(az, el) for el in (-10, 8, 30, 55) for az in range(0, 360, 30)] + [(0, 90)]:
+        d, e1, e2 = view_basis(az, el)
+        x = V @ e1 * s; y = V @ e2 * s; z = V @ d
+        xm, ym = x.min() - 2, y.min() - 2; x = x - xm; y = y - ym
+        Wd = int(x.max()) + 4; Hd = int(y.max()) + 4
+        tx, ty, tz = x[F], y[F], z[F]
+        x0 = np.floor(tx.min(1)).astype(np.int64); x1 = np.floor(tx.max(1)).astype(np.int64)
+        y0 = np.floor(ty.min(1)).astype(np.int64); y1 = np.floor(ty.max(1)).astype(np.int64)
+        nx = x1 - x0 + 1; cnt = nx * (y1 - y0 + 1)
+        tri = np.repeat(np.arange(len(F)), cnt)
+        k = np.arange(cnt.sum()) - np.repeat(np.cumsum(cnt) - cnt, cnt)
+        px = x0[tri] + k % nx[tri] + 0.5; py = y0[tri] + k // nx[tri] + 0.5
+        ax, ay, bx, by, cx, cy = tx[tri, 0], ty[tri, 0], tx[tri, 1], ty[tri, 1], tx[tri, 2], ty[tri, 2]
+        den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+        den = np.where(np.abs(den) < 1e-9, 1e-9, den)
+        w0 = ((by - cy) * (px - cx) + (cx - bx) * (py - cy)) / den
+        w1 = ((cy - ay) * (px - cx) + (ax - cx) * (py - cy)) / den
+        ins = (w0 >= 0) & (w1 >= 0) & (w0 + w1 <= 1)
+        tri, w0, w1 = tri[ins], w0[ins], w1[ins]
+        zz = w0 * tz[tri, 0] + w1 * tz[tri, 1] + (1 - w0 - w1) * tz[tri, 2]
+        pix = np.floor(py[ins]).astype(np.int64) * Wd + np.floor(px[ins]).astype(np.int64)
+        order = np.lexsort((-zz, pix)); ps = pix[order]
+        first = order[np.r_[True, ps[1:] != ps[:-1]]]
+        front = fn @ d > 0.02
+        top = tri[first]; seen[top[front[top]]] = True
+        zb = np.full(Hd * Wd, -np.inf); zb[pix[first]] = zz[first]
+        cp = np.floor((cen @ e2) * s - ym).astype(np.int64) * Wd + np.floor((cen @ e1) * s - xm).astype(np.int64)
+        seen |= front & (cen @ d >= zb[np.clip(cp, 0, Hd * Wd - 1)] - tol)      # small faces: their middle shows
+    seen &= ~((fn[:, 1] < -0.9) & (cen[:, 1] < Y_BS0 + 1.0))
+    return seen
+
+
+def shown_share(parts, GV, GF, GL):
+    """How much of each game face his picture shows (painted straight from it): 0..1."""
+    sh = np.zeros(len(GF))
+    bary = np.array([[1 / 3, 1 / 3, 1 / 3], [0.7, 0.15, 0.15], [0.15, 0.7, 0.15], [0.15, 0.15, 0.7]])
+    for li, p in enumerate(parts):
+        fi = np.nonzero(GL == li)[0]
+        if len(fi):
+            Q = np.einsum("kj,fjd->fkd", bary, GV[GF[fi]]).reshape(-1, 3)
+            sh[fi] = p.vis[cKDTree(p.V0).query(Q)[1]].reshape(-1, 4).mean(1)
+    return sh
+
+
+def find_copies(parts, GV, GF, GL, shown, log=print):
+    """Hidden faces painted as a copy of a face his picture shows (half a turn round: the back; mirrored front to back:
+    the back-angled faces; whole dome segments round: the dome's back) use that face's texture instead of their own.
+    A face counts as a copy only where both were painted from the same spot of his picture."""
+    q = np.round(GV / 0.01).astype(np.int64)
+    _, cid = np.unique(q, axis=0, return_inverse=True); cid = cid.ravel()
+    cpos = np.zeros((cid.max() + 1, 3)); cpos[cid] = GV
+    ctree = cKDTree(cpos)
+    grp = np.array([group_of(parts[l].name) for l in GL])
+    gtrees = {}
+    for g in set(grp.tolist()):
+        ps = [p for p in parts if group_of(p.name) == g]
+        gtrees[g] = (cKDTree(np.concatenate([p.V0 for p in ps])), np.concatenate([p.src_t for p in ps]),
+                     np.concatenate([p.lay for p in ps]))
+    def src_at(g, X):
+        tr, S_, Ly = gtrees[g]
+        d, j = tr.query(X, k=4)
+        w = 1 / np.maximum(d, 1e-6); w /= w.sum(1, keepdims=True)
+        return np.einsum("ij,ijk->ik", w, S_[j]), Ly[j[:, 0]]
+    is_src = shown >= SHOWN
+    cand = np.nonzero(~is_src)[0]
+    faces_of = {}
+    for f in np.nonzero(is_src)[0]:
+        for c_ in cid[GF[f]]:
+            faces_of.setdefault(int(c_), []).append(int(f))
+    fcid = cid[GF]
+    def twin_faces(jrow, ym):
+        """The shown faces holding the most of these mapped corners (all three, or two: the other half of a square
+        cut the other way), nearest the mapped middle first."""
+        opts = []
+        for f in set(faces_of.get(int(jrow[0]), []) + faces_of.get(int(jrow[1]), []) + faces_of.get(int(jrow[2]), [])):
+            k_ = len(set(fcid[f].tolist()) & set(jrow.tolist()))
+            if k_ >= 2:
+                opts.append((-k_, float(np.linalg.norm(GV[GF[f]].mean(0) - ym)), f))
+        return [f for _, _, f in sorted(opts)]
+    samp = np.array([[1 / 3, 1 / 3, 1 / 3], [0.6, 0.2, 0.2], [0.2, 0.6, 0.2], [0.2, 0.2, 0.6]])
+    def covered_by(Ytri, faces):
+        """The shown faces under the mapped face (its middle and three points toward its corners), or None if some
+        of it lies on no shown face (there the texture holds nothing of the twin)."""
+        out = set()
+        for q_ in samp @ Ytri:
+            hit_ = None
+            for f in faces:
+                A_, B_, C_ = GV[GF[f]]
+                n_ = np.cross(B_ - A_, C_ - A_); nn = np.linalg.norm(n_)
+                if nn < 1e-12 or abs((q_ - A_) @ n_) / nn > 0.5:
+                    continue
+                v0, v1, v2 = B_ - A_, C_ - A_, q_ - A_
+                d00, d01, d11, d20, d21 = v0 @ v0, v0 @ v1, v1 @ v1, v2 @ v0, v2 @ v1
+                dn = d00 * d11 - d01 * d01
+                bv = (d11 * d20 - d01 * d21) / dn; bw = (d00 * d21 - d01 * d20) / dn
+                if min(1 - bv - bw, bv, bw) > -0.02:
+                    hit_ = f; break
+            if hit_ is None:
+                return None
+            out.add(hit_)
+        return sorted(out)
+    bary = np.array([[1 / 3, 1 / 3, 1 / 3], [0.7, 0.15, 0.15], [0.15, 0.7, 0.15], [0.15, 0.15, 0.7]])
+    seg = 2 * np.pi / DOME_RIBS
+    def dome_shift(k):
+        def T(X):
+            phi, rho, A, rt = dome_param(X)
+            return dome_set_phi(X, phi - k * seg, rho, A, rt)
+        return T
+    trans = [("turned", lambda X: X * [-1.0, 1.0, -1.0], None), ("mirrored", lambda X: X * [1.0, 1.0, -1.0], None)]
+    trans += [(f"dome{k}", dome_shift(k), "dome") for k in range(1, DOME_RIBS)]
+    src = -np.ones(len(GF), np.int64); scid = -np.ones((len(GF), 3), np.int64); err = np.full(len(GF), np.inf)
+    kind = np.full(len(GF), "", object); twins = {}
+    for nm, T, only in trans:
+        c = cand if only is None else cand[grp[cand] == only]
+        if not len(c):
+            continue
+        X = GV[GF[c]]; Y = T(X.reshape(-1, 3)).reshape(-1, 3, 3)
+        d, j = ctree.query(Y.reshape(-1, 3)); d = d.reshape(-1, 3); j = j.reshape(-1, 3)
+        hit = (d < 0.05).all(1)
+        tw = [twin_faces(j[i], Y[i].mean(0)) if hit[i] else [] for i in range(len(c))]
+        s_ = np.array([t_[0] if t_ else -1 for t_ in tw], np.int64)
+        ok = hit & (s_ >= 0)
+        ok[ok] &= grp[s_[ok]] == grp[c[ok]]
+        e = np.full(len(c), np.inf)
+        for g in set(grp[c[ok]].tolist()):
+            m = np.nonzero(ok & (grp[c] == g))[0]
+            P = np.einsum("kj,fjd->fkd", bary, X[m]).reshape(-1, 3)
+            a, la = src_at(g, P); b, lb = src_at(g, T(P))
+            de = np.linalg.norm(a - b, axis=1); de[la != lb] = 1e9
+            e[m] = de.reshape(-1, 4).max(1)
+        better = (e < COPY_PX) & (e < err[c])
+        covers = {}
+        for i in np.nonzero(better)[0]:             # the copy's whole place must lie on shown (baked) faces
+            cov_ = covered_by(Y[i], tw[i])
+            if cov_ is None:
+                better[i] = False
+            else:
+                covers[i] = cov_
+        cb = c[better]
+        src[cb] = s_[better]; scid[cb] = j[better]; err[cb] = e[better]; kind[cb] = nm
+        for i in np.nonzero(better)[0]:
+            twins[int(c[i])] = (tw[i], covers[i])
+    names, counts = np.unique(kind[src >= 0], return_counts=True)
+    log(f"  hidden faces sharing a shown face's texture: {int((src >= 0).sum())} of {len(cand)} "
+        f"({', '.join(f'{n} {c}' for n, c in zip(names, counts))})")
+    return src, scid, cid, twins
+
+
+def own_layout(GV, GF, own, w_face, cls, size, pad=4):
+    """Texture places for the faces that have their own: xatlas cuts them into pieces (never across a change of
+    share), then packs the pieces, each scaled by its share (the shares go in through the positions)."""
+    import xatlas, scipy.sparse as sp
+    fi = np.nonzero(own)[0]; F = GF[fi]
+    key = np.c_[F.ravel(), np.repeat(cls[fi], 3)]
+    uk, inv = np.unique(key, axis=0, return_inverse=True)
+    V1 = GV[uk[:, 0]] + np.c_[5000.0 * uk[:, 1], np.zeros(len(uk)), np.zeros(len(uk))]
+    F1 = inv.reshape(-1, 3)
+    at = xatlas.Atlas(); at.add_mesh(V1.astype(np.float32), F1.astype(np.uint32))
+    po = xatlas.PackOptions(); po.resolution = 1024; po.padding = 2
+    at.generate(xatlas.ChartOptions(), po)
+    vm1, idx1, uv1 = at[0]; vm1 = vm1.astype(np.int64); idx1 = idx1.astype(np.int64)
+    nv = len(vm1)
+    A = sp.coo_matrix((np.ones(3 * len(idx1)), (idx1.ravel(), idx1[:, [1, 2, 0]].ravel())), shape=(nv, nv))
+    nch, vlab = sp.csgraph.connected_components(A, directed=False)
+    flab = vlab[idx1[:, 0]]
+    cw = np.zeros(nch); np.maximum.at(cw, flab, w_face[fi])
+    P = V1[vm1] - np.c_[5000.0 * uk[vm1, 1], np.zeros(nv), np.zeros(nv)]
+    cc = np.zeros((nch, 3)); np.add.at(cc, vlab, P); cc /= np.bincount(vlab, minlength=nch)[:, None]
+    P = cc[vlab] + (P - cc[vlab]) * np.sqrt(cw)[vlab, None] + np.c_[4000.0 * vlab, np.zeros(nv), np.zeros(nv)]
+    at2 = xatlas.Atlas(); at2.add_mesh(P.astype(np.float32), idx1.astype(np.uint32), uvs=uv1.astype(np.float32))
+    co = xatlas.ChartOptions(); co.use_input_mesh_uvs = True
+    po = xatlas.PackOptions(); po.resolution = size; po.padding = pad; po.bilinear = True; po.bruteForce = True
+    at2.generate(co, po)
+    vm2, idx2, uv2 = at2[0]
+    return fi, uk[vm1[vm2.astype(np.int64)], 0], idx2.astype(np.int64), uv2.astype(np.float64)
+
+
+def share_layout(parts, GV, GF, GL, size, log=print):
+    """The whole texture layout: shown faces get a full share, hidden ones a small share, copies their twin's place.
+    Returns (vmap, idx, uv) like lib17.uv_layout, and which faces have their own place (the ones to bake)."""
+    import scipy.sparse as sp
+    shown = shown_share(parts, GV, GF, GL)
+    seen = seen_from_outside(GV, GF)
+    src, scid, cid, twins = find_copies(parts, GV, GF, GL, shown, log=log)
+    tx = np.array([TEXEL.get(group_of(parts[l].name), 1.0) for l in GL])
+    w_face = tx * np.where(shown >= SHOWN, 1.0, np.where(seen, HID_SHARE, UNSEEN_SHARE))
+    cls = (GL.astype(np.int64) * 4 + np.where(shown >= SHOWN, 0, np.where(seen, 1, 2)))
+    log(f"  faces: {int((shown >= SHOWN).sum())} shown in his picture, {int(((shown < SHOWN) & seen).sum())} hidden "
+        f"but seen from some side, {int((~seen).sum())} never seen from outside")
+    for attempt in range(3):
+        own = src < 0
+        fi, vmap1, idx1, uv1 = own_layout(GV, GF, own, w_face, cls, size)
+        pos = -np.ones(len(GF), np.int64); pos[fi] = np.arange(len(fi))
+        nv = len(vmap1)
+        A = sp.coo_matrix((np.ones(3 * len(idx1)), (idx1.ravel(), idx1[:, [1, 2, 0]].ravel())), shape=(nv, nv))
+        _, vlab = sp.csgraph.connected_components(A, directed=False)
+        chart = vlab[idx1[:, 0]]
+        table = {}
+        for f in range(len(fi)):
+            for jj in range(3):
+                table.setdefault((int(chart[f]), int(cid[GF[fi[f], jj]])), []).append(int(idx1[f, jj]))
+        cps = np.nonzero(src >= 0)[0]
+        new_v, new_uv, cidx, fail = [], [], np.zeros((len(cps), 3), np.int64), []
+        for n_, c in enumerate(cps):
+            row = []
+            tws, cover = twins[int(c)]
+            for tf in tws:                                  # the twin, else a neighbour in the same texture piece
+                f = pos[tf]
+                if f < 0:
+                    continue
+                ch = int(chart[f]); uvc = uv1[idx1[f]].mean(0); row = []
+                if any(pos[x] < 0 or int(chart[pos[x]]) != ch for x in cover):
+                    continue
+                for jj in range(3):
+                    opts = table.get((ch, int(scid[c, jj])))
+                    if not opts:
+                        break
+                    o = opts[int(np.argmin(np.linalg.norm(uv1[opts] - uvc, axis=1)))] if len(opts) > 1 else opts[0]
+                    row.append(uv1[o])
+                if len(row) == 3:
+                    break
+            if len(row) < 3:
+                fail.append(c); continue
+            for jj in range(3):
+                cidx[n_, jj] = nv + len(new_v); new_v.append(GF[c, jj]); new_uv.append(row[jj])
+        if fail:
+            log(f"  {len(fail)} copied faces found no single texture piece of their twin: they get their own")
+            src[np.array(fail)] = -1
+            continue
+        break
+    idx = np.zeros((len(GF), 3), np.int64); idx[fi] = idx1
+    vmap = np.r_[vmap1, np.array(new_v, np.int64)]; uv = np.r_[uv1, np.array(new_uv).reshape(-1, 2)]
+    idx[cps] = cidx
+    # weld the copies' new points (same point, same place in the texture)
+    key = np.c_[vmap, np.round(uv * 1e6)]
+    _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    inv = inv.ravel()
+    vmap, uv, idx = vmap[first], uv[first], inv[idx]
+    return (vmap, idx, uv), src < 0, dict(shown=shown, seen=seen, w_face=w_face)
+
+
+def pull_push(img, m):
+    """Fill where m is False with a soft spread of the colours round about (cheap for the JPEG)."""
+    a = img.astype(np.float32) * m[..., None]; w = m.astype(np.float32)
+    A, Wt = [a], [w]
+    while A[-1].shape[0] > 1:
+        x, ww = A[-1], Wt[-1]; h, wd = x.shape[0] // 2, x.shape[1] // 2
+        A.append(x.reshape(h, 2, wd, 2, -1).sum((1, 3))); Wt.append(ww.reshape(h, 2, wd, 2).sum((1, 3)))
+    cur = A[-1] / np.maximum(Wt[-1], 1e-6)[..., None]
+    for lvl in range(len(A) - 2, -1, -1):
+        up = np.repeat(np.repeat(cur, 2, 0), 2, 1)
+        ww = Wt[lvl][..., None]
+        cur = np.where(ww > 0, A[lvl] / np.maximum(ww, 1e-6), up)
+    out = img.astype(np.float32).copy()
+    soft = np.stack([nd.gaussian_filter(cur[..., c], 3) for c in range(cur.shape[2])], -1)
+    out[~m] = soft[~m]
+    return out
+
+
+def bake_sharp(parts, GV, GF, GL, layout, own, layer_list, size, log=print):
+    """Like lib17.bake, but each texture pixel finds its sculpt triangle and, where the three corners were painted
+    from one stretch of his picture, reads his picture there itself (full sharpness, not the sculpt's spacing); the
+    seam blending of the sculpt is carried over. Normals and relief come from the sculpt. Only faces with their own
+    texture place are baked (copies use their twin's)."""
+    vmap, idx, uv = layout
+    GN = L.vertex_normals(GV, GF)
+    V2 = GV[vmap]; N2 = GN[vmap]; F2 = idx
+    W = H = size
+    px = uv[:, 0] * W; py = (1 - uv[:, 1]) * H
+    idimg = Image.new("I", (W, H), -1); dr = ImageDraw.Draw(idimg)
+    for t in np.nonzero(own)[0]:
+        a, b, c = F2[t]
+        dr.polygon([(px[a], py[a]), (px[b], py[b]), (px[c], py[c])], fill=int(t))
+    tid = np.asarray(idimg, np.int64).copy()
+    cov = tid >= 0
+    gi = nd.distance_transform_edt(~cov, return_distances=True, return_indices=True)
+    grow = (gi[0] <= 1.5) & ~cov
+    tid[grow] = tid[gi[1][0][grow], gi[1][1][grow]]
+    cov = tid >= 0
+    rr, cc = np.nonzero(cov); t = tid[rr, cc]; tri = F2[t]
+    x = cc + 0.5; y = rr + 0.5
+    ax, ay = px[tri[:, 0]], py[tri[:, 0]]; bx, by = px[tri[:, 1]], py[tri[:, 1]]; cx, cy = px[tri[:, 2]], py[tri[:, 2]]
+    den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+    den = np.where(np.abs(den) < 1e-12, 1e-12, den)
+    w0 = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / den
+    w1 = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / den
+    w0 = np.clip(w0, -0.5, 1.5); w1 = np.clip(w1, -0.5, 1.5); w2 = 1 - w0 - w1
+    P = w0[:, None] * V2[tri[:, 0]] + w1[:, None] * V2[tri[:, 1]] + w2[:, None] * V2[tri[:, 2]]
+    Nn = L.normalize(w0[:, None] * N2[tri[:, 0]] + w1[:, None] * N2[tri[:, 1]] + w2[:, None] * N2[tri[:, 2]])
+    e1 = V2[F2[:, 1]] - V2[F2[:, 0]]; e2 = V2[F2[:, 2]] - V2[F2[:, 0]]
+    d1 = uv[F2[:, 1]] - uv[F2[:, 0]]; d2 = uv[F2[:, 2]] - uv[F2[:, 0]]
+    r = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]
+    r = np.where(np.abs(r) < 1e-14, 1e-14, r)
+    Tf = (e1 * d2[:, 1:2] - e2 * d1[:, 1:2]) / r[:, None]
+    Bf = (e2 * d1[:, 0:1] - e1 * d2[:, 0:1]) / r[:, None]
+    T = L.normalize(Tf[t] - Nn * np.einsum("ij,ij->i", Tf[t], Nn)[:, None])
+    B = L.normalize(Bf[t] - Nn * np.einsum("ij,ij->i", Bf[t], Nn)[:, None])
+    col = np.zeros((len(t), 3)); nrm = np.zeros((len(t), 3)); emi = np.zeros(len(t))
+    lab = GL[t]; n_pic = 0
+    for li, p in enumerate(parts):
+        s = np.nonzero(lab == li)[0]
+        if not len(s):
+            continue
+        tree = cKDTree(p.V0[p.F].mean(1))
+        for ch in np.array_split(s, int(np.ceil(len(s) / 250000))):
+            Q = P[ch]
+            _, cand = tree.query(Q, k=6)
+            A_ = p.V0[p.F[cand, 0]]; B_ = p.V0[p.F[cand, 1]]; C_ = p.V0[p.F[cand, 2]]
+            v0 = B_ - A_; v1 = C_ - A_; v2 = Q[:, None] - A_
+            d00 = (v0 * v0).sum(-1); d01 = (v0 * v1).sum(-1); d11 = (v1 * v1).sum(-1)
+            d20 = (v2 * v0).sum(-1); d21 = (v2 * v1).sum(-1)
+            dn = d00 * d11 - d01 ** 2; dn = np.where(np.abs(dn) < 1e-12, 1e-12, dn)
+            bv = (d11 * d20 - d01 * d21) / dn; bw = (d00 * d21 - d01 * d20) / dn
+            Bc = np.clip(np.stack([1 - bv - bw, bv, bw], -1), 0, None)
+            Bc /= np.maximum(Bc.sum(-1, keepdims=True), 1e-9)
+            Qc = Bc[..., 0:1] * A_ + Bc[..., 1:2] * B_ + Bc[..., 2:3] * C_
+            best = np.linalg.norm(Qc - Q[:, None], axis=-1).argmin(1); ar = np.arange(len(Q))
+            vv = p.F[cand[ar, best]]; wts = Bc[ar, best]
+            out = np.einsum("ij,ijk->ik", wts, p.C[vv])
+            S3 = p.src_t[vv]; L3 = p.lay[vv]; Vv = p.V0[vv]
+            edge = np.linalg.norm(Vv - Vv[:, [1, 2, 0]], axis=2).max(1)
+            ds = np.linalg.norm(S3 - S3[:, [1, 2, 0]], axis=2).max(1)
+            ok = (L3[:, 0] == L3[:, 1]) & (L3[:, 1] == L3[:, 2]) & (ds <= 1.8 * edge + 2.5)
+            sr = np.einsum("ij,ijk->ik", wts, S3)
+            corr = np.einsum("ij,ijk->ik", wts, p.C[vv] - p.Craw[vv])
+            for l in np.unique(L3[ok, 0]):
+                m = ok & (L3[:, 0] == l)
+                out[m] = L.bilinear(layer_list[l], sr[m, 0], sr[m, 1]) + corr[m]
+            col[ch] = out; n_pic += int(ok.sum())
+            nrm[ch] = L.normalize(np.einsum("ij,ijk->ik", wts, p.N[vv]))
+            if p.name.startswith("pane"):
+                emi[ch] = np.clip((lum(np.clip(out, 0, 255)) - 0.12) / 0.6, 0, 1) ** 1.1
+    log(f"  bake: {n_pic / len(t) * 100:.0f}% of the texture read straight from his picture")
+    tn = np.c_[np.einsum("ij,ij->i", nrm, T), np.einsum("ij,ij->i", nrm, B), np.einsum("ij,ij->i", nrm, Nn)]
+    tn[:, 2] = np.maximum(tn[:, 2], 0.05); tn = L.normalize(tn)
+    cimg = np.zeros((H, W, 3), np.float32); nimg = np.zeros((H, W, 3), np.float32); eimg = np.zeros((H, W), np.float32)
+    cimg[rr, cc] = col; nimg[rr, cc] = tn * 0.5 + 0.5; eimg[rr, cc] = emi
+    # 8 px round every piece copied outward (so mip-maps never mix in the fill), the rest a soft fill
+    dist, ind = nd.distance_transform_edt(~cov, return_indices=True)
+    near = dist <= 8
+    cimg = np.where(near[..., None], cimg[ind[0], ind[1]], 0); nimg = np.where(near[..., None], nimg[ind[0], ind[1]], 0)
+    eimg = np.where(near, eimg[ind[0], ind[1]], 0)
+    cimg = pull_push(cimg, near); nimg = pull_push(nimg, near)
+    cimg = np.clip(cimg, 0, 255).astype(np.uint8)
+    nimg = np.clip(nimg * 255, 0, 255).astype(np.uint8)
+    emap = np.clip(cimg.astype(np.float32) * eimg[..., None], 0, 255).astype(np.uint8) if eimg.max() > 0 else None
+    return dict(V=V2, N=N2, F=F2, uv=uv, color=cimg, normal=nimg, emissive=emap, coverage=cov.mean(), cover=cov)
+
+
+def texel_report(parts, g, GV, GF, GL, own, info, size, log=print):
+    """Texture pixels per picture pixel on the faces his picture shows (his picture: D/(D - depth) px per unit)."""
+    uv, idx = g["uv"], g["F"]
+    U = uv * size; a = U[idx[:, 1]] - U[idx[:, 0]]; b = U[idx[:, 2]] - U[idx[:, 0]]
+    ta = np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]) / 2
+    A3 = np.linalg.norm(np.cross(GV[GF[:, 1]] - GV[GF[:, 0]], GV[GF[:, 2]] - GV[GF[:, 0]]), axis=1) / 2
+    zc = to_cam(GV[GF].mean(1))[:, 2]
+    ppu = D / (D - zc)
+    dens = np.sqrt(ta / np.maximum(A3, 1e-9)) / ppu
+    out = {}
+    for nm, m in (("front face", np.isin(GL, [i for i, p in enumerate(parts) if p.name.endswith("0") and
+                                               group_of(p.name) in ("glass", "rose", "frame", "plate")])),
+                  ("base", np.isin(GL, [i for i, p in enumerate(parts) if group_of(p.name) == "base"])),
+                  ("posts", np.isin(GL, [i for i, p in enumerate(parts) if group_of(p.name) == "posts"])),
+                  ("dome", np.isin(GL, [i for i, p in enumerate(parts) if group_of(p.name) == "dome"])),
+                  ("cornice", np.isin(GL, [i for i, p in enumerate(parts) if group_of(p.name) == "cornice"])),
+                  ("all shown", np.ones(len(GF), bool))):
+        mm = m & own & (info["shown"] >= SHOWN) & (A3 > 1)
+        if mm.any():
+            w = A3[mm]
+            out[nm] = round(float((dens[mm] * w).sum() / w.sum()), 2)
+    hid = own & (info["shown"] < SHOWN) & info["seen"]
+    out["hidden, seen from a side"] = round(float((dens[hid] * A3[hid]).sum() / max(A3[hid].sum(), 1e-9)), 2)
+    log(f"  texture px per picture px: {out}")
+    return out
+
+
+def write_glb(path, g, GL, title, groups, normal_px=1024, jpeg_q=(85, 80), extras=None):
+    """lib17.write_glb_nodes with 16-bit indices (each node has fewer than 65,536 points), to keep the file small
+    with 2048 px colour and glow maps."""
+    import pygltflib as G
+    V = g["V"].astype(np.float32); N = L.normalize(g["N"]).astype(np.float32)
+    UV = np.c_[g["uv"][:, 0], 1 - g["uv"][:, 1]].astype(np.float32)
+    F = g["F"]; GL = np.asarray(GL); blobs = []
+    def add(b):
+        off = sum(len(x) for x in blobs); blobs.append(b + b"\0" * ((-len(b)) % 4)); return off, len(b)
+    views, accs, meshes, nodes = [], [], [], []
+    def acc_for(arr, tgt, typ, ct, mm=False):
+        off, ln = add(arr.tobytes())
+        views.append(G.BufferView(buffer=0, byteOffset=off, byteLength=ln, target=tgt))
+        a = G.Accessor(bufferView=len(views) - 1, componentType=ct, count=len(arr), type=typ)
+        if mm:
+            a.min = arr.min(0).tolist(); a.max = arr.max(0).tolist()
+        accs.append(a); return len(accs) - 1
+    for name, idx in groups.items():
+        sel = np.isin(GL, idx)
+        f = F[sel]; used = np.unique(f); remap = -np.ones(len(V), np.int64); remap[used] = np.arange(len(used))
+        assert len(used) < 65536
+        a0 = acc_for(np.ascontiguousarray(V[used]), 34962, "VEC3", 5126, mm=True)
+        a1 = acc_for(np.ascontiguousarray(N[used]), 34962, "VEC3", 5126)
+        a2 = acc_for(np.ascontiguousarray(UV[used]), 34962, "VEC2", 5126)
+        a3 = acc_for(remap[f].astype(np.uint16).ravel(), 34963, "SCALAR", 5123)
+        meshes.append(G.Mesh(name=name, primitives=[G.Primitive(attributes=G.Attributes(POSITION=a0, NORMAL=a1, TEXCOORD_0=a2),
+                                                               indices=a3, material=0)]))
+        nodes.append(G.Node(mesh=len(meshes) - 1, name=name))
+    images, textures = [], []
+    def add_img(arr, q):
+        b = io.BytesIO(); Image.fromarray(arr).save(b, "JPEG", quality=q, subsampling=2)
+        off, ln = add(b.getvalue())
+        views.append(G.BufferView(buffer=0, byteOffset=off, byteLength=ln))
+        images.append(G.Image(bufferView=len(views) - 1, mimeType="image/jpeg"))
+        textures.append(G.Texture(source=len(images) - 1, sampler=0)); return len(textures) - 1
+    nrm = g["normal"]
+    if normal_px and normal_px < nrm.shape[0]:
+        nrm = np.asarray(Image.fromarray(nrm).resize((normal_px, normal_px), Image.LANCZOS))
+    tc = add_img(g["color"], jpeg_q[0]); tn = add_img(nrm, jpeg_q[1])
+    mat = G.Material(name=title, pbrMetallicRoughness=G.PbrMetallicRoughness(
+        baseColorTexture=G.TextureInfo(index=tc), metallicFactor=0.0, roughnessFactor=0.72),
+        normalTexture=G.NormalMaterialTexture(index=tn, scale=1.0), doubleSided=False)
+    if g.get("emissive") is not None:
+        te = add_img(g["emissive"], jpeg_q[0])
+        mat.emissiveTexture = G.TextureInfo(index=te); mat.emissiveFactor = [1.0, 1.0, 1.0]
+    root = G.Node(name=title, children=list(range(1, len(nodes) + 1)), extras=extras or {})
+    gl = G.GLTF2(scene=0, scenes=[G.Scene(nodes=[0])], nodes=[root] + nodes, meshes=meshes, materials=[mat],
+                 accessors=accs, bufferViews=views, buffers=[G.Buffer(byteLength=sum(len(x) for x in blobs))],
+                 images=images, textures=textures,
+                 samplers=[G.Sampler(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)],
+                 asset=G.Asset(version="2.0", generator="Fantasy Item Modeling Resource props_01"))
+    gl.set_binary_blob(b"".join(blobs)); gl.save_binary(path)
+    return os.path.getsize(path)
 
 
 def main():
@@ -1351,22 +1831,12 @@ def main():
         Image.fromarray(np.concatenate([img, rp], 1)).save(f"{SCR}/dbg_reproj.png")
         dbg_views(parts, f"{SCR}/dbg_paint_top.png", angles=(0, 90, 180, 270), elev=50.0)
     GV, GF, GL = L.build_game(parts, log=lambda *a: None)
-    GW = GV.copy()
-    for li, p in enumerate(parts):
-        sel = np.unique(GF[GL == li])
-        c = GV[sel].mean(0); GW[sel] = c + (GV[sel] - c) * np.sqrt(TEXEL.get(group_of(p.name), 1.0))
-    fnY = L.normalize(np.cross(GV[GF[:, 1]] - GV[GF[:, 0]], GV[GF[:, 2]] - GV[GF[:, 0]]))[:, 1]
-    for li, p in enumerate(parts):
-        if p.name not in CAP_SHARE:
-            continue
-        tri = GL == li
-        for sgn, fac in zip((1, -1), CAP_SHARE[p.name]):
-            m = tri & (fnY * sgn > 0.95)
-            vs = np.setdiff1d(np.unique(GF[m]), np.unique(GF[tri & ~m]))     # (corners split, so caps stand alone)
-            if len(vs):
-                c = GW[vs].mean(0); GW[vs] = c + (GW[vs] - c) * fac
-    layout = L.uv_layout(GW, GF, 1024)
-    g = L.bake(parts, GV, GF, GL, 1024, layout=layout)
+    layout, own, tinfo = share_layout(parts, GV, GF, GL, TEX)
+    layer_list = [None] * len(gid)
+    for g_, i_ in gid.items():
+        layer_list[i_] = layers[g_]
+    g = bake_sharp(parts, GV, GF, GL, layout, own, layer_list, TEX)
+    dens = texel_report(parts, g, GV, GF, GL, own, tinfo, TEX)
     print(f"  game {len(GF):,} triangles, texture covered {g['coverage'] * 100:.0f}%")
     Y_top = RING["y"] + RING["R"] + RING["r"]
     scale = HEIGHT_M / (Y_top - Y_FOOT0)
@@ -1406,7 +1876,7 @@ def main():
         view_note="his picture is a perspective view from eye level at the compass roses: the base is seen a little "
                   "from above, the cornice and dome a little from below",
         pic_view=dict(tilt=4.0))
-    kb = L.write_glb_nodes(path, g2, GL, TITLE, groups, normal_px=1024) / 1024
+    kb = write_glb(path, g2, GL, TITLE, groups, normal_px=1024) / 1024
     bb = g2["V"].max(0) - g2["V"].min(0)
     node_tris = {k: int(np.isin(GL, v).sum()) for k, v in groups.items()}
     info = dict(id=NAME, name=TITLE, group="props", file=NAME + ".glb", sculpt_triangles=int(tot),
@@ -1419,7 +1889,8 @@ def main():
     if g.get("emissive") is not None:
         Image.fromarray(g["emissive"]).save(os.path.join(SCR, "atlas_glow.jpg"), quality=90)
     per = {p.name: [int(p.ntri), int(p.game_tris)] for p in parts}
-    json.dump(dict(info=info, parts=per), open(os.path.join(SCR, "build.json"), "w"), indent=1)
+    json.dump(dict(info=info, parts=per, texture_px_per_picture_px=dens, texture_used=round(float(g["coverage"]), 3)),
+              open(os.path.join(SCR, "build.json"), "w"), indent=1)
     print({k: info[k] for k in ("sculpt_triangles", "triangles", "node_triangles", "kb", "size_m", "seconds")})
     print({k: extra[k] for k in ("top_point", "hang_point", "glow_center", "glow_radius_m", "glow_color")})
 
