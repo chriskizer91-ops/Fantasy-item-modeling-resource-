@@ -11,6 +11,7 @@ triangles) with colour and surface detail baked from a 1 to 4 million triangle s
 | --- | --- | ---: | ---: |
 | [Fantasy Weapons](collections/fantasy-weapons/) | Knives, daggers, swords, axes, spears and magic weapons; realistic swords, knives, spears, pikes and staffs; Bog Oak Knife variants; two weapons designed in words, with no picture; his own extra designs, several faceted | 47 of 76 | 21 |
 | [Ritual Items](collections/ritual-items/) | Ritual knives and scythes, bangles, necklaces, a ring, a bell, altar pieces | 17 of 17 | 17 |
+| [Altar Pieces and Places](collections/altar-pieces-and-places/) | Candle arrangements, charms and books for altars; the outsides and insides of nomad tents and ruins, with their props. The first prop models are three lanterns | 34 of 48 | 3 |
 
 Each collection folder has the same layout:
 
@@ -33,8 +34,9 @@ collections/<collection>/
   [`tools/items_01_17/`](tools/items_01_17/) (ritual items), [`tools/fantasy_weapons_01/`](tools/fantasy_weapons_01/)
   (the first weapons), [`tools/fantasy_weapons_02/`](tools/fantasy_weapons_02/) (spear, glaive, axe, staff),
   [`tools/fantasy_weapons_03/`](tools/fantasy_weapons_03/) (two weapons built from words, with no picture),
-  [`tools/fantasy_weapons_04/`](tools/fantasy_weapons_04/) (nine knives) and
-  [`tools/fantasy_weapons_05/`](tools/fantasy_weapons_05/) (four faceted weapons).
+  [`tools/fantasy_weapons_04/`](tools/fantasy_weapons_04/) (nine knives),
+  [`tools/fantasy_weapons_05/`](tools/fantasy_weapons_05/) (four faceted weapons) and
+  [`tools/props_01/`](tools/props_01/) (three lanterns: objects that are not flat).
 - **Decisions so far:** [`docs/decisions.md`](docs/decisions.md). **Where the work stands:** [`docs/HANDOFF.md`](docs/HANDOFF.md).
 - **After adding pictures or models:** update the collection's `catalog.csv`, then run
   `python3 tools/build_index.py` to rebuild `index.json`, the galleries and the contact sheets.
@@ -42,7 +44,8 @@ collections/<collection>/
 ## Effects: one model, many looks
 
 [`effects/weapon-effects.js`](effects/) draws live effects on top of any weapon model in three.js (Shadow, and Fate:
-purple-black energy charging up). The models stay plain; the looks are code, so one GLB has many looks.
+purple-black energy charging up). The models stay plain; the looks are code, so one GLB has many looks. Objects such
+as lanterns have their own page with the same looks, a light that can be put out, and a sway for what hangs.
 
 ## Using the models
 
@@ -50,7 +53,8 @@ GLB files open in any glTF viewer, Blender, three.js, Godot, Unity (with a glTF 
 world metres. Blades have their origin at the middle of the grip with the blade pointing up (+Y). Each collection's
 `models/manifest.json` and `REPORT.md` give the size, origin and triangle counts of every model. Fantasy Weapons GLBs
 keep the blade as its own node (`blade`, the rest `hilt`, a hanging charm `charm`) for live effects; their manifest
-gives the blade's base and tip points.
+gives the blade's base and tip points. Props (in `collections/altar-pieces-and-places/models/props/`) stand on their base or hang
+from their hang point, with parts named `body`, `glow`, `charm` and `mount`.
 
 ## License
 

@@ -101,7 +101,7 @@
   "name": "Signal Lantern",
   "group": "props",
   "file": "u1-p3-signal-lantern.glb",
-  "sculpt_triangles": 2722166,
+  "sculpt_triangles": 2947206,
   "triangles": 12538,
   "kb": 1551,
   "size_m": [
@@ -131,12 +131,12 @@
   ],
   "glow_center": [
    0.0,
-   0.1177,
+   0.1125,
    0.0
   ],
   "glow_radius_m": 0.0791,
-  "glow_color": "#d575e5",
-  "glow_note": "the six purple glass panes glow (brightest where he painted the pink-white light low in the front pane); none of the metal glows",
+  "glow_color": "#ef94f8",
+  "glow_note": "the six purple glass panes glow (brightest where he painted the pink-white light low in the front pane, which every pane repeats); none of the metal glows",
   "sides": 6,
   "view_elevation_deg": 0.0,
   "view_note": "his picture is a perspective view from eye level at the compass roses: the base is seen a little from above, the cornice and dome a little from below",
@@ -167,7 +167,7 @@
   "textures": {
    "color": "1024 px JPEG q85",
    "normal": "1024 px JPEG q80",
-   "emissive": "1024 px JPEG q85 (the six purple glass panes glow (brightest where he painted the pink-white light low in the front pane); none of the metal glows)"
+   "emissive": "1024 px JPEG q85 (the six purple glass panes glow (brightest where he painted the pink-white light low in the front pane, which every pane repeats); none of the metal glows)"
   }
  },
  {

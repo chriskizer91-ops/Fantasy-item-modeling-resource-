@@ -1427,9 +1427,9 @@
      "kind": "Prop",
      "group": "props",
      "magic": false,
-     "size_cm_proposal": null,
+     "size_cm_proposal": "36 tall (feet to ring)",
      "picture": "collections/altar-pieces-and-places/art/refs/u1-the-broken-watchtower/objects/signal-lantern.png",
-     "model": null,
+     "model": "collections/altar-pieces-and-places/models/props/u1-p3-signal-lantern.glb",
      "lore": "A prop from The Broken Watchtower, from his reference pack."
     },
     {

@@ -2,21 +2,32 @@
 
 Read this first, then `CLAUDE.md`. Update this page at the end of every session (keep it one page).
 
-## Last updated: December 8, 2026 (late night: knives finished, hanging parts move, four faceted weapons done)
+## Last updated: December 9, 2026 (the objects page started: three lanterns modeled)
 
-### New on December 9: the objects page (nothing built yet)
+### New on December 9: the objects page, and three lanterns
 - He handed this session the weapons page work and asked for a **partner page for objects**: candles, charms, books,
-  lanterns and the props (his words are in `docs/decisions.md`). A viewer file plus a live claude.ai page, like the
-  weapons pair. Working name: "Fantasy 3D Resources: Ritual Items". Do not change `collections/ritual-items/` or its
-  `items-viewer.html` (that set is already in his game).
-- **Where the weapons pair is:** the 21.6 MB `collections/fantasy-weapons/models/effects-viewer.html` (21 weapons) is
-  on branch `claude/dreamy-meitner-0cq7pr`, not merged to `main` (main has the old 2-weapon page). The live page is
-  "Fantasy Weapons: 3D models", slug `d4617f15-9dfe-4317-ab11-fc6e205ba424`, same 21.
-- **Pictures on hand for objects** (`collections/altar-pieces-and-places/`): 27 props, none modeled. U1 to U5 props
-  (15) are on `main`; N1 to N4 tent props (12) are only on the buildings branch `claude/ecstatic-gauss-9phwpg`, which
-  another conversation is still working on. Candles C1 to C6, charms H1 to H3 and books K1 to K5 have prompts but no
-  pictures.
-- **Waiting on him:** which of the 27 to model first.
+  lanterns and the props (his words are in `docs/decisions.md`). Do not change `collections/ritual-items/` or its
+  `items-viewer.html`: that set is already in his game. Buildings (tents, ruins) are another conversation's work, on
+  branch `claude/ecstatic-gauss-9phwpg`; its models sit in `collections/altar-pieces-and-places/models/`, so prop
+  models go in the sub-folder `models/props/`.
+- **Modeled, on his word "model the three lanterns first":** U1-p3 Signal Lantern, U5-p3 Foxfire Lantern, N1-p3 Faire
+  Lantern (`tools/props_01/`, `models/props/REPORT.md`, `models-sheet.jpg`). The method changes for things that are
+  not flat are in `docs/technique.md` ("What the lanterns taught") and `docs/modeling-brief.md`.
+- **The objects page:** `collections/altar-pieces-and-places/models/props/objects-viewer.html` (6.1 MB): Plain, Shadow,
+  Fate, a Light button, and a Sway button for the two lanterns that hang. Built by
+  `tools/effects/build_objects_viewer.py`; proof strips `objects-preview-<id>.jpg` by `tools/effects/objects_strip.py`.
+- **Its live page:** private on claude.ai, "Fantasy 3D Resources: Ritual Items",
+  https://claude.ai/artifact/KvzBoi9xLn1HXCSrzLjkyT (slug `994e2872-9a17-4d6e-875b-2add1aaff4f6`). The name is a
+  working one: the old collection in his game is also called Ritual Items. Its 3D view was checked in a headless
+  browser here, not inside the Claude app.
+- **The weapons pair** is merged into this branch: the 21.6 MB `collections/fantasy-weapons/models/effects-viewer.html`
+  and the live page "Fantasy Weapons: 3D models" (below), both with the same 21 weapons.
+- **Pictures on hand for objects:** 27 props, 3 now modeled. The 12 tent props' pictures (N1 to N4) are only on the
+  buildings branch; only the Faire Lantern's picture and catalog row were copied here. Candles C1 to C6, charms H1 to
+  H3 and books K1 to K5 have prompts but no pictures.
+- **When the buildings branch and this one meet,** `catalog.csv` merges with `python3 -I tools/merge_catalog.py
+  altar-pieces-and-places`; `tools/build_index.py` and the root `README.md` table differ on both and need joining by
+  hand (this branch already counts a shared model once and links `ruins-viewer.html`, as that branch does).
 
 ### Done
 - **Ritual Items** (`collections/ritual-items/`): 17 pictures, 17 models, phone viewer. Finished.
@@ -47,6 +58,13 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
 - **Effects** (`effects/weapon-effects.js`): Shadow and Fate, live on any model.
 
 ### Waiting on Christopher
+- **His word on the three lanterns.** The main choice: every lit pane carries his front pane's fire, so each lantern is
+  bright from all sides, but from his own angle the side panes of the Signal and Foxfire lanterns are brighter and
+  sharper than he painted them. Sizes are proposals: Signal 36 cm tall, Foxfire 34 cm (38 with its bracket), Faire
+  globe 30 cm across (55.5 cm ring to tassel). Origins: base centre for the Signal Lantern, the hang point for the
+  other two.
+- **The page's name** ("Fantasy 3D Resources: Ritual Items" is a working name), and **which objects next** (24 props
+  with pictures are left; the candlestick, two ledgers and the ward are the nearest to "candles, charms, books").
 - **His word on the four faceted weapons,** and which faceted ones next (left: X5, X6, X8, X9, X10, X12; X6, X8 and
   X12 have bells that hang). Their sizes: at 110 cm the hammer's grip is 5.9 cm across, and at 150 cm the greatsword's
   is 6.6 to 6.8 cm. Giant weapons, or smaller? The backs of the greatsword, cleaver and sickle are the front mirrored.
@@ -68,6 +86,9 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   variants; he hasn't confirmed that reading.
 
 ### Known weak spots to fix if he asks
+- **Lanterns:** glass and paper are solid paint with a glow, not see-through; pierced work is painted, not cut; his
+  painted highlights stay put when a lantern turns; the Signal Lantern's file is 1.55 MB (2048 px paint). Each
+  lantern's own list is in `models/props/REPORT.md`.
 - **Every weapon:** the viewer's warm light makes steel, iron, bronze, pearl and pale wood look tan or orange.
 - **Every weapon:** metal is matte (one material per model). A real fix is a roughness and metal map in
   `lib17.write_glb_nodes` plus a sky reflection in the viewers. Offered to him, not done.
@@ -123,3 +144,11 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
 7. **New prompts:** edit `prompts.md` and `catalog.csv` by hand. Painted items end with the painted style line, realistic
    ones with the realistic style line; copy them from an existing prompt. Also add them to his prompts doc if he uses it
    (a claude.ai doc titled "Fantasy Weapons — Picture Prompts"; the repo is the source).
+8. **Objects (props):** copy `tools/props_01/` for a new batch (or add item scripts to it), brief helpers with
+   `docs/modeling-brief.md` plus its "not flat" rules, one helper per object, builds through the lock, tools run with
+   `python3 -I -B`. Check each hand-back turned round, every lit side face-on. Then `tools/props_01/run_all.sh` steps:
+   manifest, `models-sheet.jpg`, and the page:
+   `python3 -I -B tools/effects/build_objects_viewer.py collections/altar-pieces-and-places/models/props/objects-viewer.html altar-pieces-and-places/props:<id> ...`
+   then `python3 -I -B tools/effects/objects_strip.py <viewer.html> <folder> <ids>` and look at the strips. Live page:
+   `python3 -I -B tools/effects/build_live_page.py --objects <folder> <status.json> altar-pieces-and-places/props:<id> ...`
+   and publish as in step 5, to the objects page's slug. The folder to publish must be in the session's scratchpad.

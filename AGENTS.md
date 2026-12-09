@@ -15,4 +15,7 @@ To find items, start with `index.json`: every item in the repo, with its collect
 - How the models are made: `docs/technique.md`. The rules for making new ones (owner's standing rules, where scratch
   files go, what is read-only) are in `CLAUDE.md`; follow them whatever agent you are.
 - Live effects (shadow, fate) that layer on any weapon model: `effects/weapon-effects.js` and its README.
+- Props (lanterns so far) are in `collections/altar-pieces-and-places/models/props/`, with their own `manifest.json`,
+  `REPORT.md` and `objects-viewer.html`. Their GLB parts are `body`, `glow` (lit glass or paper), `charm` (hangs loose)
+  and `mount` (a fixed bracket).
 - Never edit or overwrite a picture in `art/`. Work on copies.

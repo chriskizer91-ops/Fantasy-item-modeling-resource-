@@ -21,30 +21,34 @@ HOW HIS PICTURE WAS READ (proposals until he confirms them)
   18.2 cm, point at 22.3 cm; the front arch is painted 1.6 mm left of the middle), two clover holes above it (painted
   dark and sunk, not cut through), behind it the glass; in front of the glass four bars run from the arch's feet and
   the frame's lower corners to the top and bottom of the compass ring, a level bar crosses through the ring, and the
-  rose is a four-pointed star (each point a ridge) inside the ring with four spikes outside it carrying the points on
+  rose is a four-pointed star (each point a ridge) inside the ring with four spikes outside it carrying the points on;
+  the back face has the same panel turned half round, and the four angled faces have it turned round and narrowed to
+  their width (to 70%: the frame, arch, clover holes, bars, ring and star all narrower, the ring an upright oval)
   | two hinges on the front face's right post only | riveted cornice 22.3-23.4 cm, wider than the cage | a short ring
-  under the dome (the plain band he painted between the cornice and the dome's holes) | the dome 24.3-28.6 cm: oval (front to back 0.84 of its
-  width), nine ribs, a clover hole in each segment (painted dark and sunk) | collar and small cap to 30.2 cm | a
-  riveted strap loop on the cap and the big carrying ring standing upright through it, 5.0 cm round; both open (you
-  can see through the ring and through the loop where the ring passes).
+  under the dome (the plain band he painted between the cornice and the dome's holes) | the dome 24.3-28.6 cm: oval
+  (front to back 0.84 of its width), nine ribs, a clover hole in each segment (painted dark and sunk) | collar and
+  small cap to 30.2 cm | a riveted strap loop on the cap and the big carrying ring standing upright through it,
+  5.0 cm round; both open (you can see through the ring and through the loop where the ring passes).
 - WHERE IT DIFFERS FROM THE FIRST READING: six feet, not four; the bars do not cross in an X through the middle: they
   meet the compass ring at its top and bottom; the star has four separate spikes outside the ring; the dome has nine
   ribs; the arches are round-shouldered with a point, not a simple two-arc gothic arch.
 - PAINT: every point the picture shows takes his colour from there (the glass never from bright bronze pixels, the
   metal never from strongly purple ones, so a pixel of misfit does not smear one into the other; under the bars the
-  glass colour is carried in from round about; his left pane is warm, reflecting the warm light, and stays so). The
-  bake reads his picture again at every texture pixel, so the texture is as sharp as his picture (about 1.3 texture
-  pixels to each of his pixels on everything he shows). Hidden sides: the back face copies the front face turned half round (so the
-  chimney and the brightest light show on the front and back panes; the back pane is a copy); the two back-angled
-  faces copy the angled face on their own side (the purple light he painted down the right side stays on the right);
-  hidden corners copy the front face's corners; the dome's hidden segments copy the front segment; the round collar
-  and cap repeat their front sixth all round; hidden feet copy the front foot on their side; tops he could not see
-  (he looked up at them) borrow from parts he painted well: the cornice's top from the base's top ledge, the
-  collar's and cap's tops from the plain band of the dome below the collar. The short ring under the dome is the plain
-  band he painted right above the cornice. Relief: raised where he painted light, pressed in where dark (gently: 0.25 to 2.2 build units; the painted
-  clover holes 5 to 7 units deep).
-- GLOW: only the glass glows, by how bright he painted it (strongest at the pink-white light low in the front pane);
-  no metal glows.
+  glass colour is carried in from round about). The bake reads his picture again at every texture pixel, so the
+  texture is as sharp as his picture (about 1.3 texture pixels to each of his pixels on everything he shows).
+  Panels: everything between the posts (the glass with his chimney and fire, the arch, the clover holes, the bars,
+  the compass star, and the glow) is the front face's on all six faces: the back face copies it turned half round,
+  the four angled faces copy it turned round and narrowed, sharing its place in the texture (so they are as sharp as
+  the front). His two side panes (paler, the left one warm) are not used: from his angle they show the front's
+  chimney and fire squeezed. Hidden sides: the back-angled faces' posts copy the posts on their own side (the purple
+  light he painted down the right side stays on the right); hidden corners copy the front face's corners; the dome's
+  hidden segments copy the front segment; the round collar and cap repeat their front sixth all round; hidden feet
+  copy the front foot on their side; tops he could not see (he looked up at them) borrow from parts he painted well:
+  the cornice's top from the base's top ledge, the collar's and cap's tops from the plain band of the dome below the
+  collar. The short ring under the dome is the plain band he painted right above the cornice. Relief: raised where he
+  painted light, pressed in where dark (gently: 0.25 to 2.2 build units; the painted clover holes 5 to 7 units deep).
+- GLOW: only the glass glows, by how bright he painted it (strongest at the pink-white light low in the front pane,
+  which every pane repeats); no metal glows.
 """
 import io, os, sys, time, json
 import numpy as np
@@ -341,7 +345,7 @@ def pane_halfwidth(k):
 # His pointed arches (measured on the front face, 1 unit = 1.096 px there): round at the sides (outer edge radius 112,
 # inner 97.4, so the moulding is about 15 wide) and straightening into a point 129.6 (outer) and 117.7 (inner) above
 # the spring line, the point just under the cornice. He painted the front arch 5 units left of the face's middle.
-# On the narrower angled faces the arch keeps the same margins to the posts and the same height.
+# (The narrower angled faces carry the front face's whole panel narrowed to their width: front_panel_on.)
 ARCH = dict(du=-5.0, Ro=112.0, Ho=129.6, Ri=97.4, Hi=117.7)
 
 
@@ -766,11 +770,29 @@ def merge(meshes):
     return np.concatenate(Vs), np.concatenate(Fs)
 
 
-MIRRORED = {2: 1, 4: 5}          # back-right face = front-right face mirrored front to back; back-left = front-left
+PANEL_TURNED = {1: 60, 2: 120, 4: 240, 5: 300}   # the four angled faces: the front panel turned round by this much
 
 
-def mirror_z(V, F):
-    return V * [1.0, 1.0, -1.0], F[:, [0, 2, 1]]
+def panel_squeeze(k):
+    """How much narrower face k is than the front face between its corner posts."""
+    return pane_halfwidth(k) / pane_halfwidth(0)
+
+
+def front_panel_on(k, V, F):
+    """A shape built on the front face, moved onto face k: turned round the upright axis and narrowed to face k's
+    width between the posts (heights and depths kept), so the front face's paint lands on it point for point."""
+    xz = V[:, [0, 2]] - H0.face_mid(0)
+    U = xz @ H0.t[0]; W = xz @ H0.n[0]
+    return face_point(H0, k, U * panel_squeeze(k), V[:, 1], W), F
+
+
+def front_panel_from(k):
+    """The other way: a point on face k's panel -> the matching point on the front face's panel."""
+    def T(X):
+        xz = X[:, [0, 2]] - H0.face_mid(k)
+        U = xz @ H0.t[k]; W = xz @ H0.n[k]
+        return face_point(H0, 0, U / panel_squeeze(k), X[:, 1], W)
+    return T
 
 
 def part_specs():
@@ -790,15 +812,16 @@ def part_specs():
                                                 (-24, Y_SILL1)], 3.0, st, caps=(False, False), game=g, game_nf=2), 0.9, "rot", "body")
     for k in range(6):
         S[f"post{k}"] = (lambda st, g, k=k: post_mesh(k, st, g), 1.0, "rot", "body")
-    # the two back-angled faces are built as front-to-back mirrors of the angled faces on their side (their paint is
-    # that mirror, so the arch and rose painted a little left of the middle land on the shapes)
+    # everything between the posts on the four angled faces is the front face's panel turned round and narrowed to
+    # their width (the same shapes, so the front's paint lands on them); the back face's panel is the front's turned
+    # half round (the same width)
     face_fns = dict(pane=(pane_mesh, 0.6, "glow"), plate=(plate_mesh, 0.9, "body"), frame=(frame_mesh, 0.8, "body"),
                     bars=(lambda k, st, g: merge(bars_meshes(k, st, g)), 0.7, "body"),
                     cring=(compass_ring_mesh, 0.6, "body"), star=(star, 0.6, "body"))
     for k in range(6):
         for nm, (fn, st0, node) in face_fns.items():
-            if k in MIRRORED:
-                S[f"{nm}{k}"] = (lambda st, g, fn=fn, k=k: mirror_z(*fn(MIRRORED[k], st, g)), st0, "rot", node)
+            if k in PANEL_TURNED:
+                S[f"{nm}{k}"] = (lambda st, g, fn=fn, k=k: front_panel_on(k, *fn(0, st, g)), st0, "rot", node)
             else:
                 S[f"{nm}{k}"] = (lambda st, g, fn=fn, k=k: fn(k, st, g), st0, "rot", node)
     S["hinges"] = (lambda st, g: merge([(V, F) for _, V, F in hinge_meshes(st, g)]), 0.6, "near", "body")
@@ -1109,6 +1132,17 @@ def hex_to_front(hx):
     return f
 
 
+PANEL_PARTS = ("pane", "plate", "frame", "bars", "cring", "star")
+
+
+def front_twin(nm):
+    """The front face's part an angled face's panel part copies (pane1 -> pane0), else None."""
+    for pre in PANEL_PARTS:
+        if nm.startswith(pre) and nm[len(pre):].isdigit() and int(nm[len(pre):]) in PANEL_TURNED:
+            return pre + "0"
+    return None
+
+
 def paint_parts(parts, pic, M, log=print):
     H, W = M.shape
     zb, ids, gid = splat_buffer(parts, M.shape)
@@ -1181,9 +1215,22 @@ def paint_parts(parts, pic, M, log=print):
         darks[g] = np.clip((0.2 - nd.gaussian_filter(Lm, 0.7)) / 0.14, 0, 1)
     log("  colour layers done")
 
+    done = {}
     for p in parts:
         g = group_of(p.name)
         N = L.vertex_normals(p.V, p.F); p.N = N
+        fr = done.get(front_twin(p.name))
+        if fr is not None:              # an angled face's panel: the front panel's paint, point for point
+            assert len(fr.V0) == len(p.V) and len(fr.F) == len(p.F)
+            p.src = fr.src.copy(); p.src_t = fr.src_t.copy(); p.lay = fr.lay.copy()
+            p.vis = np.zeros(len(p.V), bool)
+            p.C = fr.C.copy(); p.Craw = fr.Craw.copy(); p.V0 = p.V.copy(); p.smoother = None
+            p.V = p.V + N * fr.disp[:, None]
+            p.N = L.vertex_normals(p.V, p.F)
+            if p.name.startswith("pane"):
+                p.emissive = fr.emissive.copy()
+            log(f"    {p.name}: the front panel's paint ({fr.name}), turned {PANEL_TURNED[int(p.name[-1])]} degrees")
+            continue
         fmin = FACE_MIN if g == "glass" else FACE_KIND.get(p.kind, 0.2)
         P0, N0 = p.V, N
         fmin_v = fmin
@@ -1262,6 +1309,7 @@ def paint_parts(parts, pic, M, log=print):
         if p.name.startswith("pane"):
             e = np.clip((lum(p.C[None])[0] - 0.12) / 0.6, 0, 1) ** 1.1
             p.emissive = e
+        p.disp = disp; done[p.name] = p
         log(f"    {p.name}: {direct.mean() * 100:.0f}% painted straight from the picture")
     return layers, ids, gid
 
@@ -1413,8 +1461,9 @@ def shown_share(parts, GV, GF, GL):
 
 def find_copies(parts, GV, GF, GL, shown, log=print):
     """Hidden faces painted as a copy of a face his picture shows (half a turn round: the back; mirrored front to back:
-    the back-angled faces; whole dome segments round: the dome's back) use that face's texture instead of their own.
-    A face counts as a copy only where both were painted from the same spot of his picture."""
+    the back-angled faces' posts; whole dome segments round: the dome's back; the front panel turned round and
+    narrowed: the four angled faces' panels) use that face's texture instead of their own. A face counts as a copy
+    only where both were painted from the same spot of his picture."""
     q = np.round(GV / 0.01).astype(np.int64)
     _, cid = np.unique(q, axis=0, return_inverse=True); cid = cid.ravel()
     cpos = np.zeros((cid.max() + 1, 3)); cpos[cid] = GV
@@ -1477,10 +1526,18 @@ def find_copies(parts, GV, GF, GL, shown, log=print):
         return T
     trans = [("turned", lambda X: X * [-1.0, 1.0, -1.0], None), ("mirrored", lambda X: X * [1.0, 1.0, -1.0], None)]
     trans += [(f"dome{k}", dome_shift(k), "dome") for k in range(1, DOME_RIBS)]
+    # the angled faces' panels: the front panel turned round and narrowed (only those parts)
+    trans += [(f"angled{k}", front_panel_from(k), [li for li, p in enumerate(parts) if front_twin(p.name)
+                                                   and p.name.endswith(str(k))]) for k in PANEL_TURNED]
     src = -np.ones(len(GF), np.int64); scid = -np.ones((len(GF), 3), np.int64); err = np.full(len(GF), np.inf)
     kind = np.full(len(GF), "", object); twins = {}
     for nm, T, only in trans:
-        c = cand if only is None else cand[grp[cand] == only]
+        if only is None:
+            c = cand
+        elif isinstance(only, str):
+            c = cand[grp[cand] == only]
+        else:
+            c = cand[np.isin(GL[cand], only)]
         if not len(c):
             continue
         X = GV[GF[c]]; Y = T(X.reshape(-1, 3)).reshape(-1, 3, 3)
@@ -1879,7 +1936,7 @@ def main():
         glow_center=w([0.0, yc, 0.0]), glow_radius_m=round(float(H0.xs * scale), 4),
         glow_color="#%02x%02x%02x" % tuple(gc),
         glow_note="the six purple glass panes glow (brightest where he painted the pink-white light low in the front "
-                  "pane); none of the metal glows",
+                  "pane, which every pane repeats); none of the metal glows",
         sides=6, view_elevation_deg=0.0,
         view_note="his picture is a perspective view from eye level at the compass roses: the base is seen a little "
                   "from above, the cornice and dome a little from below",

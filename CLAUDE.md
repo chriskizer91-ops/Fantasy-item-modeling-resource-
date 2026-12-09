@@ -59,6 +59,10 @@ branded with one of his games. See `README.md` and `AGENTS.md`.
   and the weapon's movement: `effects/dangle.js`. In writing to him, name the things ("the feathers", "the ribbons").
   After a model with hanging parts, shoot and look at `tools/effects/dangle_strip.py` and `tools/effects/dangle_frames.py`.
   A model's hanging things should be separate pieces (each feather, each bead) so each can move.
+- Objects that are not weapons (lanterns, candles, books, charms, other props): scripts start from `tools/props_01/`,
+  models go in the collection's `models/props/`, and the brief gets the "not flat" rules in `docs/modeling-brief.md`.
+  Their page is built by `tools/effects/build_objects_viewer.py` and checked with `tools/effects/objects_strip.py`.
+  Don't change `collections/ritual-items/`: that set is already in his game.
 - He likes a live page he can open without downloading: `tools/effects/build_live_page.py` writes the effects viewer as
   a folder to publish privately on claude.ai and update as each model passes its check (`docs/HANDOFF.md` says how).
   Still send him the HTML file at the end of a round.

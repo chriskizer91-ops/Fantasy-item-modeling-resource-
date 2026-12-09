@@ -2,11 +2,11 @@
 
 Candle arrangements, charms and books for altars, and the outsides and insides of nomad tents and ruins, with their props. The first prop models are three lanterns.
 
-**48 items · 34 pictures · 2 3D models.** Every item, with its paths, is also in the repo's `index.json`.
+**48 items · 34 pictures · 3 3D models.** Every item, with its paths, is also in the repo's `index.json`.
 
 ![All the pictures in this collection](contact-sheet.jpg)
 
-Also here: [the picture prompts](prompts.md).
+Also here: [the picture prompts](prompts.md) and [a phone viewer of the lanterns and other objects](models/props/objects-viewer.html) (download it, then open it).
 
 | Picture | # | Name | Kind | Size (proposal) | 3D model |
 |---|---|---|---|---|---|
@@ -44,7 +44,7 @@ Also here: [the picture prompts](prompts.md).
 | <img src="art/u5-in-the-peat-cutters-hut.png" width="120" alt="The Peat-Cutter's Hut (inside)"> | U5-in | The Peat-Cutter's Hut (inside) | Ruin, inside |  | not yet |
 | <img src="art/refs/u1-the-broken-watchtower/objects/brass-sighting-bowl.png" width="120" alt="Brass Sighting Bowl"> | U1-p1 | Brass Sighting Bowl | Prop |  | not yet |
 | <img src="art/refs/u1-the-broken-watchtower/objects/observation-ledger.png" width="120" alt="Observation Ledger"> | U1-p2 | Observation Ledger | Prop |  | not yet |
-| <img src="art/refs/u1-the-broken-watchtower/objects/signal-lantern.png" width="120" alt="Signal Lantern"> | U1-p3 | Signal Lantern | Prop |  | not yet |
+| <img src="art/refs/u1-the-broken-watchtower/objects/signal-lantern.png" width="120" alt="Signal Lantern"> | U1-p3 | Signal Lantern | Prop | 36 tall (feet to ring) cm | [GLB](models/props/u1-p3-signal-lantern.glb) |
 | <img src="art/refs/u2-the-bell-chapel/objects/altar-candlestick.png" width="120" alt="Altar Candlestick"> | U2-p1 | Altar Candlestick | Prop |  | not yet |
 | <img src="art/refs/u2-the-bell-chapel/objects/broken-oak-pew.png" width="120" alt="Broken Oak Pew"> | U2-p2 | Broken Oak Pew | Prop |  | not yet |
 | <img src="art/refs/u2-the-bell-chapel/objects/wildflower-vase.png" width="120" alt="Wildflower Vase"> | U2-p3 | Wildflower Vase | Prop |  | not yet |
