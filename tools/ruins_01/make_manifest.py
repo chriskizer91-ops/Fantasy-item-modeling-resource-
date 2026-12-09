@@ -84,6 +84,23 @@ EXTRA = {
                        "own triangles. There is no door: walk along the road, in under the portcullis (its spikes are "
                        "2.86 m up), through the passage and out of the rear arch onto the ground behind."),
     ),
+    "n3-the-herders-round-tent": dict(
+        catalog_ids=["N3-out", "N3-in"], kind="tent (round)", group="tents",
+        origin="middle of the round floor plan at the outside ground (0,0,0); +Y up; the door faces +Z; the door leaf is "
+               "hinged on the -X side (on your left as you face the door from outside) and swings into the room",
+        size_note="Set by the room, not the door (Christopher, Dec 9 2026: rooms roomier than drawn, doorways person-sized). "
+                  "The tent keeps the shape of his FRONT view, scaled so the round room is 6.0 m across inside at the floor "
+                  "(84.5 pixels a metre). The felt wall and roof are 0.14 m thick; the wall leans in a little as he draws "
+                  "it, so the room is 5.3 m across at the wall's top, 2.49 m up. Outside the felt is 6.3 m across at its "
+                  "foot (6.5 m over the bottom roll). The domed roof rises to the brass collar of the crown ring at 3.81 m; "
+                  "the stove pipe's pointed cap is 4.70 m up. At this scale his door opening is 1.47 m wide and 2.15 m "
+                  "tall. The plank floor is 0.10 m above the ground, the threshold 0.12 m. Eleven guy ropes run from brass "
+                  "rings 2.12 m up to pegs 3.95 m from the middle, none within 30 degrees of the door. The ground patch is "
+                  "12 m across (size_m).",
+        # the outside starting spot stands on the ground patch 2.5 m in front of the door, past the mat (not 1.8 m),
+        # so the whole door, its frame and the ram's horns are in view on a phone held upright
+        walk=dict(start_outside=dict(position_m=[0.0, 0.0, 5.6], look_at_m=[0.0, 1.8, 3.0])),
+    ),
 }
 
 

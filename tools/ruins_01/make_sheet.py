@@ -333,6 +333,145 @@ def main_gate(out, bid, man):
     print(out, S.size, round(os.path.getsize(out) / 1e6, 2), "MB")
 
 
+# ---- the round tent (N3): his main painting, the four outside views, the four inside walls, the empty room and the
+# furnished room, each beside the model from the same side; then the corners, from above, from low behind, the roof
+# and cap close up, the door shut and open from outside and from inside, up at the crown, the floor, the walk's start
+# at phone size and the middle of the room, and the numbers
+NR = "refs/n3-the-herders-round-tent/"
+TENT = {
+    "n3-the-herders-round-tent": dict(
+        pairs=[
+            ("main", "n3-out-the-herders-round-tent.png", None, "His painting", "Model, about the same angle",
+             dict(persp=True, pos=[-5.6, 8.0, 13.0], look=[0.0, 1.0, 0.0], fov=29), "main"),
+            ("front", NR + "exterior-four-views.png", (0, 0, 728, 480), "FRONT", "Model, front",
+             dict(az=0, el=0, center=[0, 2.35, 0], half=3.45, hide=["ground"]), "out"),
+            ("rear", NR + "exterior-four-views.png", (728, 0, 1456, 480), "REAR", "Model, rear",
+             dict(az=180, el=0, center=[0, 2.35, 0], half=3.45, hide=["ground"]), "out"),
+            ("left", NR + "exterior-four-views.png", (0, 520, 728, 1080), "LEFT SIDE", "Model, left side",
+             dict(az=-90, el=0, center=[0, 2.35, 0], half=3.45, hide=["ground"]), "out"),
+            ("right", NR + "exterior-four-views.png", (728, 520, 1456, 1080), "RIGHT SIDE", "Model, right side",
+             dict(az=90, el=0, center=[0, 2.35, 0], half=3.45, hide=["ground"]), "out"),
+            ("in_front", NR + "interior-four-walls.png", (20, 70, 708, 450), "Inside: FRONT (entry)", "Model, door wall",
+             dict(persp=True, pos=[0, 1.5, -2.0], look=[0, 1.5, 2.8], fov=72), "in"),
+            ("in_left", NR + "interior-four-walls.png", (748, 70, 1436, 450), "Inside: LEFT", "Model, left wall",
+             dict(persp=True, pos=[2.0, 1.5, 0.0], look=[-2.8, 1.5, 0.0], fov=72), "in"),
+            ("in_back", NR + "interior-four-walls.png", (20, 590, 708, 970), "Inside: BACK", "Model, back wall",
+             dict(persp=True, pos=[0, 1.5, 2.0], look=[0, 1.5, -2.8], fov=72), "in"),
+            ("in_right", NR + "interior-four-walls.png", (748, 590, 1436, 970), "Inside: RIGHT", "Model, right wall",
+             dict(persp=True, pos=[-2.0, 1.5, 0.0], look=[2.8, 1.5, 0.0], fov=72), "in"),
+            ("room", NR + "empty-interior.png", None, "The empty room", "Model, from the doorway (leaf hidden)",
+             dict(persp=True, pos=[0, 1.7, 2.8], look=[0, 1.9, -2.5], fov=70, hide=["door"]), "in"),
+            ("furnished", "n3-in-the-herders-round-tent.png", None, "His furnished room",
+             "Model (no furniture: not part of it)", dict(persp=True, pos=[0, 1.7, 2.4], look=[0, 1.6, -2.5], fov=62, door=90),
+             "in"),
+        ],
+        corners=[("fr", 40, 22, "Model, front-right corner"), ("fl", -40, 22, "Model, front-left corner"),
+                 ("br", 140, 26, "Model, back-right corner"), ("bl", -140, 26, "Model, back-left corner")],
+        extra=[("top", dict(az=0, el=90, center=[0, 0, 0], half=6.1), "From straight above"),
+               ("lowback", dict(persp=True, pos=[-2.5, 0.5, -7.5], look=[0, 2.2, 0], fov=50), "From low behind"),
+               ("roofclose", dict(persp=True, pos=[2.0, 5.6, 3.6], look=[0, 3.7, 0], fov=45), "The roof and cap close up"),
+               ("eaves", dict(persp=True, pos=[1.7, 1.1, 4.4], look=[-0.3, 1.1, 2.8], fov=55, door=90),
+                "The doorway's side and threshold"),
+               ("door_out", dict(persp=True, pos=[0.6, 1.7, 6.2], look=[0, 1.5, 3.0], fov=50), "The door shut, outside"),
+               ("door_out_open", dict(persp=True, pos=[0.6, 1.7, 6.2], look=[0, 1.5, 3.0], fov=50, door=90),
+                "The door open, outside"),
+               ("door_in", dict(persp=True, pos=[0.4, 1.6, -0.5], look=[0, 1.4, 3.0], fov=60), "The door shut, inside"),
+               ("door_in_open", dict(persp=True, pos=[0.4, 1.6, -0.5], look=[0, 1.4, 3.0], fov=60, door=90),
+                "The door open, inside"),
+               ("leaf_edge", dict(persp=True, pos=[-1.8, 1.6, 0.7], look=[-0.7, 1.2, 1.9], fov=55, door=90),
+                "The open leaf's edge and back"),
+               ("hang_back", dict(persp=True, pos=[2.4, 2.0, 0.4], look=[2.9, 1.7, -0.6], fov=60),
+                "A hanging's edge, from the side"),
+               ("up", dict(persp=True, pos=[0.2, 1.6, 0.3], look=[0, 6, 0], fov=85), "Straight up at the crown"),
+               ("floor", dict(persp=True, pos=[0, 3.0, 1.5], look=[0, 0.1, -0.8], fov=70), "The floor"),
+               ("walk", None, "The walk's start (phone, eye 1.6 m)"),
+               ("mid", dict(persp=True, pos=[0.3, 1.7, 0.2], look=[-2.0, 1.5, -2.0], fov=80, w=412, h=915),
+                "Standing in the middle (phone)")],
+    )}
+SQUARE_T = ("top", "up", "floor", "roofclose", "door_out", "door_out_open", "door_in", "door_in_open")
+
+
+def main_tent(out, bid, man):
+    T = TENT[bid]; glb = os.path.join(OUT, man["file"])
+    os.makedirs(TMP, exist_ok=True)
+    specs = []
+    for v, pic, box, la, lb, sp, kind in T["pairs"]:
+        s = dict(name=v, **sp)
+        s.update(w=1280, h=800) if kind == "in" else (s.update(w=1440, h=960) if kind == "main" else s.update(w=1100, h=900))
+        specs.append(s)
+    for v, az, el, _ in T["corners"]:
+        specs.append(dict(name=v, az=az, el=el, w=1000, h=900, center=[0, 1.9, 0], half=4.4))
+    wk = man["walk"]; so = wk["start_outside"]; eye = wk["eye_height_m"]
+    for v, sp, _ in T["extra"]:
+        if v == "walk":           # the viewer's walking camera on a phone held upright: 80 degrees up and down
+            p_ = so["position_m"]
+            sp = dict(persp=True, pos=[p_[0], p_[1] + eye, p_[2]], look=so["look_at_m"], fov=80, w=412, h=915)
+        if v == "mid":            # the walk's inside spot (the middle of the room), on the same phone
+            si = wk["start_inside"]; p_ = si["position_m"]
+            sp = dict(persp=True, pos=[p_[0], p_[1] + eye, p_[2]], look=si["look_at_m"], fov=80, w=412, h=915)
+        s = dict(name=v, **sp); s.setdefault("w", 1000); s.setdefault("h", 1000 if v in SQUARE_T else 760)
+        specs.append(s)
+    files, names = render(os.path.join(TMP, bid), glb, specs)
+    R = {os.path.basename(f)[len(bid) + 1:-4]: Image.open(f).convert("RGB") for f in files}
+    print("nodes in the GLB:", names)
+
+    rows = []; f_lab = font(30, True); f_sm = font(26)
+    for v, pic, box, la, lb, sp, kind in T["pairs"]:
+        P = Image.open(os.path.join(ART, pic)).convert("RGB")
+        if box:
+            P = P.crop(box)
+        pbg = tuple(int(x) for x in np.median(np.asarray(P)[:6].reshape(-1, 3), 0))
+        if kind == "in":
+            rows.append((la, lb, fit(P, TILE, 440), fit(R[v], TILE, 440)))
+        elif kind == "main":
+            rows.append((la, lb, fit(P, TILE, 470), fit(R[v], TILE, 470)))
+            for (va, *_, la2), (vb, *_, lb2) in zip(T["corners"][0::2], T["corners"][1::2]):
+                rows.append((la2, lb2, fit(R[va], TILE, 560, BG), fit(R[vb], TILE, 560, BG)))
+        else:
+            rows.append((la, lb, fit(P, TILE, 470, pbg), fit(R[v], TILE, 470, BG)))
+    ex = {v: (lab, R[v]) for v, _, lab in T["extra"]}
+    order = [("top", "lowback"), ("roofclose", "eaves"), ("door_out", "door_out_open"), ("door_in", "door_in_open"),
+             ("leaf_edge", "hang_back"), ("up", "floor"), ("walk", "mid")]
+    for a, b in order:
+        A, Bq = ex[a][1], ex[b][1]
+        hh = 1000 if a == "walk" else (TILE if a in SQUARE_T else 530)
+        rows.append((ex[a][0], ex[b][0], fit(A, TILE, hh, BG if a == "top" else None, 4), fit(Bq, TILE, hh, None, 4)))
+
+    nt = man["nodes"]; wm = man["walls_m"]; dr = man["door"]; op = dr["opening_m"]
+    lines = [
+        (f"Sculpt {man['sculpt_triangles']:,} triangles", INK),
+        (f"Game model {man['triangles']:,} triangles", INK),
+        ("  " + " · ".join(f"{k} {v['triangles']:,}" for k, v in list(nt.items())[:3]), SOFT),
+        ("  " + " · ".join(f"{k} {v['triangles']:,}" for k, v in list(nt.items())[3:]), SOFT),
+        (f"GLB {man['kb'] / 1024:.1f} MB · {len(man['textures'])} texture sets", INK),
+        ("SIZE (a proposal for you to confirm)", GOLD),
+        (f"Room inside {wm['inside_diameter']} m across at the floor", INK),
+        (f"Tent {wm['outside_diameter']} m across outside, {wm['height']} m to the pipe's cap", INK),
+        (f"Wall {wm['wall_height']} m high, felt {wm['thickness']} m thick", INK),
+        (f"Crown ring's collar {wm['roof']['collar_top_m']} m up", INK),
+        (f"Door opening {op['x'][1] - op['x'][0]:.2f} m wide, {op['top']:.2f} m tall", INK),
+        (f"  ({op['top'] - op['bottom']:.2f} m clear above the {dr['threshold_m']} m threshold)", SOFT),
+        (f"Floor {wm['floor']} m up", INK),
+        (f"{wm['guy_ropes']['count']} guy ropes, pegs {wm['guy_ropes']['peg_radius_m']} m out", INK),
+        ("Door hinged on its left (seen from outside);", SOFT), ("  it opens into the room", SOFT),
+    ]
+    head_h = 170; lab_h = 46
+    H = head_h + sum(lab_h + r[2].height + GAP for r in rows) + lab_h + 46 * len(lines) + 60
+    S = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(S)
+    d.text((W // 2, 50), man["name"], fill=INK, font=font(56, True), anchor="mm")
+    d.text((W // 2, 115), "his pictures (left) beside the game model (right)", fill=SOFT, font=font(30), anchor="mm")
+    y = head_h; x0, x1 = (W - 2 * TILE - GAP) // 2, (W + GAP) // 2
+    for la, lb, a, b in rows:
+        d.text((x0 + 6, y + 8), la, fill=GOLD, font=f_lab); d.text((x1 + 6, y + 8), lb, fill=GOLD, font=f_lab)
+        y += lab_h
+        S.paste(a, (x0, y)); S.paste(b, (x1, y)); y += a.height + GAP
+    d.text((x0 + 6, y + 8), "Numbers", fill=GOLD, font=f_lab); y += lab_h
+    for t, c in lines:
+        d.text((x0 + 10, y), t, fill=c, font=f_sm); y += 46
+    S.save(out, quality=86)
+    print(out, S.size, round(os.path.getsize(out) / 1e6, 2), "MB")
+
+
 def main():
     out = sys.argv[1]; bid = sys.argv[2] if len(sys.argv) > 2 else "u3-the-old-stone-house"
     man = {m["id"]: m for m in json.load(open(os.path.join(OUT, "manifest.json")))}[bid]
@@ -340,6 +479,8 @@ def main():
         return main_tower(out, bid, man)
     if bid in GATE:
         return main_gate(out, bid, man)
+    if bid in TENT:
+        return main_tent(out, bid, man)
     glb = os.path.join(OUT, man["file"])
     os.makedirs(TMP, exist_ok=True)
     specs = []

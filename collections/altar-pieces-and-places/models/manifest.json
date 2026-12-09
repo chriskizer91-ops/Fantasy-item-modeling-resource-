@@ -1,5 +1,307 @@
 [
  {
+  "id": "n3-the-herders-round-tent",
+  "name": "The Herders' Round Tent",
+  "file": "n3-the-herders-round-tent.glb",
+  "sculpt_triangles": 2032223,
+  "triangles": 32026,
+  "kb": 16000,
+  "size_m": [
+   12.0,
+   5.168,
+   12.0
+  ],
+  "bounds_m": [
+   [
+    -6.0,
+    -0.45,
+    -6.0
+   ],
+   [
+    6.0,
+    4.718,
+    6.0
+   ]
+  ],
+  "size_label": "6.3 m across \u00b7 4.7 m tall",
+  "walls_m": {
+   "shape": "round",
+   "length": 6.28,
+   "depth": 6.28,
+   "outside_diameter": 6.28,
+   "outside_diameter_over_bottom_roll": 6.48,
+   "outside_diameter_at_wall_top": 5.65,
+   "inside_diameter": 6.01,
+   "inside_diameter_at_wall_top": 5.34,
+   "thickness": 0.14,
+   "wall_height": 2.49,
+   "height": 4.7,
+   "floor": 0.1,
+   "roof": {
+    "crown_ring_m": 3.63,
+    "collar_top_m": 3.81,
+    "crown_opening_diameter_m": 1.12,
+    "inside_crown_m": 3.46,
+    "pipe_top_m": 4.57,
+    "pipe_cap_tip_m": 4.7,
+    "roof_poles": 40,
+    "crown_spokes": 8
+   },
+   "band_m": [
+    1.66,
+    2.01
+   ],
+   "skirt_top_m": 0.47,
+   "guy_ropes": {
+    "count": 11,
+    "degrees": [
+     30,
+     60,
+     90,
+     120,
+     150,
+     -180,
+     -150,
+     -120,
+     -90,
+     -60,
+     -30
+    ],
+    "peg_radius_m": 3.95,
+    "ring_height_m": 2.12,
+    "note": "angles from the door (+Z) toward +X; none within 30 degrees of the door, so the path to the door is clear for more than 1.2 m each side"
+   },
+   "note": "the felt wall leans in a little as it rises (as his views draw it); it is upright for 15 degrees each side of the door, where the upright door frame stands"
+  },
+  "door": {
+   "hinge_point_m": [
+    -0.73,
+    0.12,
+    2.97
+   ],
+   "swing_axis": [
+    0,
+    1,
+    0
+   ],
+   "open_degrees": 90,
+   "opens": "inward: turn the door node by 0 to +90 degrees about its own +Y axis (the leaf is hinged on the -X side, on the left as you face the door from outside)",
+   "opening_m": {
+    "x": [
+     -0.735,
+     0.735
+    ],
+    "bottom": 0.12,
+    "top": 2.154
+   },
+   "leaf_m": {
+    "width": 1.454,
+    "height": 2.02,
+    "thickness": 0.06
+   },
+   "frame_m": {
+    "x": [
+     -0.975,
+     0.975
+    ],
+    "top": 2.414,
+    "z": [
+     2.646,
+     3.06
+    ],
+    "horns_top": 3.08
+   },
+   "threshold_m": 0.12
+  },
+  "inside": {
+   "floor_rect_m": {
+    "x": [
+     -2.125,
+     2.125
+    ],
+    "z": [
+     -2.125,
+     2.125
+    ],
+    "y": 0.1
+   },
+   "floor_circle_m": {
+    "x": 0.0,
+    "z": 0.0,
+    "r": 2.946,
+    "y": 0.1
+   },
+   "clear_height_m": 2.39,
+   "clear_height_note": "the wall is 2.39 m above the floor at its foot; the ceiling rises to the crown ring, 3.36 m above the floor; the lanterns hang near the wall with their bottoms 2.05 m or more above the floor"
+  },
+  "glow_points_m": {
+   "lanterns": [
+    [
+     1.354,
+     2.4,
+     1.734
+    ],
+    [
+     -1.685,
+     2.4,
+     1.414
+    ],
+    [
+     1.734,
+     2.4,
+     -1.354
+    ],
+    [
+     -1.635,
+     2.4,
+     -1.472
+    ]
+   ]
+  },
+  "textures": {
+   "wall_out": "4096 px colour JPEG q85, 2048 px normal map JPEG q80",
+   "roof_out": "4096 px colour JPEG q85, 2048 px normal map JPEG q80",
+   "inside": "4096 px colour JPEG q85, 2048 px normal map JPEG q80, glow map",
+   "wood": "4096 px colour JPEG q85, 2048 px normal map JPEG q80",
+   "props": "2048 px colour JPEG q85, 2048 px normal map JPEG q80, glow map",
+   "ground": "2048 px colour JPEG q85, 2048 px normal map JPEG q80"
+  },
+  "texels_per_metre": {
+   "cap_top": 243,
+   "cap_under": 243,
+   "ceiling": 382,
+   "collar": 608,
+   "collar_inside": 366,
+   "collar_top": 487,
+   "crest": 466,
+   "crown_inner": 280,
+   "crown_outer": 282,
+   "crown_under": 279,
+   "felt_roll": 295,
+   "floor": 325,
+   "ground": 152,
+   "ground_edge": 45,
+   "hang_back": 393,
+   "hang_back_back": 66,
+   "hang_back_edge": 106,
+   "hang_back_rod": 101,
+   "hang_left": 393,
+   "hang_left_back": 66,
+   "hang_left_edge": 106,
+   "hang_left_rod": 101,
+   "hang_right": 393,
+   "hang_right_back": 66,
+   "hang_right_edge": 106,
+   "hang_right_rod": 101,
+   "horn_l": 466,
+   "horn_r": 466,
+   "lantern_0": 395,
+   "lantern_1": 395,
+   "lantern_2": 395,
+   "lantern_3": 395,
+   "leaf_edge": 237,
+   "leaf_in": 465,
+   "leaf_out": 512,
+   "lintel+x": 465,
+   "lintel+y": 465,
+   "lintel+z": 466,
+   "lintel-x": 465,
+   "lintel-y": 465,
+   "lintel-z": 466,
+   "mat+x": 302,
+   "mat+y": 295,
+   "mat+z": 302,
+   "mat-x": 302,
+   "pegs": 165,
+   "pipe": 609,
+   "poles": 327,
+   "post_l+x": 465,
+   "post_l+z": 466,
+   "post_l-x": 465,
+   "post_l-z": 466,
+   "post_r+x": 465,
+   "post_r+z": 466,
+   "post_r-x": 465,
+   "post_r-z": 466,
+   "rail_bottom": 279,
+   "rail_top": 279,
+   "rings": 136,
+   "roof_out": 608,
+   "ropes": 168,
+   "sill+x": 375,
+   "sill+y": 372,
+   "sill+z": 375,
+   "sill-x": 375,
+   "spokes": 283,
+   "tassels": 264,
+   "wall_in": 424,
+   "wall_out": 421
+  },
+  "seconds": 204,
+  "catalog_ids": [
+   "N3-out",
+   "N3-in"
+  ],
+  "kind": "tent (round)",
+  "group": "tents",
+  "origin": "middle of the round floor plan at the outside ground (0,0,0); +Y up; the door faces +Z; the door leaf is hinged on the -X side (on your left as you face the door from outside) and swings into the room",
+  "size_note": "Set by the room, not the door (Christopher, Dec 9 2026: rooms roomier than drawn, doorways person-sized). The tent keeps the shape of his FRONT view, scaled so the round room is 6.0 m across inside at the floor (84.5 pixels a metre). The felt wall and roof are 0.14 m thick; the wall leans in a little as he draws it, so the room is 5.3 m across at the wall's top, 2.49 m up. Outside the felt is 6.3 m across at its foot (6.5 m over the bottom roll). The domed roof rises to the brass collar of the crown ring at 3.81 m; the stove pipe's pointed cap is 4.70 m up. At this scale his door opening is 1.47 m wide and 2.15 m tall. The plank floor is 0.10 m above the ground, the threshold 0.12 m. Eleven guy ropes run from brass rings 2.12 m up to pegs 3.95 m from the middle, none within 30 degrees of the door. The ground patch is 12 m across (size_m).",
+  "walk": {
+   "eye_height_m": 1.6,
+   "body_radius_m": 0.25,
+   "step_up_m": 0.45,
+   "speed_m_s": 1.4,
+   "start_outside": {
+    "position_m": [
+     0.0,
+     0.0,
+     5.6
+    ],
+    "look_at_m": [
+     0.0,
+     1.8,
+     3.0
+    ]
+   },
+   "start_inside": {
+    "position_m": [
+     -0.3,
+     0.1,
+     0.0
+    ],
+    "look_at_m": [
+     2.125,
+     1.1,
+     0.0
+    ]
+   },
+   "note": "Feet positions and look-at points in the model's metres. The walker collides with the model's own triangles (the door in its own turning frame); walking into the shut door pushes it open."
+  },
+  "proposal": true,
+  "nodes": {
+   "house": {
+    "triangles": 15098
+   },
+   "roof": {
+    "triangles": 10124
+   },
+   "door": {
+    "triangles": 112,
+    "origin_m": [
+     -0.73,
+     0.12,
+     2.97
+    ]
+   },
+   "props": {
+    "triangles": 4756
+   },
+   "ground": {
+    "triangles": 1936
+   }
+  }
+ },
+ {
   "id": "u1-the-broken-watchtower",
   "name": "The Broken Watchtower",
   "file": "u1-the-broken-watchtower.glb",

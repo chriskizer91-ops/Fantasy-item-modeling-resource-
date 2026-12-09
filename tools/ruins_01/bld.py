@@ -989,3 +989,95 @@ def pointed_arch(half, y_spring, y_crown, n=40, y0=None, n_side=0):
         P = np.r_[np.c_[np.full(n_side, -half), ys], P, np.c_[np.full(n_side, half), ys[::-1]]]
         N = np.r_[np.tile([-1.0, 0.0], (n_side, 1)), N, np.tile([1.0, 0.0], (n_side, 1))]
     return P, N
+
+
+# ---------------------------------------------------------------- added for the round tent
+# Everything below is new; nothing above was changed, so the house, the tower and the gatehouse rebuild the same.
+# A felt tent is one smooth outline turned round its middle (the wall flowing into a domed roof), so its faces
+# are measured along that outline (arc length s) instead of by height, which a Ring (above) cannot do where the
+# roof lies nearly flat. And his straight-on views are lit from one side, so a copy of a view can be evened out
+# to the same light all round before it paints its quarter.
+
+class Rev:
+    """A face turned round the Y axis from a profile: points (r_k, y_k) in order (r out from the middle, y up).
+    Face coordinates (u, v) = (theta * R0, s): theta from +Z toward +X (as Ring), s = metres along the profile
+    from its first point. `inward`: the face looks toward the axis (the inside of a wall, a ceiling)."""
+    def __init__(self, r, y, R0, theta0=-np.pi, inward=False, n=6000):
+        r = np.asarray(r, float); y = np.asarray(y, float)
+        s = np.r_[0, np.cumsum(np.hypot(np.diff(r), np.diff(y)))]
+        self.s_tab = np.linspace(0, s[-1], n)
+        self.r_tab = np.interp(self.s_tab, s, r); self.y_tab = np.interp(self.s_tab, s, y)
+        self.dr_tab = np.gradient(self.r_tab, self.s_tab); self.dy_tab = np.gradient(self.y_tab, self.s_tab)
+        self.R0, self.t0, self.length = float(R0), float(theta0), float(s[-1])
+        self.sign = -1.0 if inward else 1.0
+        self._tree = cKDTree(np.c_[self.r_tab, self.y_tab])
+
+    def r(self, s):
+        return np.interp(s, self.s_tab, self.r_tab)
+
+    def y(self, s):
+        return np.interp(s, self.s_tab, self.y_tab)
+
+    def s_at_y(self, y):
+        """s where the profile reaches height y (for a part of the profile that rises)."""
+        o = np.argsort(self.y_tab)
+        return np.interp(y, self.y_tab[o], self.s_tab[o])
+
+    def theta(self, P):
+        t = np.arctan2(P[:, 0], P[:, 2])
+        return self.t0 + np.mod(t - self.t0, 2 * np.pi)
+
+    def frame(self, Q):
+        t = Q[:, 0] / self.R0; s = Q[:, 1]
+        r = self.r(s); dr = np.interp(s, self.s_tab, self.dr_tab); dy = np.interp(s, self.s_tab, self.dy_tab)
+        ea = np.c_[np.cos(t), np.zeros_like(t), -np.sin(t)] * (r / self.R0)[:, None]
+        ey = np.c_[dr * np.sin(t), dy, dr * np.cos(t)]
+        n = L.normalize(np.cross(ea, ey)) * self.sign
+        return ea, ey, n
+
+    def to3d(self, Q, h=None):
+        t = Q[:, 0] / self.R0; s = Q[:, 1]; r = self.r(s)
+        V = np.c_[r * np.sin(t), self.y(s), r * np.cos(t)]
+        if h is not None:
+            V = V + self.frame(Q)[2] * np.asarray(h, float)[:, None]
+        return V
+
+    def to2d(self, P):
+        rr = np.hypot(P[:, 0], P[:, 2])
+        _, k = self._tree.query(np.c_[rr, P[:, 1]])
+        # refine along the profile's tangent
+        d = np.c_[rr - self.r_tab[k], P[:, 1] - self.y_tab[k]]
+        s = np.clip(self.s_tab[k] + d[:, 0] * self.dr_tab[k] + d[:, 1] * self.dy_tab[k], 0, self.length)
+        Q = np.c_[self.theta(P) * self.R0, s]
+        ea, ey, n = self.frame(Q)
+        return Q, ea, ey, n
+
+
+class CropPic(Picture):
+    """A piece of one of his pictures (a copy, cut to a box), so that a copy made from it (OnlyFrom) only ever
+    borrows pixels from the same view, never from the view beside it on the same sheet."""
+    def __init__(self, parent, box):
+        c0, r0, c1, r1 = box
+        self.rel, self.box = parent.rel, box
+        self.img = parent.img[r0:r1, c0:c1]
+        self.fg = parent.fg[r0:r1, c0:c1]
+        self.pic = parent.pic[r0:r1, c0:c1].copy()
+        self.H, self.W = self.fg.shape
+        self.lum = (self.pic @ np.array([0.3, 0.55, 0.15], np.float32)) / 255
+        self._rel = {}
+
+
+def even_light(pic, region, sigma=(3.0, 40.0), target=None):
+    """Even out a view's light in place: each pixel's colour is scaled by (target / the view's own colour blurred
+    along the row), so a view lit warm on one side and cool on the other paints the same colour all round, its
+    fine texture kept. region: bool mask of the pixels to change. target: (H,3) colour per row (default: the row's
+    own mean). Returns the per-row blurred colour (for working out a shared target)."""
+    m = region.astype(np.float32)
+    w = nd.gaussian_filter(m, sigma) + 1e-6
+    low = np.stack([nd.gaussian_filter(pic.pic[..., k] * m, sigma) / w for k in range(3)], -1)
+    if target is not None:
+        gain = np.clip(target[:, None, :] / np.maximum(low, 1.0), 0.5, 2.0)
+        pic.pic = np.where(region[..., None], np.clip(pic.pic * gain, 0, 255), pic.pic).astype(np.float32)
+        pic.lum = (pic.pic @ np.array([0.3, 0.55, 0.15], np.float32)) / 255
+        pic._rel = {}
+    return low
