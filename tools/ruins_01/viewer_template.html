@@ -222,7 +222,9 @@ function setSize(big) {
   const w = man.walls_m;
   $('nums').textContent = (big === 1 && man.size_label ? man.size_label : `${w.length} × ${w.depth} m`) + ` · ${man.triangles.toLocaleString()} triangles`;
   root.scale.setScalar(big); root.updateMatrixWorld(true);
-  T = trianglesOf(root, leaves.map(L => L.node), null); buildGrid();
+  // things you walk straight through (bead strings, cloth flaps): the manifest names their nodes in walk.pass_through
+  const soft = ((man.walk && man.walk.pass_through) || []).map(n => root.getObjectByName(n)).filter(Boolean);
+  T = trianglesOf(root, leaves.map(L => L.node).concat(soft), null); buildGrid();
   for (const L of leaves) if (!L.tris) L.tris = trianglesOf(L.node, [], L.node);
   // frame the building itself in the outside view, not its ground: a gatehouse on a wide grassy base would start small
   const bb = new THREE.Box3(); let isG = o => { for (let q = o; q && q !== root; q = q.parent) if (/^ground/.test(q.name)) return true; return false; };
@@ -310,7 +312,7 @@ function draw() {
 }
 // for the check script: what a straight stretch from a to b runs into, and where the walker is just now
 window.viewerProbe = (a, b) => { const t = cast(a[0], a[1], a[2], b[0], b[1], b[2]); return { t: +t.toFixed(3), door: hitDoor, floor: floorUnder(b[0], b[2], a[1]) }; };
-window.viewerInfo = () => ({ doors: leaves.length, through: !!(man.inside && man.inside.through), rect: man.inside && man.inside.floor_rect_m });
+window.viewerInfo = () => ({ soft: ((man.walk && man.walk.pass_through) || []).filter(n => root.getObjectByName(n)), doors: leaves.length, through: !!(man.inside && man.inside.through), rect: man.inside && man.inside.floor_rect_m });
 window.viewerState = () => ({ mode, inside: amInside(), door: +doorNow.toFixed(2), x: +me.x.toFixed(2), y: +me.y.toFixed(2), z: +me.z.toFixed(2), eye: +me.eyeY.toFixed(2) });
 
 (async () => {

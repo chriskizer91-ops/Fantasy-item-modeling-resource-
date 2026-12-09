@@ -9,6 +9,8 @@ walk_block(entry) reads a building's manifest entry (its door, its inside floor,
     step_up_m                       the tallest step it climbs without stopping
     speed_m_s                       walking pace
     start_outside, start_inside     two spots to stand: feet position and a point to look at
+    pass_through                    (optional, given in EXTRA) node names the walker goes straight through:
+                                    bead strings, cloth door flaps. Make such a thing its own node.
 The viewer (viewer_template.html) and any game can use the same numbers. Walls are not listed here: the walker
 bumps into the model's own triangles, so the doorway must be a real opening and the floor, the step and the
 ground real surfaces. These follow the building conventions: the door wall faces +Z, the door is its own node

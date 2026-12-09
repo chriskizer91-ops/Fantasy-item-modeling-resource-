@@ -81,8 +81,8 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   are catalog rows N1-p1 to N4-p3). He has not said which next. Proposed order and sizes are in `docs/decisions.md`
   ("December 9, 2026 (night)"): the Herders' Round Tent (done), then the Fortune Tent, the Long Tent, the Cutler's Stall. Do not run a tent helper while the gatehouse helper is
   running: they would edit the same scripts and `manifest.json`, and two helpers use his allowance twice as fast.
-  For tents the viewer may need: cloth doorways with no door leaf (works already, "No door"), and hanging things you
-  walk through such as bead strings and guy ropes (not yet: the walker bumps into every triangle except door leaves).
+  For tents: cloth doorways with no door leaf work already ("No door"), and hanging things you walk through (bead
+  strings, cloth flaps) are their own node named in the manifest's `walk.pass_through` (tested on the round tent).
   The Cutler's Stall pictures disagree with each other (see decisions); ask him before modeling it.
   `ruins-viewer.html` was already 63 MB with the gatehouse's first pass in it (GitHub warns above 50 MB and refuses
   100 MB; his Hyperdot Arcade limit is also 100 MB), so the tents need their own viewer page (for example

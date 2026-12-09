@@ -69,6 +69,9 @@ The first building is the Old Stone House (Dec 8, 2026). The scripts are in `too
   door and the floor, and saves them in the manifest's `walk` entry for the viewer and for games.
   `shoot_viewer.py` then walks the route at phone size (up the path, through the door, round the room) and must end
   with WALK CHECK PASSED.
+- **Soft things you walk through** (bead strings, cloth door flaps): make each its own node and name it in the
+  manifest's `walk.pass_through` (a list of node names, given in `make_manifest.py`'s EXTRA). The walker ignores
+  those nodes; everything else still stops it.
 - **What the first building taught.** The straight-on views can match while the corners don't: the surfaces no picture
   sees (thatch ends, the sides of thin sheets, wall tops, the far side of a barrel) picked up background, pale
   highlights and stretched paint. The first pass needed a second for exactly that. So check a building from its four
