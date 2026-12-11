@@ -25,6 +25,10 @@ COLLECTIONS = {
     "altar-pieces-and-places": ("Altar Pieces and Places",
                                 "Candle arrangements, charms and books for altars, and the outsides and insides of nomad "
                                 "tents and ruins. Prompts written; pictures and models to come."),
+    "epic-altars": ("Epic Altars",
+                    "Ten large dressed altars, from romantic to creepy: carved star-stone baked from 13 to 35 million "
+                    "triangle models, with candles, flowers, cloth, bells and bones, and candle lights. All ten are modeled "
+                    "(see models/REPORT.md for pictures); the picture prompts are written and his pictures are still to come."),
 }
 FIELDS = ["id", "name", "kind", "group", "carried_by", "land_or_tie", "size_cm_proposal", "magic", "art_file",
           "picture", "model", "model_file", "game_triangles", "sculpt_triangles", "prompt", "lore"]

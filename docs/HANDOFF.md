@@ -2,9 +2,13 @@
 
 Read this first, then `CLAUDE.md`. Update this page at the end of every session (keep it one page).
 
-## Last updated: December 8, 2026
+## Last updated: December 11, 2026
 
 ### Done
+- **Epic Altars** (`collections/epic-altars/`, Dec 11): ten large dressed altars, all modeled (GLB with baked stone
+  textures and candle lights), one phone viewer for all ten, pictures and an honest list in `models/REPORT.md`. Scripts in
+  `tools/epic_altars/` (they run inside the altar game repo; see its README). His pictures for them: none yet; the 40
+  prompts are in `prompts.md`, results go in `art/` as `A01-1-scene.png` and so on.
 - **Ritual Items** (`collections/ritual-items/`): 17 pictures, 17 models, phone viewer. Finished.
 - **Fantasy Weapons** (`collections/fantasy-weapons/`): 60 designs in `catalog.csv` and `prompts.md`, 24 of them with
   his pictures, 2 modeled:
@@ -30,6 +34,8 @@ Read this first, then `CLAUDE.md`. Update this page at the end of every session 
   Bog Oak Knife's shape. One modeling script could make all four.
 
 ### Waiting on Christopher
+- **Epic altar pictures.** If he sends them, add them to `collections/epic-altars/art/` and the catalog; ask before
+  repainting any altar from them.
 - **Which pictures to model next.** He names them; don't start one he hasn't named. Pictures without models so far:
   01, 04, 13, 14, 18, M7, P1 to P5, R2 to R10, R17, R19 (see the `picture` and `model` columns of `catalog.csv`).
 - **More pictures.** He makes them in ChatGPT from `prompts.md` and sends them in batches.

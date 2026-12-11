@@ -2,6 +2,13 @@
 
 What Christopher has decided, newest first, in his words. Anything he hasn't confirmed is a proposal, not a decision.
 
+## December 11, 2026
+
+- **Epic altars.** "I would like you to build 10 different epic altars" in the same style as the altars in his altar
+  game, with "lights like romantic creepy is about the vibe", from image prompts he can generate.
+- **Where they go.** "Fantasy item repo" (the ten are `collections/epic-altars/`).
+- **One file to view them.** "Can I get that as a single HTML file" (`collections/epic-altars/models/items-viewer.html`).
+
 ## December 8, 2026
 
 - **First weapons to model.** "R1 Highland Claymore" and "02 Peat-Cutter's Hook Knife" (picked from choices offered).

@@ -1,0 +1,162 @@
+[
+ {
+  "id": "A01",
+  "name": "The Lovers' Bower",
+  "file": "01-lovers-bower.glb",
+  "land": "Home Isle",
+  "mood": "Romantic",
+  "triangles": 203372,
+  "stone_size_m": [
+   4.9,
+   5.26,
+   4.66
+  ],
+  "lights": 8,
+  "detail_triangles": 14896915,
+  "night_picture": "shots/01-lovers-bower-night-close.jpg"
+ },
+ {
+  "id": "A02",
+  "name": "The Moonmere Mirror",
+  "file": "02-moonmere-mirror.glb",
+  "land": "Mirrormere",
+  "mood": "Dreamy",
+  "triangles": 126294,
+  "stone_size_m": [
+   5.56,
+   3.06,
+   5.29
+  ],
+  "lights": 7,
+  "detail_triangles": 17800000,
+  "night_picture": "shots/02-moonmere-mirror-night-close.jpg"
+ },
+ {
+  "id": "A03",
+  "name": "The Bell of Vows",
+  "file": "03-bell-of-vows.glb",
+  "land": "The Heartwood",
+  "mood": "Tender and solemn",
+  "triangles": 136148,
+  "stone_size_m": [
+   5.44,
+   5.25,
+   5.17
+  ],
+  "lights": 8,
+  "detail_triangles": 35200000,
+  "night_picture": "shots/03-bell-of-vows-night-close.jpg"
+ },
+ {
+  "id": "A04",
+  "name": "The Hourglass Reliquary",
+  "file": "04-hourglass-reliquary.glb",
+  "land": "Glass Desert",
+  "mood": "Mysterious",
+  "triangles": 102738,
+  "stone_size_m": [
+   5.36,
+   4.07,
+   4.85
+  ],
+  "lights": 10,
+  "detail_triangles": 16800000,
+  "night_picture": "shots/04-hourglass-reliquary-night-close.jpg"
+ },
+ {
+  "id": "A05",
+  "name": "The Sun Shrine of the Mesas",
+  "file": "05-sun-shrine-of-the-mesas.glb",
+  "land": "Red Mesas",
+  "mood": "Fierce and grand",
+  "triangles": 106916,
+  "stone_size_m": [
+   6.32,
+   5.01,
+   4.4
+  ],
+  "lights": 11,
+  "detail_triangles": 20800000,
+  "night_picture": "shots/05-sun-shrine-of-the-mesas-night-close.jpg"
+ },
+ {
+  "id": "A06",
+  "name": "The Reaping Hearth",
+  "file": "06-reaping-hearth.glb",
+  "land": "Harvest Downs",
+  "mood": "Warm, turning uneasy",
+  "triangles": 211177,
+  "stone_size_m": [
+   5.3,
+   3.11,
+   5.04
+  ],
+  "lights": 8,
+  "detail_triangles": 18800000,
+  "night_picture": "shots/06-reaping-hearth-night-close.jpg"
+ },
+ {
+  "id": "A07",
+  "name": "The Frostcrown Oracle",
+  "file": "07-frostcrown-oracle.glb",
+  "land": "Frostcrown Peaks",
+  "mood": "Lonely and cold",
+  "triangles": 88350,
+  "stone_size_m": [
+   5.7,
+   4.0,
+   5.42
+  ],
+  "lights": 7,
+  "detail_triangles": 21000000,
+  "night_picture": "shots/07-frostcrown-oracle-night-close.jpg"
+ },
+ {
+  "id": "A08",
+  "name": "The Wrecklight Shrine",
+  "file": "08-wrecklight-shrine.glb",
+  "land": "The Stormwall",
+  "mood": "Mournful",
+  "triangles": 90622,
+  "stone_size_m": [
+   5.2,
+   5.04,
+   4.95
+  ],
+  "lights": 8,
+  "detail_triangles": 21500000,
+  "night_picture": "shots/08-wrecklight-shrine-night-close.jpg"
+ },
+ {
+  "id": "A09",
+  "name": "The Midnight Rookery",
+  "file": "09-midnight-rookery.glb",
+  "land": "Northwood",
+  "mood": "Creepy",
+  "triangles": 124073,
+  "stone_size_m": [
+   5.0,
+   5.1,
+   4.76
+  ],
+  "lights": 14,
+  "detail_triangles": 14800000,
+  "night_picture": "shots/09-midnight-rookery-night-close.jpg"
+ },
+ {
+  "id": "A10",
+  "name": "The Drowned Lamp of the Fen",
+  "file": "10-drowned-lamp-of-the-fen.glb",
+  "land": "Bogmire Fen",
+  "mood": "Creepiest",
+  "triangles": 146905,
+  "stone_size_m": [
+   5.36,
+   3.25,
+   6.11
+  ],
+  "lights": 12,
+  "detail_triangles": 13400000,
+  "night_picture": "shots/10-drowned-lamp-of-the-fen-night-close.jpg"
+ }
+]
